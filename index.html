@@ -254,11 +254,12 @@ async function polymarket(list,series){
 
 function addExtras(list,cfg){
   const outdoor=list.filter(g=>g.city&&!g.indoor&&sport!=='ufc');
-  const live=outdoor.filter(g=>g.state==='in');
-  const rest=outdoor.filter(g=>g.state!=='in');
-  const liveP=Promise.allSettled(live.map(weather)).then(()=>render());
-  const restP=Promise.allSettled([...rest.map(weather),...(cfg.series?[polymarket(list,cfg.series)]:[])]).then(()=>render());
-  return Promise.allSettled([liveP, restP]);
+  const now=Date.now();
+  const soon=outdoor.filter(g=>g.state==='in' || Math.abs(g.date.getTime()-now)<24*3600000);
+  const later=outdoor.filter(g=>g.state!=='in' && Math.abs(g.date.getTime()-now)>=24*3600000);
+  const soonP=Promise.allSettled(soon.map(weather)).then(()=>render());
+  const laterP=Promise.allSettled([...later.map(weather),...(cfg.series?[polymarket(list,cfg.series)]:[])]).then(()=>render());
+  return Promise.allSettled([soonP, laterP]);
 }
 
 const isFav=name=>(favs[sport]||[]).includes(name);
@@ -351,11 +352,18 @@ function render(){
 }
 
 function showTeamSchedule(team){
-  const list=games.filter(g=>g.teams.some(t=>t.name===team)).sort((a,b)=>a.date-b.date);
+  const all=games.filter(g=>g.teams.some(t=>t.name===team)).sort((a,b)=>a.date-b.date);
+  const now=Date.now();
+  const past=all.filter(g=>g.date.getTime()<now);
+  const future=all.filter(g=>g.date.getTime()>=now);
+  const prev=past.slice(-2);
+  const next=future.slice(0,3);
+  const list=[...prev,...next].slice(0,5);
   const rows=list.map(g=>{
     const when=g.date.toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
     const score=g.state==='pre'?'':` ${g.teams[0].score}–${g.teams[1].score}`;
-    return `<div style="padding:8px 0;border-bottom:1px solid #33415533;display:flex;justify-content:space-between;gap:8px;font-size:.85rem">
+    const isCurrent=g.state==='in' || (g.state==='pre' && Math.abs(g.date.getTime()-now)<2*3600000);
+    return `<div style="padding:8px 0;border-bottom:1px solid #33415533;display:flex;justify-content:space-between;gap:8px;font-size:.85rem;${isCurrent?'background:#1e293b;border-radius:8px;padding:8px':''}">
       <span>${esc(when)}</span>
       <span style="font-weight:650">${esc(g.teams[0].name)} @ ${esc(g.teams[1].name)}${score}</span>
       <span style="color:var(--dim)">${esc(g.detail||'')}</span>
