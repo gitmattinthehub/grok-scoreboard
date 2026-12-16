@@ -23,14 +23,24 @@ button,input{font:inherit;background:none;border:0;color:var(--dim);padding:8px 
 #sports [data-sports=cfb].on{background:#f97316;box-shadow:0 0 16px #f9731655}
 #sports [data-sports=nba].on{background:#8b5cf6;color:#fff;box-shadow:0 0 16px #8b5cf655}
 #sports [data-sports=ufc].on{background:#10b981;box-shadow:0 0 16px #10b98155}
-#filters{flex-wrap:wrap}
-#filters .on{background:var(--card);color:var(--hot)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+#filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#filters::-webkit-scrollbar{display:none}
+#filters button{flex:1 0 auto;min-width:58px;text-align:center;padding:8px 14px;border-radius:999px;font-weight:650;font-size:.9rem;white-space:nowrap;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(30,41,59,.75));border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);transition:background .15s,color .15s}
+#filters .on{background:linear-gradient(160deg,rgba(251,191,36,.24),rgba(251,191,36,.12));color:var(--hot);border-color:rgba(251,191,36,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 14px rgba(251,191,36,.22)}
+.row{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:4px}
+#search{width:100%;border-radius:999px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(30,41,59,.8));border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+#search::placeholder{color:var(--dim)}
 #note{color:var(--dim);font-size:.78rem;margin:6px 0 2px;min-height:1.1em}
 h2{font-size:.95rem;margin:16px 0 8px;color:var(--dim);font-weight:600;letter-spacing:.02em}
 .time-window{font-size:.82rem;margin:10px 0 6px;color:#7dd3fc;font-weight:650;letter-spacing:.03em;padding-left:4px;border-left:3px solid #22d3ee;display:flex;align-items:center;gap:6px}
 .time-window::before{content:'';width:8px;height:8px;background:#22d3ee;border-radius:50%;box-shadow:0 0 8px #22d3ee}
-.game{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px;border-left:4px solid transparent;transition:transform .15s, box-shadow .15s;box-shadow:0 4px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)}
+/* Liquid Glass cards: lightweight fake glass (translucent gradient + highlights, no per-card backdrop-filter) for long lists */
+.game{position:relative;isolation:isolate;background:linear-gradient(160deg,rgba(52,70,98,.30),rgba(26,39,56,.34) 55%,rgba(22,33,50,.40));--glow:transparent;border-radius:18px;padding:10px 12px;margin-bottom:10px;border-left:4px solid transparent;transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .15s;box-shadow:0 6px 20px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06);-webkit-tap-highlight-color:transparent}
+.game::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 30%,rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -1px 0 rgba(255,255,255,.04)}
+.game::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(120% 140% at 0% 50%,color-mix(in srgb,var(--glow) 34%,transparent),color-mix(in srgb,var(--glow) 20%,transparent) 45%,color-mix(in srgb,var(--glow) 12%,transparent));box-shadow:inset 0 0 38px color-mix(in srgb,var(--glow) 38%,transparent),inset 0 0 100px color-mix(in srgb,var(--glow) 18%,transparent)}
+.game>*{position:relative;z-index:1}
+.game:active{transform:scale(.98);transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){.game:active{transform:none}}
 .game:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(34,211,238,.4), 0 8px 24px rgba(0,0,0,.45)}
 .game.live{border-left-color:var(--live);box-shadow:0 0 0 1px var(--live), 0 0 32px rgba(239,68,68,.55), 0 6px 20px rgba(0,0,0,.4)}
 .game.fav{border-left-color:var(--hot);box-shadow:0 0 0 1px var(--hot), 0 0 28px rgba(251,191,36,.5), 0 6px 20px rgba(0,0,0,.35)}
@@ -38,16 +48,46 @@ h2{font-size:.95rem;margin:16px 0 8px;color:var(--dim);font-weight:600;letter-sp
 .team{display:flex;align-items:center;gap:8px;font-weight:700;margin:2px 0}
 .team img{width:22px;height:22px;object-fit:contain;border-radius:4px}
 .team .name{flex:1;font-size:.95rem}
-.team small{color:var(--dim);font-weight:500;font-size:.75rem}
+.team small{color:#d3dce8;font-weight:500;font-size:.75rem}
 .score{font-size:1.45rem;min-width:2.4ch;text-align:right;font-variant-numeric:tabular-nums;font-weight:750}
 .lost{opacity:.55}
 .star{padding:4px 2px;font-size:1.15rem;line-height:1}.star.on{color:var(--hot)}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 0 2px;font-size:.78rem;color:var(--dim);border-top:1px solid #33415522;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 0 2px;font-size:.78rem;color:#d3dce8;border-top:1px solid #33415522;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
 .live .state{color:var(--live);font-weight:700}
 
-dialog{background:linear-gradient(145deg,#1a2738,#0f1724);color:var(--text);border:0;border-radius:20px;padding:22px;width:min(94vw,440px);margin:auto;box-shadow:0 20px 60px #0008;transition:none}
+dialog{background:linear-gradient(145deg,#1a2738,#0f1724);color:var(--text);border:0;border-radius:28px;padding:22px;width:min(94vw,440px);margin:auto;box-shadow:0 20px 60px #0008;transition:none;isolation:isolate}
+/* Liquid Glass surface (solid fallback above when backdrop-filter is unsupported) */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+dialog{background:linear-gradient(160deg,rgba(46,64,90,.42),rgba(15,23,36,.40) 55%,rgba(26,39,56,.46));-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
+}
+dialog::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 55%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.45)}
+dialog{--glow:transparent}
+dialog::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(120% 140% at 0% 50%,color-mix(in srgb,var(--glow) 34%,transparent),color-mix(in srgb,var(--glow) 20%,transparent) 45%,color-mix(in srgb,var(--glow) 12%,transparent));box-shadow:inset 0 0 38px color-mix(in srgb,var(--glow) 38%,transparent),inset 0 0 100px color-mix(in srgb,var(--glow) 18%,transparent)}
+dialog>*{position:relative;z-index:2}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.detail-body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 dialog.animating{transition:transform .45s cubic-bezier(.22,.61,.36,1), opacity .35s ease, border-radius .45s ease}
 dialog::backdrop{background:#000c;transition:opacity .3s ease}
+dialog.bubble-in{will-change:transform,opacity;animation:bubbleIn .58s cubic-bezier(.34,1.56,.64,1) both}
+dialog.bubble-out{will-change:transform,opacity;animation:bubbleOut .3s cubic-bezier(.4,0,.6,1) both}
+@keyframes bubbleIn{
+0%{transform:translate(var(--ox,0px),var(--oy,0px)) scale(calc(var(--osx,.3)*.7),calc(var(--osy,.3)*.5));opacity:0;border-radius:40px}
+45%{opacity:1}
+70%{border-radius:30px}
+100%{transform:translate(0,0) scale(1,1);opacity:1;border-radius:28px}
+}
+@keyframes bubbleOut{
+0%{transform:translate(0,0) scale(1,1);opacity:1;border-radius:28px}
+30%{transform:translate(calc(var(--ox,0px)*.12),calc(var(--oy,0px)*.12)) scale(1.03,.95);opacity:.92}
+100%{transform:translate(var(--ox,0px),var(--oy,0px)) scale(calc(var(--osx,.3)*.55),calc(var(--osy,.3)*.4));opacity:0;border-radius:40px}
+}
+dialog.bubble-in::backdrop{animation:backdropIn .35s ease both}
+dialog.bubble-out::backdrop{animation:backdropOut .3s ease both}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@keyframes backdropOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+dialog.bubble-in,dialog.bubble-out,dialog.bubble-in::backdrop,dialog.bubble-out::backdrop{animation:none}
+}
 dialog h3{margin:0 0 14px;font-size:1.2rem;font-weight:700;text-align:center;letter-spacing:-.01em}
 dialog p{margin:8px 0;font-size:.9rem;color:#cbd5e1}
 dialog a{color:var(--hot);text-decoration:none;font-weight:650}
@@ -73,7 +113,7 @@ td:first-child{text-align:left;font-weight:700}
   </nav>
   <div class="row">
     <nav id="filters"></nav>
-    <input type="search" id="search" placeholder="Search teams…" aria-label="Search teams" style="background:#1e293b;border:0;border-radius:10px;padding:8px 12px;color:var(--text);width:140px">
+    <input type="search" id="search" placeholder="Search teams…" aria-label="Search teams" style="padding:9px 16px;color:var(--text)">
   </div>
 </header>
 <p id="note" role="status">Loading…</p>
@@ -88,7 +128,7 @@ const SPORTS={
   nba:{label:'NBA',path:'basketball/nba',series:'10345',ahead:21,behind:28},
   ufc:{label:'UFC',path:'mma/ufc',ahead:90,behind:28}
 };
-const FILTERS={all:'All',live:'Live',upcoming:'Upcoming',final:'Finals',favs:'★'};
+const FILTERS={all:'All',live:'Live',upcoming:'Upcoming',final:'Results',favs:'★'};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -340,7 +380,7 @@ function card(g){
   const ou=g.total?`O/U ${g.total}`:'';
   const line=g.state==='pre'?[sport==='ufc'&&g.weight?g.weight:null,sport==='ufc'&&ufcCardType(g)==='champ'?'Title':null,g.spread,ou].filter(Boolean).join(' · '):'';
   const wx=g.weather?`<span style="color:var(--accent);font-size:.75rem;white-space:nowrap;flex-shrink:0">${g.weather}</span>`:'';
-  return `<article class="game ${g.state==='in'?'live':''} ${hasFav?'fav':''}" data-open="${esc(g.id)}" style="border-left-color:${accentColor};box-shadow:0 0 22px ${accentColor}66, 0 6px 20px rgba(0,0,0,.4);cursor:pointer">
+  return `<article class="game ${g.state==='in'?'live':''} ${hasFav?'fav':''}" data-open="${esc(g.id)}" style="--glow:${accentColor};border-left-color:${accentColor};box-shadow:0 0 22px ${accentColor}66, 0 6px 20px rgba(0,0,0,.4);cursor:pointer">
     ${rows}
     <button class="meta" data-open="${esc(g.id)}" style="flex-wrap:nowrap;overflow:hidden;gap:6px">
       <span class="state" style="white-space:nowrap;flex-shrink:0">${esc(state)}</span>
@@ -355,19 +395,35 @@ function render(skipTimer){
     $(id).innerHTML=items.map(([k,v])=>`<button data-${id}="${k}" class="${k===current?'on':''}" aria-pressed="${k===current}">${v}</button>`).join('');
   for(const b of $('sports').children){const on=b.dataset.sports===sport;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
   const q=($('search').value||'').toLowerCase().trim();
+  // Recent completed games for the All tab: last ~36h, or the most recent completed day if none
+  const recentFinals=new Set();
+  {
+    const now=Date.now();
+    const done=games.filter(g=>g.state==='post');
+    for(const g of done) if(now-g.date.getTime()<=36*36e5) recentFinals.add(g);
+    if(!recentFinals.size && done.length){
+      const last=done.reduce((a,b)=>b.date>a.date?b:a);
+      for(const g of done) if(ymd(g.date)===ymd(last.date)) recentFinals.add(g);
+    }
+  }
   const tests={
-    all:()=>true,
+    all:g=>g.state!=='post'||recentFinals.has(g),
     live:g=>g.state==='in',
     upcoming:g=>g.state==='pre' && g.date<=new Date(Date.now()+(sport==='ufc'?90:21)*864e5),
     final:g=>g.state==='post',
     favs:g=>g.teams.some(t=>isFav(t.name))
   };
   const matchesSearch=g=>!q || g.teams.some(t=>(t.name+' '+t.nick).toLowerCase().includes(q));
-  const rank=g=>g.state==='in'?0:ymd(g.date)>=ymd(new Date())?1:2;
+  const rank=g=>g.state==='in'?0:(filter==='all'&&g.state==='post')?2:ymd(g.date)>=ymd(new Date())?1:2;
   const shown=games.filter(g=>tests[filter](g) && matchesSearch(g)).sort((a,b)=>rank(a)-rank(b)||(rank(a)===2?b.date-a.date:a.date-b.date));
   if(sport==='nba' && filter==='final') shown.length=Math.min(shown.length,100);
-  let lastDay='', lastWindow='', html='';
+  let lastDay='', lastWindow='', html='', recentHeader=false;
   for(const g of shown){
+    if(filter==='all' && g.state==='post' && !recentHeader){
+      recentHeader=true;
+      html+='<h2>Recent results</h2>';
+      lastDay='';
+    }
     const day=g.state==='in'?'Live now':dayName(g.date);
     if(day!==lastDay){
       html+=`<h2>${lastDay=day}</h2>`;
@@ -548,44 +604,97 @@ document.addEventListener('click',e=>{
   }else if(d.open)details(games.find(g=>g.id===d.open), card);
 });
 let lastCard=null;
+let closeTimer=0, closeToken=0, allowNativeClose=false;
+const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setBubbleOrigin(d, card){
+  const from=card?.getBoundingClientRect();
+  d.style.transform='';
+  const to=d.getBoundingClientRect();
+  let dx=0, dy=0, sx=.3, sy=.3;
+  if(from && from.width > 0 && to.width > 0){
+    sx=Math.min(1, from.width/to.width);
+    sy=Math.min(1, from.height/to.height);
+    dx=(from.left+from.width/2)-(to.left+to.width/2);
+    dy=(from.top+from.height/2)-(to.top+to.height/2);
+  }
+  d.style.setProperty('--ox', dx+'px');
+  d.style.setProperty('--oy', dy+'px');
+  d.style.setProperty('--osx', sx);
+  d.style.setProperty('--osy', sy);
+}
 function openFromCard(card,html){
   const d=$('detail');
-  d.innerHTML=html;
-  d.showModal();
-  const from=card?.getBoundingClientRect();
-  if(from && from.width > 0){
-    const to=d.getBoundingClientRect();
-    const sx=Math.min(1, from.width/to.width), sy=Math.min(1, from.height/to.height);
-    const dx=(from.left+from.width/2)-(to.left+to.width/2);
-    const dy=(from.top+from.height/2)-(to.top+to.height/2);
-    d.style.transition='none';
-    d.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`;
-    d.style.borderRadius='14px';
-    d.style.opacity='0.85';
-    requestAnimationFrame(()=>{
-      d.classList.add('animating');
-      d.style.transform='translate(0,0) scale(1)';
-      d.style.borderRadius='20px';
-      d.style.opacity='1';
-    });
-  }
+  const tileGlow=card?.style?.getPropertyValue('--glow')?.trim();
+  d.style.setProperty('--glow', tileGlow || 'transparent');
+  closeToken++;
+  clearTimeout(closeTimer);
+  d.classList.remove('bubble-in','bubble-out','animating');
+  d.style.transition='';
+  d.style.opacity='';
+  d.style.borderRadius='';
+  d.innerHTML='<div class="detail-body">'+html+'</div>';
+  if(!d.open) d.showModal();
   lastCard=card;
+  if(!reduceMotion()){
+    setBubbleOrigin(d, card);
+    void d.offsetWidth;
+    d.classList.add('bubble-in');
+    const done=e=>{
+      if(e.target!==d) return;
+      d.classList.remove('bubble-in');
+      d.removeEventListener('animationend', done);
+    };
+    d.addEventListener('animationend', done);
+  }
 }
 function closeToCard(){
   const d=$('detail');
-  const from=lastCard?.getBoundingClientRect();
-  if(from && from.width > 0){
-    const to=d.getBoundingClientRect();
-    const sx=Math.min(1, from.width/to.width), sy=Math.min(1, from.height/to.height);
-    const dx=(from.left+from.width/2)-(to.left+to.width/2);
-    const dy=(from.top+from.height/2)-(to.top+to.height/2);
-    d.classList.add('animating');
-    d.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`;
-    d.style.borderRadius='14px';
-    d.style.opacity='0.3';
-    setTimeout(()=>{d.close();d.style.transform='';d.classList.remove('animating');},450);
-  }else d.close();
+  if(!d.open || d.classList.contains('bubble-out')) return;
+  if(reduceMotion()){
+    d.classList.remove('bubble-in');
+    allowNativeClose=true;
+    d.close();
+    return;
+  }
+  setBubbleOrigin(d, lastCard);
+  d.classList.remove('bubble-in','animating');
+  d.style.transition='none';
+  void d.offsetWidth;
+  d.style.transition='';
+  d.classList.add('bubble-out');
+  const token=++closeToken;
+  let finished=false;
+  const finish=()=>{
+    if(finished || token!==closeToken) return;
+    finished=true;
+    clearTimeout(closeTimer);
+    d.removeEventListener('animationend', onEnd);
+    allowNativeClose=true;
+    d.close();
+    d.classList.remove('bubble-out','bubble-in');
+    d.style.transform='';
+    d.style.transition='';
+  };
+  const onEnd=e=>{ if(e.target===d && e.animationName==='bubbleOut') finish(); };
+  d.addEventListener('animationend', onEnd);
+  closeTimer=setTimeout(finish, 380);
 }
+$('detail').addEventListener('cancel', e=>{
+  e.preventDefault();
+  closeToCard();
+});
+// If the browser closes the dialog natively (e.g. Escape where cancel can't be prevented), reopen and play the deflate first
+$('detail').addEventListener('close', ()=>{
+  const d=$('detail');
+  if(allowNativeClose){ allowNativeClose=false; return; }
+  if(reduceMotion()) return;
+  d.showModal();
+  if(d.classList.contains('bubble-out')){
+    d.classList.remove('bubble-out');
+    void d.offsetWidth;
+    d.classList.add('bubble-out');
+  }else closeToCard();
+});
 $('detail').addEventListener('click',e=>{
   if(e.target===$('detail') || e.target.closest('form[method=dialog]')){
     e.preventDefault();
@@ -596,17 +705,23 @@ $('search').addEventListener('input',render);
 document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):refresh());
 
 // Swipe left/right to switch sports (ignore if modal open or on nav)
-let touchStartX=0, touchStartY=0;
+let touchStartX=0, touchStartY=0, touchStartT=0;
 document.addEventListener('touchstart', e => {
   if($('detail').open || e.target.closest('#sports, button, a, input')) return;
   touchStartX = e.changedTouches[0].screenX;
   touchStartY = e.changedTouches[0].screenY;
+  touchStartT = e.timeStamp;
 }, {passive:true});
 document.addEventListener('touchend', e => {
   if($('detail').open || !touchStartX) return;
   const dx = e.changedTouches[0].screenX - touchStartX;
   const dy = e.changedTouches[0].screenY - touchStartY;
-  if(Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy)*1.5){
+  const dt = Math.max(1, e.timeStamp - touchStartT);
+  const vx = Math.abs(dx) / dt;
+  const horizontal = Math.abs(dx) > Math.abs(dy)*1.2;
+  const farEnough = Math.abs(dx) > 35;
+  const flick = vx > 0.3 && Math.abs(dx) >= 20;
+  if(horizontal && (farEnough || flick)){
     const sports = Object.keys(SPORTS);
     let idx = sports.indexOf(sport);
     if(dx < 0 && idx < sports.length-1) sport = sports[idx+1];
