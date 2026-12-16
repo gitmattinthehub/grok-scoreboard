@@ -83,7 +83,7 @@ const SPORTS={
   nfl:{label:'NFL',path:'football/nfl',series:'12185',ahead:21,behind:28},
   cfb:{label:'CFB',path:'football/college-football',series:'10298',ahead:21,behind:28},
   nba:{label:'NBA',path:'basketball/nba',series:'10345',ahead:21,behind:28},
-  ufc:{label:'UFC',path:'mma/ufc',ahead:28,behind:28}
+  ufc:{label:'UFC',path:'mma/ufc',ahead:90,behind:28}
 };
 const FILTERS={all:'All',live:'Live',upcoming:'Upcoming',final:'Finals',favs:'★'};
 const $=id=>document.getElementById(id);
@@ -333,7 +333,7 @@ function render(skipTimer){
   const tests={
     all:()=>true,
     live:g=>g.state==='in',
-    upcoming:g=>g.state==='pre' && g.date<=new Date(Date.now()+21*864e5),
+    upcoming:g=>g.state==='pre' && g.date<=new Date(Date.now()+(sport==='ufc'?90:21)*864e5),
     final:g=>g.state==='post',
     favs:g=>g.teams.some(t=>isFav(t.name))
   };
