@@ -150,6 +150,8 @@ async function refresh(){
       }
     }
     if(mine!==request)return;
+    const prev=new Map(games.map(x=>[x.id,x]));
+    for(const g of found){const o=prev.get(g.id);if(o&&o.state===g.state){g.weather=o.weather;g.weatherLong=o.weatherLong;}}
     games=found;updated=new Date();
     save('games-'+key,found.map(g=>({...g,date:g.date.toISOString()})));
     render();
@@ -169,31 +171,67 @@ function cached(url,minutes){
   return p;
 }
 
+const GAME_HOURS={nfl:3.25,cfb:3.5,nba:2.5,ufc:4};
+const US_STATES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+function wxInfo(code,isDay=1){
+  if(code===0)return [isDay?'☀️':'🌙',isDay?'Sunny':'Clear'];
+  if(code<=2)return [isDay?'🌤️':'☁️','Partly cloudy'];
+  if(code===3)return ['☁️','Cloudy'];
+  if(code<=48)return ['🌫️','Fog'];
+  if(code<=57)return ['🌦️','Drizzle'];
+  if(code<=67)return ['🌧️','Rain'];
+  if(code<=77)return ['❄️','Snow'];
+  if(code<=82)return ['🌧️','Showers'];
+  if(code<=86)return ['🌨️','Snow showers'];
+  return ['⛈️','Thunderstorms'];
+}
+async function locate(g){
+  const st=(g.st||'').toUpperCase();
+  const key=`geo2-${g.city}-${st}`.toLowerCase();
+  let p=load(key,null);
+  if(p)return p;
+  const stateName=US_STATES[st];
+  const geo=await cached(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(g.city)}&count=10${stateName?'&countryCode=US':''}`,1440);
+  const res=geo.results||[];
+  const hit=(stateName&&res.find(r=>r.admin1===stateName))||res[0];
+  if(!hit)return null;
+  p={latitude:hit.latitude,longitude:hit.longitude};
+  save(key,p);
+  return p;
+}
 async function weather(g){
   if(!g.city||g.indoor||sport==='ufc')return;
   try{
-    const geoKey='geo-'+g.city.toLowerCase();
-    let p=load(geoKey,null);
-    if(!p){
-      const geo=await cached(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(g.city)}&count=1`,1440);
-      p=geo.results?.[0];
-      if(p) save(geoKey,{latitude:p.latitude,longitude:p.longitude});
-    }
+    const now=Date.now(),start=g.date.getTime();
+    const end=start+(GAME_HOURS[sport]||3)*3600000;
+    if(start-now>15.5*864e5)return;
+    if(now-start>90*864e5)return;
+    const p=await locate(g);
     if(!p)return;
-    const day=g.date.toISOString().slice(0,10);
-    const iconFor=code=>code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
-    const target=g.state==='in'?Date.now():g.date.getTime();
-    const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&hourly=temperature_2m,precipitation_probability,weathercode&temperature_unit=fahrenheit&timeformat=unixtime&start_date=${day}&end_date=${day}`,30);
-    if(!w.hourly?.time)return;
-    let best=0, minDiff=Infinity;
-    w.hourly.time.forEach((t,i)=>{
-      const diff=Math.abs(t*1000 - target);
-      if(diff<minDiff){minDiff=diff;best=i;}
-    });
-    const temp=Math.round(w.hourly.temperature_2m[best]);
-    const rain=w.hourly.precipitation_probability?.[best]??0;
-    const code=w.hourly.weathercode?.[best]??0;
-    g.weather=`${iconFor(code)} ${temp}°F${g.state==='in'?' · live':` · ${rain}%`}`;
+    const d0=new Date(start).toISOString().slice(0,10);
+    const d1=new Date(end).toISOString().slice(0,10);
+    const mins=g.state==='post'&&now>end+6*3600000?720:g.state==='in'?10:30;
+    const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&hourly=temperature_2m,precipitation_probability,weather_code,is_day&current=temperature_2m,weather_code,is_day&temperature_unit=fahrenheit&timeformat=unixtime&start_date=${d0}&end_date=${d1}`,mins);
+    let temp,code,isDay,rain=null,tag;
+    if(g.state==='in'&&w.current){
+      temp=w.current.temperature_2m;code=w.current.weather_code;isDay=w.current.is_day;tag='Now';
+    }else{
+      const h=w.hourly;if(!h?.time)return;
+      const from=Math.floor(start/3600000)*3600000;
+      const idx=h.time.map((t,i)=>[t*1000,i]).filter(([t])=>t>=from&&t<end).map(([,i])=>i);
+      if(!idx.length)return;
+      const temps=idx.map(i=>h.temperature_2m[i]).filter(v=>v!=null);
+      if(!temps.length)return;
+      temp=temps.reduce((a,b)=>a+b,0)/temps.length;
+      code=Math.max(...idx.map(i=>h.weather_code[i]??0));
+      isDay=h.is_day[idx[Math.floor(idx.length/2)]]??1;
+      if(g.state==='pre')rain=Math.max(...idx.map(i=>h.precipitation_probability?.[i]??0));
+      tag=g.state==='pre'?'Gametime':'Game';
+    }
+    const [icon,label]=wxInfo(code,isDay);
+    const t=Math.round(temp);
+    g.weather=`${icon} ${t}°${g.state==='in'?' · live':''}${rain>=20?` · ${rain}%`:''}`;
+    g.weatherLong=`${tag==='Now'?'Current':tag==='Gametime'?'Gametime forecast':'Weather during game'}: ${icon} ${t}°F ${label}${rain!=null?` · ${rain}% precip`:''}`;
   }catch{}
 }
 
@@ -353,7 +391,7 @@ function details(g){
     ${g.poly?`<span style="color:#e9d5ff"> · ${esc(g.poly)}</span>`:''}
   </div>`;
   const loc=[g.city,g.st].filter(Boolean).join(', ');
-  const facts=[g.venue&&`${g.venue}${loc?`, ${loc}`:''}`,g.tv&&`TV: ${g.tv}`,g.weather&&`Forecast: ${g.weather}`,g.spread&&`Spread: ${g.spread}`];
+  const facts=[g.venue&&`${g.venue}${loc?`, ${loc}`:''}`,g.tv&&`TV: ${g.tv}`,(g.weatherLong||g.weather),g.spread&&`Spread: ${g.spread}`];
   const winnerTeam=g.teams.find(t=>t.winner) || g.teams[0];
   const favored=g.state==='pre' && g.spread ? (g.spread.toUpperCase().includes(g.teams[0].name) ? g.teams[0] : g.teams[1]) : null;
   const accentTeam=g.state==='post' ? winnerTeam : (favored || g.teams[1]);
