@@ -179,11 +179,11 @@ async function weather(g){
     const iconFor=code=>code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
 
     if(g.state==='in'){
-      const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,precipitation,weathercode&temperature_unit=fahrenheit`,5);
-      const c=w.current;
+      const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code,precipitation&temperature_unit=fahrenheit`,3);
+      const c=w.current||w.current_weather;
       if(!c)return;
-      const temp=Math.round(c.temperature_2m);
-      const code=c.weathercode??0;
+      const temp=Math.round(c.temperature_2m??c.temperature);
+      const code=c.weather_code??c.weathercode??0;
       g.weather=`${iconFor(code)} ${temp}°F · live`;
       return;
     }
@@ -249,7 +249,11 @@ async function polymarket(list,series){
 
 function addExtras(list,cfg){
   const outdoor=list.filter(g=>g.city&&!g.indoor&&sport!=='ufc');
-  return Promise.allSettled([...outdoor.map(weather),...(cfg.series?[polymarket(list,cfg.series)]:[])]);
+  const live=outdoor.filter(g=>g.state==='in');
+  const rest=outdoor.filter(g=>g.state!=='in');
+  const liveP=Promise.allSettled(live.map(weather)).then(()=>render());
+  const restP=Promise.allSettled([...rest.map(weather),...(cfg.series?[polymarket(list,cfg.series)]:[])]).then(()=>render());
+  return Promise.allSettled([liveP, restP]);
 }
 
 const isFav=name=>(favs[sport]||[]).includes(name);
