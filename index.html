@@ -256,14 +256,14 @@ function card(g){
   const state=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.detail;
   const ou=g.total?`O/U ${g.total}`:'';
   const line=g.state==='pre'?[g.spread,ou].filter(Boolean).join(' · '):'';
-  const wx=g.weather?`<span style="color:var(--accent);font-size:.75rem;white-space:nowrap">${g.weather}</span>`:'';
+  const wx=g.weather?`<span style="color:var(--accent);font-size:.75rem;white-space:nowrap;flex-shrink:0">${g.weather}</span>`:'';
   return `<article class="game ${g.state==='in'?'live':''} ${hasFav?'fav':''}" style="border-left-color:${accentColor};box-shadow:0 0 22px ${accentColor}66, 0 6px 20px rgba(0,0,0,.4)">
     ${rows}
     <button class="meta" data-open="${esc(g.id)}" style="flex-wrap:nowrap;overflow:hidden;gap:6px">
-      <span class="state" style="white-space:nowrap">${esc(state)}</span>
-      <span style="white-space:nowrap">${esc(line)}</span>
+      <span class="state" style="white-space:nowrap;flex-shrink:0">${esc(state)}</span>
       ${wx}
-      <span style="margin-left:auto;white-space:nowrap">Details</span>
+      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(line)}</span>
+      <span style="margin-left:auto;white-space:nowrap;flex-shrink:0">Details</span>
     </button></article>`;
 }
 
