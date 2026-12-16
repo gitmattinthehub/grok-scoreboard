@@ -172,8 +172,13 @@ function cached(url,minutes){
 async function weather(g){
   if(!g.city||g.indoor||sport==='ufc')return;
   try{
-    const geo=await cached(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(g.city)}&count=1`,1440);
-    const p=geo.results?.[0];
+    const geoKey='geo-'+g.city.toLowerCase();
+    let p=load(geoKey,null);
+    if(!p){
+      const geo=await cached(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(g.city)}&count=1`,1440);
+      p=geo.results?.[0];
+      if(p) save(geoKey,{latitude:p.latitude,longitude:p.longitude});
+    }
     if(!p)return;
     const day=g.date.toISOString().slice(0,10);
     const iconFor=code=>code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
@@ -287,7 +292,7 @@ function card(g){
     return `<div class="team ${lost?'lost':''}">
       <button class="star ${isFav(t.name)?'on':''}" data-fav="${esc(t.name)}" aria-label="Favorite ${esc(t.name)}">${isFav(t.name)?'★':'☆'}</button>
       ${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}
-      <span class="name">${esc(t.name)} <small>${esc(t.record)}</small></span>
+      <span class="name" data-team="${esc(t.name)}" style="cursor:pointer">${esc(t.name)} <small>${esc(t.record)}</small></span>
       ${oddsHtml}
       <span class="score">${esc(score)}</span></div>`;
   }).join('');
@@ -343,6 +348,23 @@ function render(){
     const ago=Math.max(0,Math.round((Date.now()-updated)/1000));
     $('note').textContent=`Updated ${ago<60?ago+'s':Math.round(ago/60)+'m'} ago · ${games.length} games`;
   }
+}
+
+function showTeamSchedule(team){
+  const list=games.filter(g=>g.teams.some(t=>t.name===team)).sort((a,b)=>a.date-b.date);
+  const rows=list.map(g=>{
+    const when=g.date.toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    const score=g.state==='pre'?'':` ${g.teams[0].score}–${g.teams[1].score}`;
+    return `<div style="padding:8px 0;border-bottom:1px solid #33415533;display:flex;justify-content:space-between;gap:8px;font-size:.85rem">
+      <span>${esc(when)}</span>
+      <span style="font-weight:650">${esc(g.teams[0].name)} @ ${esc(g.teams[1].name)}${score}</span>
+      <span style="color:var(--dim)">${esc(g.detail||'')}</span>
+    </div>`;
+  }).join('');
+  $('detail').innerHTML=`<h3>${esc(team)} schedule</h3>
+    ${rows||'<p>No games in the loaded range.</p>'}
+    <form method="dialog"><button style="margin-top:10px;background:var(--accent);color:#000;font-weight:700;padding:11px 18px;border-radius:12px">Close</button></form>`;
+  $('detail').showModal();
 }
 
 function details(g){
@@ -449,6 +471,11 @@ function show(){
 
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('button');
+  const teamEl=e.target.closest&&e.target.closest('[data-team]');
+  if(teamEl && !b){
+    showTeamSchedule(teamEl.dataset.team);
+    return;
+  }
   if(!b)return;
   const d=b.dataset;
   if(d.sports){sport=d.sports;save('sport',sport);show()}
