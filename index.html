@@ -176,6 +176,41 @@ async function weather(g){
     const p=geo.results?.[0];
     if(!p)return;
     const day=g.date.toISOString().slice(0,10);
+    const iconFor=code=>code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
+
+    if(g.state==='in'){
+      const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,precipitation,weathercode&temperature_unit=fahrenheit`,5);
+      const c=w.current;
+      if(!c)return;
+      const temp=Math.round(c.temperature_2m);
+      const code=c.weathercode??0;
+      g.weather=`${iconFor(code)} ${temp}°F · live`;
+      return;
+    }
+
+    if(g.state==='post'){
+      const now=Date.now();
+      const isPast=g.date.getTime()<now-3600000;
+      let url;
+      if(isPast){
+        url=`https://archive-api.open-meteo.com/v1/archive?latitude=${p.latitude}&longitude=${p.longitude}&hourly=temperature_2m,precipitation_probability,weathercode&temperature_unit=fahrenheit&timeformat=unixtime&start_date=${day}&end_date=${day}`;
+      }else{
+        url=`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&hourly=temperature_2m,precipitation_probability,weathercode&temperature_unit=fahrenheit&timeformat=unixtime&start_date=${day}&end_date=${day}`;
+      }
+      const w=await cached(url,60);
+      if(!w.hourly?.time)return;
+      let best=0, minDiff=Infinity;
+      w.hourly.time.forEach((t,i)=>{
+        const diff=Math.abs(t*1000 - g.date.getTime());
+        if(diff<minDiff){minDiff=diff;best=i;}
+      });
+      const temp=Math.round(w.hourly.temperature_2m[best]);
+      const rain=w.hourly.precipitation_probability?.[best]??0;
+      const code=w.hourly.weathercode?.[best]??0;
+      g.weather=`${iconFor(code)} ${temp}°F · ${rain}%`;
+      return;
+    }
+
     const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&hourly=temperature_2m,precipitation_probability,weathercode&temperature_unit=fahrenheit&timeformat=unixtime&start_date=${day}&end_date=${day}`,60);
     if(!w.hourly?.time)return;
     let best=0, minDiff=Infinity;
@@ -186,8 +221,7 @@ async function weather(g){
     const temp=Math.round(w.hourly.temperature_2m[best]);
     const rain=w.hourly.precipitation_probability[best]??0;
     const code=w.hourly.weathercode?.[best]??0;
-    const icon=code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
-    g.weather=`${icon} ${temp}°F · ${rain}%`;
+    g.weather=`${iconFor(code)} ${temp}°F · ${rain}%`;
   }catch{}
 }
 
