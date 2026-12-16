@@ -42,7 +42,9 @@ h2{font-size:.95rem;margin:16px 0 8px;color:var(--dim);font-weight:600;letter-sp
 .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 0 2px;font-size:.78rem;color:var(--dim);border-top:1px solid #33415522;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
 .live .state{color:var(--live);font-weight:700}
 
-dialog{background:linear-gradient(145deg,#1a2738,#0f1724);color:var(--text);border:0;border-radius:20px;padding:22px;width:min(94vw,440px);margin:auto;box-shadow:0 20px 60px #0008;transition:box-shadow .3s}
+dialog{background:linear-gradient(145deg,#1a2738,#0f1724);color:var(--text);border:0;border-radius:20px;padding:22px;width:min(94vw,440px);margin:auto;box-shadow:0 20px 60px #0008;transition:opacity .25s ease, transform .25s ease, box-shadow .3s;opacity:0;transform:scale(.96) translateY(8px)}
+dialog[open]{opacity:1;transform:scale(1) translateY(0)}
+dialog::backdrop{background:#000c;transition:opacity .25s ease}
 dialog h3{margin:0 0 14px;font-size:1.2rem;font-weight:700;text-align:center;letter-spacing:-.01em}
 dialog p{margin:8px 0;font-size:.9rem;color:#cbd5e1}
 dialog a{color:var(--hot);text-decoration:none;font-weight:650}
@@ -385,6 +387,8 @@ function showTeamSchedule(team){
     ${rows||'<p>No games in the loaded range.</p>'}
     <form method="dialog"><button style="margin-top:10px;background:var(--accent);color:#000;font-weight:700;padding:11px 18px;border-radius:12px">Close</button></form>`;
   $('detail').showModal();
+  $('detail').style.opacity='';
+  $('detail').style.transform='';
 }
 
 function details(g){
@@ -420,6 +424,8 @@ function details(g){
     ${g.link.startsWith('https://')?`<p><a href="${esc(g.link)}" target="_blank" rel="noopener">Open full box on ESPN →</a></p>`:''}
     <form method="dialog"><button style="margin-top:10px;background:var(--accent);color:#000;font-weight:700;padding:11px 18px;border-radius:12px">Close</button></form>`;
   $('detail').showModal();
+  $('detail').style.opacity='';
+  $('detail').style.transform='';
   if(g.state==='in') loadLeaders(g);
 }
 
@@ -511,7 +517,14 @@ document.addEventListener('click',e=>{
     favs[sport]=[...set];save('scoreboardFavorites',favs);render();
   }else if(d.open)details(games.find(g=>g.id===d.open));
 });
-$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close();});
+$('detail').addEventListener('click',e=>{
+  if(e.target===$('detail')){
+    const d=$('detail');
+    d.style.opacity='0';
+    d.style.transform='scale(.96) translateY(8px)';
+    setTimeout(()=>d.close(),250);
+  }
+});
 $('search').addEventListener('input',render);
 document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):refresh());
 show();
