@@ -511,6 +511,7 @@ document.addEventListener('click',e=>{
     favs[sport]=[...set];save('scoreboardFavorites',favs);render();
   }else if(d.open)details(games.find(g=>g.id===d.open));
 });
+$('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close();});
 $('search').addEventListener('input',render);
 document.addEventListener('visibilitychange',()=>document.hidden?clearTimeout(timer):refresh());
 show();
