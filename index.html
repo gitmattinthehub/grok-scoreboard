@@ -153,7 +153,7 @@ async function refresh(){
     games=found;updated=new Date();
     save('games-'+key,found.map(g=>({...g,date:g.date.toISOString()})));
     render();
-    addExtras(found,cfg).then(()=>mine===request&&render());
+    addExtras(found,cfg).then(()=>mine===request&&render(true));
   }catch(err){
     if(mine!==request)return;
     $('note').textContent='Couldn’t load scores. Check connection. ('+err.message+')';
@@ -184,11 +184,26 @@ async function weather(g){
     const iconFor=code=>code===0?'☀️':code<=3?'⛅':code<=48?'🌫️':code<=67?'🌧️':code<=77?'❄️':code<=82?'🌦️':'⛈️';
 
     if(g.state==='in'){
-      const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code,precipitation&temperature_unit=fahrenheit`,3);
-      const c=w.current||w.current_weather;
-      if(!c)return;
-      const temp=Math.round(c.temperature_2m??c.temperature);
-      const code=c.weather_code??c.weathercode??0;
+      try{
+        const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`,3);
+        const c=w.current||w.current_weather;
+        if(c){
+          const temp=Math.round(c.temperature_2m??c.temperature);
+          const code=c.weather_code??c.weathercode??0;
+          g.weather=`${iconFor(code)} ${temp}°F · live`;
+          return;
+        }
+      }catch{}
+      const w=await cached(`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&hourly=temperature_2m,weathercode&temperature_unit=fahrenheit&timeformat=unixtime&forecast_days=1`,10);
+      if(!w.hourly?.time)return;
+      let best=0, minDiff=Infinity;
+      const now=Date.now();
+      w.hourly.time.forEach((t,i)=>{
+        const diff=Math.abs(t*1000 - now);
+        if(diff<minDiff){minDiff=diff;best=i;}
+      });
+      const temp=Math.round(w.hourly.temperature_2m[best]);
+      const code=w.hourly.weathercode?.[best]??0;
       g.weather=`${iconFor(code)} ${temp}°F · live`;
       return;
     }
@@ -257,8 +272,8 @@ function addExtras(list,cfg){
   const now=Date.now();
   const soon=outdoor.filter(g=>g.state==='in' || Math.abs(g.date.getTime()-now)<24*3600000);
   const later=outdoor.filter(g=>g.state!=='in' && Math.abs(g.date.getTime()-now)>=24*3600000);
-  const soonP=Promise.allSettled(soon.map(weather)).then(()=>render());
-  const laterP=Promise.allSettled([...later.map(weather),...(cfg.series?[polymarket(list,cfg.series)]:[])]).then(()=>render());
+  const soonP=Promise.allSettled(soon.map(weather)).then(()=>render(true));
+  const laterP=Promise.allSettled([...later.map(weather),...(cfg.series?[polymarket(list,cfg.series)]:[])]).then(()=>render(true));
   return Promise.allSettled([soonP, laterP]);
 }
 
@@ -311,7 +326,7 @@ function card(g){
     </button></article>`;
 }
 
-function render(){
+function render(skipTimer){
   for(const [id,items,current] of [['filters',Object.entries(FILTERS),filter]])
     $(id).innerHTML=items.map(([k,v])=>`<button data-${id}="${k}" class="${k===current?'on':''}" aria-pressed="${k===current}">${v}</button>`).join('');
   for(const b of $('sports').children){const on=b.dataset.sports===sport;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
@@ -345,7 +360,7 @@ function render(){
   }
   const emptyMsg=filter==='favs'?'No favorite games. Tap ☆ next to a team to pin it.':filter==='live'?'No live games right now.':'No games in this range.';
   $('list').innerHTML=html||`<div class="empty">${emptyMsg}</div>`;
-  if(updated){
+  if(updated && !skipTimer){
     const ago=Math.max(0,Math.round((Date.now()-updated)/1000));
     $('note').textContent=`Updated ${ago<60?ago+'s':Math.round(ago/60)+'m'} ago · ${games.length} games`;
   }
