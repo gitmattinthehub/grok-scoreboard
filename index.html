@@ -42,9 +42,9 @@ h2{font-size:.95rem;margin:16px 0 8px;color:var(--dim);font-weight:600;letter-sp
 .meta{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 0 2px;font-size:.78rem;color:var(--dim);border-top:1px solid #33415522;margin-top:4px;flex-wrap:nowrap;overflow:hidden}
 .live .state{color:var(--live);font-weight:700}
 
-dialog{background:linear-gradient(145deg,#1a2738,#0f1724);color:var(--text);border:0;border-radius:20px;padding:22px;width:min(94vw,440px);margin:auto;box-shadow:0 20px 60px #0008;transition:opacity .25s ease, transform .25s ease, box-shadow .3s;opacity:0;transform:scale(.96) translateY(8px)}
-dialog[open]{opacity:1;transform:scale(1) translateY(0)}
-dialog::backdrop{background:#000c;transition:opacity .25s ease}
+dialog{background:linear-gradient(145deg,#1a2738,#0f1724);color:var(--text);border:0;border-radius:20px;padding:22px;width:min(94vw,440px);margin:auto;box-shadow:0 20px 60px #0008;transition:none}
+dialog.animating{transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease, border-radius .35s ease}
+dialog::backdrop{background:#000c;transition:opacity .3s ease}
 dialog h3{margin:0 0 14px;font-size:1.2rem;font-weight:700;text-align:center;letter-spacing:-.01em}
 dialog p{margin:8px 0;font-size:.9rem;color:#cbd5e1}
 dialog a{color:var(--hot);text-decoration:none;font-weight:650}
@@ -315,7 +315,7 @@ function card(g){
   const ou=g.total?`O/U ${g.total}`:'';
   const line=g.state==='pre'?[g.spread,ou].filter(Boolean).join(' · '):'';
   const wx=g.weather?`<span style="color:var(--accent);font-size:.75rem;white-space:nowrap;flex-shrink:0">${g.weather}</span>`:'';
-  return `<article class="game ${g.state==='in'?'live':''} ${hasFav?'fav':''}" style="border-left-color:${accentColor};box-shadow:0 0 22px ${accentColor}66, 0 6px 20px rgba(0,0,0,.4)">
+  return `<article class="game ${g.state==='in'?'live':''} ${hasFav?'fav':''}" data-open="${esc(g.id)}" style="border-left-color:${accentColor};box-shadow:0 0 22px ${accentColor}66, 0 6px 20px rgba(0,0,0,.4);cursor:pointer">
     ${rows}
     <button class="meta" data-open="${esc(g.id)}" style="flex-wrap:nowrap;overflow:hidden;gap:6px">
       <span class="state" style="white-space:nowrap;flex-shrink:0">${esc(state)}</span>
@@ -365,7 +365,7 @@ function render(skipTimer){
   }
 }
 
-function showTeamSchedule(team){
+function showTeamSchedule(team, card){
   const all=games.filter(g=>g.teams.some(t=>t.name===team)).sort((a,b)=>a.date-b.date);
   const now=Date.now();
   const past=all.filter(g=>g.date.getTime()<now);
@@ -383,15 +383,13 @@ function showTeamSchedule(team){
       <span style="color:var(--dim)">${esc(g.detail||'')}</span>
     </div>`;
   }).join('');
-  $('detail').innerHTML=`<h3>${esc(team)} schedule</h3>
+  const html=`<h3>${esc(team)} schedule</h3>
     ${rows||'<p>No games in the loaded range.</p>'}
     <form method="dialog"><button style="margin-top:10px;background:var(--accent);color:#000;font-weight:700;padding:11px 18px;border-radius:12px">Close</button></form>`;
-  $('detail').showModal();
-  $('detail').style.opacity='';
-  $('detail').style.transform='';
+  openFromCard(card, html);
 }
 
-function details(g){
+function details(g, card){
   const maxP=Math.max(...g.teams.map(t=>t.periods.length),0);
   const headers=maxP?`<tr><th></th>${Array.from({length:maxP},(_,i)=>`<th>${i+1}</th>`).join('')}<th>T</th></tr>`:'';
   const rows=g.teams.map(t=>`<tr><td style="display:flex;align-items:center;gap:6px">${t.logo?`<img src="${esc(t.logo)}" alt="" style="width:22px;height:22px;object-fit:contain">`:''}${esc(t.name)}</td>${t.periods.map(p=>`<td>${esc(p)}</td>`).join('')}<td><b>${esc(t.score)}</b></td></tr>`).join('');
@@ -416,16 +414,14 @@ function details(g){
     ${g.teams[1].logo?`<img src="${esc(g.teams[1].logo)}" alt="" style="width:36px;height:36px;object-fit:contain">`:''}
   </div>
   <div style="text-align:center;margin:0 0 10px;font-size:1.05rem;font-weight:750;color:#67e8f9;letter-spacing:.02em">${esc(g.detail||'')}</div>`;
-  $('detail').innerHTML=`${logoHeader}
+  const html=`${logoHeader}
     ${maxP?`<table>${headers}${rows}</table>`:''}
     ${oddsBar}
     ${leadersPlaceholder}
     ${facts.filter(Boolean).map(f=>`<p>${esc(f)}</p>`).join('')}
     ${g.link.startsWith('https://')?`<p><a href="${esc(g.link)}" target="_blank" rel="noopener">Open full box on ESPN →</a></p>`:''}
     <form method="dialog"><button style="margin-top:10px;background:var(--accent);color:#000;font-weight:700;padding:11px 18px;border-radius:12px">Close</button></form>`;
-  $('detail').showModal();
-  $('detail').style.opacity='';
-  $('detail').style.transform='';
+  openFromCard(card, html);
   if(g.state==='in') loadLeaders(g);
 }
 
@@ -499,12 +495,20 @@ document.addEventListener('click',e=>{
   const openEl=e.target.closest&&e.target.closest('[data-open]');
   const teamEl=e.target.closest&&e.target.closest('[data-team]');
   const b=e.target.closest&&e.target.closest('button');
+  const a=e.target.closest&&e.target.closest('a');
+  const card=e.target.closest&&e.target.closest('.game');
+  if(a) return;
   if(openEl && !b){
-    details(games.find(g=>g.id===openEl.dataset.open));
+    details(games.find(g=>g.id===openEl.dataset.open), card);
     return;
   }
   if(teamEl && !b){
-    showTeamSchedule(teamEl.dataset.team);
+    showTeamSchedule(teamEl.dataset.team, card);
+    return;
+  }
+  if(card && !b && !teamEl){
+    const id=card.dataset.open || card.querySelector('[data-open]')?.dataset.open;
+    if(id) details(games.find(g=>g.id===id), card);
     return;
   }
   if(!b)return;
@@ -515,14 +519,51 @@ document.addEventListener('click',e=>{
     const set=new Set(favs[sport]||[]);
     set.has(d.fav)?set.delete(d.fav):set.add(d.fav);
     favs[sport]=[...set];save('scoreboardFavorites',favs);render();
-  }else if(d.open)details(games.find(g=>g.id===d.open));
+  }else if(d.open)details(games.find(g=>g.id===d.open), card);
 });
-$('detail').addEventListener('click',e=>{
-  if(e.target===$('detail')){
-    const d=$('detail');
+let lastCard=null;
+function openFromCard(card,html){
+  const d=$('detail');
+  d.innerHTML=html;
+  d.showModal();
+  const from=card?.getBoundingClientRect();
+  if(from){
+    const to=d.getBoundingClientRect();
+    const sx=from.width/to.width, sy=from.height/to.height;
+    const dx=(from.left+from.width/2)-(to.left+to.width/2);
+    const dy=(from.top+from.height/2)-(to.top+to.height/2);
+    d.style.transition='none';
+    d.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+    d.style.borderRadius='14px';
+    d.style.opacity='0.6';
+    requestAnimationFrame(()=>{
+      d.classList.add('animating');
+      d.style.transform='translate(0,0) scale(1)';
+      d.style.borderRadius='20px';
+      d.style.opacity='1';
+    });
+  }
+  lastCard=card;
+}
+function closeToCard(){
+  const d=$('detail');
+  const from=lastCard?.getBoundingClientRect();
+  if(from){
+    const to=d.getBoundingClientRect();
+    const sx=from.width/to.width, sy=from.height/to.height;
+    const dx=(from.left+from.width/2)-(to.left+to.width/2);
+    const dy=(from.top+from.height/2)-(to.top+to.height/2);
+    d.classList.add('animating');
+    d.style.transform=`translate(${dx}px,${dy}px) scale(${sx},${sy})`;
+    d.style.borderRadius='14px';
     d.style.opacity='0';
-    d.style.transform='scale(.96) translateY(8px)';
-    setTimeout(()=>d.close(),250);
+    setTimeout(()=>{d.close();d.style.transform='';d.classList.remove('animating');},350);
+  }else d.close();
+}
+$('detail').addEventListener('click',e=>{
+  if(e.target===$('detail') || e.target.closest('form[method=dialog]')){
+    e.preventDefault();
+    closeToCard();
   }
 });
 $('search').addEventListener('input',render);
