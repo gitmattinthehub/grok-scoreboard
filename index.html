@@ -27,11 +27,11 @@ button,input{font:inherit;background:none;border:0;color:var(--dim);padding:8px 
 h2{font-size:.95rem;margin:16px 0 8px;color:var(--dim);font-weight:600;letter-spacing:.02em}
 .time-window{font-size:.82rem;margin:10px 0 6px;color:#7dd3fc;font-weight:650;letter-spacing:.03em;padding-left:4px;border-left:3px solid #22d3ee;display:flex;align-items:center;gap:6px}
 .time-window::before{content:'';width:8px;height:8px;background:#22d3ee;border-radius:50%;box-shadow:0 0 8px #22d3ee}
-.game{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px;border-left:4px solid transparent;transition:transform .15s, box-shadow .15s;box-shadow:0 4px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04)}
-.game:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(34,211,238,.25), 0 8px 24px rgba(0,0,0,.4)}
-.game.live{border-left-color:var(--live);box-shadow:0 0 0 1px var(--live), 0 0 24px rgba(239,68,68,.4), 0 6px 20px rgba(0,0,0,.4)}
-.game.fav{border-left-color:var(--hot);box-shadow:0 0 0 1px var(--hot), 0 0 20px rgba(251,191,36,.35), 0 6px 20px rgba(0,0,0,.35)}
-.game.live.fav{box-shadow:0 0 0 1px var(--live), 0 0 24px rgba(239,68,68,.45), 0 0 16px rgba(251,191,36,.3)}
+.game{background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:10px;border-left:4px solid transparent;transition:transform .15s, box-shadow .15s;box-shadow:0 4px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06)}
+.game:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(34,211,238,.4), 0 8px 24px rgba(0,0,0,.45)}
+.game.live{border-left-color:var(--live);box-shadow:0 0 0 1px var(--live), 0 0 32px rgba(239,68,68,.55), 0 6px 20px rgba(0,0,0,.4)}
+.game.fav{border-left-color:var(--hot);box-shadow:0 0 0 1px var(--hot), 0 0 28px rgba(251,191,36,.5), 0 6px 20px rgba(0,0,0,.35)}
+.game.live.fav{box-shadow:0 0 0 1px var(--live), 0 0 32px rgba(239,68,68,.55), 0 0 20px rgba(251,191,36,.4)}
 .team{display:flex;align-items:center;gap:8px;font-weight:700;margin:2px 0}
 .team img{width:22px;height:22px;object-fit:contain;border-radius:4px}
 .team .name{flex:1;font-size:.95rem}
@@ -66,35 +66,35 @@ td:first-child{text-align:left;font-weight:700}
     <button data-sports="nba"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt=""> NBA</button>
     <button data-sports="ufc"><img src="https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png" alt=""> UFC</button>
   </nav>
-  <nav id="filters">
-    <button data-filters="all" class="on">All</button>
-    <button data-filters="live">Live</button>
-    <button data-filters="upcoming">Upcoming</button>
-    <button data-filters="final">Final</button>
-    <button data-filters="fav">Favorites</button>
-  </nav>
   <div class="row">
-    <input id="search" type="search" placeholder="Search teams…" style="flex:1;background:#1e293b;padding:8px 12px;border-radius:10px">
-    <span id="note"></span>
+    <nav id="filters"></nav>
+    <input type="search" id="search" placeholder="Search teams…" aria-label="Search teams" style="background:#1e293b;border:0;border-radius:10px;padding:8px 12px;color:var(--text);width:140px">
   </div>
 </header>
+<p id="note" role="status">Loading…</p>
 <main id="list"></main>
 <dialog id="detail"></dialog>
 <script>
-const $=id=>document.getElementById(id);
+'use strict';
 const API='https://site.api.espn.com/apis/site/v2/sports/';
-const SPORTS={nfl:{path:'football/nfl',series:'10187',ahead:14,behind:7},cfb:{path:'football/college-football',ahead:14,behind:7},nba:{path:'basketball/nba',series:'10345',ahead:7,behind:3},ufc:{path:'mma/ufc',ahead:30,behind:7}};
-let sport=localStorage.getItem('sport')||'nfl';
-let filter='all';
-let games=[];
-let favs=JSON.parse(localStorage.getItem('scoreboardFavorites')||'{}');
-let timer,request=0,updated;
-const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,'');
+const SPORTS={
+  nfl:{label:'NFL',path:'football/nfl',series:'12185',ahead:21,behind:28},
+  cfb:{label:'CFB',path:'football/college-football',series:'10298',ahead:21,behind:28},
+  nba:{label:'NBA',path:'basketball/nba',series:'10345',ahead:21,behind:28},
+  ufc:{label:'UFC',path:'mma/ufc',ahead:28,behind:28}
+};
+const FILTERS={all:'All',live:'Live',upcoming:'Upcoming',final:'Finals',favs:'★'};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const favs=load('scoreboardFavorites',{});
+let sport=load('sport','nfl'),filter='all',games=[],timer,request=0,updated;
+if(!SPORTS[sport])sport='nfl';
+
+const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 const offset=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
 const getJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error(r.status);return r.json()};
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
 
 function parse(data){
   return (data.events||[]).flatMap(ev=>(ev.competitions||[]).map(c=>{
@@ -156,7 +156,7 @@ async function refresh(){
     addExtras(found,cfg).then(()=>mine===request&&render());
   }catch(err){
     if(mine!==request)return;
-    $('note').textContent='’Couldn’t load scores. Check connection. ('+err.message+')';
+    $('note').textContent='Couldn’t load scores. Check connection. ('+err.message+')';
   }
   if(!document.hidden)timer=setTimeout(refresh,games.some(g=>g.state==='in')?25000:120000);
 }
@@ -227,51 +227,84 @@ const dayName=d=>{
 function card(g){
   const hasFav=g.teams.some(t=>isFav(t.name));
   const winnerTeam=g.teams.find(t=>t.winner) || g.teams[0];
-  const glow=winnerTeam?.color||'#22d3ee';
-  return `<article class="game ${g.state} ${hasFav?'fav':''}" style="border-left-color:${glow}">
-    ${g.teams.map(t=>`<div class="team ${t.winner?'':'lost'}">
-      <button class="star ${isFav(t.name)?'on':''}" data-fav="${esc(t.name)}" aria-label="Favorite ${esc(t.name)}">☆</button>
-      ${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}
-      <div class="name">${esc(t.name)} <small>${esc(t.record)}</small></div>
-      <div class="score">${esc(t.score)}</div>
-    </div>`).join('')}
-    <button class="meta" data-open="${esc(g.id)}">
-      <span>${esc(g.detail)} ${g.weather?esc(g.weather):''}</span>
-      <span>Details</span>
-    </button>
-  </article>`;
+  const favored=g.state==='pre' && g.spread ? (g.spread.toUpperCase().includes(g.teams[0].name) ? g.teams[0] : g.teams[1]) : null;
+  const accentTeam=g.state==='post' ? winnerTeam : (favored || (hasFav ? g.teams.find(t=>isFav(t.name)) : g.teams[1]));
+  const accentColor=accentTeam?.color || (g.state==='in' ? '#ef4444' : '#22d3ee');
+  const rows=g.teams.map((t,i)=>{
+    const lost=g.state==='post'&&g.teams[1-i].winner;
+    const score=sport==='ufc'?(t.winner?'✓':''):g.state==='pre'?'':t.score;
+    const isFavored=favored && t.name===favored.name;
+    const mlColor=isFavored ? '#fbbf24' : '#f1f5f9';
+    let polyPct='';
+    if(g.poly && g.state==='pre'){
+      const parts=g.poly.split(' · ');
+      const mine=parts.find(p=>p.toUpperCase().includes(t.name.toUpperCase()));
+      if(mine) polyPct=mine.replace(/.*\s/,'').trim();
+    }
+    const oddsHtml=g.state==='pre'?`
+      <span style="display:flex;align-items:center;gap:5px;margin-right:4px">
+        ${t.ml!==''?`<span style="color:${mlColor};font-weight:800;font-size:.95rem;background:#000c;padding:2px 7px;border-radius:6px;border:1px solid ${isFavored?'#fbbf24':'#475569'}">${esc(t.ml)}</span>`:''}
+        ${polyPct?`<span style="color:#f3e8ff;font-size:.78rem;font-weight:700;background:#6d28d9cc;padding:2px 6px;border-radius:5px">${esc(polyPct)}</span>`:''}
+      </span>`:'';
+    return `<div class="team ${lost?'lost':''}">
+      <button class="star ${isFav(t.name)?'on':''}" data-fav="${esc(t.name)}" aria-label="Favorite ${esc(t.name)}">${isFav(t.name)?'★':'☆'}</button>
+      ${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}
+      <span class="name">${esc(t.name)} <small>${esc(t.record)}</small></span>
+      ${oddsHtml}
+      <span class="score">${esc(score)}</span></div>`;
+  }).join('');
+  const state=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.detail;
+  const ou=g.total?`O/U ${g.total}`:'';
+  const line=g.state==='pre'?[g.spread,ou].filter(Boolean).join(' · '):'';
+  const wx=g.weather?`<span style="color:var(--accent);font-size:.75rem;white-space:nowrap">${g.weather}</span>`:'';
+  return `<article class="game ${g.state==='in'?'live':''} ${hasFav?'fav':''}" style="border-left-color:${accentColor};box-shadow:0 0 22px ${accentColor}66, 0 6px 20px rgba(0,0,0,.4)">
+    ${rows}
+    <button class="meta" data-open="${esc(g.id)}" style="flex-wrap:nowrap;overflow:hidden;gap:6px">
+      <span class="state" style="white-space:nowrap">${esc(state)}</span>
+      <span style="white-space:nowrap">${esc(line)}</span>
+      ${wx}
+      <span style="margin-left:auto;white-space:nowrap">Details</span>
+    </button></article>`;
 }
 
 function render(){
-  const q=$('search').value.toLowerCase();
-  let list=games.filter(g=>{
-    if(filter==='live'&&g.state!=='in')return false;
-    if(filter==='upcoming'&&g.state!=='pre')return false;
-    if(filter==='final'&&g.state!=='post')return false;
-    if(filter==='fav'&&!g.teams.some(t=>isFav(t.name)))return false;
-    if(q&&!g.teams.some(t=>t.name.toLowerCase().includes(q)||t.nick.toLowerCase().includes(q)))return false;
-    return true;
-  });
-  list.sort((a,b)=>{
-    const sa=a.state==='in'?0:a.state==='pre'?1:2;
-    const sb=b.state==='in'?0:b.state==='pre'?1:2;
-    if(sa!==sb)return sa-sb;
-    return a.date-b.date;
-  });
-  const live=list.filter(g=>g.state==='in');
-  const other=list.filter(g=>g.state!=='in');
-  let html='';
-  if(live.length)html+=`<h2>Live</h2>${live.map(card).join('')}`;
-  let last='';
-  for(const g of other){
-    const key=g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
-    if(key!==last){html+=`<div class="time-window">${key}</div>`;last=key;}
+  for(const [id,items,current] of [['filters',Object.entries(FILTERS),filter]])
+    $(id).innerHTML=items.map(([k,v])=>`<button data-${id}="${k}" class="${k===current?'on':''}" aria-pressed="${k===current}">${v}</button>`).join('');
+  for(const b of $('sports').children){const on=b.dataset.sports===sport;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+  const q=($('search').value||'').toLowerCase().trim();
+  const tests={
+    all:()=>true,
+    live:g=>g.state==='in',
+    upcoming:g=>g.state==='pre' && g.date<=new Date(Date.now()+21*864e5),
+    final:g=>g.state==='post',
+    favs:g=>g.teams.some(t=>isFav(t.name))
+  };
+  const matchesSearch=g=>!q || g.teams.some(t=>(t.name+' '+t.nick).toLowerCase().includes(q));
+  const rank=g=>g.state==='in'?0:ymd(g.date)>=ymd(new Date())?1:2;
+  const shown=games.filter(g=>tests[filter](g) && matchesSearch(g)).sort((a,b)=>rank(a)-rank(b)||(rank(a)===2?b.date-a.date:a.date-b.date));
+  let lastDay='', lastWindow='', html='';
+  for(const g of shown){
+    const day=g.state==='in'?'Live now':dayName(g.date);
+    if(day!==lastDay){
+      html+=`<h2>${lastDay=day}</h2>`;
+      lastWindow='';
+    }
+    if(g.state==='pre' && day!=='Live now'){
+      const t=g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+      const windowLabel=t+' window';
+      if(windowLabel!==lastWindow){
+        html+=`<div class="time-window">${esc(windowLabel)}</div>`;
+        lastWindow=windowLabel;
+      }
+    }
     html+=card(g);
   }
-  $('list').innerHTML=html||'<div class="empty">No games match.</div>';
-  $('note').textContent=updated?`Updated ${updated.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:'';
-  document.querySelectorAll('#sports button').forEach(b=>b.classList.toggle('on',b.dataset.sports===sport));
-  document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('on',b.dataset.filters===filter));
+  const emptyMsg=filter==='favs'?'No favorite games. Tap ☆ next to a team to pin it.':filter==='live'?'No live games right now.':'No games in this range.';
+  $('list').innerHTML=html||`<div class="empty">${emptyMsg}</div>`;
+  if(updated){
+    const ago=Math.max(0,Math.round((Date.now()-updated)/1000));
+    $('note').textContent=`Updated ${ago<60?ago+'s':Math.round(ago/60)+'m'} ago · ${games.length} games`;
+  }
 }
 
 function details(g){
