@@ -219,6 +219,11 @@ async function weather(g){
       const h=w.hourly;if(!h?.time)return;
       const from=Math.floor(start/3600000)*3600000;
       const idx=h.time.map((t,i)=>[t*1000,i]).filter(([t])=>t>=from&&t<end).map(([,i])=>i);
+      if(!idx.length && g.state==='in'){
+        let best=0,min=Infinity,nowMs=Date.now();
+        h.time.forEach((t,i)=>{const d=Math.abs(t*1000-nowMs);if(d<min){min=d;best=i;}});
+        idx.push(best);
+      }
       if(!idx.length)return;
       const temps=idx.map(i=>h.temperature_2m[i]).filter(v=>v!=null);
       if(!temps.length)return;
