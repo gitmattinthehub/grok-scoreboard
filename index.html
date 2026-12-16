@@ -296,17 +296,18 @@ function card(g){
       const mine=parts.find(p=>p.toUpperCase().includes(t.name.toUpperCase()));
       if(mine) polyPct=mine.replace(/.*\s/,'').trim();
     }
+    const polySearch=`https://polymarket.com/search?q=${encodeURIComponent(g.teams.map(t=>t.nick||t.name).join(' '))}`;
     const oddsHtml=g.state==='pre'?`
       <span style="display:flex;align-items:center;gap:5px;margin-right:4px">
-        ${t.ml!==''?`<span style="color:${mlColor};font-weight:800;font-size:.95rem;background:#000c;padding:2px 7px;border-radius:6px;border:1px solid ${isFavored?'#fbbf24':'#475569'}">${esc(t.ml)}</span>`:''}
-        ${polyPct?`<span style="color:#f3e8ff;font-size:.78rem;font-weight:700;background:#6d28d9cc;padding:2px 6px;border-radius:5px">${esc(polyPct)}</span>`:''}
+        ${t.ml!==''?`<a href="${polySearch}" target="_blank" rel="noopener" style="color:${mlColor};font-weight:800;font-size:.95rem;background:#000c;padding:2px 7px;border-radius:6px;border:1px solid ${isFavored?'#fbbf24':'#475569'};text-decoration:none">${esc(t.ml)}</a>`:''}
+        ${polyPct?`<a href="${polySearch}" target="_blank" rel="noopener" style="color:#f3e8ff;font-size:.78rem;font-weight:700;background:#6d28d9cc;padding:2px 6px;border-radius:5px;text-decoration:none">${esc(polyPct)}</a>`:''}
       </span>`:'';
     return `<div class="team ${lost?'lost':''}">
       <button class="star ${isFav(t.name)?'on':''}" data-fav="${esc(t.name)}" aria-label="Favorite ${esc(t.name)}">${isFav(t.name)?'★':'☆'}</button>
       ${t.logo?`<img src="${esc(t.logo)}" alt="" loading="lazy">`:''}
       <span class="name" data-team="${esc(t.name)}" style="cursor:pointer">${esc(t.name)} <small>${esc(t.record)}</small></span>
       ${oddsHtml}
-      <span class="score">${esc(score)}</span></div>`;
+      <span class="score" data-open="${esc(g.id)}" style="cursor:pointer">${esc(score)}</span></div>`;
   }).join('');
   const state=g.state==='pre'?g.date.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):g.detail;
   const ou=g.total?`O/U ${g.total}`:'';
@@ -489,8 +490,13 @@ function show(){
 }
 
 document.addEventListener('click',e=>{
-  const b=e.target.closest&&e.target.closest('button');
+  const openEl=e.target.closest&&e.target.closest('[data-open]');
   const teamEl=e.target.closest&&e.target.closest('[data-team]');
+  const b=e.target.closest&&e.target.closest('button');
+  if(openEl && !b){
+    details(games.find(g=>g.id===openEl.dataset.open));
+    return;
+  }
   if(teamEl && !b){
     showTeamSchedule(teamEl.dataset.team);
     return;
