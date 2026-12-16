@@ -200,7 +200,7 @@ async function locate(g){
   return p;
 }
 async function weather(g){
-  if(!g.city||g.indoor||sport==='ufc')return;
+  if(!g.city||sport==='ufc')return;
   try{
     const now=Date.now(),start=g.date.getTime();
     const end=start+(GAME_HOURS[sport]||3)*3600000;
@@ -235,8 +235,9 @@ async function weather(g){
     }
     const [icon,label]=wxInfo(code,isDay);
     const t=Math.round(temp);
-    g.weather=`${icon} ${t}°${g.state==='in'?' · live':''}${rain>=20?` · ${rain}%`:''}`;
-    g.weatherLong=`${tag==='Now'?'Current':tag==='Gametime'?'Gametime forecast':'Weather during game'}: ${icon} ${t}°F ${label}${rain!=null?` · ${rain}% precip`:''}`;
+    const indoor=g.indoor?' 🏟️':'';
+    g.weather=`${icon} ${t}°${g.state==='in'?' · live':''}${rain>=20?` · ${rain}%`:''}${indoor}`;
+    g.weatherLong=`${tag==='Now'?'Current':tag==='Gametime'?'Gametime forecast':'Weather during game'}: ${icon} ${t}°F ${label}${rain!=null?` · ${rain}% precip`:''}${g.indoor?' · Indoor':''}`;
   }catch{}
 }
 
@@ -263,7 +264,7 @@ async function polymarket(list,series){
 }
 
 function addExtras(list,cfg){
-  const outdoor=list.filter(g=>g.city&&!g.indoor&&sport!=='ufc');
+  const outdoor=list.filter(g=>g.city&&sport!=='ufc');
   const now=Date.now();
   const soon=outdoor.filter(g=>g.state==='in' || Math.abs(g.date.getTime()-now)<24*3600000);
   const later=outdoor.filter(g=>g.state!=='in' && Math.abs(g.date.getTime()-now)>=24*3600000);
