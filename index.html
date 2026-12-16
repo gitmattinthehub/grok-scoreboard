@@ -296,7 +296,7 @@ function card(g){
       const mine=parts.find(p=>p.toUpperCase().includes(t.name.toUpperCase()));
       if(mine) polyPct=mine.replace(/.*\s/,'').trim();
     }
-    const polySearch=`https://polymarket.com/search?q=${encodeURIComponent(g.teams.map(t=>t.nick||t.name).join(' '))}`;
+    const polySearch=`https://kalshi.com/search?q=${encodeURIComponent(g.teams.map(t=>t.nick||t.name).join(' '))}`;
     const oddsHtml=g.state==='pre'?`
       <span style="display:flex;align-items:center;gap:5px;margin-right:4px">
         ${t.ml!==''?`<a href="${polySearch}" target="_blank" rel="noopener" style="color:${mlColor};font-weight:800;font-size:.95rem;background:#000c;padding:2px 7px;border-radius:6px;border:1px solid ${isFavored?'#fbbf24':'#475569'};text-decoration:none">${esc(t.ml)}</a>`:''}
