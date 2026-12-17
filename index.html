@@ -138,6 +138,14 @@ a.gparlay-link{display:block;color:inherit;text-decoration:none}
 .kalshi-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;padding:9px 14px;border-radius:999px;background:#00D991;color:#04140e;font-weight:850;font-size:.9rem;text-decoration:none;letter-spacing:.01em;box-shadow:0 0 14px rgba(0,217,145,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .kalshi-btn:active{transform:scale(.98)}
 a.tk-sum-link{color:inherit;text-decoration:none;cursor:pointer;border-radius:10px}
+.parlay-strip{gap:7px;padding:5px 10px}
+.parlay-strip .ps-tag{font-size:.58rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#c4b5fd;flex-shrink:0}
+.parlay-strip .ps-pills{justify-content:flex-start;gap:5px;flex-wrap:nowrap}
+.parlay-strip .ps-pill{font-size:.7rem;padding:2px 8px;background:rgba(109,40,217,.55);border-color:rgba(196,181,253,.38)}
+.parlay-strip .ps-odds{margin-left:auto;font-size:.76rem}
+.parlay-strip .ps-pay{display:none}
+@media (min-width:481px){.parlay-strip .ps-pay{display:inline}}
+@media (max-width:360px){.parlay-strip{gap:5px;padding:5px 8px}.parlay-strip .ps-pill{font-size:.66rem;padding:2px 6px}.parlay-strip .ps-pills{gap:4px}}
 .ps-kalshi{font-size:.62rem;font-weight:800;color:#00D991;white-space:nowrap;flex-shrink:0;margin-left:2px}
 .gparlay-ticket{margin:8px 0 12px}
 #popup-news{margin:6px 0 8px}
@@ -299,6 +307,7 @@ td:first-child{text-align:left;font-weight:700}
 .rt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;font-size:.72rem}
 .rt-lg{color:#cbd5e1;font-weight:800;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rt-lg .pinned{color:var(--hot)}
+.rt-lg .rt-wx{color:var(--accent);font-weight:700;letter-spacing:0;text-transform:none}
 .rt-badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;letter-spacing:.04em;font-size:.7rem;padding:2px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0}
 .rt-badge.live{color:#fecaca;background:rgba(239,68,68,.18);border:1px solid rgba(239,68,68,.5)}
 .rt-badge.final{color:#cbd5e1;background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.35)}
@@ -532,11 +541,11 @@ a.dp-kbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 <body>
 <header>
   <nav id="sports">
-    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
+    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
     <button data-sports="cfb">🏈 CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
   </nav>
   <div class="row">
     <nav id="filters"></nav>
@@ -2111,21 +2120,16 @@ function gameParlay(g){
   return {legs:use, pct, odds, dec, title:'Game Parlay', kalshi:kalshiHref(g), custom:false, src:usedPm?'Polymarket %':'est. %'};
 }
 function fitParlayPills(root){
-  // show leg pills on the tile strip only when all of them fit on one row
+  // leg pills on the tile strip always show (1-line layout); never hide them
   for(const p of (root||document).querySelectorAll('#list .parlay-strip .ps-pills, .parlay-strip .ps-pills')){
-    if(root && !root.contains(p) && p!==root) continue;
-    p.style.display='flex';
-    p.style.visibility='hidden';
-    const need=[...p.children].reduce((w,c)=>w+c.offsetWidth,0)+4*Math.max(0,p.children.length-1);
-    const width=p.clientWidth;
-    p.style.visibility='';
-    if(width && width<need) p.style.display='none';
+    if(p.style.display==='none') p.style.display='';
+    if(p.style.visibility==='hidden') p.style.visibility='';
   }
 }
 function parlayStrip(g){
   const p=gameParlay(g); if(!p) return '';
-  const pills=p.legs.map(l=>`<span class="ps-pill">${esc(l.label)}${l.pct!=null?` <b>${Math.round(l.pct)}%</b>`:''}</span>`).join('');
-  return `<div class="parlay-strip" data-open="${esc(g.id)}" title="Game parlay · tap for legs"><span class="ps-ico">🎟️</span>${p.pct!=null?`<span class="ts-pct">${Math.round(p.pct)}%<small>APPROX</small></span>`:''}<span class="ps-pills">${pills}</span><span class="ps-pay">$10 pays <b>${Math.round(10*p.dec)}</b></span><span class="ps-odds">${esc(p.odds)}</span>${p.kalshi?'<span class="ps-kalshi">Kalshi ↗</span>':''}</div>`;
+  const pills=p.legs.map(l=>`<span class="ps-pill">${esc(l.label)}</span>`).join('');
+  return `<div class="parlay-strip" data-open="${esc(g.id)}" title="Game parlay · tap for legs"><span class="ps-tag">Parlay</span><span class="ps-pills">${pills}</span><span class="ps-pay">$10 pays <b>${Math.round(10*p.dec)}</b></span><span class="ps-odds">${esc(p.odds)}</span>${p.kalshi?'<span class="ps-kalshi">Kalshi ↗</span>':''}</div>`;
 }
 function gameParlayHTML(g,opt){
   const p=gameParlay(g); if(!p) return '';
@@ -2924,15 +2928,19 @@ function card(g){
   const el=rtElapsed(g);
   const ou=g.total?'O/U '+g.total:'';
   const line=g.state==='pre'?[g.spread,ou].filter(Boolean).join(' · '):'';
-  const wx=g.weather?'<span style="color:var(--accent);font-size:.75rem;white-space:nowrap;flex-shrink:0">'+g.weather+'</span>':'';
-  const meta='<button class="meta" data-open="'+esc(g.id)+'" style="flex-wrap:nowrap;overflow:hidden;gap:6px">'+wx+'<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(line)+(g.state==='pre'?spreadMove(g):'')+'</span><span style="margin-left:auto;white-space:nowrap;flex-shrink:0">Details ›</span></button>';
+  // indoor football: weather text already ends with 🏟️; if there's no forecast (e.g. >7 days out) still show the indoor icon
+  const wxTxt=g.weather||(g.indoor?'🏟️':'');
+  const wxTop=(!indoorSport()&&wxTxt)?'<span class="rt-wx"> · '+esc(wxTxt)+'</span>':'';
+  const ps=parlayStrip(g);
+  // odds line only when there is no parlay strip (the strip already shows spread/total); no Details link
+  const meta=(!ps&&line)?'<div class="meta" style="flex-wrap:nowrap;overflow:hidden;gap:6px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(line)+(g.state==='pre'?spreadMove(g):'')+'</span></div>':'';
   const cls=g.state==='in'?' live':g.state==='post'?' final':' pre';
   return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+'" data-open="'+esc(g.id)+'" style="'+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
-    +'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+'</span>'+rtBadge(g)+'</div>'
+    +'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+wxTop+'</span>'+rtBadge(g)+'</div>'
     +rows+wpHTML
     +(sit.length?'<div class="rt-sit">'+sit.join('')+'</div>':'')
     +(el!=null?'<div class="rt-el" title="Game elapsed"><i style="transform:scaleX('+(el/100).toFixed(3)+')"></i></div>':'')
-    +meta+parlayStrip(g)+storyLineHTML(g)+'</article>';
+    +meta+ps+storyLineHTML(g)+'</article>';
 }
 function ufHead(t){return t.tid?'https://a.espncdn.com/i/headshots/mma/players/full/'+encodeURIComponent(t.tid)+'.png':''}
 function ufPhoto(t,cls,lost,tall){
@@ -2962,7 +2970,7 @@ function ufcCard(g){
   const champ=ufcChampLabel(g);
   const fname=(t,i,lost)=>'<div class="uf-f'+(i?' r':'')+(lost?' lost':'')+'"><button class="star '+(isFav(t.name)?'on':'')+'" data-fav="'+esc(t.name)+'" aria-label="Favorite '+esc(t.name)+'" style="padding:0 2px;font-size:1rem">'+(isFav(t.name)?'★':'☆')+'</button><div style="min-width:0"><b>'+(i?'':'<span class="cdot red"></span>')+esc(t.full||t.name)+(i?'<span class="cdot blue"></span>':'')+'</b><small>'+esc(t.record)+'</small>'+(done&&t.winner?'<span class="win">WINNER</span>':'')+'</div></div>';
   const bottom=done?'<div class="uf-res">'+esc(ufResultLine(g))+'</div>':ufMlBar(g);
-  const meta='<button class="meta" data-open="'+esc(g.id)+'" style="flex-wrap:nowrap;overflow:hidden;gap:6px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(g.event||'')+'</span><span style="margin-left:auto;white-space:nowrap;flex-shrink:0">Details ›</span></button>';
+  const meta=g.event?'<div class="meta" style="flex-wrap:nowrap;overflow:hidden;gap:6px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(g.event)+'</span></div>':'';
   return '<article class="game uf'+(g.state==='in'?' live':done?' final':' pre')+(hasFav?' fav':'')+'" data-open="'+esc(g.id)+'" style="--glow:'+ufcGlow(g)+';cursor:pointer">'
     +'<div class="uf-top"><span class="rt-lg">UFC · <span style="color:#fca5a5">Red</span> vs <span style="color:#93c5fd">Blue</span>'+(hasFav?' · <span class="pinned">★</span>':'')+'</span>'+rtBadge(g)+'</div>'
     +'<div class="uf-face">'+ufPhoto(R,'uf-ph l',rl,300)+ufPhoto(B,'uf-ph r',bl,300)+'<div class="uf-vs">VS</div></div>'
@@ -3036,7 +3044,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
