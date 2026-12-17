@@ -1404,7 +1404,7 @@ async function refresh(){
     addExtras(found,cfg).then(()=>{if(mine===request){render(true);refreshOpenDetail();}});
   }catch(err){
     if(mine!==request)return;
-    $('note').textContent='Couldn’t load scores. Check connection. ('+err.message+')';
+    $('note').textContent=games.length?'Showing saved scores. Check connection.':'Couldn’t load scores. Check connection. ('+err.message+')';
   }
   if(!document.hidden)timer=setTimeout(refresh,games.some(g=>g.state==='in')?25000:120000);
 }
