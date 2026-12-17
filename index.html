@@ -201,23 +201,23 @@ a.leader-link:hover::after,a.leader-link:active::after,a.leader-link:focus-visib
 .detail-body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 dialog.animating{transition:transform .45s cubic-bezier(.22,.61,.36,1), opacity .35s ease, border-radius .45s ease}
 dialog::backdrop{background:#000c;transition:opacity .3s ease}
-dialog.bubble-in{will-change:transform,opacity;animation:bubbleIn .58s cubic-bezier(.34,1.56,.64,1) both}
-dialog.bubble-out{will-change:transform,opacity;animation:bubbleOut .3s cubic-bezier(.4,0,.6,1) both}
+dialog.bubble-in{will-change:transform,opacity;animation:bubbleIn .18s cubic-bezier(.2,.8,.2,1) both}
+dialog.bubble-out{will-change:transform,opacity;animation:bubbleOut .12s cubic-bezier(.4,0,.7,.3) both}
 @keyframes bubbleIn{
-0%{transform:translate(var(--ox,0px),var(--oy,0px)) scale(calc(var(--osx,.3)*.7),calc(var(--osy,.3)*.5));opacity:0;border-radius:40px}
-45%{opacity:1}
-70%{border-radius:30px}
-100%{transform:translate(0,0) scale(1,1);opacity:1;border-radius:28px}
+0%{transform:translate3d(var(--ox,0px),var(--oy,0px),0) scale(var(--ssx,.3),var(--ssy,.3));opacity:0}
+100%{transform:translate3d(0,0,0) scale(1,1);opacity:1}
 }
 @keyframes bubbleOut{
-0%{transform:translate(0,0) scale(1,1);opacity:1;border-radius:28px}
-30%{transform:translate(calc(var(--ox,0px)*.12),calc(var(--oy,0px)*.12)) scale(1.03,.95);opacity:.92}
-100%{transform:translate(var(--ox,0px),var(--oy,0px)) scale(calc(var(--osx,.3)*.55),calc(var(--osy,.3)*.4));opacity:0;border-radius:40px}
+0%{transform:translate3d(var(--bx,0px),var(--by,0px),0) scale(var(--bsx,1),var(--bsy,1));opacity:var(--bop,1)}
+100%{transform:translate3d(var(--ox,0px),var(--oy,0px),0) scale(var(--esx,.3),var(--esy,.3));opacity:0}
 }
-dialog.bubble-in::backdrop{animation:backdropIn .35s ease both}
-dialog.bubble-out::backdrop{animation:backdropOut .3s ease both}
+dialog.bubble-in::backdrop{animation:backdropIn .18s ease-out both}
+dialog.bubble-out::backdrop{animation:backdropOut .12s ease-in both}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
 @keyframes backdropOut{from{opacity:1}to{opacity:0}}
+/* While the popup is moving, skip re-blurring/re-saturating the backdrop every frame: a slightly denser
+   glass gradient keeps the frosted look for the ~180ms of motion, then the real blur returns once it rests. */
+dialog.bubble-in,dialog.bubble-out{background:linear-gradient(160deg,rgba(46,64,90,.80),rgba(15,23,36,.80) 55%,rgba(26,39,56,.84));-webkit-backdrop-filter:none;backdrop-filter:none}
 @media (prefers-reduced-motion:reduce){
 dialog.bubble-in,dialog.bubble-out,dialog.bubble-in::backdrop,dialog.bubble-out::backdrop{animation:none}
 }
@@ -551,11 +551,11 @@ a.dp-kbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 <body>
 <header>
   <nav id="sports">
-    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
+    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
     <button data-sports="cfb">🏈 CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
   </nav>
   <div class="row">
     <nav id="filters"></nav>
@@ -2708,12 +2708,13 @@ document.addEventListener('click',e=>{
     favs[sport]=[...set];save('scoreboardFavorites',favs);render();
   }else if(d.open)details(games.find(g=>g.id===d.open), card);
 });
-let lastCard=null;
+let lastCard=null, lastCardRect=null;
 let closeTimer=0, closeToken=0, allowNativeClose=false;
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setBubbleOrigin(d, card){
-  const from=card?.getBoundingClientRect();
-  d.style.transform='';
+let bubbleOrigin=null;
+// Layout reads happen before writes. On open, pass the card rect captured before the dialog content was rebuilt.
+function setBubbleOrigin(d, card, fromRect){
+  const from=fromRect || (card?.isConnected ? card.getBoundingClientRect() : null);
   const to=d.getBoundingClientRect();
   let dx=0, dy=0, sx=.3, sy=.3;
   if(from && from.width > 0 && to.width > 0){
@@ -2722,10 +2723,36 @@ function setBubbleOrigin(d, card){
     dx=(from.left+from.width/2)-(to.left+to.width/2);
     dy=(from.top+from.height/2)-(to.top+to.height/2);
   }
-  d.style.setProperty('--ox', dx+'px');
-  d.style.setProperty('--oy', dy+'px');
-  d.style.setProperty('--osx', sx);
-  d.style.setProperty('--osy', sy);
+  bubbleOrigin={dx,dy,sx,sy};
+  const st=d.style;
+  st.setProperty('--ox', dx+'px');
+  st.setProperty('--oy', dy+'px');
+  st.setProperty('--osx', sx);
+  st.setProperty('--osy', sy);
+  // start/end scale factors (old .7/.5 and .55/.4 multipliers) baked in here instead of calc() in the keyframes
+  st.setProperty('--ssx', (sx*.7).toFixed(4));
+  st.setProperty('--ssy', (sy*.5).toFixed(4));
+  st.setProperty('--esx', (sx*.55).toFixed(4));
+  st.setProperty('--esy', (sy*.4).toFixed(4));
+}
+// If closed mid-open, start the close from whatever is on screen now instead of snapping to full size first.
+function bubbleSnapshot(d){
+  const cs=getComputedStyle(d);
+  try{ return {m:new DOMMatrixReadOnly(cs.transform==='none'?undefined:cs.transform), op:parseFloat(cs.opacity)}; }catch(e){ return null; }
+}
+function bubbleFromCurrent(d, snap){
+  const st=d.style;
+  const m=snap && snap.m;
+  if(!m || (Math.abs(m.a-1)<.002 && Math.abs(m.d-1)<.002 && Math.abs(m.e)<.5 && Math.abs(m.f)<.5)){
+    for(const k of ['--bx','--by','--bsx','--bsy','--bop']) st.removeProperty(k);
+    return;
+  }
+  // translate then scale: matrix e/f are the translation directly
+  st.setProperty('--bx', m.e.toFixed(2)+'px');
+  st.setProperty('--by', m.f.toFixed(2)+'px');
+  st.setProperty('--bsx', Math.max(.05,m.a).toFixed(4));
+  st.setProperty('--bsy', Math.max(.05,m.d).toFixed(4));
+  st.setProperty('--bop', (isNaN(snap.op)?1:snap.op).toFixed(3));
 }
 function openFromCard(card,html){
   const d=$('detail');
@@ -2737,13 +2764,15 @@ function openFromCard(card,html){
   d.style.transition='';
   d.style.opacity='';
   d.style.borderRadius='';
+  const cardRect=(card?.isConnected)?card.getBoundingClientRect():null; // read before DOM writes
+  const rm=reduceMotion();
   d.innerHTML='<div class="detail-body">'+html+'</div>';
   d.classList.toggle('dp-mode', html.includes('class="dp-stick"'));
   if(!d.open) d.showModal();
   lastCard=card;
-  if(!reduceMotion()){
-    setBubbleOrigin(d, card);
-    void d.offsetWidth;
+  lastCardRect=cardRect;
+  if(!rm){
+    setBubbleOrigin(d, card, cardRect);
     d.classList.add('bubble-in');
     const done=e=>{
       if(e.target!==d) return;
@@ -2762,10 +2791,12 @@ function closeToCard(){
     d.close();
     return;
   }
-  setBubbleOrigin(d, lastCard);
+  const midOpen=d.classList.contains('bubble-in');
+  const snap=midOpen ? bubbleSnapshot(d) : null; // sample current frame before origin vars change
+  // refresh origin from the card (reads happen before the class writes below)
+  setBubbleOrigin(d, lastCard, (lastCard && lastCard.isConnected) ? null : lastCardRect);
+  bubbleFromCurrent(d, snap);
   d.classList.remove('bubble-in','animating');
-  d.style.transition='none';
-  void d.offsetWidth;
   d.style.transition='';
   d.classList.add('bubble-out');
   const token=++closeToken;
@@ -2783,7 +2814,7 @@ function closeToCard(){
   };
   const onEnd=e=>{ if(e.target===d && e.animationName==='bubbleOut') finish(); };
   d.addEventListener('animationend', onEnd);
-  closeTimer=setTimeout(finish, 380);
+  closeTimer=setTimeout(finish, 160); // fallback if animationend is missed (close anim is 120ms)
 }
 $('detail').addEventListener('cancel', e=>{
   e.preventDefault();
@@ -3063,7 +3094,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
