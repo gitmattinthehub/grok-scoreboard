@@ -284,9 +284,8 @@ td:first-child{text-align:left;font-weight:700}
 .st-row.pp-me{background:linear-gradient(90deg,rgba(251,191,36,.24),rgba(34,211,238,.12));box-shadow:inset 0 0 0 1px rgba(251,191,36,.55)}
 
 /* ===== Restyle (Dec 17): team-color tiles, UFC faceoff tiles, tabbed detail popup ===== */
-.game.rt{padding:11px 13px 10px 17px;border:1px solid rgba(255,255,255,.08);border-left:1px solid rgba(255,255,255,.08);border-radius:20px;background:var(--rtbg);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,opacity .22s ease;will-change:transform;margin-bottom:12px}
+.game.rt{padding:11px 13px 10px 13px;border:1px solid rgba(255,255,255,.08);border-left:1px solid rgba(255,255,255,.08);border-radius:20px;background:var(--rtbg);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,opacity .22s ease;will-change:transform;margin-bottom:12px}
 .game.rt::after{opacity:.5}
-.game.rt .rt-stripe{position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--a),var(--b));z-index:1;pointer-events:none}
 .game.rt:hover{transform:translate3d(0,-4px,0);box-shadow:0 16px 34px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.1)}
 .game.rt:active{transform:scale(.985)}
 .game.rt.live{border-color:rgba(239,68,68,.45);box-shadow:0 0 0 1px rgba(239,68,68,.45),0 0 26px rgba(239,68,68,.30),0 10px 26px rgba(0,0,0,.42)}
@@ -2650,7 +2649,6 @@ function card(g){
   const meta='<button class="meta" data-open="'+esc(g.id)+'" style="flex-wrap:nowrap;overflow:hidden;gap:6px">'+wx+'<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(line)+(g.state==='pre'?spreadMove(g):'')+'</span><span style="margin-left:auto;white-space:nowrap;flex-shrink:0">Details ›</span></button>';
   const cls=g.state==='in'?' live':g.state==='post'?' final':' pre';
   return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+'" data-open="'+esc(g.id)+'" style="'+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
-    +'<span class="rt-stripe" aria-hidden="true"></span>'
     +'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+'</span>'+rtBadge(g)+'</div>'
     +rows+wpHTML
     +(sit.length?'<div class="rt-sit">'+sit.join('')+'</div>':'')
@@ -2758,7 +2756,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
