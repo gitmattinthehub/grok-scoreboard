@@ -232,6 +232,9 @@ td:first-child{text-align:left;font-weight:700}
 .km-team{font-size:.7rem;font-weight:700}
 .km-val{font-size:.76rem;color:#f1f5f9;margin-top:2px}
 .km-vs{color:var(--dim);font-weight:800;font-size:.75rem}
+.km-lab{color:var(--dim);font-weight:500;font-size:.68rem}
+.km-sub{color:var(--dim);font-size:.68rem;margin-top:2px}
+.km-cat b{font-weight:800}
 #playoff{margin:4px 0 8px}
 .pp-bar{width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-radius:16px;font-weight:700;font-size:.9rem;color:var(--text);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(30,41,59,.75));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.3);cursor:pointer}
 .pp-car{transition:transform .25s ease}
@@ -508,22 +511,94 @@ function msFrom(list,team){ // list: [{cat,dv,value,name,short}]
       const r=MS_FB.find(r=>r.re.test(L.cat)); if(!r) continue;
       const yds=Number(((L.dv.match(/([\d,]+)\s*YDS/i)||[])[1]||'').replace(/,/g,''));
       const td=Number((L.dv.match(/(\d+)\s*TD/i)||[])[1]);
-      if(yds>0) for(const T of r.yt){const left=T-yds; if(left>0&&left<=r.yw) out.push({s:left/r.yw,card:L.short+' '+left+' '+r.lab+' yds from '+T.toLocaleString(),long:L.name+' ('+team+') is '+left+' '+r.long+' yards from '+T.toLocaleString()+' on the season ('+yds.toLocaleString()+' entering this game).'});}
-      if(Number.isFinite(td)) for(const T of r.tt){const left=T-td; if(left>0&&left<=r.tw) out.push({s:left/r.tw+.05,card:L.short+' '+left+' '+r.lab+' TD'+(left===1?'':'s')+' from '+T,long:L.name+' ('+team+') is '+left+' '+r.long+' TD'+(left===1?'':'s')+' from '+T+' on the season ('+td+' entering this game).'});}
+      if(yds>0) for(const T of r.yt){const left=T-yds; if(left>0&&left<=r.yw) out.push({pid:String(L.id||L.ath?.id||''),pn:L.name,s:left/r.yw,card:L.short+' '+left+' '+r.lab+' yds from '+T.toLocaleString(),long:L.name+' ('+team+') is '+left+' '+r.long+' yards from '+T.toLocaleString()+' on the season ('+yds.toLocaleString()+' entering this game).'});}
+      if(Number.isFinite(td)) for(const T of r.tt){const left=T-td; if(left>0&&left<=r.tw) out.push({pid:String(L.id||L.ath?.id||''),pn:L.name,s:left/r.tw+.05,card:L.short+' '+left+' '+r.lab+' TD'+(left===1?'':'s')+' from '+T,long:L.name+' ('+team+') is '+left+' '+r.long+' TD'+(left===1?'':'s')+' from '+T+' on the season ('+td+' entering this game).'});}
     }else if(sport==='nhl'){
       const r=MS_NHL.find(r=>r.re.test(L.cat)); if(!r) continue;
       const v=Number(L.value); if(!Number.isFinite(v)) continue;
       const T=Math.ceil((v+1)/r.step)*r.step, left=T-v;
-      if(T>=r.min&&left>0&&left<=r.w) out.push({s:left/r.w,card:L.short+' '+left+' '+(left===1?r.lab.replace(/s$/,''):r.lab)+' from '+T,long:L.name+' ('+team+') is '+left+' '+(left===1?r.lab.replace(/s$/,''):r.lab)+' from '+T+' this season ('+v+' entering this game).'});
+      if(T>=r.min&&left>0&&left<=r.w) out.push({pid:String(L.id||L.ath?.id||''),pn:L.name,s:left/r.w,card:L.short+' '+left+' '+(left===1?r.lab.replace(/s$/,''):r.lab)+' from '+T,long:L.name+' ('+team+') is '+left+' '+(left===1?r.lab.replace(/s$/,''):r.lab)+' from '+T+' this season ('+v+' entering this game).'});
     }
   }
   return out;
 }
+// ---- Injury status checks (ESPN injury entries: status + type.abbreviation/description/name) ----
+function injInactiveMS(i){ // Milestone watch: Out, IR, Doubtful, PUP, NFI, Suspended / inactive
+  const a=String(i?.type?.abbreviation||'').toUpperCase().replace(/[^A-Z]/g,'');
+  const t=[i?.status,i?.type?.name,i?.type?.description].map(x=>String(x||'')).join(' ');
+  if(['O','OUT','IR','INJUREDRESERVE','D','DOUBTFUL','PUP','NFI','SUSP','SUS','SUSPENDED','SUSPENSION'].includes(a)) return true;
+  return /\bout\b|injured reserve|\bir\b|doubtful|physically unable|non.?football injur|suspen/i.test(t);
+}
+function injOutIR(i){ // NBA/NHL Key matchup: Out or Injured Reserve only
+  const a=String(i?.type?.abbreviation||'').toUpperCase().replace(/[^A-Z]/g,'');
+  const t=[i?.status,i?.type?.name,i?.type?.description].map(x=>String(x||'')).join(' ');
+  return ['O','OUT','IR','INJUREDRESERVE'].includes(a)||/\bout\b|injured reserve/i.test(t);
+}
+const injNorm=n=>String(n||'').toLowerCase().replace(/[^a-z]/g,'');
+function summaryInactive(s,test){ // {ids,names} from the game summary's injuries list
+  const ids=new Set(), names=new Set();
+  for(const T of s?.injuries||[]) for(const i of T.injuries||[]){
+    if(!test(i)) continue;
+    if(i.athlete?.id) ids.add(String(i.athlete.id));
+    for(const n of [i.athlete?.displayName,i.athlete?.fullName]) if(n) names.add(injNorm(n));
+  }
+  return {ids,names};
+}
+function inInactive(set,id,name){return !!set&&((!!id&&set.ids.has(String(id)))||(!!name&&set.names.has(injNorm(name))))}
+// ESPN game summaries can omit long-term injuries (NE's Drake Maye is listed Out on his ESPN player page but
+// missing from the NE @ KC summary injuries), so NFL/CFB milestone players are also checked against their player page.
+const athInjMemo=new Map();
+function athInjKey(sp,id){return sp+':'+id}
+function athleteInactiveMS(sp,id){
+  if(!id||(sp!=='nfl'&&sp!=='cfb')) return Promise.resolve(false);
+  const k=athInjKey(sp,id), h=athInjMemo.get(k);
+  if(h&&Date.now()-h.at<30*60e3) return h.p;
+  const lg=sp==='cfb'?'football/college-football':'football/nfl';
+  const rec={at:Date.now(),p:null,done:false,bad:false};
+  rec.p=getJSON('https://site.web.api.espn.com/apis/common/v3/sports/'+lg+'/athletes/'+encodeURIComponent(id))
+    .then(d=>{const a=d?.athlete||{};const list=a.injuries||[];const bad=list.some(injInactiveMS)||/suspend/i.test(String(a.status?.type||a.status?.name||''));rec.bad=bad;rec.done=true;return bad})
+    .catch(()=>{athInjMemo.delete(k);rec.done=true;rec.bad=false;return false});
+  athInjMemo.set(k,rec);
+  return rec.p;
+}
+function athleteKnownInactive(sp,id){const h=athInjMemo.get(athInjKey(sp,id));return !!(h&&h.done&&h.bad)}
+function athleteChecked(sp,id){const h=athInjMemo.get(athInjKey(sp,id));return !!(h&&h.done)}
+function msPlayerBlocked(m,s){
+  if(s&&inInactive(summaryInactive(s,injInactiveMS),m.pid,m.pn)) return true;
+  return athleteKnownInactive(sport,m.pid);
+}
+function msNeedsCheck(m,s){
+  if(sport!=='nfl'&&sport!=='cfb') return false;
+  if(!m?.pid||athleteChecked(sport,m.pid)) return false;
+  return !(s&&inInactive(summaryInactive(s,injInactiveMS),m.pid,m.pn));
+}
 function cardMilestone(g){
   if(g.state!=='pre') return null;
-  const all=g.teams.flatMap(t=>msFrom(t.sl||[],t.name));
+  const sm=summaryMemo.get(sport+':'+g.id)?.data||null;
+  const all=g.teams.flatMap(t=>msFrom(t.sl||[],t.name)).filter(m=>!msPlayerBlocked(m,sm));
   all.sort((a,b)=>a.s-b.s);
+  // NFL/CFB: hold a milestone off the card until the player's ESPN status has been checked
+  if(msNeedsCheck(all[0],sm)) return null;
   return all[0]||null;
+}
+// Card preview: verify milestone players (only games whose card story line would be a milestone), then repaint.
+const msCardPending=new Set();
+function verifyCardMilestones(){
+  if(sport!=='nfl'&&sport!=='cfb') return;
+  const sp=sport, ids=[];
+  for(const g of games){
+    if(g.state!=='pre') continue;
+    let sk=null; try{sk=storyStakes(g)}catch{}
+    if(sk?.card) continue;
+    const sm=summaryMemo.get(sp+':'+g.id)?.data||null;
+    const all=g.teams.flatMap(t=>msFrom(t.sl||[],t.name)).filter(m=>!msPlayerBlocked(m,sm)).sort((a,b)=>a.s-b.s);
+    // check the top candidate and the next one (shown if the top one turns out inactive)
+    for(const m of all.slice(0,2)) if(m?.pid&&!athleteChecked(sp,m.pid)&&!msCardPending.has(athInjKey(sp,m.pid))) ids.push(m.pid);
+  }
+  if(!ids.length) return;
+  const uniq=[...new Set(ids)];
+  uniq.forEach(id=>msCardPending.add(athInjKey(sp,id)));
+  Promise.all(uniq.map(id=>athleteInactiveMS(sp,id))).then(()=>{uniq.forEach(id=>msCardPending.delete(athInjKey(sp,id)));if(sport===sp)render(true)});
 }
 function streakOf(x){const m=/^([WL])(\d+)$/.exec(x?.streak||'');return m?{w:m[1]==='W',n:+m[2]}:null}
 function cardStreak(g){
@@ -608,14 +683,101 @@ function milestoneHTML(g,s){
   const per=summaryLeaderList(g,s);
   let all=g.teams.flatMap((t,i)=>msFrom(per[i]||[],t.name));
   if(!all.length&&(sport==='nfl'||sport==='cfb')) all=g.teams.flatMap(t=>msFrom(t.sl||[],t.name));
+  all=all.filter(m=>!msPlayerBlocked(m,s));
+  all=all.filter(m=>!msNeedsCheck(m,s));
   if(!all.length) return '';
   all.sort((a,b)=>a.s-b.s);
   return stSec('Milestone watch',all.slice(0,2).map(m=>'<div>🎯 '+esc(m.long)+'</div>').join(''));
 }
 const KM_PREF=['pointsPerGame','points','passingYards','passingLeader','goals','rating'];
+// ---- Football Key matchup: team offense vs defense, featuring the stronger unit ----
+// Per team, cached; fetched only when a football game popup opens.
+// site team statistics -> values + opponent (defense) ranks; core team statistics -> own (offense) ranks.
+const fbStatMemo=new Map();
+function fbTeamStats(sp,tid){
+  const lg=sp==='cfb'?'college-football':'nfl', k=lg+':'+tid, h=fbStatMemo.get(k);
+  if(h&&Date.now()-h.at<30*60e3) return h.p;
+  const p=(async()=>{
+    const site=await getJSON(API+'football/'+lg+'/teams/'+encodeURIComponent(tid)+'/statistics');
+    const own=site?.results?.stats?.categories||[], opp=Array.isArray(site?.results?.opponent)?site.results.opponent:(site?.results?.opponent?.categories||[]);
+    const yr=site?.season?.year, ty=site?.season?.type||2;
+    let core=null;
+    if(yr) core=await getJSON('https://sports.core.api.espn.com/v2/sports/football/leagues/'+lg+'/seasons/'+yr+'/types/'+ty+'/teams/'+encodeURIComponent(tid)+'/statistics').catch(()=>null);
+    const find=(cats,cn,n)=>{const c=(cats||[]).find(x=>x.name===cn);return c?.stats?.find(x=>x.name===n)||null};
+    const val=x=>{if(!x) return null;const n=Number(x.value);return Number.isFinite(n)?n:null};
+    const rk=x=>{const n=Number(x?.rank);return Number.isFinite(n)&&n>0?n:null};
+    const cc=core?.splits?.categories||[];
+    const ppgS=find(own,'scoring','totalPointsPerGame')||find(own,'passing','totalPointsPerGame');
+    const ypgS=find(own,'passing','yardsPerGame')||find(own,'rushing','yardsPerGame');
+    const papgS=find(opp,'scoring','totalPointsPerGame')||find(opp,'passing','totalPointsPerGame');
+    const oypgS=find(opp,'passing','yardsPerGame')||find(opp,'rushing','yardsPerGame');
+    return {
+      ppg:val(ppgS), ppgD:ppgS?.displayValue, ppgR:rk(find(cc,'scoring','totalPointsPerGame'))??rk(find(cc,'passing','totalPointsPerGame'))??rk(ppgS),
+      ypg:val(ypgS), ypgD:ypgS?.displayValue, ypgR:rk(find(cc,'passing','yardsPerGame'))??rk(ypgS),
+      pass:find(own,'passing','passingYardsPerGame')?.displayValue||null, rush:find(own,'rushing','rushingYardsPerGame')?.displayValue||null,
+      papg:val(papgS), papgD:papgS?.displayValue, papgR:rk(papgS),
+      oypg:val(oypgS), oypgD:oypgS?.displayValue, oypgR:rk(oypgS),
+      take:find(own,'miscellaneous','totalTakeaways')?.displayValue??null
+    };
+  })().catch(e=>{fbStatMemo.delete(k);throw e});
+  fbStatMemo.set(k,{at:Date.now(),p});
+  return p;
+}
+function ensureFbStats(g){
+  if(sport!=='nfl'&&sport!=='cfb') return Promise.resolve(null);
+  const sp=sport, ids=g.teams.map(t=>t.tid);
+  if(!ids[0]||!ids[1]) return Promise.resolve(null);
+  return Promise.all(ids.map(id=>fbTeamStats(sp,id).catch(()=>null))).then(r=>{fbStatMemo.set('game:'+sp+':'+g.id,{at:Date.now(),r});return r});
+}
+function fbGameStats(g){return fbStatMemo.get('game:'+sport+':'+g.id)?.r||null}
+const fbAvg=(...xs)=>{const v=xs.filter(n=>Number.isFinite(n));return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+function fbPickAngle(A,H){ // 'awayOff' = away offense vs home defense; 'awayDef' = away defense vs home offense
+  const u={awayOff:fbAvg(A.ppgR,A.ypgR),awayDef:fbAvg(A.papgR,A.oypgR),homeOff:fbAvg(H.ppgR,H.ypgR),homeDef:fbAvg(H.papgR,H.oypgR)};
+  if(Object.values(u).every(Number.isFinite)){
+    // strongest unit = best (lowest) average league rank; ties -> away offense side first
+    const order=['awayOff','homeDef','awayDef','homeOff'];
+    const best=order.reduce((b,k)=>u[k]<u[b]-1e-9?k:b,order[0]);
+    return (best==='awayOff'||best==='homeDef')?'awayOff':'awayDef';
+  }
+  // Fallback without ranks: each side's edge over the unit it faces, relative to the two-team average
+  const rel=(a,b,lowerBetter)=>{if(!Number.isFinite(a)||!Number.isFinite(b)) return null;const m=(a+b)/2;if(!m) return null;return lowerBetter?(b-a)/m:(a-b)/m};
+  const e1=fbAvg(rel(A.ppg,H.papg,false),rel(A.ypg,H.oypg,false));
+  const e2=fbAvg(rel(A.papg,H.ppg,true),rel(A.oypg,H.ypg,true));
+  if(Number.isFinite(e1)&&Number.isFinite(e2)) return e2>e1+1e-9?'awayDef':'awayOff';
+  return 'awayOff';
+}
+function fbUnitHTML(g,s){
+  const r=fbGameStats(g); if(!r||!r[0]||!r[1]) return '';
+  const [A,H]=r;
+  if(![A.ppg,A.ypg,H.ppg,H.ypg].some(Number.isFinite)) return '';
+  const angle=fbPickAngle(A,H);
+  const ok=v=>v!=null&&v!==''&&!/nan|undefined|null/i.test(String(v));
+  const line=(v,lab)=>ok(v)?'<div class="km-val">'+esc(v)+' <span class="km-lab">'+lab+'</span></div>':'';
+  const off=x=>line(x.ppgD,'PPG')+line(x.ypgD,'yds/g')+((ok(x.pass)||ok(x.rush))?'<div class="km-sub">'+[ok(x.pass)?esc(x.pass)+' pass':'',ok(x.rush)?esc(x.rush)+' rush':''].filter(Boolean).join(' · ')+'/g</div>':'');
+  const def=x=>line(x.papgD,'pts allowed/g')+line(x.oypgD,'yds allowed/g')+line(x.take,'takeaways');
+  const side=(t,unit,x)=>'<div class="km-side"><div class="km-name" style="color:'+readableTeamColor(t.color)+'">'+esc(t.name)+' '+(unit==='off'?'Offense':'Defense')+'</div>'+(unit==='off'?off(x):def(x))+'</div>';
+  const [lu,ru]=angle==='awayOff'?['off','def']:['def','off'];
+  const lab=u=>u==='off'?'Offense':'Defense';
+  const head='<div class="km-cat"><b style="color:'+readableTeamColor(g.teams[0].color)+'">'+esc(g.teams[0].name)+' '+lab(lu)+'</b> vs <b style="color:'+readableTeamColor(g.teams[1].color)+'">'+esc(g.teams[1].name)+' '+lab(ru)+'</b>'+(g.state==='pre'?' · season':'')+'</div>';
+  return stSec('Key matchup',head+'<div class="st-km">'+side(g.teams[0],lu,A)+'<div class="km-vs">vs</div>'+side(g.teams[1],ru,H)+'</div>');
+}
 function keyMatchupHTML(g,s){
+  if(sport==='nfl'||sport==='cfb') return fbUnitHTML(g,s);
   const per=summaryLeaderList(g,s);
   if(!per[0]?.length||!per[1]?.length) return '';
+  if(sport==='nba'||sport==='nhl'){
+    const bad=summaryInactive(s,injOutIR);
+    const lists=byTeams(g,s?.leaders||[]).map(T=>(T?.leaders||[]).map(c=>({cat:c.name||'',label:c.displayName||c.name||'',ls:(c.leaders||[]).map(top=>{const a=top?.athlete||{};return {cat:c.name||'',label:c.displayName||c.name||'',dv:String(top.displayValue||''),value:top.value,name:a.displayName||a.fullName||'',short:a.shortName||a.displayName||'',ath:a}}).filter(L=>L.name&&!inInactive(bad,L.ath.id,L.name))})).filter(c=>c.ls.length));
+    let picked=false;
+    if(lists[0]?.length&&lists[1]?.length){
+      const cats=[...KM_PREF,...lists[0].map(x=>x.cat)];
+      for(const c of cats){
+        const a=lists[0].find(x=>x.cat===c), b=lists[1].find(x=>x.cat===c);
+        if(a&&b){per[0]=[{...a.ls[0],label:a.label}];per[1]=[{...b.ls[0],label:b.label}];picked=true;break;}
+      }
+    }
+    if(!picked) return '';
+  }
   let cat=KM_PREF.find(c=>per[0].some(x=>x.cat===c)&&per[1].some(x=>x.cat===c));
   if(!cat) cat=per[0].find(x=>per[1].some(y=>y.cat===x.cat))?.cat;
   if(!cat) return '';
@@ -648,7 +810,19 @@ async function loadStory(g){
   };
   paint(null);
   const [,s]=await Promise.all([ensureStandings(sp).catch(()=>null),getSummary(g).catch(()=>null)]);
+  if(sp==='nfl'||sp==='cfb'){
+    const ids=new Set();
+    try{
+      const per=s?summaryLeaderList(g,s):[];
+      let all=g.teams.flatMap((t,i)=>msFrom(per[i]||[],t.name));
+      if(!all.length) all=g.teams.flatMap(t=>msFrom(t.sl||[],t.name));
+      const bad=s?summaryInactive(s,injInactiveMS):null;
+      for(const m of all) if(m.pid&&!inInactive(bad,m.pid,m.pn)) ids.add(m.pid);
+    }catch{}
+    await Promise.all([ensureFbStats(g).catch(()=>null),...[...ids].map(id=>athleteInactiveMS(sp,id))]);
+  }
   paint(s);
+  if(sp===sport) try{render(true)}catch{}
 }
 // ---- Playoff Picture bar ----
 let ppOpen=false;
@@ -1581,6 +1755,7 @@ function render(skipTimer){
   const gw=sport==='ufc'?'fights':'games';
   const emptyMsg=filter==='favs'?`No favorite ${gw}. Tap ☆ next to a team to pin it.`:filter==='live'?`No live ${gw} right now.`:`No ${gw} in this range.`;
   $('list').innerHTML=html||`<div class="empty">${emptyMsg}</div>`;
+  try{verifyCardMilestones()}catch{}
   fitParlayPills();
   if(updated && !skipTimer){
     const ago=Math.max(0,Math.round((Date.now()-updated)/1000));
