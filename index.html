@@ -2756,7 +2756,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
