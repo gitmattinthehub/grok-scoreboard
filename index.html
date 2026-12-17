@@ -527,8 +527,8 @@ async function weatherAll(list){
     if(!g.city)continue;
     const start=g.date.getTime();
     const end=start+(GAME_HOURS[sport]||3)*3600000;
-    if(g.state==='pre'&&start-now>72*3600000){
-      // Matt: upcoming forecasts only within 3 days
+    if(g.state==='pre'&&start-now>168*3600000){
+      // Matt: upcoming forecasts only within 7 days
       g.weather='';
       g.weatherLong=g.indoor?'Indoor':'Forecast available closer to kickoff';
       continue;
