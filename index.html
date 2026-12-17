@@ -551,11 +551,11 @@ a.dp-kbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 <body>
 <header>
   <nav id="sports">
-    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
+    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
     <button data-sports="cfb">🏈 CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
   </nav>
   <div class="row">
     <nav id="filters"></nav>
@@ -3094,7 +3094,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
