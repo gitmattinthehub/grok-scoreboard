@@ -157,6 +157,16 @@ a.tk-sum-link{color:inherit;text-decoration:none;cursor:pointer;border-radius:10
 #injuries .inj-team{font-size:.8rem;font-weight:700;text-align:center;margin-bottom:4px;color:#e2e8f0}
 #injuries .inj-row{display:flex;align-items:center;gap:6px;font-size:.78rem;padding:3px 0;line-height:1.2}
 #injuries .inj-row small{color:var(--dim)}
+/* Injury type preview: side-by-side columns at every width; compact phone spacing so [tag] POS Name (injury) fits or wraps cleanly under the name. */
+#injuries .inj-cols{gap:8px}
+#injuries .inj-row{gap:4px;align-items:flex-start;line-height:1.25;padding:4px 0}
+#injuries .inj-row .inj-link,#injuries .inj-row>span.inj-name{line-height:1.1}
+#injuries .inj-row .inj-tag{margin-top:0}
+#injuries .inj-row .inj-pos{line-height:1.35}
+#injuries .inj-row .inj-pos{flex:none;font-size:.66rem;font-weight:700}
+#injuries .inj-row .inj-what{color:#94a3b8;font-size:.7rem;white-space:nowrap}
+#injuries .inj-row .inj-link,#injuries .inj-row>span.inj-name{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+@media (max-width:480px){#injuries{padding:9px 9px}#injuries .inj-cols{gap:10px}#injuries .inj-row{gap:4px;font-size:.74rem}#injuries .inj-row .inj-tag{padding:1px 4px}}
 .inj-tag{flex:none;font-size:.62rem;font-weight:800;padding:1px 5px;border-radius:5px;letter-spacing:.02em}
 .inj-OUT,.inj-IR{background:#7f1d1dcc;color:#fecaca;border:1px solid #ef444488}
 .inj-D{background:#7c2d12cc;color:#fed7aa;border:1px solid #f9731688}
@@ -541,11 +551,11 @@ a.dp-kbtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
 <body>
 <header>
   <nav id="sports">
-    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
+    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
     <button data-sports="cfb">🏈 CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
   </nav>
   <div class="row">
     <nav id="filters"></nav>
@@ -2357,6 +2367,15 @@ function lineMoveHTML(g){
   const t=lineMoveText(g);
   return t?`<div class="line-move">📈 ${esc(t)}</div>`:'';
 }
+// Short injury label for the injury report, e.g. "knee" from ESPN details.type ("Knee", "Knee - MCL").
+// Falls back to details.detail, then details.location; '' (no parentheses) when ESPN gives nothing usable.
+function injType(i){
+  const d=i?.details||{};
+  const ok=v=>{const s=String(v??'').trim();return s&&!/^(not specified|undisclosed|unknown|n\/a|other)$/i.test(s)?s:''};
+  let t=ok(d.type)||ok(d.detail)||ok(d.location)||'';
+  t=t.split(/\s+-\s+/)[0].replace(/\s*\([^)]*\)\s*/g,' ').trim().toLowerCase();
+  return t.length>18?t.slice(0,17).trim()+'…':t;
+}
 const INJ_RANK={OUT:0,D:1,Q:2,DTD:3,IR:4};
 const POS_RANK={nfl:{QB:0,RB:1,WR:1,TE:2},cfb:{QB:0,RB:1,WR:1,TE:2}};
 function injTag(i){
@@ -2379,7 +2398,7 @@ async function loadInjuries(g){
     const pr=POS_RANK[sport]||{};
     const cols=g.teams.map(t=>{
       const T=byTeams(g,all)[g.teams.indexOf(t)];
-      const list=(T?.injuries||[]).map(i=>({tag:injTag(i),name:i.athlete?.shortName||i.athlete?.displayName||'',pos:i.athlete?.position?.abbreviation||'',href:(i.athlete&&(i.athlete.id||i.athlete.links?.length))?leaderHref(i.athlete,g):''}))
+      const list=(T?.injuries||[]).map(i=>({tag:injTag(i),name:i.athlete?.shortName||i.athlete?.displayName||'',pos:i.athlete?.position?.abbreviation||'',href:(i.athlete&&(i.athlete.id||i.athlete.links?.length))?leaderHref(i.athlete,g):'',inj:injType(i)}))
         .filter(x=>x.name)
         .sort((a,b)=>(INJ_RANK[a.tag]??5)-(INJ_RANK[b.tag]??5)||(pr[a.pos]??3)-(pr[b.pos]??3))
         .slice(0,3);
@@ -2388,7 +2407,7 @@ async function loadInjuries(g){
     });
     if(!cols.some(c=>c.list.length)){el.remove();return}
     el.innerHTML='<h4 class="dp-h">Injuries</h4><div class="inj-cols">'+
-      cols.map(c=>`<div class="inj-col">${c.teamInj?`<a class="inj-team inj-team-link" href="${esc(c.teamInj)}" target="_blank" rel="noopener" title="Team injuries on ESPN" style="color:${readableTeamColor(c.t.color)}">${esc(c.t.name)}</a>`:`<div class="inj-team" style="color:${readableTeamColor(c.t.color)}">${esc(c.t.name)}</div>`}${c.list.length?c.list.map(x=>`<div class="inj-row"><span class="inj-tag inj-${esc(x.tag)}">${esc(x.tag)}</span>${x.href?`<a class="inj-link" href="${esc(x.href)}" target="_blank" rel="noopener" title="Player stats"><span class="inj-name">${esc(x.name)}</span> <small>${esc(x.pos)}</small></a>`:`<span>${esc(x.name)} <small>${esc(x.pos)}</small></span>`}</div>`).join(''):'<div class="inj-row"><small>None listed</small></div>'}</div>`).join('')+'</div>';
+      cols.map(c=>`<div class="inj-col">${c.teamInj?`<a class="inj-team inj-team-link" href="${esc(c.teamInj)}" target="_blank" rel="noopener" title="Team injuries on ESPN" style="color:${readableTeamColor(c.t.color)}">${esc(c.t.name)}</a>`:`<div class="inj-team" style="color:${readableTeamColor(c.t.color)}">${esc(c.t.name)}</div>`}${c.list.length?c.list.map(x=>`<div class="inj-row"><span class="inj-tag inj-${esc(x.tag)}">${esc(x.tag)}</span>${x.pos?`<small class="inj-pos">${esc(x.pos)}</small>`:''}${x.href?`<a class="inj-link" href="${esc(x.href)}" target="_blank" rel="noopener" title="Player stats"><span class="inj-name">${esc(x.name)}</span>${x.inj?` <small class="inj-what">(${esc(x.inj)})</small>`:''}</a>`:`<span class="inj-name">${esc(x.name)}</span>${x.inj?` <small class="inj-what">(${esc(x.inj)})</small>`:''}`}</div>`).join(''):'<div class="inj-row"><small>None listed</small></div>'}</div>`).join('')+'</div>';
     el.hidden=false;
   }catch{ el.remove(); }
 }
@@ -3044,7 +3063,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
