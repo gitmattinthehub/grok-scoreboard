@@ -615,7 +615,7 @@ body.compact .tv-pill,body.compact .hot-pill{font-size:.6rem;padding:0 6px}
 .upset-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:.62rem;font-weight:850;letter-spacing:.05em;white-space:nowrap;color:#ede9fe;background:linear-gradient(160deg,rgba(139,92,246,.55),rgba(79,70,229,.45));border:1px solid rgba(196,181,253,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 10px rgba(139,92,246,.4)}
 body.compact .upset-pill{font-size:.6rem;padding:0 6px}
 /* Pull to refresh */
-html,body{overscroll-behavior-y:contain}
+html,body{overscroll-behavior-y:contain;overscroll-behavior-x:none}
 #ptr{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translate3d(-50%,-60px,0);z-index:40;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:#e2e8f0;white-space:nowrap;pointer-events:none;opacity:0;background:linear-gradient(160deg,rgba(52,70,98,.72),rgba(15,23,36,.78));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);will-change:transform,opacity}
 #ptr.ready{color:#67e8f9;border-color:rgba(34,211,238,.5)}
 #ptr .ptr-spin{display:none;width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#67e8f9;animation:ptrSpin .7s linear infinite}
@@ -1313,6 +1313,197 @@ body.compact .pg-row{padding:3px 8px}
 #sport-drawer .sd-pin{width:22px;height:22px;top:4px;right:4px;font-size:.66rem;background:rgba(15,23,42,.9);border-color:rgba(255,255,255,.28)}
 #sport-drawer .sd-pin:not(.on){filter:grayscale(.6);opacity:.95}
 #sport-drawer .sd-pin.on{background:rgba(251,191,36,.55)}
+/* ===== Racing details upgrade ===== */
+.rp-card.rd-click{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,transform .12s ease}
+.rp-card.rd-click:hover{border-color:color-mix(in srgb,var(--lc) 65%,#fff)}
+.rp-card.rd-click:active{transform:scale(.992)}
+.rp-details{margin-left:auto;flex:none;font-size:.64rem;font-weight:800;color:#cbd5e1;opacity:.85;white-space:nowrap}
+.rp-top .rp-tv+.rp-details{margin-left:6px}
+.rp-count{flex:none;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:850;color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.35)}
+.rp-row{grid-template-columns:24px 30px minmax(0,1fr) auto}
+.rp-row .rd-star,.rd-tr .rd-star{appearance:none;border:0;background:none;padding:0;font-size:.95rem;line-height:1;color:#64748b;cursor:pointer}
+.rp-row .rd-star.on,.rd-tr .rd-star.on{color:#fbbf24;text-shadow:0 0 8px rgba(251,191,36,.55)}
+.rp-row.rd-fav,.rd-tr.rd-fav{background:linear-gradient(90deg,rgba(251,191,36,.12),transparent 70%)}
+.rd-bar{display:inline-block;width:4px;height:16px;border-radius:2px;background:var(--tc,#64748b);vertical-align:middle;margin-right:6px;flex:none}
+.rp-name .rd-team{display:block;color:#94a3b8;font-weight:600;font-size:.64rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-name small{margin-left:0}
+/* standings bar */
+.rd-stand{margin:0 0 10px}
+.rd-stand .rd-bar-btn{width:100%;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;min-height:30px;border-radius:999px;font-size:.8rem;font-weight:850;color:var(--text);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(30,41,59,.55));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer}
+.rd-stand .rd-bar-btn[aria-expanded=true]{background:linear-gradient(180deg,rgba(251,191,36,.32),rgba(180,83,9,.26));color:#fff7d6}
+.rd-stand .rd-ico{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.3);font-size:.76rem;flex:none}
+.rd-stand .rd-lbl{flex:1 1 auto;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-stand .rd-car{flex:none;width:22px;text-align:center;transition:transform .18s ease}
+.rd-stand .rd-bar-btn[aria-expanded=true] .rd-car{transform:rotate(180deg)}
+.rd-stand-body{margin-top:6px;padding:8px;border-radius:14px;background:rgba(2,6,23,.35);border:1px solid rgba(255,255,255,.08)}
+.rd-tabs{display:flex;gap:6px;margin-bottom:6px}
+.rd-tabs button{flex:1;appearance:none;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#cbd5e1;border-radius:999px;padding:5px 8px;font-size:.72rem;font-weight:800;cursor:pointer}
+.rd-tabs button.on{color:#fff;background:rgba(244,63,94,.35);border-color:rgba(244,63,94,.6)}
+.rd-st-row{display:grid;grid-template-columns:26px minmax(0,1fr) 44px 36px;align-items:center;gap:6px;padding:5px 4px;font-size:.78rem;border-top:1px solid rgba(255,255,255,.05)}
+.rd-st-row.hd{font-size:.58rem;font-weight:850;letter-spacing:.06em;color:#94a3b8;border-top:0}
+.rd-st-row .p{font-weight:900;color:#fbbf24;font-size:.72rem}
+.rd-st-row .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750;color:#f1f5f9}
+.rd-st-row .n small{color:#94a3b8;font-weight:600;margin-left:5px;font-size:.64rem}
+.rd-st-row .pts{text-align:right;font-weight:850;font-variant-numeric:tabular-nums;color:#f1f5f9}
+.rd-st-row .w{text-align:right;color:#94a3b8;font-variant-numeric:tabular-nums}
+.rd-src{margin-top:5px;font-size:.6rem;color:#64748b;text-align:right}
+/* modal */
+.rd-head{padding:12px 14px 10px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc,#f43f5e) 45%,#16243a),#111c2e);border:1px solid color-mix(in srgb,var(--lc,#f43f5e) 40%,rgba(255,255,255,.1))}
+.rd-head .rp-top{gap:6px}
+.rd-x{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(2,6,23,.45);color:#f1f5f9;font-size:.9rem;cursor:pointer}
+.rd-head .rp-top .rp-tv+.rd-x{margin-left:6px}
+.rd-h-title{margin-top:8px;font-size:1.12rem;font-weight:900;color:#fff;line-height:1.2}
+.rd-h-venue{margin-top:3px;font-size:.74rem;color:#dbe5f1}
+.rd-wx{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:8px 11px;border-radius:12px;background:rgba(2,6,23,.38);border:1px solid rgba(255,255,255,.08);font-size:.76rem;color:#e2e8f0}
+.rd-wx .ic{font-size:1.3rem}
+.rd-wx b{font-size:.95rem}
+.rd-wx .bits{display:flex;flex-wrap:wrap;gap:4px 10px;color:#cbd5e1}
+.rd-wx .lbl{display:block;font-size:.58rem;font-weight:850;letter-spacing:.06em;color:#94a3b8;text-transform:uppercase}
+.rd-ses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 6px;padding-bottom:2px}
+.rd-ses button{flex:none;appearance:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#cbd5e1;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:800;cursor:pointer}
+.rd-ses button.on{color:#fff;background:rgba(225,6,0,.55);border-color:rgba(255,80,70,.8)}
+.rd-ses button small{display:block;font-size:.56rem;font-weight:700;opacity:.8}
+.rd-tbl{border-radius:12px;overflow:hidden;background:rgba(2,6,23,.35);border:1px solid rgba(255,255,255,.07)}
+.rd-tr{display:grid;grid-template-columns:20px 22px minmax(0,1fr) 34px 70px 32px;align-items:center;gap:5px;padding:6px 7px;font-size:.76rem;border-top:1px solid rgba(255,255,255,.05)}
+.rd-tr.hd{font-size:.56rem;font-weight:850;letter-spacing:.05em;color:#94a3b8;border-top:0}
+.rd-tr.moto{grid-template-columns:24px 26px minmax(0,1fr) 70px 36px}
+.rd-tr .pos{font-weight:900;color:#fbbf24;font-size:.72rem}
+.rd-tr .drv{min-width:0;display:flex;align-items:center}
+.rd-tr .drv .tx{min-width:0}
+.rd-tr .drv b{display:block;font-weight:750;color:#f1f5f9;line-height:1.15;overflow-wrap:anywhere}
+.rd-tr .drv small{display:block;color:#94a3b8;font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-tr .dl{text-align:center;font-weight:800;font-size:.68rem;font-variant-numeric:tabular-nums}
+.rd-tr .dl.up{color:#34d399}.rd-tr .dl.dn{color:#f87171}.rd-tr .dl.eq{color:#64748b}
+.rd-tr .gap{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#cbd5e1;white-space:nowrap;font-size:.7rem}
+.rd-tr .pts{text-align:right;font-weight:850;color:#f1f5f9;font-variant-numeric:tabular-nums}
+.rd-fl{display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;font-size:.56rem;font-weight:900;color:#fff;background:#7c3aed;vertical-align:1px}
+.rd-sec{margin:12px 2px 6px;font-size:.7rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+.rd-sched{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;padding:8px 10px;border-radius:12px;background:rgba(2,6,23,.35);border:1px solid rgba(255,255,255,.07);font-size:.76rem}
+.rd-sched b{color:#f1f5f9}.rd-sched span{color:#cbd5e1}
+.rd-classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rd-class{position:relative;padding:8px 9px 8px 12px;border-radius:12px;background:rgba(2,6,23,.38);border:1px solid rgba(245,158,11,.25);overflow:hidden}
+.rd-class::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#f59e0b}
+.rd-class .c{font-size:.6rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#fbbf24}
+.rd-class .w{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:.82rem;font-weight:800;color:#f1f5f9}.rd-class .w>span:last-child{min-width:0}
+.rd-class .w .rd-star{font-size:.9rem}
+.rd-desc{margin-top:6px;font-size:.74rem;line-height:1.45;color:#cbd5e1;white-space:pre-line}
+.rd-desc.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rd-champ{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;padding:4px 8px;font-size:.76rem;border-top:1px solid rgba(255,255,255,.05)}
+.rd-note{margin-top:8px;font-size:.64rem;color:#64748b}
+/* ===== Customizable bottom bar: hide sports from the rail ===== */
+.dock-sports #sports.sports-row button[data-sports].sd-hide{display:none!important}
+.dock-sports.no-fade #sports.sports-row,.dock-sports.at-end #sports.sports-row{-webkit-mask-image:none;mask-image:none}
+#sport-drawer .sd-h{align-items:center;gap:8px}
+#sport-drawer .sd-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+#sport-drawer .sd-cust{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#dbe5f1;border-radius:999px;padding:4px 11px;font-size:.66rem;font-weight:850;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sport-drawer .sd-cust.on{color:#06231a;background:linear-gradient(180deg,#6ee7b7,#34d399);border-color:#6ee7b7;box-shadow:0 0 12px rgba(52,211,153,.35)}
+#sport-drawer .sd-showall{appearance:none;border:0;background:none;color:#7dd3fc;font-size:.66rem;font-weight:800;padding:4px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#sport-drawer .sd-sub{padding:0 4px 8px;font-size:.62rem;color:#94a3b8;font-weight:650;line-height:1.35}
+#sport-drawer .sd-sub.warn{color:#fcd34d}
+#sport-drawer .sd-hid{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:0 6px;border-radius:999px;font-size:.52rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#cbd5e1;background:#1e293b;border:1px dashed rgba(203,213,225,.55);pointer-events:none;white-space:nowrap}
+#sport-drawer .sd-pick.is-hidden{border-style:dashed;opacity:.72}
+#sport-drawer.editing .sd-pin{display:none}
+#sport-drawer .sd-vis{position:absolute;top:5px;right:5px;display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:999px;font-size:.56rem;font-weight:900;letter-spacing:.03em;pointer-events:none;white-space:nowrap}
+#sport-drawer .sd-vis.in{color:#d1fae5;background:rgba(16,185,129,.32);border:1px solid rgba(110,231,183,.8)}
+#sport-drawer .sd-vis.out{color:#94a3b8;background:rgba(2,6,23,.7);border:1px dashed rgba(148,163,184,.6)}
+#sport-drawer.editing .sd-pick.vis-out{opacity:.5;filter:saturate(.35);border-style:dashed}
+#sport-drawer.editing .sd-pick.vis-in{border-color:rgba(110,231,183,.55)}
+#sport-drawer.editing .sd-pick{padding-top:14px}
+/* ===== NASCAR Cup Series ===== */
+.rp-card.s-nascar{--lc:#facc15}
+.rp-card.s-nascar .rp-badge{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827}
+.rp-series button[data-rp-series=nascar].on{background:linear-gradient(160deg,rgba(250,204,21,.6),rgba(245,158,11,.25));border-color:rgba(250,204,21,.8)}
+.rd-head .rp-badge.b-nascar{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827}
+.rd-tabs button[data-rd-tab=nascar].on{background:linear-gradient(160deg,rgba(250,204,21,.55),rgba(245,158,11,.22));border-color:rgba(250,204,21,.75);color:#fff}
+.rd-tabs{flex-wrap:wrap}
+#sport-drawer.editing .sd-pick{padding-top:27px}
+#sport-drawer.editing .sd-vis{top:4px;right:50%;transform:translateX(50%)}
+/* ===== Racing upgrades: 3-day weather, specs, pit stops, schedule, My Drivers ===== */
+.rd-wx3{display:block!important;padding:9px 10px 10px!important}
+.rd-wx3 .lbl{display:block;font-size:.58rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px}
+.rd-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rd-day{min-width:0;padding:6px 4px 6px;border-radius:12px;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.rd-day.race{border-color:rgba(250,204,21,.45);background:rgba(250,204,21,.07)}
+.rd-day .dl{display:block;font-size:.6rem;font-weight:850;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-day .di{display:block;font-size:1.25rem;line-height:1.3}
+.rd-day .dt{display:block;font-size:.72rem;font-weight:800;color:#f1f5f9;white-space:nowrap}
+.rd-day .dt small{color:#94a3b8;font-weight:700}
+.rd-day .db{display:block;font-size:.6rem;color:#cbd5e1;white-space:nowrap}
+.rd-specs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.rd-spec{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.64rem;font-weight:750;color:#e2e8f0;background:rgba(2,6,23,.45);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.rd-spec b{color:#fff}
+.rd-pits{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.rd-pit{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:750;color:#e9d5ff;background:rgba(168,85,247,.14);border:1px solid rgba(192,132,252,.4)}
+.rd-pit.fl{color:#f3e8ff;background:rgba(168,85,247,.28);border-color:rgba(192,132,252,.75)}
+.rd-stops{display:inline-block;margin-left:5px;padding:0 5px;border-radius:999px;font-size:.56rem;font-weight:850;color:#e9d5ff;background:rgba(168,85,247,.22);border:1px solid rgba(192,132,252,.4);vertical-align:1px}
+.rd-flt{font-size:.58rem;font-weight:800;color:#d8b4fe;margin-left:3px}
+.rp-tools{display:flex;gap:6px;margin:-4px 0 10px}
+.rp-tools button{appearance:none;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(30,41,59,.7));color:#cbd5e1;border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:800;cursor:pointer}
+.rp-tools button.on{color:#fff;background:linear-gradient(160deg,rgba(56,189,248,.5),rgba(56,189,248,.18));border-color:rgba(56,189,248,.7)}
+.rp-tools button.star.on{background:linear-gradient(160deg,rgba(251,191,36,.55),rgba(251,191,36,.2));border-color:rgba(251,191,36,.75);color:#fff}
+.rp-cal{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(15,23,42,.55);margin-bottom:10px}
+.rp-cal-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:8px 10px;border:0;border-top:1px solid rgba(255,255,255,.06);background:transparent;color:#e2e8f0;text-align:left;cursor:pointer;font:inherit}
+.rp-cal-row:first-child{border-top:0}
+.rp-cal-row:active{background:rgba(255,255,255,.05)}
+.rp-cal-row .d{font-size:.64rem;font-weight:800;color:#94a3b8;line-height:1.25}
+.rp-cal-row .d b{display:block;color:#cbd5e1;font-size:.62rem}
+.rp-cal-row .n{min-width:0}
+.rp-cal-row .n b{display:block;font-size:.78rem;font-weight:800;color:#f1f5f9;line-height:1.2;overflow-wrap:anywhere}
+.rp-cal-row .n small{display:block;font-size:.62rem;color:#94a3b8;line-height:1.25}
+.rp-cal-row .r{text-align:right;font-size:.68rem;font-weight:800;color:#fde68a;white-space:nowrap;max-width:124px;overflow:hidden;text-overflow:ellipsis}
+.rp-cal-row .r small{display:block;font-size:.58rem;color:#94a3b8;font-weight:700}
+.rp-cal-row.next{background:rgba(56,189,248,.08)}
+.rp-cal-row .sb{display:inline-block;margin-right:4px;padding:0 5px;border-radius:999px;font-size:.54rem;font-weight:900;color:#fff;background:color-mix(in srgb,var(--lc,#64748b) 75%,#000);vertical-align:1px}
+.rp-cal-row.s-f1{--lc:#e10600}.rp-cal-row.s-nascar{--lc:#ca8a04}.rp-cal-row.s-motogp{--lc:#38bdf8}.rp-cal-row.s-nhra{--lc:#f59e0b}
+.rp-md{display:grid;gap:8px}
+.rp-md-card{--lc:#f43f5e;position:relative;padding:9px 10px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 13%,rgba(30,41,59,.62)),rgba(15,23,42,.72));border:1px solid color-mix(in srgb,var(--lc) 30%,rgba(255,255,255,.08));cursor:pointer}
+.rp-md-card.s-f1{--lc:#e10600}.rp-md-card.s-nascar{--lc:#eab308}.rp-md-card.s-motogp{--lc:#38bdf8}.rp-md-card.s-nhra{--lc:#f59e0b}
+.rp-md-top{display:flex;align-items:center;gap:6px}
+.rp-md-top b{font-size:.86rem;color:#fde68a;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-md-top .rd-star{margin-left:auto}
+.rp-md-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.rp-md-grid div{min-width:0;padding:5px 6px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.rp-md-grid small{display:block;font-size:.54rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+.rp-md-grid span{display:block;font-size:.7rem;font-weight:800;color:#f1f5f9;line-height:1.25;overflow-wrap:anywhere}
+/* ===== 3-state cycle badge (Visible → Pinned → Hidden) ===== */
+#sport-drawer .sd-pick{position:relative;padding-top:27px!important}
+#sport-drawer .sd-cyc{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:2px;padding:1px 7px;border-radius:999px;font-size:.55rem;font-weight:900;letter-spacing:.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+#sport-drawer .sd-cyc.visible{color:#cbd5e1;background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.18)}
+#sport-drawer .sd-cyc.pinned{color:#fde68a;background:rgba(251,191,36,.26);border:1px solid rgba(251,191,36,.8);box-shadow:0 0 10px rgba(251,191,36,.3)}
+#sport-drawer .sd-cyc.hidden{color:#cbd5e1;background:rgba(2,6,23,.7);border:1px dashed rgba(203,213,225,.6)}
+#sport-drawer .sd-pick.is-pinned{border-color:rgba(251,191,36,.55)}
+#sport-drawer .sd-pick.is-hidden{border-style:dashed;opacity:.7}
+#sport-drawer .sd-cyc:active{filter:brightness(1.25)}
+/* ===== Race links + Driver Quick Sheet ===== */
+.rl-wrap{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+.rl-wrap.modal{margin-top:7px}
+.rl-pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:.66rem;font-weight:850;color:#dbeafe;background:rgba(59,130,246,.16);border:1px solid rgba(96,165,250,.5);text-decoration:none;white-space:nowrap}
+.rl-pill:active{filter:brightness(1.2)}
+.drv-link{cursor:pointer;text-decoration:underline dotted rgba(148,163,184,.7);text-underline-offset:3px}
+.drv-link:active{color:#fff}
+#detail{position:fixed}
+.ds-back{position:absolute;inset:0;background:rgba(2,6,23,.55);z-index:5;border-radius:inherit}
+.ds-sheet{--lc:#e10600;position:absolute;left:8px;right:8px;bottom:8px;z-index:6;max-height:78%;overflow:auto;padding:11px 12px 12px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 16%,rgba(30,41,59,.97)),rgba(11,18,32,.98));border:1px solid color-mix(in srgb,var(--lc) 45%,rgba(255,255,255,.12));box-shadow:0 -10px 40px rgba(0,0,0,.55);animation:sdIn .18s ease}
+#ds-float .ds-back{position:fixed;border-radius:0}
+#ds-float .ds-sheet{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;max-height:78vh}
+.ds-sheet.s-nascar{--lc:#eab308}.ds-sheet.s-motogp{--lc:#38bdf8}.ds-sheet.s-nhra{--lc:#f59e0b}
+.ds-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ds-top b{font-size:1rem;color:#f8fafc}
+.ds-top small{font-size:.68rem;color:#94a3b8}
+.ds-top .rd-x{margin-left:auto}
+.ds-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.ds-grid div{padding:6px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);text-align:center}
+.ds-grid small{display:block;font-size:.54rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+.ds-grid span{display:block;font-size:.86rem;font-weight:900;color:#fde68a}
+.ds-sec{margin:10px 2px 5px;font-size:.62rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+.ds-res{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.07)}
+.ds-r{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;border-top:1px solid rgba(255,255,255,.05);font-size:.74rem;color:#e2e8f0}
+.ds-r:first-child{border-top:0}
+.ds-r span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-r b{color:#fde68a;white-space:nowrap}
+.ds-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.ds-track{appearance:none;border:1px solid rgba(251,191,36,.5);background:rgba(251,191,36,.12);color:#fde68a;border-radius:999px;padding:4px 11px;font-size:.68rem;font-weight:850;cursor:pointer}
+.ds-track.on{background:rgba(251,191,36,.32);color:#fff}
 </style>
 </head>
 <body>
@@ -4206,11 +4397,13 @@ function closeToCard(){
 }
 $('detail').addEventListener('cancel', e=>{
   e.preventDefault();
+  if(window.__dsIsOpen&&window.__dsIsOpen()){ window.__dsNative=true; window.__dsClose(); return; }
   closeToCard();
 });
 // If the browser closes the dialog natively (e.g. Escape where cancel can't be prevented), reopen and play the deflate first
 $('detail').addEventListener('close', ()=>{
   const d=$('detail');
+  if(window.__dsNative){ if(!d.open) d.showModal(); return; }
   if(allowNativeClose){ allowNativeClose=false; return; }
   if(reduceMotion()) return;
   d.showModal();
@@ -5680,6 +5873,10 @@ setTimeout(splashHide,1500);
     if(s.bad || dlg.open || modalOpen()) return;
     const t=e.changedTouches[0], dx=t.clientX-s.x, dy=t.clientY-s.y;
     if(Math.abs(dx)<60 || Math.abs(dx)<=Math.abs(dy)*1.5) return;
+    if(document.querySelector('.ds-sheet') || document.getElementById('sport-drawer')?.hidden===false) return; // driver sheet / All Sports drawer open
+    if(sport==='racing' && window.__rpSwipeSeries){
+      if(window.__rpSwipeSeries(dx<0?1:-1)) return; // moved within Racing series; at the ends fall through to sport swap
+    }
     const sports=Object.keys(SPORTS), idx=sports.indexOf(sport), j=dx<0?idx+1:idx-1;
     if(j<0||j>=sports.length) return;
     recentExpanded=false;upcomingExpanded=false;resultsExpanded=false;pinnedExpanded=false;
@@ -6002,6 +6199,21 @@ document.addEventListener('click',e=>{
   drawer.setAttribute('role','dialog'); drawer.setAttribute('aria-label','All sports');
   document.body.appendChild(drawer);
   const PIN_KEY='sportPins-v1';
+  const HIDE_KEY='hiddenSports-v1';
+  const getHidden=()=>{const h=load(HIDE_KEY,[]);if(!Array.isArray(h))return [];const all=Object.keys(SPORTS);const out=[...new Set(h.filter(s=>all.includes(s)))];return out.length>=all.length?out.slice(0,all.length-1):out};
+  let hideHint='';
+  function applyHidden(){
+    const hid=getHidden();
+    for(const b of btns()) b.classList.toggle('sd-hide',hid.includes(b.dataset.sports));
+    updateFade();
+  }
+  function updateFade(){
+    const noScroll=nav.scrollWidth<=nav.clientWidth+1;
+    const atEnd=!noScroll&&nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2;
+    wrap.classList.toggle('no-fade',noScroll); wrap.classList.toggle('at-end',atEnd);
+  }
+  nav.addEventListener('scroll',()=>updateFade(),{passive:true});
+  window.addEventListener('resize',()=>updateFade());
   const getPins=()=>{const p=load(PIN_KEY,[]);return Array.isArray(p)?p.filter(s=>SPORTS[s]):[]};
   const SEASON={
     1:['nfl','cfb','nba','nhl','ufc','mlb'],2:['nba','nhl','nfl','cfb','ufc','mlb'],3:['nba','nhl','mlb','ufc','nfl','cfb'],
@@ -6040,24 +6252,41 @@ document.addEventListener('click',e=>{
       nav.scrollTo({left:Math.max(0,bl-4),behavior:smooth&&!reduceMotion()?'smooth':'auto'});
     }
   }
+  function sportState(s){ return getHidden().includes(s)?'hidden':getPins().includes(s)?'pinned':'visible'; }
   function buildDrawer(){
-    const pins=getPins();
     const cells=Object.keys(SPORTS).map(s=>{
       const src=nav.querySelector('button[data-sports="'+s+'"]');
       const ico=src?(src.querySelector('img')||src.querySelector('.sp-emo'))?.outerHTML||'':'';
-      const n=sportLiveCount(s), pinned=pins.includes(s);
-      return '<div class="sd-cell"><button type="button" class="sd-pick'+(s===sport?' on':'')+'" data-sd-pick="'+s+'" aria-pressed="'+(s===sport)+'">'+ico+'<span>'+(SPORTS[s].label)+'</span>'+(n>0?'<span class="lv-badge"><i></i>'+n+'</span>':'')+'</button>'
-        +'<button type="button" class="sd-pin'+(pinned?' on':'')+'" data-sd-pin="'+s+'" aria-pressed="'+pinned+'" aria-label="'+(pinned?'Unpin ':'Pin ')+SPORTS[s].label+'" title="Pin to front of rail">📌</button></div>';
+      const n=sportLiveCount(s), st=sportState(s);
+      const badge=st==='pinned'?'📌 Pinned':st==='hidden'?'🙈 Hidden':'👁 Visible';
+      const next=st==='visible'?'Pinned':st==='pinned'?'Hidden':'Visible';
+      return '<div class="sd-cell"><button type="button" class="sd-pick'+(s===sport?' on':'')+(st==='hidden'?' is-hidden':'')+(st==='pinned'?' is-pinned':'')+'" data-sd-pick="'+s+'" aria-pressed="'+(s===sport)+'">'
+        +'<span class="sd-cyc '+st+'" data-sd-cycle="'+s+'" role="button" tabindex="0" aria-label="'+SPORTS[s].label+': '+st+'. Tap to change to '+next+'." title="Tap to cycle Visible → Pinned → Hidden">'+badge+'</span>'
+        +ico+'<span>'+(SPORTS[s].label)+'</span>'+(n>0?'<span class="lv-badge"><i></i>'+n+'</span>':'')+'</button></div>';
     }).join('');
-    drawer.innerHTML='<div class="sd-h"><span class="sd-t">All Sports</span><span class="sd-hint">📌 pins a sport to the front</span></div><div class="sd-grid">'+cells+'</div>';
+    const hid=getHidden();
+    const acts='<span class="sd-actions">'+(hid.length?'<button type="button" class="sd-showall" data-sd-showall>Show all</button>':'')+'</span>';
+    const sub=hideHint||'Tap a sport to open · tap badge to cycle Visible / Pinned / Hidden';
+    drawer.innerHTML='<div class="sd-h"><span class="sd-t">All Sports</span>'+acts+'</div><div class="sd-sub'+(hideHint?' warn':'')+'">'+sub+'</div><div class="sd-grid">'+cells+'</div>';
   }
-  function openDrawer(){ applyOrder(); buildDrawer(); drawer.hidden=false; more.setAttribute('aria-expanded','true'); }
+  function openDrawer(){ hideHint=''; applyOrder(); applyHidden(); buildDrawer(); drawer.hidden=false; more.setAttribute('aria-expanded','true'); }
   function closeDrawer(){ if(drawer.hidden) return; drawer.hidden=true; more.setAttribute('aria-expanded','false'); }
   more.addEventListener('click',e=>{ e.stopPropagation(); drawer.hidden?openDrawer():closeDrawer(); });
+  function cycleSport(s){
+    const st=sportState(s); let pins=getPins(), hid=getHidden(); const all=Object.keys(SPORTS);
+    hideHint='';
+    if(st==='visible'){ pins=[...pins.filter(x=>x!==s),s]; }
+    else if(st==='pinned'){
+      pins=pins.filter(x=>x!==s);
+      if(all.length-hid.length<=1){ hideHint='Keep at least 1 sport in the bar'; }
+      else hid=[...hid,s];
+    } else { hid=hid.filter(x=>x!==s); pins=pins.filter(x=>x!==s); }
+    save(PIN_KEY,pins); save(HIDE_KEY,hid); applyOrder(); applyHidden(); buildDrawer();
+  }
   drawer.addEventListener('click',e=>{
-    const pin=e.target.closest('[data-sd-pin]');
-    if(pin){ e.stopPropagation(); const s=pin.dataset.sdPin; let pins=getPins();
-      pins=pins.includes(s)?pins.filter(x=>x!==s):[...pins,s]; save(PIN_KEY,pins); applyOrder(); buildDrawer(); return; }
+    const cyc=e.target.closest('[data-sd-cycle]');
+    if(cyc){ e.stopPropagation(); e.preventDefault(); cycleSport(cyc.dataset.sdCycle); return; }
+    if(e.target.closest('[data-sd-showall]')){ e.stopPropagation(); save(HIDE_KEY,[]); hideHint=''; applyHidden(); buildDrawer(); return; }
     const pick=e.target.closest('[data-sd-pick]');
     if(pick){ const s=pick.dataset.sdPick; closeDrawer();
       if(s!==sport){ const b=nav.querySelector('button[data-sports="'+s+'"]'); b&&b.click(); }
@@ -6067,16 +6296,16 @@ document.addEventListener('click',e=>{
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeDrawer(); });
   nav.addEventListener('click',e=>{ if(e.target.closest('button[data-sports]')) requestAnimationFrame(()=>scrollSel(true)); });
   const origRender=render;
-  render=function(){ const r=origRender.apply(this,arguments); try{ applyOrder(); if(!drawer.hidden) buildDrawer(); requestAnimationFrame(()=>scrollSel(false)); }catch{} return r; };
-  applyOrder(); scrollSel(false);
-  window.__dockOrder=()=>btns().map(b=>b.dataset.sports);
+  render=function(){ const r=origRender.apply(this,arguments); try{ applyOrder(); applyHidden(); if(!drawer.hidden) buildDrawer(); requestAnimationFrame(()=>scrollSel(false)); }catch{} return r; };
+  applyOrder(); applyHidden(); scrollSel(false); requestAnimationFrame(updateFade);
+  window.__dockHidden=getHidden; window.__dockOrder=()=>btns().map(b=>b.dataset.sports);
 })();
 // ===== Racing (F1 · MotoGP · NHRA) + PGA tabs — real feeds only =====
 (function(){
   const TSDB='https://www.thesportsdb.com/api/v1/json/123/';
   const isEventSport=()=>sport==='racing'||sport==='pga';
   const RP={racing:null,pga:null,loading:{},err:{}};
-  let racingSeries=load('racingSeries','all'); if(!['all','f1','motogp','nhra'].includes(racingSeries)) racingSeries='all';
+  let racingSeries=load('racingSeries','all'); if(!['all','f1','nascar','motogp','nhra'].includes(racingSeries)) racingSeries='all';
   const expanded=new Set();
   const TTL=5*60e3;
   const j=async u=>{const r=await fetch(u,{cache:'no-store'}); if(!r.ok) throw Error('HTTP '+r.status); return r.json();};
@@ -6096,8 +6325,8 @@ document.addEventListener('click',e=>{
       const focus=liveS||(state==='post'?race:[...sessions].reverse().find(s=>s.state==='post'))||null;
       const cir=ev.circuit||{};
       return {id:'f1-'+ev.id,series:'f1',name:ev.name||ev.shortName||'Grand Prix',date:new Date(ev.date),end:ev.endDate?new Date(ev.endDate):null,state,
-        venue:[cir.fullName,[cir.address?.city,cir.address?.country].filter(Boolean).join(', ')].filter(Boolean).join(' · '),
-        sessions,focus,tv:(race&&race.tv)||sessions[0]?.tv||'',raceDate:race?.date||new Date(ev.date),src:'ESPN'};
+        venue:[cir.fullName,[cir.address?.city,cir.address?.country].filter(Boolean).join(', ')].filter(Boolean).join(' · '),city:cir.address?.city||'',country:cir.address?.country||'',circuit:cir.fullName||'',
+        sessions,focus,tv:(race&&race.tv)||sessions[0]?.tv||'',raceDate:race?.date||new Date(ev.date),src:'ESPN',links:(ev.links||[]).filter(l=>/^https:\/\//.test(l.href||'')).map(l=>({rel:(l.rel||[])[0]||'',text:l.text||'',href:l.href}))};
     });
   }
   async function loadF1(){
@@ -6126,9 +6355,9 @@ document.addEventListener('click',e=>{
       const res=series==='motogp'?parseMotoResult(e.strResult):parseNhraResult(e.strResult);
       const sprint=/sprint/i.test(e.strEvent||'');
       return {id:series+'-'+e.idEvent,series,name:e.strEvent||series.toUpperCase(),date:ts,state:st==='CANC'?'canc':state,
-        venue:[e.strVenue,e.strCountry].map(x=>(x||'').trim()).filter(Boolean).join(' · '),sessions:[],
+        venue:[e.strVenue,e.strCountry].map(x=>(x||'').trim()).filter(Boolean).join(' · '),sessions:[],city:(e.strCity||'').trim(),country:(e.strCountry||'').trim(),circuit:(e.strVenue||'').trim(),desc:(e.strDescriptionEN||'').trim(),round:e.intRound||'',
         focus:res.length?{name:series==='motogp'?(sprint?'Sprint':'Race'):'Winners',order:res,state:'post'}:null,
-        tv:'',raceDate:ts,src:'TheSportsDB',timeKnown:!!(e.strTime&&e.strTime!=='00:00:00'),cancelled:st==='CANC'};
+        tv:'',raceDate:ts,src:'TheSportsDB',video:/^https:\/\//.test(e.strVideo||'')?e.strVideo:'',timeKnown:!!(e.strTime&&e.strTime!=='00:00:00'),cancelled:st==='CANC'};
     });
   }
   async function loadTsdb(series,id){
@@ -6139,11 +6368,52 @@ document.addEventListener('click',e=>{
     for(const r of rs) if(r.ok) for(const e of tsdbEvents(r.v?.events,series)) { const o=map.get(e.id); if(!o||(!o.focus&&e.focus)) map.set(e.id,e); }
     return [...map.values()];
   }
+  // ---- NASCAR Cup Series (ESPN) ----
+  // ESPN NASCAR scoreboard: one competition per event (the race); competitors carry order + athlete name only
+  // (no venue/city, sessions, car #, manufacturer, team or gaps). Track name comes from the event name.
+  function nascarTrack(name){
+    const n=String(name||'').trim();
+    let m=n.match(/\bat\s+(.+)$/i); if(m) return m[1].trim();
+    m=n.match(/^(?:Clash|Duel(?:\s*#?\d)?)\s+at\s+(.+)$/i); if(m) return m[1].trim();
+    return '';
+  }
+  function nascarPlace(e){
+    const t=nascarTrack(e);
+    if(t) return t;
+    const n=String(e||'');
+    if(/daytona/i.test(n)) return 'Daytona';
+    return '';
+  }
+  function nascarEvents(d){
+    return (d?.events||[]).map(ev=>{
+      const c=(ev.competitions||[])[0]||{};
+      const status=c.status||ev.status||{};
+      const order=[...(c.competitors||[])].sort((a,b)=>(a.order||999)-(b.order||999)).map((x,i)=>({pos:x.order||i+1,name:x.athlete?.displayName||x.athlete?.shortName||'',flag:x.athlete?.flag?.href||'',gap:''}));
+      const st=stOf(status);
+      const tv=c.broadcast||(c.broadcasts||[]).flatMap(b=>b.names||[]).join('/');
+      const date=new Date(c.date||ev.date);
+      const track=nascarTrack(ev.name);
+      return {id:'nascar-'+ev.id,series:'nascar',name:ev.name||ev.shortName||'NASCAR Cup Series',date,end:null,state:st,
+        venue:track,city:nascarPlace(ev.name),country:'',circuit:track,sessions:[],
+        focus:order.length?{name:'Race',order,state:st,period:0}:null,
+        tv:tv||'',raceDate:date,src:'ESPN',timeKnown:c.timeValid!==false};
+    });
+  }
+  async function loadNascar(){
+    const y=new Date().getFullYear();
+    const base=API+'racing/nascar-premier/scoreboard';
+    const [cur,yr,nx]=await Promise.all([safe(j(base)),safe(j(base+'?dates='+y)),safe(j(base+'?dates='+(y+1)))]);
+    if(!cur.ok&&!yr.ok&&!nx.ok) throw cur.e;
+    const map=new Map();
+    for(const r of [yr,nx]) if(r.ok) for(const e of nascarEvents(r.v)) map.set(e.id,e);
+    if(cur.ok) for(const e of nascarEvents(cur.v)) map.set(e.id,e);
+    return [...map.values()];
+  }
   async function loadRacing(){
-    const [f1,mg,nh]=await Promise.all([safe(loadF1()),safe(loadTsdb('motogp',4407)),safe(loadTsdb('nhra',5309))]);
-    const all=[]; for(const r of [f1,mg,nh]) if(r.ok) all.push(...r.v);
+    const [f1,nc,mg,nh]=await Promise.all([safe(loadF1()),safe(loadNascar()),safe(loadTsdb('motogp',4407)),safe(loadTsdb('nhra',5309))]);
+    const all=[]; for(const r of [f1,nc,mg,nh]) if(r.ok) all.push(...r.v);
     all.sort((a,b)=>a.date-b.date);
-    return {events:all,errors:{f1:!f1.ok,motogp:!mg.ok,nhra:!nh.ok},at:Date.now()};
+    return {events:all,errors:{f1:!f1.ok,nascar:!nc.ok,motogp:!mg.ok,nhra:!nh.ok},at:Date.now()};
   }
   // ---- PGA (ESPN) ----
   function pgaEvents(d){
@@ -6175,22 +6445,160 @@ document.addEventListener('click',e=>{
     const c=RP[sp]; if(!force&&c&&Date.now()-c.at<TTL) return;
     if(RP.loading[sp]) return RP.loading[sp];
     RP.loading[sp]=(async()=>{
-      try{ RP[sp]=sp==='racing'?await loadRacing():await loadPga(); RP.err[sp]=null; try{save('rp-cache-'+sp,RP[sp]);}catch{} }
+      try{ RP[sp]=sp==='racing'?await loadRacing():await loadPga(); RP.err[sp]=null; if(sp==='racing') setTimeout(enrichF1Cards,0); try{save('rp-cache-'+sp,RP[sp]);}catch{} }
       catch(e){ RP.err[sp]=String(e&&e.message||e); }
       finally{ RP.loading[sp]=null; if(sport===sp) rpRender(); }
     })();
     return RP.loading[sp];
   }
-  function rpCached(sp){ if(RP[sp]) return; const c=load('rp-cache-'+sp,null); if(c) RP[sp]=c; }
+  function rpCached(sp){ if(RP[sp]) return; const c=load('rp-cache-'+sp,null); if(c){ for(const e of c.events||[]){ for(const k of ['date','end','raceDate']) if(e[k]&&!(e[k] instanceof Date)) e[k]=new Date(e[k]); for(const s of e.sessions||[]) if(s.date&&!(s.date instanceof Date)) s.date=new Date(s.date); } RP[sp]=c; } }
 
+  // ---- Racing details upgrade helpers ----
+  const RD={stand:null,standLoading:null,standErr:null,open:false,tab:'drivers',jol:{results:null,sprint:null,qual:{}},modal:null,wx:{},pits:{},tz:{},view:'cards'};
+  const JOL='https://api.jolpi.ca/ergast/f1/';
+  const TEAM_COLORS=[[/red bull/i,'#3671C6'],[/racing bulls|\brb\b|alphatauri/i,'#6692FF'],[/mclaren/i,'#FF8000'],[/ferrari/i,'#E8002D'],[/mercedes/i,'#27F4D2'],[/aston/i,'#229971'],[/alpine/i,'#0093CC'],[/williams/i,'#64C4FF'],[/haas/i,'#B6BABD'],[/audi|sauber|kick/i,'#52E252'],[/cadillac/i,'#AAAAAD'],[/ducati/i,'#CC0000'],[/yamaha/i,'#0A2F8F'],[/ktm/i,'#FF6600'],[/aprilia|trackhouse/i,'#6E2C91'],[/honda/i,'#E40521']];
+  const teamColor=t=>{ for(const [re,c] of TEAM_COLORS) if(re.test(t||'')) return c; return '#64748b'; };
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,'').trim();
+  const lastName=s=>{const p=norm(s).split(/\s+/);return p[p.length-1]||'';};
+  const isFavR=n=>(favs.racing||[]).includes(n);
+  const starR=n=>'<button type="button" class="rd-star'+(isFavR(n)?' on':'')+'" data-fav="'+esc(n)+'" aria-pressed="'+isFavR(n)+'" aria-label="Favorite '+esc(n)+'">'+(isFavR(n)?'★':'☆')+'</button>';
+  const ymdUTC=d=>d.toISOString().slice(0,10);
+  function countdown(d){ const ms=d.getTime()-Date.now(); if(!(ms>0)) return ''; const days=Math.floor(ms/864e5); if(days>=1) return 'in '+days+'d'; const h=Math.floor(ms/36e5); if(h>=1) return 'in '+h+'h'; return 'in '+Math.max(1,Math.round(ms/6e4))+'m'; }
+  // Jolpica season results (paged, limit max 100) -> rounds with full results
+  async function jolSeason(kind){
+    const key=kind; if(RD.jol[key]) return RD.jol[key];
+    const cached=load('rd-jol-'+kind,null); if(cached&&Date.now()-cached.at<(cached.final?7*864e5:6*36e5)){ RD.jol[key]=cached.rounds; return cached.rounds; }
+    const rounds={}; let offset=0,total=1;
+    while(offset<total && offset<1200){
+      const d=await j(JOL+'current/'+kind+'.json?limit=100&offset='+offset);
+      const m=d.MRData; total=+m.total||0;
+      for(const r of m.RaceTable?.Races||[]){
+        const list=kind==='sprint'?(r.SprintResults||[]):(r.Results||[]);
+        const o=rounds[r.round]||(rounds[r.round]={round:+r.round,date:r.date,raceName:r.raceName,circuit:r.Circuit?.circuitName||'',lat:+r.Circuit?.Location?.lat,lon:+r.Circuit?.Location?.long,locality:r.Circuit?.Location?.locality||'',country:r.Circuit?.Location?.country||'',time:r.time||'',url:r.url||'',rows:[]});
+        o.rows.push(...list);
+      }
+      offset+=100; if(!(m.RaceTable?.Races||[]).length) break;
+    }
+    RD.jol[key]=rounds;
+    const last=Object.values(rounds).map(r=>r.date).sort().pop();
+    try{save('rd-jol-'+kind,{at:Date.now(),rounds,final:!!last&&Date.now()-new Date(last).getTime()>3*864e5});}catch{}
+    return rounds;
+  }
+  async function jolQual(round){
+    if(RD.jol.qual[round]) return RD.jol.qual[round];
+    const c=load('rd-jol-qual-'+round,null); if(c){ RD.jol.qual[round]=c; return c; }
+    const d=await j(JOL+'current/'+round+'/qualifying.json?limit=100');
+    const rows=d.MRData?.RaceTable?.Races?.[0]?.QualifyingResults||[];
+    RD.jol.qual[round]=rows; if(rows.length) try{save('rd-jol-qual-'+round,rows);}catch{}
+    return rows;
+  }
+  function jolRow(x,kind){
+    const name=((x.Driver?.givenName||'')+' '+(x.Driver?.familyName||'')).trim();
+    const team=x.Constructor?.name||'';
+    if(kind==='qual'){ const best=x.Q3||x.Q2||x.Q1||''; return {pos:+x.position,posText:String(x.position),name,team,gap:best,q:[x.Q1,x.Q2,x.Q3],status:'',points:'',grid:null,fl:false}; }
+    const posText=String(x.positionText||x.position);
+    const st=x.status||'';
+    let gap=x.Time?.time||'';
+    if(!/^finished$/i.test(st)) gap=/^lapped$/i.test(st)?(gap?gap+' · ':'')+'Lapped':st;
+    return {pos:+x.position,posText,name,team,gap,status:st,points:x.points!=null?String(x.points):'',grid:x.grid!=null&&x.grid!==''?+x.grid:null,fl:String(x.FastestLap?.rank)==='1',flTime:String(x.FastestLap?.rank)==='1'?(x.FastestLap?.Time?.time||''):'',driverId:x.Driver?.driverId||'',driverUrl:x.Driver?.url||'',laps:x.laps};
+  }
+  function matchRound(rounds,e){
+    const rd=e.raceDate||e.date; const keys=[ymdUTC(rd), ymdUTC(new Date(rd.getTime()-864e5)), ymdUTC(new Date(rd.getTime()+864e5))];
+    return Object.values(rounds||{}).find(r=>keys.includes(r.date))||null;
+  }
+  function enrichF1Cards(){
+    const evs=(RP.racing?.events||[]).filter(e=>e.series==='f1'&&e.state==='post');
+    if(!evs.length||RD.enriching) return;
+    RD.enriching=true;
+    jolSeason('results').then(rounds=>{
+      let changed=false;
+      for(const e of evs){
+        const r=matchRound(rounds,e); if(!r) continue;
+        e.jolRound=r.round; e.lat=r.lat; e.lon=r.lon;
+        if(e.focus&&/^race$/i.test(e.focus.name)){
+          const rows=r.rows.map(x=>jolRow(x,'race'));
+          const byLast={}; for(const x of rows) byLast[lastName(x.name)]=x;
+          e.focus.order=e.focus.order.map(o=>{ const x=byLast[lastName(o.name)]; return x?{...o,team:x.team,gap:x.gap,points:x.points,grid:x.grid,fl:x.fl,jolName:x.name}:o; });
+          e.jolRows=rows; changed=true;
+        }
+      }
+      if(changed&&sport==='racing'&&!$('detail').open) rpRender();
+      if(changed&&sport==='racing'&&$('detail').open) { /* modal refreshes itself */ }
+    }).catch(()=>{}).finally(()=>{RD.enriching=false;});
+  }
+  async function loadStandings(){
+    if(RD.stand||RD.standLoading) return RD.standLoading;
+    RD.standLoading=(async()=>{
+      try{
+        const [dj,cj]=await Promise.all([safe(j(JOL+'current/driverStandings.json')),safe(j(JOL+'current/constructorStandings.json'))]);
+        if(dj.ok&&cj.ok){
+          const dl=dj.v.MRData?.StandingsTable?.StandingsLists?.[0]||{};
+          const cl=cj.v.MRData?.StandingsTable?.StandingsLists?.[0]||{};
+          RD.stand={src:'Jolpica F1',season:dl.season,round:dl.round,
+            drivers:(dl.DriverStandings||[]).map(x=>({pos:x.positionText||x.position,name:((x.Driver?.givenName||'')+' '+(x.Driver?.familyName||'')).trim(),team:x.Constructors?.[0]?.name||'',points:x.points,wins:x.wins,url:x.Driver?.url||''})),
+            constructors:(cl.ConstructorStandings||[]).map(x=>({pos:x.positionText||x.position,name:x.Constructor?.name||'',points:x.points,wins:x.wins}))};
+        } else {
+          const es=await j('https://site.api.espn.com/apis/v2/sports/racing/f1/standings');
+          const ch=n=>(es.children||[]).find(c=>new RegExp(n,'i').test(c.name||''));
+          const st=(s,k)=>(s?.standings?.entries||[]).map(en=>{const g=nm=>(en.stats||[]).find(x=>x.name===nm)?.displayValue||'';return {pos:g('rank'),name:k==='d'?(en.athlete?.displayName||''):(en.team?.displayName||''),team:'',points:g('championshipPts'),wins:''};});
+          RD.stand={src:'ESPN',season:ch('driver')?.standings?.season,round:'',drivers:st(ch('driver'),'d'),constructors:st(ch('constructor'),'c')};
+        }
+        RD.standErr=null;
+      }catch(err){ RD.standErr=String(err&&err.message||err); }
+      RD.standLoading=null;
+      try{ if(DS.open){ if($('detail').open) dsMount(); else dsFloat(); } }catch{}
+      if(sport==='racing'){ if($('detail').open&&RD.modal) rdPaintModal(); else rpRender(); }
+    })();
+    return RD.standLoading;
+  }
+  async function loadNascarStandings(){
+    if(RD.nstand||RD.nstandLoading) return RD.nstandLoading;
+    RD.nstandLoading=(async()=>{
+      try{
+        const es=await j('https://site.api.espn.com/apis/v2/sports/racing/nascar-premier/standings');
+        const ch=(es.children||[])[0];
+        const rows=(ch?.standings?.entries||[]).map(en=>{const g=nm=>(en.stats||[]).find(x=>x.name===nm)?.displayValue||'';return {pos:g('rank'),name:en.athlete?.displayName||'',points:g('championshipPts'),wins:g('wins'),url:httpsUrl((en.athlete?.links||[]).find(l=>(l.rel||[]).includes('playercard'))?.href)};}).sort((a,b)=>(+a.pos||999)-(+b.pos||999));
+        RD.nstand={src:'ESPN',season:ch?.standings?.season||'',rows}; RD.nstandErr=null;
+      }catch(err){ RD.nstandErr=String(err&&err.message||err); }
+      RD.nstandLoading=null;
+      try{ if(DS.open){ if($('detail').open) dsMount(); else dsFloat(); } }catch{}
+      if(sport==='racing'){ if($('detail').open&&RD.modal) rdPaintModal(); else rpRender(); }
+    })();
+    return RD.nstandLoading;
+  }
+  function standingsHTML(){
+    const s=RD.stand;
+    let body='';
+    if(RD.open){
+      const tabs='<div class="rd-tabs"><button type="button" data-rd-tab="drivers" class="'+(RD.tab==='drivers'?'on':'')+'">F1 Drivers</button><button type="button" data-rd-tab="constructors" class="'+(RD.tab==='constructors'?'on':'')+'">F1 Constructors</button><button type="button" data-rd-tab="nascar" class="'+(RD.tab==='nascar'?'on':'')+'">NASCAR Cup</button></div>';
+      if(RD.tab==='nascar'){
+        const ns=RD.nstand;
+        if(!ns) body='<div class="rd-stand-body">'+tabs+'<div class="rp-note">'+(RD.nstandErr?'NASCAR standings unavailable right now.':'Loading NASCAR Cup standings…')+'</div></div>';
+        else body='<div class="rd-stand-body">'+tabs
+          +'<div class="rd-st-row hd"><span>#</span><span>DRIVER</span><span class="pts">PTS</span><span class="w">WINS</span></div>'
+          +ns.rows.slice(0,10).map(r=>'<div class="rd-st-row'+(isFavR(r.name)?' rd-fav':'')+'"><span class="p">'+esc(r.pos)+'</span><span class="n"><i class="rd-bar" style="--tc:#facc15"></i>'+driverLink(r.name,'nascar')+'</span><span class="pts">'+esc(r.points)+'</span><span class="w">'+esc(r.wins??'')+'</span></div>').join('')
+          +'<div class="rd-src">'+(ns.season?esc(ns.season)+' · ':'')+'NASCAR Cup Series · Source: ESPN</div></div>';
+      }
+      else if(!s) body='<div class="rd-stand-body">'+tabs+'<div class="rp-note">'+(RD.standErr?'Standings unavailable right now.':'Loading championship standings…')+'</div></div>';
+      else{
+        const rows=RD.tab==='drivers'?s.drivers.slice(0,10):s.constructors.slice(0,10);
+        body='<div class="rd-stand-body">'+tabs
+          +'<div class="rd-st-row hd"><span>#</span><span>'+(RD.tab==='drivers'?'DRIVER':'CONSTRUCTOR')+'</span><span class="pts">PTS</span><span class="w">WINS</span></div>'
+          +rows.map(r=>'<div class="rd-st-row'+(RD.tab==='drivers'&&isFavR(r.name)?' rd-fav':'')+'"><span class="p">'+esc(r.pos)+'</span><span class="n"><i class="rd-bar" style="--tc:'+teamColor(RD.tab==='drivers'?r.team:r.name)+'"></i>'+(RD.tab==='drivers'?driverLink(r.name,'f1'):esc(r.name))+(r.team?'<small>'+esc(r.team)+'</small>':'')+'</span><span class="pts">'+esc(r.points)+'</span><span class="w">'+esc(r.wins??'')+'</span></div>').join('')
+          +'<div class="rd-src">'+esc(s.season||'')+(s.round?' · after round '+esc(s.round):'')+' · Source: '+esc(s.src)+'</div></div>';
+      }
+    }
+    return '<div class="rd-stand"><button type="button" class="rd-bar-btn" data-rd-stand aria-expanded="'+RD.open+'"><span class="rd-ico">🏆</span><span class="rd-lbl">Championship Standings · F1 &amp; NASCAR</span><span class="rd-car">▾</span></button>'+body+'</div>';
+  }
   // ---- rendering ----
-  const SERIES={f1:'F1',motogp:'MotoGP',nhra:'NHRA'};
+  const SERIES={f1:'F1',nascar:'NASCAR',motogp:'MotoGP',nhra:'NHRA'};
   function statusPill(e){
     if(e.cancelled) return '<span class="rp-st">CANCELLED</span>';
     if(e.state==='in'){ const f=e.focus; const lap=f&&f.period&&/^race$/i.test(f.name)?' · Lap '+f.period:''; return '<span class="rp-st live">● LIVE'+(f?' · '+esc(f.name.toUpperCase()):'')+lap+'</span>'; }
     if(e.state==='post') return '<span class="rp-st">FINAL</span>';
     const d=e.raceDate||e.date;
-    return '<span class="rp-st">'+esc((e.timeKnown===false?fmtD(d):fmtDT(d)))+'</span>';
+    const cd=countdown(d);
+    return '<span class="rp-st">'+esc((e.timeKnown===false?fmtD(d):fmtDT(d)))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
   }
   function leadersHTML(e){
     const f=e.focus; if(!f||!f.order||!f.order.length) return '';
@@ -6198,8 +6606,8 @@ document.addEventListener('click',e=>{
     const nhra=e.series==='nhra';
     const list=open?f.order.slice(0,nhra?20:10):f.order.slice(0,3);
     const rows=list.map((r,i)=>nhra
-      ? '<div class="rp-row"><span class="rp-pos">🏆</span><span class="rp-name">'+esc(r.name)+'<small>'+esc(r.cls)+'</small></span><span class="rp-gap"></span></div>'
-      : '<div class="rp-row'+(i===0?' p1':'')+'"><span class="rp-pos">P'+esc(r.pos||i+1)+'</span><span class="rp-name">'+(r.flag?'<img class="rp-flag" src="'+esc(r.flag)+'" alt="" loading="lazy">':'')+esc(r.name)+(r.team?'<small>'+esc(r.team)+'</small>':'')+'</span><span class="rp-gap">'+esc(r.gap||'')+'</span></div>').join('');
+      ? '<div class="rp-row'+(isFavR(r.name)?' rd-fav':'')+'"><span class="rp-pos">🏆</span>'+starR(r.name)+'<span class="rp-name">'+esc(r.name)+'<small class="rd-team">'+esc(r.cls)+'</small></span><span class="rp-gap"></span></div>'
+      : '<div class="rp-row'+(i===0?' p1':'')+(isFavR(r.name)?' rd-fav':'')+'"><span class="rp-pos">P'+esc(r.pos||i+1)+'</span>'+starR(r.name)+'<span class="rp-name"><span>'+(r.team?'<i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i>':'')+(r.flag?'<img class="rp-flag" src="'+esc(r.flag)+'" alt="" loading="lazy">':'')+esc(r.name)+(r.fl?'<span class="rd-fl">FL</span>':'')+'</span>'+(r.team?'<small class="rd-team">'+esc(r.team)+'</small>':'')+'</span><span class="rp-gap">'+esc(r.gap||'')+'</span></div>').join('');
     const more=f.order.length>3?'<button type="button" class="rp-more" data-rp-expand="'+esc(e.id)+'">'+(open?'Show fewer':nhra?'Show all class winners':'Show Top '+(nhra?20:10))+'</button>':'';
     const head=e.state==='in'?'Leaders · '+f.name:(nhra?'Class winners':(/^race$/i.test(f.name)||f.name==='Sprint'?'Podium · ':'Top 3 · ')+f.name);
     return '<div class="rp-sec" style="margin:9px 0 5px">'+esc(head)+'</div><div class="rp-lead">'+rows+'</div>'+more;
@@ -6210,24 +6618,26 @@ document.addEventListener('click',e=>{
   }
   function raceCard(e){
     const live=e.state==='in';
-    return '<article class="rp-card s-'+e.series+(live?' live':'')+'" data-rp-id="'+esc(e.id)+'">'+(live?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')
-      +'<div class="rp-top"><span class="rp-badge">'+SERIES[e.series]+'</span>'+statusPill(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'</div>'
+    return '<article class="rp-card rd-click s-'+e.series+(live?' live':'')+'" data-rp-id="'+esc(e.id)+'" data-rd-open="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.name)+' details">'+(live?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')
+      +'<div class="rp-top"><span class="rp-badge">'+SERIES[e.series]+'</span>'+statusPill(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'<span class="rp-details">Details ›</span></div>'
       +'<div class="rp-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rp-venue">'+esc(e.venue)+'</div>':'')
-      +sessionsHTML(e)+leadersHTML(e)+'<div class="rp-src">Source: '+esc(e.src)+(e.src==='TheSportsDB'?' · schedule & results (no live timing)':'')+'</div></article>';
+      +sessionsHTML(e)+leadersHTML(e)+raceLinksHTML(e,'card')+'<div class="rp-src">Source: '+esc(e.src)+(e.src==='TheSportsDB'?' · schedule & results (no live timing)':'')+'</div></article>';
   }
   function racingHTML(){
     const d=RP.racing;
-    const pills=[['all','All'],['f1','F1'],['motogp','MotoGP'],['nhra','NHRA']];
+    const pills=[['all','All'],['f1','F1'],['nascar','NASCAR'],['motogp','MotoGP'],['nhra','NHRA']];
     const evs=(d?.events||[]).filter(e=>racingSeries==='all'||e.series===racingSeries);
     const now=Date.now();
     const live=evs.filter(e=>e.state==='in');
     const up=evs.filter(e=>e.state==='pre'&&!e.cancelled&&(e.end?e.end.getTime():e.date.getTime()+3*864e5)>=now-864e5).slice(0,racingSeries==='all'?6:8);
     const done=evs.filter(e=>e.state==='post').sort((a,b)=>b.date-a.date);
-    const recent=racingSeries==='all'?['f1','motogp','nhra'].map(s=>done.find(e=>e.series===s)).filter(Boolean).sort((a,b)=>b.date-a.date):done.slice(0,3);
-    let h='<div class="rp-series" role="tablist" aria-label="Racing series">'+pills.map(([k,l])=>{const n=(d?.events||[]).filter(e=>k==='all'||e.series===k).length;return '<button type="button" role="tab" data-rp-series="'+k+'" class="'+(racingSeries===k?'on':'')+'" aria-selected="'+(racingSeries===k)+'">'+l+(d?'<span class="n">'+n+'</span>':'')+'</button>';}).join('')+'</div>';
+    const recent=racingSeries==='all'?['f1','nascar','motogp','nhra'].map(s=>done.find(e=>e.series===s)).filter(Boolean).sort((a,b)=>b.date-a.date):done.slice(0,3);
+    let h=standingsHTML()+'<div class="rp-series" role="tablist" aria-label="Racing series">'+pills.map(([k,l])=>{const n=(d?.events||[]).filter(e=>k==='all'||e.series===k).length;return '<button type="button" role="tab" data-rp-series="'+k+'" class="'+(racingSeries===k?'on':'')+'" aria-selected="'+(racingSeries===k)+'">'+l+(d?'<span class="n">'+n+'</span>':'')+'</button>';}).join('')+'</div>'+toolsHTML();
+    if(RD.view==='mydrivers') return h+myDriversHTML();
     if(!d) return h+'<div class="empty">'+(RP.err.racing?'Could not load racing data. Pull to refresh.':'Loading racing…')+'</div>';
     const notes=[];
-    for(const s of ['f1','motogp','nhra']) if(d.errors?.[s]&&(racingSeries==='all'||racingSeries===s)) notes.push(SERIES[s]+' feed unavailable right now.');
+    for(const s of ['f1','nascar','motogp','nhra']) if(d.errors?.[s]&&(racingSeries==='all'||racingSeries===s)) notes.push(SERIES[s]+' feed unavailable right now.');
+    if((racingSeries==='nascar'||racingSeries==='all')&&!d.errors?.nascar&&!(d.events||[]).some(e=>e.series==='nascar'&&e.state!=='post'&&e.date.getTime()>=now-864e5)) notes.push('NASCAR: off-season · next event TBA.');
     if(racingSeries==='motogp'||racingSeries==='nhra'||racingSeries==='all'){
       for(const s of ['motogp','nhra']) if((racingSeries==='all'||racingSeries===s)&&!d.errors?.[s]){
         const hasUp=evs.some(e=>e.series===s&&e.state==='pre'&&e.date.getTime()>=now-864e5);
@@ -6241,7 +6651,77 @@ document.addEventListener('click',e=>{
     if(up.filter(pass).length) h+='<div class="rp-sec">Upcoming</div>'+up.filter(pass).map(raceCard).join('');
     if(recent.filter(pass).length) h+='<div class="rp-sec">Latest results</div>'+recent.filter(pass).map(raceCard).join('');
     if(!live.length&&!up.length&&!recent.length) h+='<div class="empty">No racing events in the feed right now.</div>';
+    if(RD.view==='schedule'){ const k=h.indexOf('<div class="rp-note">'); const head=h.slice(0,h.indexOf('<div class="rp-sec">')>=0?h.indexOf('<div class="rp-sec">'):h.length); return head+scheduleViewHTML(d); }
     return h;
+  }
+  // ---- Schedule + My Drivers views ----
+  function racingFavs(){ return [...new Set(favs.racing||[])]; }
+  function toolsHTML(){
+    const n=racingFavs().length;
+    return '<div class="rp-tools"><button type="button" data-rp-view="cards" class="'+(RD.view==='cards'?'on':'')+'" aria-pressed="'+(RD.view==='cards')+'">▦ Cards</button>'
+      +'<button type="button" data-rp-view="schedule" class="'+(RD.view==='schedule'?'on':'')+'" aria-pressed="'+(RD.view==='schedule')+'">📅 Schedule</button>'
+      +'<button type="button" data-rp-view="mydrivers" class="star'+(RD.view==='mydrivers'?' on':'')+'" aria-pressed="'+(RD.view==='mydrivers')+'">★'+(n?' '+n:'')+' My Drivers</button></div>';
+  }
+  function winnerOf(e){
+    if(e.state!=='post'||!e.focus||!e.focus.order||!e.focus.order.length) return '';
+    if(e.series==='nhra'){ const tf=e.focus.order.find(o=>/top fuel/i.test(o.cls||'')); return tf?tf.name:e.focus.order[0].name; }
+    return e.focus.order[0].name;
+  }
+  function scheduleViewHTML(d){
+    const evs=(d?.events||[]).filter(e=>racingSeries==='all'||e.series===racingSeries).slice().sort((a,b)=>a.date-b.date);
+    if(!evs.length) return '<div class="empty">No schedule in the feed for this series.</div>';
+    const now=Date.now();
+    const next=evs.find(e=>e.state!=='post'&&e.date.getTime()>=now-6*36e5);
+    const title=racingSeries==='all'?'All series':SERIES[racingSeries];
+    return '<div class="rp-sec">Season schedule · '+esc(title)+' · '+evs.length+' events</div><div class="rp-cal">'+evs.map((e,i)=>{
+      const w=winnerOf(e);
+      const dt=e.raceDate||e.date;
+      const right=e.state==='post'?(w?'🏆 '+esc(w):'Final')+(e.series==='nhra'&&w?'<small>Top Fuel</small>':'<small>Winner</small>')
+        :e.state==='in'?'● LIVE':e.cancelled?'Cancelled':esc(countdown(dt)||fmtD(dt))+'<small>'+esc(fmtD(dt))+'</small>';
+      const sub=[e.series==='f1'&&e.jolRound?'Round '+e.jolRound:'',e.venue||e.circuit||''].filter(Boolean).join(' · ');
+      return '<button type="button" class="rp-cal-row s-'+e.series+(next===e?' next':'')+'" data-rd-open="'+esc(e.id)+'" data-rp-id="'+esc(e.id)+'">'
+        +'<span class="d">'+(e.round&&e.series!=='f1'?'R'+esc(e.round):'')+'<b>'+esc(fmtD(dt))+'</b></span>'
+        +'<span class="n"><b>'+(racingSeries==='all'?'<span class="sb">'+SERIES[e.series]+'</span>':'')+esc(e.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'
+        +'<span class="r">'+right+'</span></button>';
+    }).join('')+'</div>';
+  }
+  function driverSeries(name){
+    const out=[]; const ln=lastName(name);
+    for(const e of RP.racing?.events||[]){
+      const names=(e.focus?.order||[]).map(o=>o.name);
+      if(names.some(n=>norm(n)===norm(name)||lastName(n)===ln) && !out.includes(e.series)) out.push(e.series);
+    }
+    if(!out.length){
+      if((RD.stand?.drivers||[]).some(r=>norm(r.name)===norm(name)||lastName(r.name)===ln)) out.push('f1');
+      if((RD.nstand?.rows||[]).some(r=>norm(r.name)===norm(name))) out.push('nascar');
+    }
+    return out;
+  }
+  function myDriversHTML(){
+    const list=racingFavs();
+    if(!list.length) return '<div class="rp-sec">★ My Drivers</div><div class="rp-note">Tap ☆ on any driver to track them here.</div>';
+    const now=Date.now();
+    const cards=list.map(name=>{
+      const ln=lastName(name);
+      const sers=driverSeries(name);
+      const ser=sers[0]||'';
+      let champ='—';
+      if(sers.includes('f1')){ const r=(RD.stand?.drivers||[]).find(x=>norm(x.name)===norm(name)||lastName(x.name)===ln); if(r) champ='P'+esc(r.pos)+' · '+esc(r.points)+' pts'; }
+      else if(sers.includes('nascar')){ const r=(RD.nstand?.rows||[]).find(x=>norm(x.name)===norm(name)); if(r) champ='P'+esc(r.pos)+' · '+esc(r.points)+' pts'; }
+      let last='—', lastEv=null;
+      const done=(RP.racing?.events||[]).filter(e=>e.state==='post'&&e.focus?.order?.length).sort((a,b)=>b.date-a.date);
+      for(const e of done){
+        const idx=e.focus.order.findIndex(o=>norm(o.name)===norm(name)||(e.series!=='nascar'&&lastName(o.name)===ln));
+        if(idx>=0){ const o=e.focus.order[idx]; last=e.series==='nhra'?'🏆 '+esc(o.cls||'Winner'):'P'+esc(o.pos||idx+1); lastEv=e; break; }
+      }
+      let next='—';
+      const pool=(RP.racing?.events||[]).filter(e=>e.state!=='post'&&!e.cancelled&&e.date.getTime()>=now-6*36e5&&(!sers.length||sers.includes(e.series))).sort((a,b)=>a.date-b.date);
+      if(pool.length){ const nx=pool[0].sessions?.find(s=>s.state!=='post')||null; const dt=nx?nx.date:(pool[0].raceDate||pool[0].date); next=esc(fmtDT(dt))+(countdown(dt)?' · '+esc(countdown(dt)):'')+'<br><span style="font-weight:650;color:#94a3b8">'+esc((nx?sesLabel(nx.name)+' · ':'')+pool[0].name)+'</span>'; }
+      const badge=sers.map(s=>'<span class="rp-badge"'+(s==='nascar'?' style="background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827"':'')+'>'+SERIES[s]+'</span>').join('');
+      return '<div class="rp-md-card s-'+(ser||'f1')+'"'+(lastEv?' data-rd-open="'+esc(lastEv.id)+'"':'')+'><div class="rp-md-top">'+starR(name)+badge+'<b>'+driverLink(name,ser)+'</b></div>'
+        +'<div class="rp-md-grid"><div><small>Championship</small><span>'+champ+'</span></div><div><small>Latest result</small><span>'+last+(lastEv?'<br><span style="font-weight:650;color:#94a3b8">'+esc(lastEv.name)+'</span>':'')+'</span></div><div><small>Next</small><span>'+next+'</span></div></div></div>';
+    }).join('');
+    return '<div class="rp-sec">★ My Drivers · '+list.length+'</div><div class="rp-md">'+cards+'</div>';
   }
   function scoreCls(s){ s=String(s||'').trim(); if(!s||s==='E'||s==='0') return 'even'; return s.startsWith('-')?'under':'over'; }
   function golfCard(e){
@@ -6316,6 +6796,409 @@ document.addEventListener('click',e=>{
     const x=e.target.closest&&e.target.closest('[data-rp-expand]');
     if(x){ const id=x.dataset.rpExpand; expanded.has(id)?expanded.delete(id):expanded.add(id); rpRender(); }
   });
+  // ---- Racing detail modal ----
+  const SES_ORDER=['Race','Sprint','Qual','Sprint Qual','FP3','FP2','FP1'];
+  const sesLabel=n=>({'Qual':'Qualifying','Sprint Qual':'Sprint Qualifying'}[n])||n;
+  function rdEvent(id){ return (RP.racing?.events||[]).find(e=>e.id===id)||null; }
+  function rdStatus(e){
+    if(e.cancelled) return '<span class="rp-st">CANCELLED</span>';
+    if(e.state==='in'){ const f=e.focus; const lap=f&&f.period&&/^race$/i.test(f.name)?' · Lap '+f.period:''; return '<span class="rp-st live">● LIVE'+(f?' · '+esc(f.name.toUpperCase()):'')+lap+'</span>'; }
+    if(e.state==='post') return '<span class="rp-st">FINAL</span>';
+    const d=e.raceDate||e.date; const cd=countdown(d);
+    return '<span class="rp-st">'+esc(e.timeKnown===false?fmtD(d):fmtDT(d))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
+  }
+  // ---- Race website links + Driver Quick Sheet (real API URLs only) ----
+  const SERIES_SITE={motogp:{href:'https://www.motogp.com/',label:'MotoGP.com ↗',note:'series site'},nhra:{href:'https://www.nhra.com/',label:'NHRA.com ↗',note:'series site'}};
+  const httpsUrl=u=>{ u=String(u||''); if(/^http:\/\//.test(u)) u='https://'+u.slice(7); return /^https:\/\//.test(u)?u:''; };
+  function raceLinks(e){
+    const out=[];
+    if(e.series==='f1'){
+      const L=e.links||[];
+      const pick=rel=>L.find(l=>l.rel===rel);
+      const main=pick('summary')||pick('results')||pick('report');
+      if(main) out.push({href:main.href,label:'ESPN ↗',title:'ESPN '+(main.text||'race page')});
+      const r=e.series==='f1'?f1RoundFor(e):null;
+      const wiki=httpsUrl(r?.url);
+      if(wiki) out.push({href:wiki,label:'Wikipedia ↗',title:'Race article on Wikipedia (Jolpica F1)'});
+    } else if(SERIES_SITE[e.series]){
+      const ss=SERIES_SITE[e.series];
+      out.push({href:ss.href,label:ss.label,title:'Official '+SERIES[e.series]+' series site (no per-race link in the feed)'});
+      if(e.video) out.push({href:e.video,label:'Highlights ↗',title:'Race highlights video (TheSportsDB)'});
+    }
+    // NASCAR: ESPN only returns a ticket-seller link, so no race link is shown.
+    return out;
+  }
+  function raceLinksHTML(e,cls){
+    const L=raceLinks(e); if(!L.length) return '';
+    return '<span class="rl-wrap '+(cls||'')+'">'+L.map(l=>'<a class="rl-pill" href="'+esc(l.href)+'" target="_blank" rel="noopener noreferrer" data-race-link title="'+esc(l.title)+'" aria-label="'+esc(l.title)+'">'+esc(l.label)+'</a>').join('')+'</span>';
+  }
+  const DS={open:null};
+  function driverInfo(name,seriesHint){
+    const ln=lastName(name), nn=norm(name);
+    const same=(a,series)=>(series==='nascar'?norm(a)===nn:(norm(a)===nn||lastName(a)===ln));
+    const sers=seriesHint?[seriesHint]:driverSeries(name);
+    const ser=sers[0]||'';
+    const info={name,ser,team:'',pos:'',points:'',wins:'',results:[],links:[]};
+    if(ser==='f1'){
+      const st=(RD.stand?.drivers||[]).find(x=>same(x.name,'f1'));
+      if(st){ info.pos=st.pos; info.points=st.points; info.wins=st.wins; info.team=st.team||''; if(st.url) info.links.push({href:httpsUrl(st.url),label:'Driver Bio ↗',title:'Wikipedia (Jolpica F1)'}); }
+      const rounds=Object.values(RD.jol.results||{}).sort((a,b)=>b.round-a.round);
+      for(const r of rounds){
+        const x=r.rows.find(y=>{const n=((y.Driver?.givenName||'')+' '+(y.Driver?.familyName||'')).trim();return same(n,'f1');});
+        if(!x) continue;
+        if(!info.team) info.team=x.Constructor?.name||'';
+        if(!info.links.length&&x.Driver?.url) info.links.push({href:httpsUrl(x.Driver.url),label:'Driver Bio ↗',title:'Wikipedia (Jolpica F1)'});
+        const pt=String(x.positionText||x.position);
+        info.results.push({ev:r.raceName,res:/^\d+$/.test(pt)?'P'+pt:(x.status||pt),id:null,date:r.date});
+      }
+    } else if(ser==='nascar'){
+      const st=(RD.nstand?.rows||[]).find(x=>norm(x.name)===nn);
+      if(st){ info.pos=st.pos; info.points=st.points; info.wins=st.wins; if(st.url) info.links.push({href:st.url,label:'ESPN Profile ↗',title:'ESPN driver page'}); }
+    }
+    if(ser!=='f1'||!info.results.length){
+      const evs=(RP.racing?.events||[]).filter(e=>e.state==='post'&&e.focus?.order?.length&&(!ser||e.series===ser)).sort((a,b)=>b.date-a.date);
+      for(const e of evs){
+        const i=e.focus.order.findIndex(o=>same(o.name,e.series));
+        if(i<0) continue;
+        const o=e.focus.order[i];
+        if(!info.team&&o.team) info.team=o.team;
+        info.results.push({ev:e.name,res:e.series==='nhra'?'🏆 '+(o.cls||'Winner'):'P'+(o.pos||i+1),id:e.id});
+      }
+    }
+    if(ser==='f1'){
+      // map results to loaded event ids for tap-through
+      for(const res of info.results){ const ev=(RP.racing?.events||[]).find(e=>e.series==='f1'&&e.jolRound&&RD.jol.results&&Object.values(RD.jol.results).find(r=>r.round===e.jolRound)?.raceName===res.ev); if(ev) res.id=ev.id; }
+    }
+    info.links=info.links.filter(l=>l.href);
+    return info;
+  }
+  function driverLink(name,series,inner){
+    return '<span class="drv-link" role="button" tabindex="0" data-drv="'+esc(name)+'"'+(series?' data-drv-series="'+esc(series)+'"':'')+'>'+(inner!=null?inner:esc(name))+'</span>';
+  }
+  function driverSheetHTML(){
+    if(!DS.open) return '';
+    const {name,series}=DS.open;
+    const d=driverInfo(name,series);
+    const fav=isFavR(name);
+    return '<div class="ds-back" data-ds-close></div><div class="ds-sheet s-'+(d.ser||'f1')+'" role="dialog" aria-label="'+esc(name)+' quick sheet">'
+      +'<div class="ds-top">'+(d.ser?'<span class="rp-badge'+(d.ser==='nascar'?' b-nascar':'')+'">'+SERIES[d.ser]+'</span>':'')+'<b>'+esc(name)+'</b>'+(d.team?'<small>'+esc(d.team)+'</small>':'')+'<button type="button" class="rd-x" data-ds-close aria-label="Close driver sheet">✕</button></div>'
+      +'<div class="ds-grid"><div><small>Championship</small><span>'+(d.pos?'P'+esc(d.pos):'—')+'</span></div><div><small>Points</small><span>'+(d.points!==''&&d.points!=null?esc(d.points):'—')+'</span></div><div><small>Wins</small><span>'+(d.wins!==''&&d.wins!=null?esc(d.wins):'—')+'</span></div></div>'
+      +'<div class="ds-sec">Season results'+(d.results.length?' · '+d.results.length:'')+'</div>'
+      +(d.results.length?'<div class="ds-res">'+d.results.slice(0,8).map(r=>'<div class="ds-r"'+(r.id?' data-ds-ev="'+esc(r.id)+'"':'')+'><span>'+esc(r.ev)+'</span><b>'+esc(r.res)+'</b></div>').join('')+(d.results.length>8?'<div class="rd-note">Showing latest 8 of '+d.results.length+'</div>':'')+'</div>':'<div class="rd-note">No results loaded for this driver yet.</div>')
+      +'<div class="ds-actions"><button type="button" class="ds-track'+(fav?' on':'')+'" data-ds-track="'+esc(name)+'" aria-pressed="'+fav+'">'+(fav?'★ Tracked in My Drivers':'☆ Track in My Drivers')+'</button>'
+      +d.links.map(l=>'<a class="rl-pill" href="'+esc(l.href)+'" target="_blank" rel="noopener noreferrer" data-race-link title="'+esc(l.title)+'">'+esc(l.label)+'</a>').join('')+'</div></div>';
+  }
+  function dsMount(){
+    const d=$('detail'); d.querySelectorAll('.ds-back,.ds-sheet').forEach(x=>x.remove());
+    if(DS.open&&d.open) d.insertAdjacentHTML('beforeend',driverSheetHTML());
+  }
+  function dsClose(){ DS.open=null; dsMount(); const f=document.getElementById('ds-float'); if(f) f.innerHTML=''; }
+  function rdHeader(e){
+    const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b'}[e.series];
+    return '<div class="rd-head" style="--lc:'+lc+'"><div class="rp-top"><span class="rp-badge'+(e.series==='nascar'?' b-nascar':'')+'">'+SERIES[e.series]+'</span>'+rdStatus(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'<button type="button" class="rd-x" data-dp-close aria-label="Close">✕</button></div>'
+      +'<div class="rd-h-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rd-h-venue">📍 '+esc(e.venue)+'</div>':'')+specsHTML(e)+raceLinksHTML(e,'modal')+'</div>';
+  }
+  // ---- Racing upgrades helpers ----
+  async function jolPits(round){
+    if(!round) return null;
+    if(RD.pits[round]) return RD.pits[round];
+    const c=load('rd-jol-pits-'+round,null); if(c){ RD.pits[round]=c; return c; }
+    try{
+      const d=await j(JOL+'current/'+round+'/pitstops.json?limit=100');
+      const ps=d.MRData?.RaceTable?.Races?.[0]?.PitStops||[];
+      const by={}; let fastest=null;
+      for(const p of ps){ by[p.driverId]=(by[p.driverId]||0)+1; const du=parseFloat(p.duration); if(Number.isFinite(du)&&(!fastest||du<fastest.dur)) fastest={dur:du,driverId:p.driverId,lap:p.lap,duration:p.duration}; }
+      const out={by,fastest,total:ps.length};
+      RD.pits[round]=out; if(ps.length) try{save('rd-jol-pits-'+round,out);}catch{}
+      return out;
+    }catch{ return null; }
+  }
+  function tzTime(d,tz){ try{ return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz}).format(d); }catch{ return ''; } }
+  function localDay(d,tz){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:tz||'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }catch{ return d.toISOString().slice(0,10); } }
+  function f1RoundFor(e){ const rounds=RD.jol.results; if(!rounds) return null; return matchRound(rounds,e); }
+  function specsHTML(e){
+    const bits=[];
+    if(e.series==='f1'){
+      const r=f1RoundFor(e);
+      if(r&&e.state==='post'){ const w=r.rows.find(x=>String(x.position)==='1'); if(w&&w.laps&&+w.laps>0) bits.push('<span class="rd-spec">🏁 <b>'+esc(w.laps)+'</b> laps</span>'); }
+      const fl=r&&e.state==='post'?r.rows.find(x=>String(x.FastestLap?.rank)==='1'):null;
+      if(fl&&fl.FastestLap?.Time?.time) bits.push('<span class="rd-spec">🟣 FL <b>'+esc(fl.FastestLap.Time.time)+'</b> · '+esc(fl.Driver?.familyName||'')+'</span>');
+    }
+    let when=null;
+    if(e.series==='f1'){ const r=f1RoundFor(e); if(r&&r.time) when=new Date(r.date+'T'+r.time); }
+    if(!when&&e.series!=='nascar'){ const rd=e.raceDate||e.date; if(rd&&e.timeKnown!==false) when=rd; }
+    if(!when&&e.series==='nascar'&&e.timeKnown===true) when=e.raceDate||e.date;
+    const tz=RD.tz[e.id];
+    if(when&&!isNaN(when)&&tz){
+      const lt=tzTime(when,tz), et=tzTime(when,'America/New_York');
+      if(lt&&et) bits.push(lt===et?'<span class="rd-spec">🕒 <b>'+esc(et)+'</b> ET</span>':'<span class="rd-spec">🕒 Track <b>'+esc(lt)+'</b> · ET <b>'+esc(et)+'</b></span>');
+    } else if(when&&!isNaN(when)){
+      const et=tzTime(when,'America/New_York'); if(et) bits.push('<span class="rd-spec">🕒 <b>'+esc(et)+'</b> ET</span>');
+    }
+    return bits.length?'<div class="rd-specs" id="rd-specs">'+bits.join('')+'</div>':'<div class="rd-specs" id="rd-specs" hidden></div>';
+  }
+  async function rdLoadDays(e,lat,lon,when){
+    const ageD=(Date.now()-when.getTime())/864e5;
+    let url='',src='';
+    const daily='daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto';
+    if(ageD<=14 && -ageD<=15){ url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&'+daily+'&past_days=16&forecast_days=16'; src='forecast'; }
+    else if(ageD>14){ const a=new Date(when.getTime()-3*864e5).toISOString().slice(0,10), b=new Date(when.getTime()+864e5).toISOString().slice(0,10); url='https://archive-api.open-meteo.com/v1/archive?latitude='+lat+'&longitude='+lon+'&'+daily.replace(',precipitation_probability_max','')+'&start_date='+a+'&end_date='+b; src='archive'; }
+    else {
+      // too far ahead for the daily forecast: still get the circuit timezone for the specs strip
+      try{ const tu='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&timezone=auto&forecast_days=1&daily=weather_code'; const t=await omCached('rdtz|'+lat+'|'+lon,tu,30*864e5); if(t.timezone) RD.tz[e.id]=t.timezone; }catch{}
+      rdPaintSpecs(e); return;
+    }
+    const d=await omCached('rddays|'+url,url,ageD>2?7*864e5:30*6e4);
+    if(d.timezone) RD.tz[e.id]=d.timezone;
+    const dd=d.daily;
+    if(dd?.time?.length){
+      const tz=d.timezone||'UTC';
+      const rd=localDay(when,tz);
+      const idx=dd.time.indexOf(rd);
+      if(idx>=0){
+        const days=[];
+        for(let k=2;k>=0;k--){
+          const i=idx-k; if(i<0) continue;
+          const hi=dd.temperature_2m_max?.[i], lo=dd.temperature_2m_min?.[i], code=dd.weather_code?.[i];
+          if(hi==null||lo==null||code==null) continue;
+          const dt=new Date(dd.time[i]+'T12:00:00Z');
+          const wd=dt.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'});
+          let label=wd+' '+dt.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+          if(e.series==='f1'){ const sess=(e.sessions||[]).filter(sx=>sx.date&&localDay(sx.date,tz)===dd.time[i]).map(sx=>sesLabel(sx.name)); if(sess.length) label=wd+' · '+[...new Set(sess)].join('/'); }
+          else if(k===0) label=wd+' · Race';
+          days.push({label,code,hi,lo,rain:dd.precipitation_probability_max?.[i]??null,wind:dd.wind_speed_10m_max?.[i]??null,race:k===0});
+        }
+        if(days.length>=2){ const w=RD.wx[e.id]; if(w&&!w.err){ w.days=days; w.title=(ageD>0?'Race weekend weather':'Weekend forecast')+' · '+days.length+' days'+(src==='archive'?' (archive)':''); } }
+      }
+    }
+    rdPaintSpecs(e);
+  }
+  function rdPaintSpecs(e){
+    const el=document.getElementById('rd-specs'); if(el&&RD.modal===e.id) el.outerHTML=specsHTML(e);
+    const wx=document.getElementById('rd-wx'); if(wx&&RD.modal===e.id) wx.outerHTML=rdWeatherHTML(e);
+  }
+  function rdWeatherHTML(e){
+    const w=RD.wx[e.id];
+    if(!w) return '<div class="rd-wx" id="rd-wx"><span class="ic">🌡️</span><span>Loading circuit weather…</span></div>';
+    if(w.err) return '<div class="rd-wx" id="rd-wx"><span class="ic">🌡️</span><span>Circuit weather unavailable.</span></div>';
+    if(w.days&&w.days.length>=2){
+      return '<div class="rd-wx rd-wx3" id="rd-wx"><span class="lbl">'+esc(w.title||'Weekend forecast')+'</span><div class="rd-days">'+w.days.map(dy=>{let [ic]=wxInfo(dy.code,1); if(ic==='🌫️') ic='<span style="font-size:.62rem;font-weight:850;color:#cbd5e1">FOG</span>';return '<div class="rd-day'+(dy.race?' race':'')+'"><span class="dl">'+esc(dy.label)+'</span><span class="di">'+ic+'</span><span class="dt">'+Math.round(dy.hi)+'° <small>/ '+Math.round(dy.lo)+'°</small></span>'+(dy.rain!=null?'<span class="db">💧 '+Math.round(dy.rain)+'%</span>':'')+(dy.wind!=null?'<span class="db">💨 '+Math.round(dy.wind)+' mph</span>':'')+'</div>';}).join('')+'</div></div>';
+    }
+    const [ic,label]=wxInfo(w.code,w.isDay);
+    return '<div class="rd-wx" id="rd-wx"><span class="ic">'+ic+'</span><div><span class="lbl">'+(w.kind==='past'?'Weather at event time':'Circuit weather · '+esc(w.when))+'</span><b>'+Math.round(w.temp)+'°F</b> · '+esc(label)+'<div class="bits">'+(w.rain!=null?'<span>💧 '+Math.round(w.rain)+'% rain</span>':'')+(w.wind!=null?'<span>💨 '+Math.round(w.wind)+' mph wind</span>':'')+'</div></div></div>';
+  }
+  async function rdLoadWeather(e){
+    if(RD.wx[e.id]) return;
+    try{
+      let lat=e.lat, lon=e.lon;
+      if(e.series==='f1'&&(lat==null||isNaN(lat))){
+        try{ const rounds=await jolSeason('results'); const r=matchRound(rounds,e); if(r){lat=r.lat;lon=r.lon;} }catch{}
+      }
+      if(lat==null||isNaN(lat)){
+        const city=(e.city||'').split(',')[0].trim()||(e.circuit||'').trim();
+        if(!city) throw Error('no location');
+        const g=await omCached('geo|rd|'+city.toLowerCase(),'https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=5',30*864e5);
+        const hit=(g.results||[])[0]; if(!hit) throw Error('not found');
+        lat=hit.latitude; lon=hit.longitude;
+      }
+      const when=e.state==='post'?(e.raceDate||e.date):(e.state==='pre'&&(e.raceDate||e.date)>new Date()? (e.raceDate||e.date) : new Date());
+      const day=when.toISOString().slice(0,10);
+      const past=e.state==='post' && Date.now()-when.getTime()>2*864e5;
+      const base=past?'https://archive-api.open-meteo.com/v1/archive':'https://api.open-meteo.com/v1/forecast';
+      const url=base+'?latitude='+lat+'&longitude='+lon+'&hourly=temperature_2m,precipitation_probability,weather_code,is_day,wind_speed_10m'+(past?'':'&current=temperature_2m,weather_code,is_day,wind_speed_10m')+'&temperature_unit=fahrenheit&wind_speed_unit=mph&timeformat=unixtime&timezone=UTC&start_date='+day+'&end_date='+day;
+      const d=await omCached('rdwx|'+url,url,e.state==='post'?7*864e5:30*6e4);
+      let out;
+      if(!past && e.state!=='pre' && d.current){ const c=d.current; out={temp:c.temperature_2m,code:c.weather_code,isDay:c.is_day,wind:c.wind_speed_10m,rain:null,when:'now',kind:'now'};
+        const h=d.hourly; if(h?.time){ let bi=0; h.time.forEach((t,i)=>{ if(Math.abs(t*1000-Date.now())<Math.abs(h.time[bi]*1000-Date.now())) bi=i; }); out.rain=h.precipitation_probability?.[bi]??null; } }
+      else {
+        const h=d.hourly; if(!h?.time?.length) throw Error('no hourly');
+        let bi=0; h.time.forEach((t,i)=>{ if(Math.abs(t*1000-when.getTime())<Math.abs(h.time[bi]*1000-when.getTime())) bi=i; });
+        out={temp:h.temperature_2m[bi],code:h.weather_code[bi],isDay:h.is_day?.[bi]??1,wind:h.wind_speed_10m?.[bi]??null,rain:h.precipitation_probability?.[bi]??null,when:e.state==='pre'?'race time':'',kind:past?'past':'forecast'};
+      }
+      RD.wx[e.id]=out;
+      try{ await rdLoadDays(e,lat,lon,when); }catch{}
+    }catch(err){ RD.wx[e.id]={err:true}; }
+    const el=document.getElementById('rd-wx'); if(el&&RD.modal===e.id) el.outerHTML=rdWeatherHTML(e);
+  }
+  function deltaHTML(r){
+    if(r.grid==null||!Number.isFinite(r.grid)) return '<span class="dl eq">—</span>';
+    if(r.grid===0) return '<span class="dl eq" title="Started from pit lane">PL</span>';
+    if(!/^\d+$/.test(r.posText)) return '<span class="dl eq" title="Grid '+r.grid+'">G'+r.grid+'</span>';
+    const d=r.grid-r.pos;
+    if(d>0) return '<span class="dl up" title="Grid '+r.grid+'">▲'+d+'</span>';
+    if(d<0) return '<span class="dl dn" title="Grid '+r.grid+'">▼'+(-d)+'</span>';
+    return '<span class="dl eq" title="Grid '+r.grid+'">–</span>';
+  }
+  function f1Table(rows,kind){
+    const race=kind!=='qual';
+    return '<div class="rd-tbl"><div class="rd-tr hd"><span></span><span>POS</span><span>DRIVER</span>'+(race?'<span style="text-align:center">+/−</span>':'')+'<span style="text-align:right">'+(race?'GAP / STATUS':'BEST')+'</span>'+(race?'<span style="text-align:right">PTS</span>':'')+'</div>'
+      +rows.map(r=>'<div class="rd-tr'+(race?'':' moto')+(isFavR(r.name)?' rd-fav':'')+'"'+(race?'':' style="grid-template-columns:24px 26px minmax(0,1fr) 70px"')+'>'+starR(r.name)+'<span class="pos">'+esc(/^\d+$/.test(r.posText)?r.posText:r.posText)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'f1')+(r.fl?'<span class="rd-fl">FL</span>'+(r.flTime?'<span class="rd-flt">'+esc(r.flTime)+'</span>':''):'')+(race&&r.stops?'<span class="rd-stops">'+r.stops+(r.stops===1?' stop':' stops')+'</span>':'')+'</b><small>'+esc(r.team)+'</small></span></span>'+(race?deltaHTML(r):'')+'<span class="gap">'+esc(r.gap||'')+'</span>'+(race?'<span class="pts">'+(r.points!==''?'+'+esc(r.points):'')+'</span>':'')+'</div>').join('')+'</div>'
+      +(race?'<div class="rd-note">+/− = places gained or lost from starting grid (G = grid, shown for retirements) · FL = fastest lap · Source: Jolpica F1</div>':'<div class="rd-note">Best qualifying lap · Source: Jolpica F1</div>');
+  }
+  function pitsSummaryHTML(cur){
+    const p=cur.pits; if(!p||!p.total) return '';
+    let h='<div class="rd-pits"><span class="rd-pit">🔧 '+p.total+' pit stops</span>';
+    if(p.fastest){ const row=cur.rows.find(x=>x.driverId===p.fastest.driverId); h+='<span class="rd-pit fl">⚡ Fastest pit stop '+esc(p.fastest.duration)+'s'+(row?' · '+esc(row.name):'')+(p.fastest.lap?' · lap '+esc(p.fastest.lap):'')+'</span>'; }
+    return h+'</div>';
+  }
+  function motoTable(e){
+    const rows=e.focus?.order||[];
+    if(!rows.length) return '';
+    return '<div class="rd-sec">Full classification · '+esc(e.focus.name)+'</div><div class="rd-tbl"><div class="rd-tr moto hd"><span></span><span>POS</span><span>RIDER</span><span style="text-align:right">TIME / GAP</span><span></span></div>'
+      +rows.map(r=>'<div class="rd-tr moto'+(isFavR(r.name)?' rd-fav':'')+'">'+starR(r.name)+'<span class="pos">'+esc(r.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'motogp')+'</b><small>'+esc(r.team||'')+'</small></span></span><span class="gap">'+esc(r.gap||'')+'</span><span></span></div>').join('')+'</div><div class="rd-note">Source: TheSportsDB · points not provided by this feed</div>';
+  }
+  function nascarTable(e){
+    const rows=e.focus?.order||[];
+    if(!rows.length) return '<div class="rp-note">'+(e.state==='pre'?'Starting field not posted yet.':'Classification not available yet.')+'</div>';
+    return '<div class="rd-sec">'+(e.state==='in'?'Running order · Race':'Full classification · Race')+' · '+rows.length+' drivers</div><div class="rd-tbl"><div class="rd-tr moto hd" style="grid-template-columns:24px 26px minmax(0,1fr)"><span></span><span>POS</span><span>DRIVER</span></div>'
+      +rows.map(r=>'<div class="rd-tr moto'+(isFavR(r.name)?' rd-fav':'')+'" style="grid-template-columns:24px 26px minmax(0,1fr)">'+starR(r.name)+'<span class="pos">'+esc(r.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:#facc15"></i><span class="tx"><b>'+driverLink(r.name,'nascar')+'</b></span></span></div>').join('')+'</div><div class="rd-note">ESPN lists finishing order only for NASCAR (no car #, manufacturer, team or gaps in this feed).</div>';
+  }
+  function nascarChampContext(){
+    const ns=RD.nstand; if(!ns||!ns.rows.length) return '';
+    return '<div class="rd-sec">NASCAR Cup · Top 5</div><div class="rd-tbl">'+ns.rows.slice(0,5).map(r=>'<div class="rd-champ"><span class="pos" style="font-weight:900;color:#fbbf24">'+esc(r.pos)+'</span><span>'+esc(r.name)+'</span><span style="font-weight:850">'+esc(r.points)+' pts</span></div>').join('')+'</div>';
+  }
+  function nascarSeasonHTML(e){
+    const season=(RP.racing?.events||[]).filter(x=>x.series==='nascar').sort((a,b)=>a.date-b.date);
+    if(!season.length) return '';
+    return '<div class="rd-sec">Season schedule ('+season.length+' events in feed)</div><div class="rd-sched">'+season.map(x=>'<b>'+esc(fmtD(x.date))+'</b><span>'+esc(x.name)+(x.id===e.id?' ◂':'')+'</span><span>'+esc(x.state==='post'?'Final':x.state==='in'?'Live':'')+'</span>').join('')+'</div>';
+  }
+  function nhraClasses(e){
+    const rows=e.focus?.order||[];
+    if(!rows.length) return '';
+    return '<div class="rd-sec">Class-by-class winners</div><div class="rd-classes">'+rows.map(r=>'<div class="rd-class"><div class="c">'+esc(r.cls)+'</div><div class="w">'+starR(r.name)+'<span>🏆 '+esc(r.name)+'</span></div></div>').join('')+'</div>';
+  }
+  function scheduleHTML(e){
+    if(e.series==='f1'&&e.sessions?.length){
+      return '<div class="rd-sec">Weekend schedule</div><div class="rd-sched">'+e.sessions.map(s=>'<b>'+esc(sesLabel(s.name))+'</b><span>'+esc(fmtDT(s.date))+'</span><span>'+esc(s.state==='post'?'Final':s.state==='in'?'Live':(s.tv||''))+'</span>').join('')+'</div>';
+    }
+    return '<div class="rd-sec">Event</div><div class="rd-sched"><b>'+(e.series==='motogp'?'Session':'Event')+'</b><span>'+esc(e.timeKnown===false?fmtD(e.date):fmtDT(e.date))+'</span><span>'+esc(countdown(e.date))+'</span>'+(e.round?'<b>Round</b><span>'+esc(e.round)+'</span><span></span>':'')+'</div>';
+  }
+  function champContext(){
+    const s=RD.stand; if(!s||!s.drivers.length) return '';
+    return '<div class="rd-sec">Championship · Top 5 drivers</div><div class="rd-tbl">'+s.drivers.slice(0,5).map(r=>'<div class="rd-champ"><span class="pos" style="font-weight:900;color:#fbbf24">'+esc(r.pos)+'</span><span><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i>'+esc(r.name)+(r.team?' <small style="color:#94a3b8">'+esc(r.team)+'</small>':'')+'</span><span style="font-weight:850">'+esc(r.points)+' pts</span></div>').join('')+'</div>';
+  }
+  function descHTML(e){
+    if(!e.desc) return '';
+    const open=RD.descOpen===e.id;
+    return '<div class="rd-sec">Event notes</div><div class="rd-desc'+(open?'':' clamp')+'">'+esc(e.desc)+'</div><button type="button" class="rp-more" data-rd-desc="'+esc(e.id)+'">'+(open?'Show less':'Read more')+'</button><div class="rd-note">Source: TheSportsDB</div>';
+  }
+  function rdBody(e){
+    let h='';
+    if(e.series==='f1'){
+      const m=RD.f1modal&&RD.f1modal.id===e.id?RD.f1modal:null;
+      if(e.state==='pre' && !(e.sessions||[]).some(s=>s.state!=='pre')){
+        h+=scheduleHTML(e)+champContext();
+      } else if(!m||m.loading){
+        h+='<div class="rp-note">Loading session results…</div>'+scheduleHTML(e);
+      } else {
+        const ses=m.sessions;
+        if(ses.length) h+='<div class="rd-ses" role="tablist">'+ses.map(s=>'<button type="button" role="tab" data-rd-ses="'+esc(s.key)+'" class="'+(m.sel===s.key?'on':'')+'">'+esc(sesLabel(s.label))+'<small>'+esc(s.state==='post'?'Final':s.state==='in'?'Live':fmtD(s.date))+'</small></button>').join('')+'</div>';
+        const cur=ses.find(s=>s.key===m.sel);
+        if(cur&&cur.rows&&cur.rows.length){ if(cur.key==='race'&&cur.pits&&cur.pits.total) h+=pitsSummaryHTML(cur); h+=f1Table(cur.rows,cur.kind); }
+        else if(cur&&cur.state==='pre') h+='<div class="rp-note">'+esc(sesLabel(cur.label))+' starts '+esc(fmtDT(cur.date))+'.</div>';
+        else { const eo=(cur&&cur.espnOrder)||[]; h+='<div class="rp-note">'+esc(cur?sesLabel(cur.label):'This session')+': ESPN lists the running order only (no lap times or gaps)'+(eo.length?'.':' — not available yet.')+'</div>'+(eo.length?'<div class="rd-tbl">'+eo.map(o=>'<div class="rd-tr moto" style="grid-template-columns:24px 26px minmax(0,1fr)">'+starR(o.name)+'<span class="pos">'+esc(o.pos)+'</span><span class="drv"><span class="tx"><b>'+esc(o.name)+'</b></span></span></div>').join('')+'</div>':''); }
+        h+=scheduleHTML(e);
+      }
+    } else if(e.series==='nascar'){
+      h+=nascarTable(e);
+      if(e.state!=='post'){ h+=scheduleHTML(e); h+=nascarChampContext(); }
+      else h+=nascarSeasonHTML(e);
+    } else if(e.series==='motogp'){
+      h+=motoTable(e);
+      if(e.state!=='post') h+=scheduleHTML(e);
+      h+=descHTML(e);
+    } else {
+      h+=nhraClasses(e);
+      if(e.state!=='post') h+=scheduleHTML(e);
+      h+=descHTML(e);
+      const season=(RP.racing?.events||[]).filter(x=>x.series==='nhra').sort((a,b)=>a.date-b.date);
+      if(season.length) h+='<div class="rd-sec">Season schedule ('+season.length+' events in feed)</div><div class="rd-sched">'+season.map(x=>'<b>'+esc(fmtD(x.date))+'</b><span>'+esc(x.name)+'</span><span>'+esc(x.state==='post'?'Final':x.cancelled?'Cancelled':'')+'</span>').join('')+'</div>';
+    }
+    return h;
+  }
+  function rdPaintModal(){
+    const e=rdEvent(RD.modal); const d=$('detail'); if(!e||!d.open) return;
+    const body=d.querySelector('.detail-body'); if(!body) return;
+    const top=body.scrollTop;
+    body.innerHTML=rdHeader(e)+rdWeatherHTML(e)+'<div id="rd-body">'+rdBody(e)+'</div>';
+    body.scrollTop=top;
+  }
+  async function rdLoadF1Modal(e){
+    RD.f1modal={id:e.id,loading:true,sessions:[],sel:null};
+    try{
+      const rounds=await jolSeason('results');
+      const r=matchRound(rounds,e);
+      const sessions=[];
+      const espnSes=(e.sessions||[]);
+      const findSes=re=>espnSes.find(s=>re.test(s.name));
+      if(r){
+        e.lat=r.lat; e.lon=r.lon;
+        const rs=findSes(/^race$/i);
+        const raceRows=r.rows.map(x=>jolRow(x,'race'));
+        const pits=await jolPits(r.round);
+        if(pits&&pits.total) for(const x of raceRows) if(x.driverId&&pits.by[x.driverId]) x.stops=pits.by[x.driverId];
+        sessions.push({key:'race',label:'Race',kind:'race',rows:raceRows,pits,round:r.round,state:rs?.state||'post',date:rs?.date||e.raceDate});
+        const sp=findSes(/sprint/i);
+        if(sp){
+          try{ const spr=await jolSeason('sprint'); const sr=Object.values(spr).find(x=>x.round===r.round); if(sr&&sr.rows.length) sessions.push({key:'sprint',label:sp.name,kind:'sprint',rows:sr.rows.map(x=>jolRow(x,'race')),state:sp.state,date:sp.date}); }catch{}
+        }
+        try{ const q=await jolQual(r.round); const qs=findSes(/^qual/i); if(q.length) sessions.push({key:'qual',label:'Qual',kind:'qual',rows:q.map(x=>jolRow(x,'qual')),state:qs?.state||'post',date:qs?.date||e.date}); }catch{}
+      }
+      for(const s of espnSes){
+        if(/^(race|qual)/i.test(s.name)||(/sprint/i.test(s.name)&&sessions.some(x=>x.key==='sprint'))) continue;
+        sessions.push({key:s.name,label:s.name,kind:'espn',rows:[],espnOrder:s.order,state:s.state,date:s.date});
+      }
+      const rank=s=>{const i=SES_ORDER.findIndex(n=>n.toLowerCase()===String(s.label).toLowerCase());return i<0?99:i;};
+      sessions.sort((a,b)=>rank(a)-rank(b));
+      const live=sessions.find(s=>s.state==='in');
+      RD.f1modal={id:e.id,loading:false,sessions,sel:(live||sessions.find(s=>s.rows.length)||sessions[0])?.key||null};
+    }catch(err){ RD.f1modal={id:e.id,loading:false,sessions:[],sel:null}; }
+    if(RD.modal===e.id) rdPaintModal();
+  }
+  function rdOpen(id,card){
+    const e=rdEvent(id); if(!e) return;
+    RD.modal=id; RD.descOpen=null;
+    detailGameId=null;
+    const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b'}[e.series];
+    const d=$('detail'); d.style.border='2px solid '+lc+'77'; d.style.boxShadow='0 0 50px '+lc+'66, 0 25px 70px #000c';
+    openFromCard(card, rdHeader(e)+rdWeatherHTML(e)+'<div id="rd-body">'+rdBody(e)+'</div>');
+    d.classList.remove('dp-mode');
+    rdLoadWeather(e);
+    if(e.series==='f1'){ rdLoadF1Modal(e); if(e.state==='pre') loadStandings(); }
+    if(e.series==='nascar'&&e.state==='pre') loadNascarStandings();
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target; if(!t.closest) return;
+    const vb=t.closest('[data-rp-view]'); if(vb){ RD.view=vb.dataset.rpView; if(RD.view==='mydrivers'){ loadStandings(); loadNascarStandings(); if(!RD.jol.results) jolSeason('results').then(()=>{ if(sport==='racing'&&RD.view==='mydrivers') rpRender(); }).catch(()=>{}); } if(RD.view==='schedule'&&!RD.jol.results) jolSeason('results').then(()=>{ if(sport==='racing'&&RD.view==='schedule') rpRender(); }).catch(()=>{}); rpRender(); window.scrollTo({top:0}); return; }
+    if(t.closest('[data-rd-stand]')){ RD.open=!RD.open; if(RD.open){ if(RD.tab==='nascar') loadNascarStandings(); else loadStandings(); } rpRender(); return; }
+    const tb=t.closest('[data-rd-tab]'); if(tb){ RD.tab=tb.dataset.rdTab; if(RD.tab==='nascar') loadNascarStandings(); else loadStandings(); rpRender(); return; }
+    const sb=t.closest('[data-rd-ses]'); if(sb&&RD.f1modal){ RD.f1modal.sel=sb.dataset.rdSes; rdPaintModal(); return; }
+    const db=t.closest('[data-rd-desc]'); if(db){ RD.descOpen=RD.descOpen===db.dataset.rdDesc?null:db.dataset.rdDesc; rdPaintModal(); return; }
+    if(t.closest('[data-ds-close]')){ dsClose(); return; }
+    const dtk=t.closest('[data-ds-track]'); if(dtk){ const n=dtk.dataset.dsTrack; const set=new Set(favs.racing||[]); set.has(n)?set.delete(n):set.add(n); favs.racing=[...set]; save('scoreboardFavorites',favs); dsMount(); if(RD.modal&&$('detail').open) rdPaintModal(),dsMount(); if(sport==='racing') rpRender(); return; }
+    if(t.closest('[data-race-link]')){ e.stopPropagation(); return; }
+    const dv=t.closest('[data-drv]'); if(dv){ DS.open={name:dv.dataset.drv,series:dv.dataset.drvSeries||''}; if(dv.dataset.drvSeries==='f1'||!dv.dataset.drvSeries){ loadStandings(); if(!RD.jol.results) jolSeason('results').then(()=>dsMount()).catch(()=>{}); } if(dv.dataset.drvSeries==='nascar') loadNascarStandings(); if($('detail').open) dsMount(); else dsFloat(); return; }
+    if(t.closest('#detail [data-fav]')){ setTimeout(()=>{ if(RD.modal&&$('detail').open) rdPaintModal(); if(sport==='racing') rpRender(); },0); return; }
+    if(t.closest('[data-fav],[data-rp-expand],[data-rp-series],[data-rp-view],button:not([data-rd-open]),a,input')) return;
+    const c=t.closest('[data-rd-open]');
+    if(c&&sport==='racing') rdOpen(c.dataset.rdOpen,c);
+  });
+  document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target?.matches?.('[data-rd-open]')){ e.preventDefault(); rdOpen(e.target.dataset.rdOpen,e.target); } });
+  $('detail').addEventListener('close',()=>{ if(window.__dsNative){ window.__dsNative=false; return; } RD.modal=null; DS.open=null; DS.float=false; document.getElementById('ds-float')?.remove(); });
+  window.__dsIsOpen=()=>!!DS.open; window.__dsClose=dsClose;
+  function dsFloat(){
+    let host=document.getElementById('ds-float'); if(!host){ host=document.createElement('div'); host.id='ds-float'; document.body.appendChild(host); }
+    host.innerHTML=DS.open?driverSheetHTML():'';
+  }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&DS.open&&!$('detail').open){ DS.open=null; dsFloat(); } });
+  window.__rpSwipeSeries=dir=>{
+    const order=['all','f1','nascar','motogp','nhra'];
+    const i=Math.max(0,order.indexOf(racingSeries)), k=i+dir;
+    if(k<0||k>=order.length) return false;
+    racingSeries=order[k]; save('racingSeries',racingSeries); rpRender();
+    requestAnimationFrame(()=>{ const p=document.querySelector('[data-rp-series="'+racingSeries+'"]'); if(p&&p.scrollIntoView) p.scrollIntoView({inline:'nearest',block:'nearest',behavior:reduceMotion()?'auto':'smooth'}); });
+    return true;
+  };
   window.__rp=RP;
   if(isEventSport()) show(); // initial load ran before this wrapper existed
 })();
