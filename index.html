@@ -2527,6 +2527,7 @@ function parse(data){
     const sit=(()=>{const s=c.situation;if(!s)return null;const p=s.lastPlay?.probability;return {dd:s.shortDownDistanceText||s.downDistanceText||'',possId:s.possession?String(s.possession):'',rz:!!s.isRedZone,yl:s.yardLine,posTxt:s.possessionText||'',ddLong:s.downDistanceText||'',wpA:p?.awayWinPercentage,wpH:p?.homeWinPercentage,play:s.lastPlay?.text||'',balls:s.balls,strikes:s.strikes,outs:s.outs,on1:!!s.onFirst,on2:!!s.onSecond,on3:!!s.onThird,pp:!!(s.isPowerPlay||s.powerPlay),ppId:s.powerPlayTeam?.id?String(s.powerPlayTeam.id):(s.powerPlayTeamId?String(s.powerPlayTeamId):''),ppClock:s.powerPlayClock||''};})();
     return {id:c.id||ev.id,date:new Date(c.date||ev.date),sit,
       state:status.type?.state||'pre',detail:status.type?.shortDetail||'',
+      stName:status.type?.name||'',stDesc:status.type?.description||'',stDetail:status.type?.detail||'',
       teams:[side(away,'away'),side(home,'home')],
       spread:sport==='nhl'?nhlPuckLine(odds,list):odds.details||'',od:{d:odds.details||'',sp:odds.spread,fa:odds.awayTeamOdds?.favorite,fh:odds.homeTeamOdds?.favorite},total:odds.overUnder||'',
       lm:{ao:odds.pointSpread?.away?.open?.line,ac:odds.pointSpread?.away?.close?.line,ho:odds.pointSpread?.home?.open?.line,hc:odds.pointSpread?.home?.close?.line,to:odds.total?.over?.open?.line,tc:odds.total?.over?.close?.line},
@@ -4832,7 +4833,22 @@ function upsetDogIndex(g){
   if(oddsDog>=0) return oddsDog;
   return rankDog;
 }
+// Live game paused at a break (halftime, end of period, intermission, delay) rather than in active play.
+function isGameBreak(g){
+  if(!g||g.state!=='in') return false;
+  if(/STATUS_(HALFTIME|END_PERIOD|DELAYED|RAIN_DELAY|POSTPONED|SUSPENDED)/.test(String(g.stName||''))) return true;
+  const t=[g.detail,g.stDesc,g.stDetail].map(x=>String(x||'')).join(' | ').toLowerCase();
+  if(/\bhalftime\b|\bhalf\s*time\b|\bintermission\b/.test(t)) return true;
+  if(/\bend of\b|\bend (of )?\d+(st|nd|rd|th)\b/.test(t)) return true;
+  if(/\bdelayed\b|rain delay|weather delay|\bsuspended\b|\bpostponed\b/.test(t)) return true;
+  const sp=g._laSport||sport;
+  if(sp==='mlb' && (/^\s*(mid|middle)\b/.test(String(g.detail||'').toLowerCase()) || /^\s*end\b/.test(String(g.detail||'').toLowerCase()))) return true;
+  // bare "Half" status (not active "1st Half" / "2nd Half")
+  if(/^\s*half\s*$/.test(String(g.detail||'').toLowerCase())) return true;
+  return false;
+}
 function upsetLabel(g){
+  if(isGameBreak(g)) return '';
   if(sport==='ufc'||(g.state!=='in'&&g.state!=='post')) return '';
   const dog=upsetDogIndex(g);
   if(dog<0) return '';
@@ -4875,14 +4891,16 @@ function clockSecs(c){
 }
 function isRedZoneGame(g){
   if(g.state!=='in'||(sport!=='nfl'&&sport!=='cfb')||!g.sit) return false;
+  if(isGameBreak(g)) return false;
   if(g.sit.rz) return true;
   const yl=Number(g.sit.yl);
   return !!g.sit.possId && Number.isFinite(yl) && yl>0 && yl<=20;
 }
 function isCrunchGame(g){
   if(g.state!=='in'||(sport!=='nba'&&sport!=='nhl')) return false;
+  if(isGameBreak(g)) return false;
   const p=+g.period||0, secs=clockSecs(g.clock);
-  if(secs==null) return false;
+  if(secs==null||secs<=0) return false;
   const a=parseFloat(g.teams?.[0]?.score), h=parseFloat(g.teams?.[1]?.score);
   if(!Number.isFinite(a)||!Number.isFinite(h)) return false;
   const margin=Math.abs(a-h);
@@ -4897,6 +4915,7 @@ function hotLabel(g){
 // ===== Live situation line (1 line) =====
 function liveSitLine(g){
   if(g.state!=='in') return '';
+  if(isGameBreak(g)) return '';
   const s=g.sit;
   if(!s) return '';
   const trunc=t=>{t=String(t||'').replace(/\s+/g,' ').trim(); return t.length>90?t.slice(0,88).trim()+'…':t;};
@@ -4923,6 +4942,7 @@ function liveSitLine(g){
 }
 function rtSitParts(g){
   if(g.state!=='in'||!g.sit) return [];
+  if(isGameBreak(g)) return g.sit.play?['<span class="rt-play dp-lastplay"><span class="dp-play-meta"><span class="pl-chip pl-per">Last play</span>'+playBadgesHTML(playKind(g.sit.play,'',sport))+'</span><span class="dp-play-txt">'+esc(playCleanText(g.sit.play,true))+'</span></span>']: [];
   const out=[];
   if(sport==='nfl'||sport==='cfb'){
     if(g.sit.dd) out.push('<span>'+esc(g.sit.dd)+'</span>');
@@ -5055,6 +5075,7 @@ function laRun(id,sp){
 function laFinalFx(id){const t=laFinal.get(String(id));if(!t) return false;if(Date.now()-t>3200){laFinal.delete(String(id));return false;}return true;}
 function laTheme(g){
   if(g._laTheme!==undefined) return g._laTheme;
+  if(isGameBreak(g)) return null;
   const sp=g._laSport||sport;
   if(sp==='ufc'||g.state!=='in') return null;
   const a=parseFloat(g.teams[0].score)||0, h=parseFloat(g.teams[1].score)||0, m=Math.abs(a-h), tot=a+h;
@@ -5096,6 +5117,7 @@ function laTheme(g){
 }
 function laPill(cls,txt){return '<span class="la-pill '+cls+'">'+txt+'</span>';}
 function laDecor(g){
+  if(isGameBreak(g)) return {cls:'',layers:'',pills:'',style:'',poss:-1,rteam:-1,fxk:'',pp:-1};
   const th=laTheme(g), id=String(g.id);
   const out={cls:'',layers:'',pills:'',style:'',poss:-1,rteam:-1,fxk:'',pp:-1};
   if(th==='upset'){out.cls=' la-upset';out.layers='<i class="la-laser" aria-hidden="true"><i></i></i>';out.pills=laPill('la-p-upset','UPSET ALERT');}
@@ -5112,9 +5134,9 @@ function laDecor(g){
     if((sp==='nfl'||sp==='cfb') && g.sit?.rz){out.cls+=' la-rz';}
     if(sp==='nhl' && per>=3 && /empty net|pulled/i.test(String(g.sit?.play||'')+' '+String(g.detail||''))){out.cls+=' la-en';out.pills+=laPill('la-p-en','🥅 EMPTY NET');}
   }
-  if(g.state==='in' && sp==='nba' && per>=4 && sec!=null && sec<=120 && Math.abs((parseFloat(g.teams[0].score)||0)-(parseFloat(g.teams[1].score)||0))<=5){out.cls+=' la-buzzer';out.pills+=laPill('la-p-buzz','⏱ CRUNCH');}
+  if(g.state==='in' && sp==='nba' && per>=4 && sec!=null && sec>0 && sec<=120 && Math.abs((parseFloat(g.teams[0].score)||0)-(parseFloat(g.teams[1].score)||0))<=5){out.cls+=' la-buzzer';out.pills+=laPill('la-p-buzz','⏱ CRUNCH');}
   // NFL/CFB two-minute drill (Q2/Q4/OT, clock <= 2:00)
-  if(g.state==='in' && (sp==='nfl'||sp==='cfb') && sec!=null && sec<=120 && (per===2||per>=4) && !/la-blow/.test(out.cls)){out.cls+=' la-2min';out.pills+=laPill('la-p-2min','⏱ 2-MIN DRILL');}
+  if(g.state==='in' && (sp==='nfl'||sp==='cfb') && sec!=null && sec>0 && sec<=120 && (per===2||per>=4) && !/la-blow/.test(out.cls)){out.cls+=' la-2min';out.pills+=laPill('la-p-2min','⏱ 2-MIN DRILL');}
   // NHL power play
   if(g.state==='in' && sp==='nhl'){
     const txt=String(g.sit?.play||'')+' '+String(g.detail||'')+' '+String(g.sit?.dd||'');
@@ -5333,7 +5355,7 @@ function hudTrayHTML(g,wp){
   if(g.state!=='in') return '';
   let h='';
   if(wp) h+=winTugHTML(g,wp);
-  if(sport==='nfl'||sport==='cfb'){
+  if((sport==='nfl'||sport==='cfb') && !isGameBreak(g)){
     const pos=hudFieldPos(g);
     if(pos!=null){
       const [A,H]=g.teams;
