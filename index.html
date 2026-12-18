@@ -27,9 +27,9 @@ button,input{font:inherit;background:none;border:0;color:var(--dim);padding:8px 
 #sports button{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#1e293b;font-weight:650;font-size:.95rem}
 #sports img{width:18px;height:18px;object-fit:contain}
 #sports .on{background:var(--accent);color:#000;box-shadow:0 0 16px #22d3ee55}
-#sports [data-sports=cfb].on{background:#a855f7;box-shadow:0 0 16px #a855f755}
+#sports [data-sports=cfb].on{background:#22c55e;box-shadow:0 0 16px #22c55e55}
 #sports [data-sports=nba].on{background:#ea580c;color:#000;box-shadow:0 0 16px #ea580c88}
-#sports [data-sports=ufc].on{background:#10b981;box-shadow:0 0 16px #10b98155}
+#sports [data-sports=ufc].on{background:#ef4444;box-shadow:0 0 16px #ef444455}
 #sports [data-sports=nhl].on{background:#38bdf8;color:#000;box-shadow:0 0 16px #38bdf855}
 #filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #filters::-webkit-scrollbar{display:none}
@@ -783,10 +783,10 @@ header{padding:calc(8px + env(safe-area-inset-top)) 0 6px;background:radial-grad
 #sports.sports-row>*{flex:none;min-width:0}
 #sports.sports-row button[data-sports]{--lc:#22d3ee;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;margin:0;padding:5px 0;border-radius:10px;font-size:.64rem;font-weight:850;letter-spacing:.03em;color:#aebdcf;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 14%,#1b2940),#142033);border:1px solid color-mix(in srgb,var(--lc) 24%,rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.07);transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,color .16s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #sports.sports-row button[data-sports=nfl]{--lc:#22d3ee}
-#sports.sports-row button[data-sports=cfb]{--lc:#a855f7}
+#sports.sports-row button[data-sports=cfb]{--lc:#22c55e}
 #sports.sports-row button[data-sports=nba]{--lc:#ea580c}
 #sports.sports-row button[data-sports=nhl]{--lc:#38bdf8}
-#sports.sports-row button[data-sports=ufc]{--lc:#10b981}
+#sports.sports-row button[data-sports=ufc]{--lc:#ef4444}
 #sports.sports-row button[data-sports] img{width:19px;height:19px;object-fit:contain;display:block}
 #sports.sports-row button[data-sports]{line-height:1.15}
 #sports.sports-row button[data-sports].on{color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--lc) 55%,#1b2940),color-mix(in srgb,var(--lc) 22%,#142033));border-color:color-mix(in srgb,var(--lc) 85%,#fff);box-shadow:0 0 20px color-mix(in srgb,var(--lc) 50%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -881,11 +881,11 @@ header #search-wrap{margin-top:7px}
 <div id="topbar" aria-hidden="true"><i></i></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-spin"></span><span class="ptr-txt">Pull to refresh</span></div>
 <header>
-  <nav id="sports" class="sports-row">    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
+  <nav id="sports" class="sports-row">    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
     <button data-sports="cfb"><span class="sp-emo" aria-hidden="true">🏈</span> CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
   </nav>
   <div class="row fb-row">
     <nav id="filters"></nav>
@@ -3900,7 +3900,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
