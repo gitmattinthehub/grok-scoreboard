@@ -1346,12 +1346,12 @@ body.compact .pg-row{padding:3px 8px}
 <div id="topbar" aria-hidden="true"><i></i></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-spin"></span><span class="ptr-txt">Pull to refresh</span></div>
 <header>
-  <nav id="sports" class="sports-row">    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
+  <nav id="sports" class="sports-row">    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
     <button data-sports="cfb"><span class="sp-emo" aria-hidden="true">🏈</span> CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
-    <button data-sports="mlb"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/mlb.png&w=36&h=36" alt=""> MLB</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
+    <button data-sports="mlb"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/mlb.png&amp;w=36&amp;h=36" alt=""> MLB</button>
     <button data-sports="racing"><span class="sp-emo" aria-hidden="true">🏁</span> Racing</button>
     <button data-sports="pga"><span class="sp-emo" aria-hidden="true">⛳</span> PGA</button>
   </nav>
@@ -4858,7 +4858,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
@@ -5938,8 +5938,8 @@ function laDemoHTML(){
   const sec=t=>'<div class="la-demo-sec">'+t+'</div>';
   let h='<div id="la-banner"><span>✨ Live Animations Demo</span><button type="button" id="la-pop">⚡ Trigger +6 Score</button><button type="button" class="la-exit" id="la-exit">Exit Demo</button></div>';
   h+=sec('🏈 NFL · CFB');
-  h+=laDemoTile({lab:'⏱ 2-Minute Drill <small>HUD + Particles</small>',cls:'la-2min',lg:'NFL',tv:'CBS',clock:'Q4 1:48',a:T.GB,b:T.DET,sa:20,sb:17,sideA:POSS,layers:LA_LASER,pills:pill('la-p-2min','⏱ 2-MIN DRILL'),sit:'GB ball · 2nd & 6 · DET 41 · 1 timeout'});
-  h+=laDemoTile({lab:'🏈 Red Zone · Goal-to-Go <small>Precision HUD</small>',cls:'la-rz',lg:'NFL',tv:'FOX',clock:'Q2 7:20',a:T.PHI,b:T.DAL,sa:10,sb:7,sideA:POSS,layers:LA_LASER,pills:'',sit:'RED ZONE · 1st & Goal · PHI 4'});
+  h+=laDemoTile({lab:'⏱ 2-Minute Drill <small>HUD + Particles</small>',cls:'la-2min',lg:'NFL',tv:'CBS',clock:'Q4 1:48',a:T.GB,b:T.DET,sa:20,sb:17,sideA:POSS,layers:LA_LASER,pills:pill('la-p-2min','⏱ 2-MIN DRILL'),sit:'GB ball · 2nd &amp; 6 · DET 41 · 1 timeout'});
+  h+=laDemoTile({lab:'🏈 Red Zone · Goal-to-Go <small>Precision HUD</small>',cls:'la-rz',lg:'NFL',tv:'FOX',clock:'Q2 7:20',a:T.PHI,b:T.DAL,sa:10,sb:7,sideA:POSS,layers:LA_LASER,pills:'',sit:'RED ZONE · 1st &amp; Goal · PHI 4'});
   h+=laDemoTile({id:'la-demo-score',lab:'⚡ Touchdown · +6 TD <small>Particles + Tactile</small>',cls:P?'la-flash la-flash-a':'',fxk:P?K:'',lg:'NFL',tv:'FOX',clock:'Q3 8:22',a:T.PHI,b:T.DAL,sa:laDemoScore,sb:17,pop:P?'PHI':null,style:'--fc:#2dd4bf;',pills:'',sit:'PHI ball · Kickoff after TD'});
   h+=laDemoTile({lab:'🏆 CFB Ranked Upset Alert <small>Particles + HUD</small>',cls:'la-upset',lg:'CFB',tv:'ABC',clock:'Q4 3:15',a:T.VAN,b:T.ALA,sa:24,sb:21,layers:LA_LASER,pills:pill('la-p-upset','UPSET ALERT'),sit:'VAN ball · ALA 42 · Underdog leads late'});
   h+=sec('🏀 NBA');
