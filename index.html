@@ -10,11 +10,11 @@
 <title>Scoreboard</title>
 <meta name="application-name" content="Scoreboard">
 <meta name="apple-mobile-web-app-title" content="Scoreboard">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/x-icon" href="./favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
+<link rel="icon" type="image/x-icon" href="./favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2">
 <link rel="manifest" href="./manifest.json">
 <style>
 html,body,button,a,[role=button],[data-open],[data-sports],.dp-tab,.game{-webkit-tap-highlight-color:transparent}
@@ -1715,24 +1715,78 @@ dialog[open]{max-height:min(92vh, calc(100dvh - env(safe-area-inset-top) - env(s
   <div class="spl-wrap">
     <div class="spl-icon">
       <span class="spl-ring" aria-hidden="true"></span>
-      <svg viewBox="0 0 120 120" width="104" height="104" aria-hidden="true">
-        <defs>
-          <linearGradient id="splBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
-          <linearGradient id="splRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".08"/><stop offset="1" stop-color="#7dd3fc" stop-opacity=".35"/></linearGradient>
-          <linearGradient id="splGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-          <linearGradient id="splBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
-        </defs>
-        <rect x="6" y="6" width="108" height="108" rx="26" fill="url(#splBg)"/>
-        <rect x="6" y="6" width="108" height="54" rx="26" fill="url(#splGloss)"/>
-        <rect x="7" y="7" width="106" height="106" rx="25" fill="none" stroke="url(#splRim)" stroke-width="2"/>
-        <rect x="24" y="34" width="72" height="52" rx="12" fill="#0f172a" fill-opacity=".75" stroke="#ffffff" stroke-opacity=".12"/>
-        <rect x="32" y="44" width="22" height="8" rx="4" fill="#e2e8f0" fill-opacity=".85"/>
-        <rect x="66" y="44" width="22" height="8" rx="4" fill="#e2e8f0" fill-opacity=".85"/>
-        <text x="43" y="74" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="800" fill="#f8fafc">2</text>
-        <text x="77" y="74" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="20" font-weight="800" fill="#f8fafc">1</text>
-        <rect x="40" y="92" width="40" height="4" rx="2" fill="url(#splBar)"/>
+      <svg viewBox="0 0 512 512" width="104" height="104" aria-hidden="true">
+    <g clip-path="url(#spl_clip)">
+  <defs>
+    <linearGradient id="spl_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset=".38" stop-color="#2563eb"/>
+      <stop offset=".68" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#c026d3"/>
+    </linearGradient>
+    <radialGradient id="spl_cyan" cx=".12" cy=".1" r=".62">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spl_warm" cx=".92" cy=".95" r=".6">
+      <stop offset="0" stop-color="#fb923c" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#f43f5e" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spl_em" cx=".95" cy=".08" r=".42">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="spl_sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="spl_panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16213a" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#070c18" stop-opacity=".96"/>
+    </linearGradient>
+    <linearGradient id="spl_rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#a5f3fc" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="spl_gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="spl_dcyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cffafe"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+    <linearGradient id="spl_dgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <filter id="spl_shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0b0626" flood-opacity=".55"/></filter>
+    <filter id="spl_gc" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="spl_gr" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  
+    <clipPath id="spl_clip"><rect x="0" y="0" width="512" height="512" rx="116"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#spl_bg)"/>
+  <rect width="512" height="512" fill="url(#spl_cyan)"/>
+  <rect width="512" height="512" fill="url(#spl_warm)"/>
+  <rect width="512" height="512" fill="url(#spl_em)"/>
+  <rect width="512" height="512" fill="url(#spl_sheen)"/>
+  <g id="spl_art">
+    <!-- Option B: bold athletic S monogram + live pulse -->
+    <defs>
+      <linearGradient id="spl_sfill" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+      <linearGradient id="spl_accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    </defs>
+    <rect x="116" y="104" width="280" height="304" rx="72" fill="url(#spl_panel)" stroke="url(#spl_rim)" stroke-width="4" filter="url(#spl_shadow)"/>
+    <rect x="120" y="108" width="272" height="140" rx="68" fill="url(#spl_gloss)"/>
+    <!-- live dot top right -->
+    <circle cx="344" cy="146" r="16" fill="#ff3b4e" fill-opacity=".28"/>
+    <circle cx="344" cy="146" r="8.5" fill="#ff3b55" filter="url(#spl_gr)"/>
+    <circle cx="341.5" cy="143.5" r="2.8" fill="#ffd1d6"/>
+    <!-- athletic S -->
+    <text x="256" y="318" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-style="italic" font-size="196" fill="url(#spl_sfill)" transform="skewX(-4) translate(18 0)">S</text>
+    <!-- accent bar -->
+    <rect x="186" y="348" width="140" height="14" rx="7" fill="url(#spl_accent)"/>
+  </g>
+    </g>
       </svg>
-      <span class="spl-live" aria-hidden="true"></span>
     </div>
     <div class="spl-title">Scoreboard</div>
     <div class="spl-bar" aria-hidden="true"><i></i></div>
@@ -6333,7 +6387,7 @@ setTimeout(splashHide,1500);
     if(!el){el=document.createElement('div');el.id='a2hs';el.setAttribute('role','dialog');el.setAttribute('aria-label','Install Scoreboard');document.body.appendChild(el);}
     const canPrompt=!!deferred;
     const sub=canPrompt?'Get live scores like an app.':iOS?'Tap Share \u2192 Add to Home Screen':'Tap \u22EE \u2192 Add to Home screen';
-    el.innerHTML='<div class="a2-ico" aria-hidden="true">'+(iOS?'<img src="./apple-touch-icon.png" alt="" onerror="this.replaceWith(document.createTextNode(\u0027\uD83C\uDFC8\u0027))">':'\uD83C\uDFC8')+'</div><div class="a2-txt"><b>Install Scoreboard</b><small>'+sub+'</small></div>'
+    el.innerHTML='<div class="a2-ico" aria-hidden="true"><img src="./icon-192.png?v=2" alt="" onerror="this.replaceWith(document.createTextNode(\u0027\uD83C\uDFC8\u0027))"></div><div class="a2-txt"><b>Install Scoreboard</b><small>'+sub+'</small></div>'
       +(canPrompt?'<button type="button" class="a2-btn" data-a2-install>Install App</button>':'<button type="button" class="a2-btn ghost" data-a2-dismiss>Got it</button>')
       +'<button type="button" class="a2-x" data-a2-dismiss aria-label="Dismiss install banner">\u2715</button>';
     el.hidden=false;
