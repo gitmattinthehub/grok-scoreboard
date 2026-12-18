@@ -981,6 +981,21 @@ body{padding-bottom:calc(155px + env(safe-area-inset-bottom))!important}
 .rt-ml a.rt-mlb.od-even{color:#e2e8f0!important}
 .rt-ml a.rt-mlb.rt-fav{box-shadow:0 0 8px rgba(251,191,36,.35), inset 0 0 0 1px rgba(251,191,36,.55)}
 @media (max-width:420px){dialog.dp-mode #odds-bar.od-bar,#odds-bar.od-bar{margin-left:-9px!important;margin-right:-9px!important;padding:7px 4px!important}.od-row{gap:4px}.od-pill{font-size:.74rem;padding:3px 4px;gap:3px}.od-pill small{font-size:.5rem;padding:1px 4px;letter-spacing:.03em}}
+
+/* ===== Detail matchup header: stacked 3-column, always-visible names/records ===== */
+.dp-head .dp-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.dp-head .dp-team,.dp-head .dp-team.r{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;align-items:center;row-gap:1px;min-width:0;text-align:center}
+.dp-head .dp-team>img,.dp-head .dp-team>.rt-ab,.dp-head .dp-team.r>img,.dp-head .dp-team.r>.rt-ab{grid-column:1;grid-row:1;width:46px;height:46px}
+.dp-head .dp-team>.dp-star,.dp-head .dp-team.r>.dp-star{grid-column:1;grid-row:2;justify-self:center;height:22px}
+.dp-head .dp-team>.tn,.dp-head .dp-team.r>.tn{grid-column:1;grid-row:3;width:100%;min-width:0;overflow:visible;text-align:center}
+.dp-head .dp-team b,.dp-head .dp-team.r b{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:clamp(.74rem,3.3vw,.95rem);line-height:1.15;text-align:center}
+.dp-head .dp-team small,.dp-head .dp-team.r small{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin-top:2px;overflow:visible;text-overflow:clip;white-space:normal}
+.dp-head .dp-team small .dp-rt,.dp-head .dp-team.r small .dp-rt{min-width:0;overflow:visible;text-overflow:clip;white-space:nowrap}
+.dp-head a.dp-sc{justify-self:center;justify-content:center;white-space:nowrap;font-size:clamp(22px,6vw,30px);gap:6px;padding:2px 2px;max-width:100%}
+.dp-head a.dp-sc .dp-when{white-space:nowrap;font-size:.9rem}
+.dp-head .dp-x:focus:not(:focus-visible){outline:none}
+.dp-head .dp-x:focus-visible{outline:2px solid rgba(226,232,240,.9);outline-offset:2px}
+@media (max-width:380px){.dp-head .dp-score{gap:6px}.dp-head .dp-team>img,.dp-head .dp-team>.rt-ab,.dp-head .dp-team.r>img,.dp-head .dp-team.r>.rt-ab{width:40px;height:40px}.dp-head .dp-team b,.dp-head .dp-team.r b{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -1014,11 +1029,11 @@ body{padding-bottom:calc(155px + env(safe-area-inset-bottom))!important}
 <div id="topbar" aria-hidden="true"><i></i></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-spin"></span><span class="ptr-txt">Pull to refresh</span></div>
 <header>
-  <nav id="sports" class="sports-row">    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&amp;w=36&amp;h=36" alt=""> NFL</button>
+  <nav id="sports" class="sports-row">    <button data-sports="nfl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nfl.png&w=36&h=36" alt=""> NFL</button>
     <button data-sports="cfb"><span class="sp-emo" aria-hidden="true">🏈</span> CFB</button>
-    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&amp;w=36&amp;h=36" alt=""> NBA</button>
-    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&amp;w=36&amp;h=36" alt=""> NHL</button>
-    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&amp;w=36&amp;h=36" alt=""> UFC</button>
+    <button data-sports="nba"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nba.png&w=36&h=36" alt=""> NBA</button>
+    <button data-sports="nhl"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/nhl.png&w=36&h=36" alt=""> NHL</button>
+    <button data-sports="ufc"><img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/ufc.png&w=36&h=36" alt=""> UFC</button>
   </nav>
   <div class="row fb-row">
     <nav id="filters"></nav>
@@ -4112,7 +4127,7 @@ function details(g, cardEl){
   const panels={
     overview:fin?'':'<div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
-    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
+    bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds & lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
   };
   const tabs=DP_TABS.filter(([k])=>panels[k]);
