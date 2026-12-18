@@ -1,6 +1,6 @@
 /* Scoreboard PWA service worker: network-first for pages, cache-first for static assets, same-origin only. */
-const VERSION = 'scoreboard-pwa-v1';
-const PRECACHE = ['./', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png'];
+const VERSION = 'scoreboard-pwa-v2';
+const PRECACHE = ['./', './manifest.json', './icon-192.png?v=2', './icon-512.png?v=2', './apple-touch-icon.png?v=2', './favicon.ico?v=2', './favicon-32.png?v=2'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
