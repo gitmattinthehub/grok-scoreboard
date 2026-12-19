@@ -1658,7 +1658,7 @@ body.compact .game.rt.live:has(>.hudt .hudseg)>.rt-el{display:block}
 /* breathing room between Q/P labels and the segmented track */
 .hudt .seg{height:32px}
 .hudt .seg .bars{top:21px}
-/* Blowout tilt + winning-team jump, locked to the same 4.6s loop and keyframe stops as laLeanL/laLeanR */
+/* Blowout tilt + weighted downhill text slide, locked to the same 4.6s loop as laLeanL/laLeanR (text follows the lean with a slight lag) */
 .game.la-blow .rt-row:not(.la-trail)>.rt-logo,.game.la-blow .rt-row:not(.la-trail)>.rt-ab,.game.la-blow .rt-row:not(.la-trail)>.rt-score:not(.score-flash):not(.score-red){animation:laJumpL 4.6s infinite;transform-origin:50% 80%;will-change:transform}
 .game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-logo,.game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-ab,.game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-score:not(.score-flash):not(.score-red){animation-name:laJumpR}
 .game.la-blow .rt-row:not(.la-trail)>.rt-name{animation:laJumpNameL 4.6s infinite;transform-origin:left center;will-change:transform}
@@ -1666,16 +1666,16 @@ body.compact .game.rt.live:has(>.hudt .hudseg)>.rt-el{display:block}
 .game.la-blow .rt-row.la-trail>.rt-name{animation:laDipNameL 4.6s infinite;transform-origin:left center;will-change:transform}
 .game.la-blow.la-tilt-r .rt-row.la-trail>.rt-name{animation-name:laDipNameR}
 @keyframes laJumpL{
- 0%,14%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translate(-1.5px,-6px) scale(1.07);filter:drop-shadow(0 6px 7px rgba(0,0,0,.5)) drop-shadow(0 0 7px var(--a,#fbbf24));animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translate(.4px,1.5px) scale(.985);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
- 80%{transform:translate(-.2px,-.6px) scale(1.01)}
+ 0%,16%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.35,.05,.25,1)}
+ 38%,60%{transform:translate(-4px,1.5px) scale(1.01);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 4px color-mix(in srgb,var(--a,#fbbf24) 45%,transparent))}
+ 72%{transform:translate(1.2px,-0.3px) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 82%{transform:translate(-0.4px,0.1px) scale(1)}
  88%,100%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}}
 @keyframes laJumpR{
- 0%,14%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translate(1.5px,-6px) scale(1.07);filter:drop-shadow(0 6px 7px rgba(0,0,0,.5)) drop-shadow(0 0 7px var(--b,#fbbf24));animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translate(-.4px,1.5px) scale(.985);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}
- 80%{transform:translate(.2px,-.6px) scale(1.01)}
+ 0%,16%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.35,.05,.25,1)}
+ 38%,60%{transform:translate(4px,1.5px) scale(1.01);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 4px color-mix(in srgb,var(--b,#fbbf24) 45%,transparent))}
+ 72%{transform:translate(-1.2px,-0.3px) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 82%{transform:translate(0.4px,0.1px) scale(1)}
  88%,100%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}}
 @keyframes laJumpName{
  0%,14%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
@@ -1688,28 +1688,28 @@ body.compact .game.rt.live:has(>.hudt .hudseg)>.rt-el{display:block}
  .game.la-blow .rt-row>.rt-logo,.game.la-blow .rt-row>.rt-ab,.game.la-blow .rt-row>.rt-score,.game.la-blow .rt-row>.rt-name{animation:none!important;transform:none!important}}
 /* Winning / trailing team name interaction, same 4.6s loop and stops as the blowout tilt */
 @keyframes laJumpNameL{
- 0%,14%{transform:translate(0,0) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translate(-2px,-5px) scale(1.05);text-shadow:0 0 8px var(--a,#fbbf24),0 0 16px color-mix(in srgb,var(--a,#fbbf24) 55%,transparent);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translate(.5px,1.2px) scale(.99);text-shadow:none}
- 80%{transform:translate(-.2px,-.4px) scale(1.005)}
+ 0%,16%{transform:translate(0,0) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.35,.05,.25,1)}
+ 38%,60%{transform:translate(-4px,1.5px) scale(1.01);text-shadow:0 0 5px color-mix(in srgb,var(--a,#fbbf24) 40%,transparent)}
+ 72%{transform:translate(1.2px,-0.3px) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 82%{transform:translate(-0.4px,0.1px) scale(1)}
  88%,100%{transform:translate(0,0) scale(1);text-shadow:none}}
 @keyframes laJumpNameR{
- 0%,14%{transform:translate(0,0) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translate(2px,-5px) scale(1.05);text-shadow:0 0 8px var(--b,#fbbf24),0 0 16px color-mix(in srgb,var(--b,#fbbf24) 55%,transparent);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translate(-.5px,1.2px) scale(.99);text-shadow:none}
- 80%{transform:translate(.2px,-.4px) scale(1.005)}
+ 0%,16%{transform:translate(0,0) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.35,.05,.25,1)}
+ 38%,60%{transform:translate(4px,1.5px) scale(1.01);text-shadow:0 0 5px color-mix(in srgb,var(--b,#fbbf24) 40%,transparent)}
+ 72%{transform:translate(-1.2px,-0.3px) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 82%{transform:translate(0.4px,0.1px) scale(1)}
  88%,100%{transform:translate(0,0) scale(1);text-shadow:none}}
 @keyframes laDipNameL{
- 0%,14%{transform:translate(0,0);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translate(1.5px,2px);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translate(-.4px,-.5px)}
- 80%{transform:translate(.1px,.2px)}
+ 0%,16%{transform:translate(0,0);animation-timing-function:cubic-bezier(.35,.05,.25,1)}
+ 38%,60%{transform:translate(-2.5px,1.8px)}
+ 72%{transform:translate(0.8px,-0.3px);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 82%{transform:translate(-0.25px,0.1px)}
  88%,100%{transform:translate(0,0)}}
 @keyframes laDipNameR{
- 0%,14%{transform:translate(0,0);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translate(-1.5px,2px);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translate(.4px,-.5px)}
- 80%{transform:translate(-.1px,.2px)}
+ 0%,16%{transform:translate(0,0);animation-timing-function:cubic-bezier(.35,.05,.25,1)}
+ 38%,60%{transform:translate(2.5px,1.8px)}
+ 72%{transform:translate(-0.8px,-0.3px);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 82%{transform:translate(0.25px,0.1px)}
  88%,100%{transform:translate(0,0)}}
 
 /* iOS standalone: keep dialogs and sheets clear of the Dynamic Island / notch and the home indicator */
@@ -1738,6 +1738,189 @@ body.compact .la-pop-num{font-size:.7em;animation-name:laPopArcC}
 .rt-score.la-pop .la-sc-old,.rt-score.la-pop .la-sc-new{animation-delay:inherit}
 @media (prefers-reduced-motion:reduce){.la-pop-num{animation:laPopFadeRM 2.3s ease both!important;transform:translateY(-6px)}.score.rt-score.la-pop{animation:none!important;transform:none!important}.rt-score.la-pop .la-sc-old{opacity:0;animation:none}.rt-score.la-pop .la-sc-new{opacity:1;animation:none}}
 @keyframes laPopFadeRM{0%{opacity:0;transform:translateY(-6px)}12%{opacity:1;transform:translateY(-6px)}72%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-6px)}}
+
+/* ===== Floating pinned-game mini-scoreboard pill ===== */
+.gp-btn{appearance:none;flex:0 0 auto;width:26px;height:22px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;color:#94a3b8;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease}
+.gp-btn svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.gp-btn:active{transform:scale(.88)}
+.gp-btn.on{color:#a5f3fc;background:rgba(34,211,238,.2);border-color:rgba(103,232,249,.7);box-shadow:0 0 10px rgba(34,211,238,.35)}
+.gp-btn.on svg{fill:currentColor}
+body.compact .gp-btn{width:23px;height:19px}
+body.compact .gp-btn svg{width:12px;height:12px}
+.game.uf>.uf-top>.gp-btn{margin-left:2px}
+.dp-gp{width:32px;height:32px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#e2e8f0}
+.dp-gp svg{width:16px;height:16px}
+#pin-pill{position:fixed;left:50%;z-index:65;display:flex;align-items:center;gap:0;width:max-content;max-width:min(360px,calc(100vw - 20px));height:46px;padding:0 4px 0 11px;border-radius:999px;color:#f1f5f9;cursor:pointer;
+  bottom:calc(10px + env(safe-area-inset-bottom) + var(--dock-h,106px) + 10px);
+  background:linear-gradient(160deg,rgba(40,56,82,.74),rgba(11,18,32,.84));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 14px 36px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),-10px 0 26px -14px var(--pa,transparent),10px 0 26px -14px var(--pb,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  transform:translate3d(-50%,0,0);opacity:1;transition:bottom .26s ease,opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-variant-numeric:tabular-nums}
+#pin-pill[hidden]{display:none}
+#pin-pill.pp-in{animation:ppPillIn .32s cubic-bezier(.2,.9,.25,1.15) both}
+#pin-pill.pp-swap{animation:ppPillSwap .3s ease both}
+@keyframes ppPillIn{from{opacity:0;transform:translate3d(-50%,22px,0) scale(.92)}to{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+@keyframes ppPillSwap{0%{opacity:.35;transform:translate3d(-50%,0,0) scale(.95)}100%{opacity:1;transform:translate3d(-50%,0,0) scale(1)}}
+#pin-pill:active{transform:translate3d(-50%,1px,0) scale(.985)}
+#pin-pill::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 48%)}
+#pin-pill.live{border-color:color-mix(in srgb,var(--pa,#22d3ee) 38%,rgba(255,255,255,.2))}
+body:has(#a2hs.on) #pin-pill{bottom:calc(10px + env(safe-area-inset-bottom) + var(--dock-h,106px) + 11px + var(--a2hs-h,64px) + 10px)}
+#pin-pill .pp-st{display:inline-flex;align-items:center;gap:5px;flex:none;margin-right:7px}
+#pin-pill .pp-live{width:8px;height:8px;border-radius:50%;background:#ff3b55;box-shadow:0 0 8px rgba(255,59,85,.8);position:relative;flex:none}
+#pin-pill .pp-live::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,59,85,.55);animation:ppPulse 1.6s ease-out infinite}
+@keyframes ppPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+#pin-pill .pp-badge{font-size:.6rem;font-weight:900;letter-spacing:.06em;padding:2px 6px;border-radius:999px;white-space:nowrap}
+#pin-pill .pp-badge.fin{color:#cbd5e1;background:rgba(148,163,184,.18);border:1px solid rgba(148,163,184,.35)}
+#pin-pill .pp-badge.pre{color:#bae6fd;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.35)}
+#pin-pill .pp-sport{font-size:.56rem;font-weight:900;letter-spacing:.06em;padding:2px 5px;border-radius:6px;color:#e0f2fe;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+#pin-pill .pp-side{display:inline-flex;align-items:center;gap:4px;flex:none;min-width:0}
+#pin-pill .pp-side img{width:22px;height:22px;object-fit:contain;flex:none}
+#pin-pill .pp-ab{font-size:.76rem;font-weight:800;color:#cbd5e1;letter-spacing:.01em}
+#pin-pill .pp-sc{font-size:1.08rem;font-weight:800;color:#cbd5e1;min-width:14px;text-align:center}
+#pin-pill .pp-side.lead .pp-sc{color:#fff;font-weight:950;text-shadow:0 0 10px rgba(255,255,255,.25)}
+#pin-pill .pp-side.lead .pp-ab{color:#f8fafc}
+#pin-pill .pp-div{flex:none;width:1px;height:20px;margin:0 7px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.3),transparent)}
+#pin-pill .pp-clk{flex:none;margin-left:8px;padding-left:8px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.1;min-width:0}
+#pin-pill .pp-clk b{font-size:.68rem;font-weight:850;color:#f8fafc;white-space:nowrap}
+#pin-pill .pp-clk small{font-size:.56rem;font-weight:750;color:#fcd34d;white-space:nowrap;max-width:74px;overflow:hidden;text-overflow:ellipsis}
+#pin-pill .pp-x{appearance:none;flex:none;width:30px;height:30px;margin-left:4px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#cbd5e1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:.82rem;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pin-pill .pp-x:active{transform:scale(.88);background:rgba(255,255,255,.16)}
+#pin-pill:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+body.has-pin-pill{padding-bottom:calc(215px + env(safe-area-inset-bottom))!important}
+@media (prefers-reduced-motion:reduce){#pin-pill,#pin-pill.pp-in,#pin-pill.pp-swap{animation:none;transition:none}#pin-pill .pp-live::after{animation:none;opacity:0}}
+/* ===== Racing tab polish ===== */
+.rp-card:not(.s-pga){background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 16%,rgba(30,41,59,.66)),rgba(15,23,42,.76) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.34)}
+.rp-card:not(.s-pga)::after{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--lc),color-mix(in srgb,var(--lc) 25%,transparent) 70%,transparent);opacity:.9;pointer-events:none;z-index:1}
+.rp-card.s-f1 .rp-badge,.rd-head .rp-badge.b-f1{background:linear-gradient(180deg,#ff2a1f,#c40500);box-shadow:0 0 10px rgba(225,6,0,.35)}
+.rp-card.s-motogp .rp-badge,.rd-head .rp-badge.b-motogp{background:linear-gradient(180deg,#7dd3fc,#0ea5e9);color:#082f49}
+.rp-card.s-nhra .rp-badge,.rd-head .rp-badge.b-nhra{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#1f1300}
+.rp-card:not(.s-pga) .rp-badge,.rd-head .rp-badge{padding:3px 8px;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase}
+.rp-card:not(.s-pga) .rp-st,.rd-head .rp-st{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rp-card:not(.s-pga) .rp-st.fin,.rd-head .rp-st.fin{color:#e2e8f0;background:rgba(148,163,184,.14);border-color:rgba(203,213,225,.28)}
+.rp-card:not(.s-pga) .rp-st.fin::before,.rd-head .rp-st.fin::before{content:'🏁';margin-right:4px;font-size:.66rem}
+.rp-card:not(.s-pga) .rp-st.pre,.rd-head .rp-st.pre{color:#e0f2fe;background:rgba(56,189,248,.1);border-color:rgba(125,211,252,.3)}
+.rp-card:not(.s-pga) .rp-st.live,.rd-head .rp-st.live{background:linear-gradient(180deg,#f43f5e,#dc2626);box-shadow:0 0 12px rgba(239,68,68,.4)}
+.rp-card:not(.s-pga) .rp-st.ses,.rd-head .rp-st.ses{color:#fef3c7;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.4)}
+.rp-card:not(.s-pga) .rp-tv,.rd-head .rp-tv{border-radius:999px;font-size:.6rem;letter-spacing:.02em;background:rgba(2,6,23,.4)}
+.rp-card:not(.s-pga) .rp-tv::before,.rd-head .rp-tv::before{content:'📺';margin-right:4px;font-size:.62rem}
+.rp-card:not(.s-pga) .rp-title{font-size:1.04rem;font-weight:900;letter-spacing:-.005em}
+.rp-card:not(.s-pga) .rp-venue{display:flex;align-items:center;gap:4px;color:#a8b6c9}
+.rp-card:not(.s-pga) .rp-venue::before{content:'📍';font-size:.66rem;opacity:.85}
+.rp-card:not(.s-pga) .rp-top .gp-btn{margin-left:auto}
+.rp-card:not(.s-pga) .rp-top .rp-tv+.gp-btn{margin-left:6px}
+.rp-card:not(.s-pga) .rp-details{display:none}
+.rd-head .rp-top .gp-btn{margin-left:auto}
+.rd-head .rp-top .gp-btn+.rd-x{margin-left:6px}
+.rp-seshd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 2px 5px}
+.rp-seshd .rp-sec{margin:0}
+.rp-seshd .rp-lap{font-size:.66rem;font-weight:850;letter-spacing:.04em;color:#fecaca;font-variant-numeric:tabular-nums;padding:1px 7px;border-radius:999px;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.38)}
+.rp-card:not(.s-pga) .rp-lead{margin-top:0;background:rgba(2,6,23,.42);border-color:rgba(255,255,255,.08)}
+.rp-card:not(.s-pga) .rp-row{position:relative;grid-template-columns:30px 22px minmax(0,1fr) auto;gap:7px;padding:7px 10px 7px 11px}
+.rp-card:not(.s-pga) .rp-row.has-tc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tc,#64748b);box-shadow:0 0 8px color-mix(in srgb,var(--tc,#64748b) 55%,transparent)}
+.rp-pos.medal{display:inline-flex;align-items:center;justify-content:center;width:28px;height:20px;border-radius:7px;font-size:.64rem;font-weight:950;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#1f2937;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 1px 3px rgba(0,0,0,.45)}
+.rp-pos.m1,.rp-row.p1 .rp-pos.m1,.rd-tr .pos.m1,#pin-pill .pp-rp.m1{background:linear-gradient(160deg,#fff3b0 0%,#facc15 45%,#b8860b 100%);color:#3b2a00!important;border-color:rgba(255,236,160,.8)}
+.rp-pos.m2,.rd-tr .pos.m2,#pin-pill .pp-rp.m2{background:linear-gradient(160deg,#ffffff 0%,#d6dde6 45%,#8b97a6 100%);color:#1e293b;border-color:rgba(255,255,255,.85)}
+.rp-pos.m3,.rd-tr .pos.m3{background:linear-gradient(160deg,#f6c79a 0%,#d08a4e 45%,#8a4b22 100%);color:#2b1405;border-color:rgba(255,214,170,.75)}
+.rp-card:not(.s-pga) .rp-row:not(.p1) .rp-pos:not(.medal){color:#cbd5e1;font-variant-numeric:tabular-nums;text-align:center}
+.rp-card:not(.s-pga) .rp-row.p1{background:linear-gradient(90deg,rgba(250,204,21,.1),rgba(250,204,21,.02) 60%,transparent);border-bottom:1px solid rgba(250,204,21,.18)}
+.rp-card:not(.s-pga) .rp-row.p1 .rp-name{font-weight:850;color:#fff}
+.rp-card:not(.s-pga) .rp-gap{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;font-weight:800;color:#dbe4f0;font-size:.74rem}
+.rp-card:not(.s-pga) .rp-row.p1 .rp-gap{color:#fde68a}
+.rp-card:not(.s-pga) .rp-name .rd-team{font-size:.63rem;letter-spacing:.01em}
+.rp-card:not(.s-pga) .rp-more{margin-top:6px}
+.rp-card:not(.s-pga) .rp-src{opacity:.8}
+body.compact .rp-card:not(.s-pga) .rp-row{padding:4px 8px 4px 10px}
+.rd-tr .pos{font-variant-numeric:tabular-nums;text-align:center}
+.rd-tr .pos.medal{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;border-radius:7px;font-weight:950;font-size:.68rem;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 3px rgba(0,0,0,.4)}
+.rd-tbl .rd-tr.hd{position:sticky;top:0;z-index:2;background:rgba(11,18,32,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rd-tr .gap,.rd-tr .pts,.rd-tr .dl{font-variant-numeric:tabular-nums}
+.rd-tr.pod1{background:linear-gradient(90deg,rgba(250,204,21,.09),transparent 65%)}
+.rd-tr.pod2{background:linear-gradient(90deg,rgba(214,221,230,.06),transparent 65%)}
+.rd-tr.pod3{background:linear-gradient(90deg,rgba(208,138,78,.08),transparent 65%)}
+.rd-ses button small{letter-spacing:.03em;text-transform:uppercase}
+#pin-pill .pp-rbadge{font-size:.58rem;font-weight:950;letter-spacing:.06em;padding:3px 7px;border-radius:999px;color:#fff;white-space:nowrap;background:linear-gradient(180deg,#fb7185,#e11d48)}
+#pin-pill .pp-rbadge.s-nascar{background:linear-gradient(180deg,#fde047,#f59e0b);color:#111827}
+#pin-pill .pp-rbadge.s-motogp{background:linear-gradient(180deg,#7dd3fc,#0ea5e9);color:#082f49}
+#pin-pill .pp-rbadge.s-nhra{background:linear-gradient(180deg,#fcd34d,#f59e0b);color:#1f1300}
+#pin-pill .pp-rbadge.s-f1{background:linear-gradient(180deg,#ff2a1f,#c40500);color:#fff}
+#pin-pill .pp-rlead{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:0 1 auto}
+#pin-pill .pp-rp{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:17px;padding:0 4px;border-radius:6px;font-size:.58rem;font-weight:950;color:#e2e8f0;background:rgba(255,255,255,.1)}
+#pin-pill .pp-rn{font-size:.78rem;font-weight:850;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+#pin-pill .pp-rn.sub{color:#cbd5e1;font-weight:750}
+#pin-pill .pp-rname{font-size:.76rem;font-weight:850;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+#pin-pill .pp-rsep{flex:none;width:1px;height:18px;margin:0 6px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.28),transparent)}
+
+/* detail close buttons: dead-center SVG x */
+#detail .dp-x,#detail .rd-x,.ds-top .rd-x,.rd-x{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;box-sizing:border-box}
+#detail .dx-ic,.rd-x .dx-ic{display:block;width:14px;height:14px;flex:none;pointer-events:none}
+
+.rd-head .rp-top{flex-wrap:wrap;row-gap:6px}
+.rd-head .rp-st{flex:0 1 auto;max-width:100%}
+
+.rd-head .rp-top .gp-btn{order:3;margin-left:auto}
+.rd-head .rp-top .rd-x{order:4;margin-left:6px}
+.rd-head .rp-top .rp-tv{order:5;flex:0 0 auto;margin:0 auto 0 0;align-self:flex-start;width:max-content}
+.rd-head .rp-top::after{content:'';order:4;flex-basis:100%;height:0}
+.rd-head .rp-top .rp-badge,.rd-head .rp-top .rp-st,.rd-head .rp-top .rp-count{order:1}
+
+
+/* ===== SD-58: Racing detail race-center + WRC (Rally) ===== */
+.rp-card.s-wrc{--lc:#22c55e}
+.rp-cal-row.s-wrc{--lc:#16a34a}.rp-md-card.s-wrc{--lc:#22c55e}.ds-sheet.s-wrc{--lc:#22c55e}
+.rp-card.s-wrc .rp-badge,.rd-head .rp-badge.b-wrc{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16;box-shadow:0 0 10px rgba(34,197,94,.35)}
+#pin-pill .pp-rbadge.s-wrc{background:linear-gradient(180deg,#4ade80,#16a34a);color:#052e16}
+.rp-series button[data-rp-series=wrc].on{background:linear-gradient(160deg,rgba(34,197,94,.6),rgba(22,163,74,.25));border-color:rgba(74,222,128,.85)}
+.rp-rmeta{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0}
+.rp-rmeta span{font-size:.62rem;font-weight:800;letter-spacing:.02em;color:#bbf7d0;padding:2px 7px;border-radius:999px;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.28);font-variant-numeric:tabular-nums}
+.rp-rmeta span:first-child{color:#dcfce7;background:rgba(34,197,94,.22)}
+.rd-rnote{margin-top:8px}
+.rd-h-meta{margin-top:4px;font-size:.72rem;font-weight:750;color:#dbe4f0;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.rd-quick{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+.rd-chip{display:inline-flex;flex-direction:column;gap:1px;min-width:0;max-width:100%;padding:5px 9px;border-radius:11px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(15,23,42,.45));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rd-chip small{font-size:.52rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;line-height:1.1}
+.rd-chip b{font-size:.72rem;font-weight:850;color:#f1f5f9;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rd-chip b i{font-style:normal;font-weight:700;color:#94a3b8}
+.rd-chip.live{border-color:rgba(248,113,113,.45);background:linear-gradient(160deg,rgba(239,68,68,.2),rgba(15,23,42,.45))}
+.rd-chip.live b{color:#fecaca}
+.rd-chip.win{border-color:rgba(250,204,21,.35)}
+.rd-chip.win b{color:#fde68a}
+.rd-tr.wrc{grid-template-columns:22px 28px minmax(0,1fr) 70px 28px;padding:8px 7px}
+.rd-tr.wrc .pos{font-size:.66rem}
+.rd-tr.wrc.ret{opacity:.72}
+.rd-tr.wrc.ret .pos{font-size:.56rem;color:#94a3b8;font-weight:850}
+.rd-num{display:inline-block;min-width:17px;margin-right:5px;padding:0 3px;border-radius:4px;font-size:.58rem;font-weight:900;text-align:center;color:#cbd5e1;background:rgba(255,255,255,.08);font-variant-numeric:tabular-nums;vertical-align:1px}
+.rd-wt{display:block;font-size:.58rem;font-weight:700;color:#94a3b8}
+.rd-sched.rd-rcal{grid-template-columns:30px minmax(0,1fr) auto}
+.rd-sched.rd-rcal small{display:block;color:#94a3b8;font-size:.62rem;font-weight:650}
+#detail .rd-tbl .rd-tr:not(.hd){min-height:38px}
+#detail .rd-ses button{padding:6px 12px;min-height:34px}
+#detail .rd-ses button small{margin-top:1px}
+.rd-ses button.rd-ses-live small{color:#fecaca}
+
+/* ---- SD-59 · Final Whistle full-tile takeover + 60s grace hold in Live ---- */
+.game.la-fwkeep{border-color:rgba(253,230,138,.55);box-shadow:0 0 0 1.5px rgba(253,230,138,.55),0 0 20px color-mix(in srgb,var(--fwc,#fde68a) 55%,rgba(253,230,138,.35)),0 10px 26px rgba(0,0,0,.42),inset 0 0 18px color-mix(in srgb,var(--fwc,#fde68a) 22%,transparent)}
+.game.la-fwkeep>.rt-badge.final,.game.la-fwkeep .rt-badge.final{color:#fef3c7;border-color:rgba(253,230,138,.55);background:rgba(253,230,138,.10)}
+.la-fw{position:absolute;inset:0;z-index:6;border-radius:inherit;overflow:hidden;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;animation:laFwTake 4.4s cubic-bezier(.3,.7,.3,1) both;animation-delay:var(--fwd,0ms);background:radial-gradient(120% 140% at var(--fwx,50%) 50%,color-mix(in srgb,var(--fwc,#fde68a) 78%,#0b1220) 0%,color-mix(in srgb,var(--fwc,#fde68a) 42%,#0b1220) 45%,rgba(11,18,32,.96) 100%)}
+.la-fw-burst{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle,rgba(255,255,255,.55) 0%,color-mix(in srgb,var(--fwc,#fde68a) 60%,rgba(253,230,138,.5)) 22%,transparent 62%);opacity:0;animation:laFwBurst 4.4s ease-out both;animation-delay:var(--fwd,0ms)}
+.la-fw-sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08) 30%,rgba(255,255,255,.55) 50%,rgba(253,230,138,.35) 62%,transparent);transform:translateX(-140%) skewX(-14deg);animation:laFwSweep 4.4s ease-in-out both;animation-delay:var(--fwd,0ms)}
+.la-fw-badge{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 22px 8px;border-radius:16px;background:rgba(8,14,26,.62);border:1.5px solid rgba(253,230,138,.75);box-shadow:0 0 0 4px rgba(253,230,138,.10),0 0 26px rgba(253,230,138,.35),0 8px 22px rgba(0,0,0,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:laFwBadge 4.4s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--fwd,0ms)}
+.la-fw-badge b{font-size:1.28rem;font-weight:900;letter-spacing:.12em;color:#fff;line-height:1.1;text-shadow:0 0 14px rgba(253,230,138,.75)}
+.la-fw-badge small{font-size:.62rem;font-weight:850;letter-spacing:.26em;color:#fde68a}
+.la-fw-badge em{font-style:normal;font-size:.66rem;font-weight:750;letter-spacing:.04em;color:#e2e8f0;opacity:.92}
+.la-fw-ring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(253,230,138,.7);opacity:0;animation:laFwRing 4.4s ease-out both;animation-delay:var(--fwd,0ms)}
+@keyframes laFwTake{0%{opacity:0;clip-path:inset(0 100% 0 0)}9%{opacity:1;clip-path:inset(0 0 0 0)}72%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+@keyframes laFwBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}14%{opacity:.9;transform:translate(-50%,-50%) scale(.75)}40%{opacity:.55;transform:translate(-50%,-50%) scale(1.05)}72%{opacity:.4}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes laFwSweep{0%,8%{transform:translateX(-140%) skewX(-14deg)}46%{transform:translateX(330%) skewX(-14deg)}100%{transform:translateX(330%) skewX(-14deg)}}
+@keyframes laFwBadge{0%,6%{opacity:0;transform:scale(.55)}16%{opacity:1;transform:scale(1.08)}24%{transform:scale(1)}66%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+@keyframes laFwRing{0%,10%{opacity:0;transform:scale(.5)}20%{opacity:.8}60%{opacity:0;transform:scale(2.1)}100%{opacity:0;transform:scale(2.1)}}
+.la-fw-replay{margin-left:8px;padding:2px 9px;border-radius:999px;border:1px solid rgba(253,230,138,.5);background:rgba(253,230,138,.10);color:#fde68a;font:inherit;font-size:.66rem;font-weight:800;cursor:pointer;vertical-align:middle}
+#la-banner .la-fw-replay{margin-left:0}
+@media (prefers-reduced-motion:reduce){
+ .la-fw,.la-fw-burst,.la-fw-sweep,.la-fw-ring{display:none!important;animation:none!important}
+ .la-fw-badge{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -3550,7 +3733,7 @@ function isCloseGame(g){
 function filterCounts(){
   const q=($('search').value||'').toLowerCase().trim();
   const m=g=>!q||g.teams.some(t=>(t.name+' '+t.nick).toLowerCase().includes(q));
-  return {live:games.filter(g=>g.state==='in'&&m(g)).length, close:games.filter(g=>isCloseGame(g)&&m(g)).length};
+  return {live:games.filter(g=>laIsLive(g)&&m(g)).length, close:games.filter(g=>isCloseGame(g)&&m(g)).length};
 }
 
 // ===== Pinned teams: next game + "Show next 3" dropdown (team schedule fetched only on expand) =====
@@ -3810,22 +3993,22 @@ function render(skipTimer){
   }
   const tests={
     all:g=>g.state!=='post'||recentFinals.has(g),
-    live:g=>g.state==='in',
+    live:g=>laIsLive(g),
     upcoming:g=>g.state==='pre' && g.date<=new Date(Date.now()+(sport==='ufc'?90:21)*864e5),
     final:g=>g.state==='post',
     favs:g=>g.teams.some(t=>isFav(t.name)),
     tickets:g=>g.state==='pre' && !!gameParlay(g)
   };
   const matchesSearch=g=>!q || g.teams.some(t=>(t.name+' '+t.nick).toLowerCase().includes(q));
-  const rank=g=>filter==='all'?(g.state==='in'?0:g.state==='post'?1:2):(g.state==='in'?0:ymd(g.date)>=ymd(new Date())?1:2);
-  const shown=games.filter(g=>tests[filter](g) && matchesSearch(g) && !(filter==='live'&&liveSub==='close'&&!isCloseGame(g))).sort((a,b)=>rank(a)-rank(b)||((filter==='all'?a.state==='post':rank(a)===2)?b.date-a.date:a.date-b.date));
+  const rank=g=>filter==='all'?(laIsLive(g)?0:g.state==='post'?1:2):(laIsLive(g)?0:ymd(g.date)>=ymd(new Date())?1:2);
+  const shown=games.filter(g=>tests[filter](g) && matchesSearch(g) && !(filter==='live'&&liveSub==='close'&&!isCloseGame(g))).sort((a,b)=>rank(a)-rank(b)||((filter==='all'?(a.state==='post'&&!isJustFinal(a)):rank(a)===2)?b.date-a.date:a.date-b.date));
   if(sport==='nba' && filter==='final') shown.length=Math.min(shown.length,100);
   // MLB: cap the feed at 10 games — favourites, then live, then upcoming (soonest first), then recent finals
   let mlbCapNote='';
   if(sport==='mlb' && shown.length>MLB_CAP && !mlbExpanded){
     const total=shown.length;
     const fav=g=>g.teams.some(t=>isFav(t.name));
-    const tier=g=>fav(g)?0:g.state==='in'?1:g.state==='pre'?2:3;
+    const tier=g=>fav(g)?0:laIsLive(g)?1:g.state==='pre'?2:3;
     const picked=shown.map((g,i)=>({g,i})).sort((a,b)=>tier(a.g)-tier(b.g)||(tier(a.g)===3?b.g.date-a.g.date:a.g.date-b.g.date)||a.i-b.i).slice(0,MLB_CAP);
     const keep=new Set(picked.map(x=>x.g));
     for(let i=shown.length-1;i>=0;i--) if(!keep.has(shown[i])) shown.splice(i,1);
@@ -3872,16 +4055,16 @@ function render(skipTimer){
   }
   const upMore=upcomingList.length>upCap?`<div class="show-more-wrap"><button class="show-more" data-upcoming-toggle aria-expanded="${upcomingExpanded}">${upcomingExpanded?'Show less':'Show more'}</button></div>`:'';
   let upSeen=0;
-  const recentTotal=capRecent?rest.filter(g=>g.state==='post').length:0;
+  const recentTotal=capRecent?rest.filter(g=>g.state==='post'&&!isJustFinal(g)).length:0;
   let recentSeen=0;
   const moreBtn=()=>recentTotal>3?`<div class="show-more-wrap"><button class="show-more" data-recent-toggle aria-expanded="${recentExpanded}">${recentExpanded?'Show less':'Show more'}</button></div>`:'';
   for(const g of rest){
-    if(capRecent && g.state!=='post' && recentHeader && recentSeen===recentTotal){
+    if(capRecent && !(g.state==='post'&&!isJustFinal(g)) && recentHeader && recentSeen===recentTotal){
       // leaving the recent section: place the toggle after it
       html+=moreBtn();
       recentSeen=-1;
     }
-    if(capRecent && g.state==='post'){
+    if(capRecent && g.state==='post' && !isJustFinal(g)){
       recentSeen++;
       if(!recentExpanded && recentSeen>3) continue;
     }
@@ -3889,12 +4072,12 @@ function render(skipTimer){
       upSeen++;
       if(!upcomingExpanded && upSeen>upCap) continue;
     }
-    if(filter==='all' && g.state==='post' && !recentHeader){
+    if(filter==='all' && g.state==='post' && !isJustFinal(g) && !recentHeader){
       recentHeader=true;
       html+='<h2>Recent results</h2>';
       lastDay='';
     }
-    const day=g.state==='in'?'Live now':dayName(g.date);
+    const day=laIsLive(g)?'Live now':dayName(g.date);
     if(day!==lastDay){
       html+=`<h2>${lastDay=day}</h2>`;
       lastWindow='';
@@ -3922,7 +4105,7 @@ function render(skipTimer){
   if(updated && !skipTimer) paintUpdatedNote();
 }
 function updatedNoteText(){
-  const live=games.filter(g=>g.state==='in').length, noun=sport==='ufc'?'fights':'games';
+  const live=games.filter(g=>laIsLive(g)).length, noun=sport==='ufc'?'fights':'games';
   return games.length+' '+noun+(live?' \u00b7 '+live+' live':'');
 }
 // Only rewrites the note while it is showing an "Updated …" message (never clobbers errors / cached-loading text)
@@ -4316,7 +4499,7 @@ async function loadUfcResult(g){
 // Other sports: only a fresh count (<3 min) saved when that sport last finished loading.
 const LIVE_COUNT_TTL=180000;
 function sportLiveCount(sp){
-  if(sp===sport) return games.filter(g=>g.state==='in').length;
+  if(sp===sport) return games.filter(g=>laIsLive(g)).length;
   const c=load('livecount-v1-'+sp,null);
   if(!c||typeof c.n!=='number'||!c.at||Date.now()-c.at>LIVE_COUNT_TTL) return 0;
   return Math.max(0,c.n);
@@ -4339,7 +4522,7 @@ function paintMini(){
   const m=$('mini-hdr'); if(!m) return;
   const sp=m.querySelector('.mh-sport'); const t=SPORTS[sport]?.label||'';
   if(sp.textContent!==t) sp.textContent=t;
-  const n=games.filter(g=>g.state==='in').length, lv=m.querySelector('.mh-live');
+  const n=games.filter(g=>laIsLive(g)).length, lv=m.querySelector('.mh-live');
   lv.hidden=!n; const h='<i></i>'+n+' live'; if(n && lv.innerHTML!==h) lv.innerHTML=h;
 }
 function moveSegIndicator(){
@@ -5065,7 +5248,42 @@ const LA_RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'
 const laScores=new Map();   // id -> {sc:[a,h], state, run:{team,pts}|null}
 const laEvents=new Map();  // id -> {i, d, label, at}
 const laRuns=new Map();    // id -> {team, pts, at}
-const laFinal=new Map();   // id -> at
+const laFinal=new Map();   // sport:id -> at (finalAt, kept for the 60s Live grace window)
+const LA_FW_GRACE=60000;   // just-finished games stay in Live for 1 minute
+const LA_FW_TAKE=4400;     // full-tile takeover duration
+let laFwTimer=0, laFwTimerAt=0;
+const laFwKey=(id,sp)=>(sp||sport)+':'+String(id);
+function laFinalAt(id,sp){const t=laFinal.get(laFwKey(id,sp));if(!t) return 0;if(Date.now()-t>LA_FW_GRACE){laFinal.delete(laFwKey(id,sp));return 0;}return t;}
+// SD-59: a game that just went in -> post stays in the Live section for 60s
+function isJustFinal(g,sp){return !!g && g.state==='post' && !!laFinalAt(g.id,sp||g._laSport);}
+function laIsLive(g){return g.state==='in' || isJustFinal(g);}
+function laFwSchedule(){
+  const now=Date.now(); let next=Infinity;
+  for(const [k,t] of laFinal){
+    if(now-t>LA_FW_GRACE){laFinal.delete(k);continue;}
+    const a=t+LA_FW_TAKE+80, b=t+LA_FW_GRACE+40;
+    if(a>now && a<next) next=a;
+    if(b>now && b<next) next=b;
+  }
+  if(next===Infinity){clearTimeout(laFwTimer);laFwTimer=0;laFwTimerAt=0;return;}
+  if(laFwTimer && laFwTimerAt && laFwTimerAt<=next) return;
+  clearTimeout(laFwTimer); laFwTimerAt=next;
+  laFwTimer=setTimeout(()=>{laFwTimer=0;laFwTimerAt=0;try{if(!window.__laDemo) render(true);}catch(e){}laFwSchedule();},Math.max(0,next-Date.now()));
+}
+function laFwWinner(g){
+  const t=g.teams||[]; if(t.length<2) return -1;
+  if(t[0].winner&&!t[1].winner) return 0; if(t[1].winner&&!t[0].winner) return 1;
+  const a=parseFloat(t[0].score), b=parseFloat(t[1].score);
+  if(Number.isFinite(a)&&Number.isFinite(b)){ if(a>b) return 0; if(b>a) return 1; }
+  return -1;
+}
+function laFwOverlay(g,at,force){
+  const w=laFwWinner(g), t=(g.teams||[])[w];
+  const col=w>=0?rtHex(t.color):'#fde68a';
+  const d=force!=null?force:Math.max(0,Date.now()-at);
+  const win=w>=0?'<em>🏆 '+esc(t.nick||t.name||'')+' win'+(/s$/i.test(String(t.nick||''))?'':'s')+'</em>':'';
+  return '<i class="la-fw" aria-hidden="true" style="--fwc:'+col+';--fwd:-'+Math.round(d)+'ms;--fwx:'+(w===0?'28%':w===1?'72%':'50%')+'"><i class="la-fw-burst"></i><i class="la-fw-ring"></i><i class="la-fw-sweep"></i><span class="la-fw-badge"><b>🏁 FINAL</b><small>FINAL WHISTLE</small>'+win+'</span></i>';
+}
 function laClockSec(c){const m=/^(\d+):(\d+)/.exec(String(c||''));return m?(+m[1])*60+(+m[2]):null;}
 function laIsOT(g){const d=String(g.detail||'');const p=+g.period||0;if(/\bOT\b|overtime|shootout|\bSO\b/i.test(d)) return true;if(sport==='nhl') return p>3;if(sport==='mlb') return p>9;return p>4;}
 function laIsSO(g){return sport==='nhl'&&(/shootout|\bSO\b/i.test(String(g.detail||''))||(+g.period||0)>4);}
@@ -5109,7 +5327,7 @@ function laTrack(prev,found,updated,sp){
     const id=String(g.id), o=prev.get(g.id);
     const sc=[parseFloat(g.teams[0]?.score)||0, parseFloat(g.teams[1]?.score)||0];
     if(updated && o){
-      if(o.state==='in' && g.state==='post') laFinal.set(id,now);
+      if(o.state==='in' && g.state==='post'){ laFinal.set(laFwKey(id,sp),now); laFwSchedule(); }
       if(o.state==='in' && g.state==in_()){
         const osc=[parseFloat(o.teams?.[0]?.score)||0, parseFloat(o.teams?.[1]?.score)||0];
         for(let i=0;i<2;i++){
@@ -5194,7 +5412,7 @@ function laRun(id,sp){
   }
   if(!r) return null;if(r.pts<laRunNeed(sp)) return null;if(Date.now()-r.at>45000) return null;return r;
 }
-function laFinalFx(id){const t=laFinal.get(String(id));if(!t) return false;if(Date.now()-t>3200){laFinal.delete(String(id));return false;}return true;}
+function laFinalFx(id,sp){const t=laFinalAt(id,sp);return !!t && Date.now()-t<=LA_FW_TAKE;}
 function laTheme(g){
   if(g._laTheme!==undefined) return g._laTheme;
   if(isGameBreak(g)) return null;
@@ -5275,7 +5493,14 @@ function laDecor(g){
       if(out.pp==null||out.pp<0){ if(g.sit?.ppId){const k=g.teams.findIndex(t=>String(t.tid)===String(g.sit.ppId)); if(k>=0) out.pp=k;} }
     }
   }
-  if(g.state==='post' && laFinalFx(id)){out.cls+=' la-finalfx';out.layers='<i class="la-laser" aria-hidden="true"><i></i></i>';}
+  if(g.state==='post'){
+    const fwAt=laFinalAt(id,g._laSport);
+    if(fwAt){
+      const w=laFwWinner(g); out.style+='--fwc:'+(w>=0?rtHex(g.teams[w].color):'#fde68a')+';';
+      out.cls+=' la-fwkeep';
+      if(Date.now()-fwAt<=LA_FW_TAKE && !LA_RM()){out.cls+=' la-finalfx';out.layers=laFwOverlay(g,fwAt);}
+    }
+  }
   if(/la-rz/.test(out.cls)) out.layers+='<i class="la-laser" aria-hidden="true"><i></i></i>';
   else if(/la-(buzzer|en|2min|pp)/.test(out.cls) && !/la-laser/.test(out.layers)) out.layers+='<i class="la-laser" aria-hidden="true"><i></i></i>';
   // MLB: runners in scoring position / bases loaded, no-hitter watch
@@ -5595,12 +5820,14 @@ function ufcCard(g){
   const laType=ufcCardType(g), laChamp=(laType==='champ'||laType==='main');
   const laMeth=done?ufcMethodFromDetails(g):'';
   const laKo=!!(g._laKo || (done && laFinalFx(g.id) && /KO|SUB/i.test(laMeth)));
+  const fwAtU=done?laFinalAt(g.id):0, fwTakeU=!!fwAtU && Date.now()-fwAtU<=LA_FW_TAKE && !LA_RM();
+  const fwWU=fwAtU?laFwWinner(g):-1;
   const laTitle=laChamp&&(g.state==='in'||g._laDemo);
   const laCR=laType==='champ'&&g.state==='in'&&(+g.period||0)>=4;
-  const laUC=(laTitle?' la-champ':'')+(laCR?' la-cr':'')+(laKo?' la-ko la-ufc-ko':'')+(done&&laFinalFx(g.id)?' la-finalfx':'');
-  const laUL=((laTitle||laCR)&&!laKo?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')+(done&&laFinalFx(g.id)&&!laKo?'<i class="la-laser" aria-hidden="true"><i></i></i>':'');
+  const laUC=(laTitle?' la-champ':'')+(laCR?' la-cr':'')+(laKo?' la-ko la-ufc-ko':'')+(fwAtU?' la-fwkeep':'')+(fwTakeU?' la-finalfx':'');
+  const laUL=((laTitle||laCR)&&!laKo?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')+(fwTakeU?laFwOverlay(g,fwAtU):'');
   const laUP=laChamp?'<span class="la-pill la-p-champ">'+(laType==='champ'?'🏆 TITLE FIGHT':'MAIN EVENT')+'</span>':'';
-  return '<article class="game uf'+(g.state==='in'?' live':done?' final':' pre')+(hasFav?' fav':'')+(fl?' flash':'')+laUC+'" data-open="'+esc(g.id)+'" style="'+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+ufcGlow(g)+';cursor:pointer">'+laUL
+  return '<article class="game uf'+(g.state==='in'?' live':done?' final':' pre')+(hasFav?' fav':'')+(fl?' flash':'')+laUC+'" data-open="'+esc(g.id)+'" style="'+(fwAtU?'--fwc:'+(fwWU>=0?rtHex(g.teams[fwWU].color):'#fde68a')+';':'')+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+ufcGlow(g)+';cursor:pointer">'+laUL
     +'<div class="uf-top"><span class="rt-lg">UFC · <span style="color:#fca5a5">Red</span> vs <span style="color:#93c5fd">Blue</span>'+(hasFav?' · <span class="pinned">★</span>':'')+'</span>'+laUP+rtBadge(g)+'</div>'
     +'<div class="uf-face">'+ufPhoto(R,'uf-ph l',rl,300)+ufPhoto(B,'uf-ph r',bl,300)+'<div class="uf-vs">VS</div></div>'
     +'<div class="uf-names">'+fname(R,0,rl)+fname(B,1,bl)+'</div>'
@@ -5630,7 +5857,7 @@ function dpHeadHTML(g){
     ?'<span class="dp-when">'+esc(dayText(g.date))+'<br>'+esc(clockText(g.date))+'</span>'
     :'<span id="dp-s0" class="score'+(dpLost(g,0)?' dim':'')+'">'+esc(A.score)+'</span><i>–</i><span id="dp-s1" class="score'+(dpLost(g,1)?' dim':'')+'">'+esc(H.score)+'</span>';
   const sc=href?'<a class="dp-sc" href="'+esc(href)+'" target="_blank" rel="noopener" title="Open on ESPN">'+mid+'</a>':'<a class="dp-sc" role="presentation">'+mid+'</a>';
-  return '<div class="dp-head" style="--dphd:'+bg+'"><div class="dp-top"><span class="dp-lg">'+esc(SPORTS[sport].label)+'</span><span class="dp-tr"><span id="dp-status">'+rtBadge(g)+'</span><button type="button" class="dp-x" data-dp-close aria-label="Close">✕</button></span></div>'
+  return '<div class="dp-head" style="--dphd:'+bg+'"><div class="dp-top"><span class="dp-lg">'+esc(SPORTS[sport].label)+'</span><span class="dp-tr"><span id="dp-status">'+rtBadge(g)+'</span><button type="button" class="dp-x" data-dp-close aria-label="Close"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></span></div>'
     +'<div class="dp-score">'+team(A,0)+sc+team(H,1)+'</div><div class="dp-sit" id="dp-sit">'+dpSitHTML(g)+'</div>'+dpPinsHTML(g)+'</div>';
 }
 function dpLineScore(g){
@@ -6127,7 +6354,7 @@ function ufcDetails(g,cardEl){
   const champ=ufcChampLabel(g,true);
   const fh=t=>t.tid?'https://www.espn.com/mma/fighter/_/id/'+encodeURIComponent(t.tid):'';
   const nm=(t,i,lost)=>{const h=fh(t);const lab=(i?'':'<span class="cdot red"></span>')+esc(t.full||t.name)+(i?'<span class="cdot blue"></span>':'');return '<div class="'+(i?'r':'')+(lost?' lost':'')+'">'+(h?'<a href="'+esc(h)+'" target="_blank" rel="noopener" title="Fighter profile on ESPN">'+lab+'</a>':'<b>'+lab+'</b>')+'<small id="dp-nick'+i+'">'+esc(t.record)+'</small>'+(done&&t.winner?'<em>WINNER</em>':'')+'</div>';};
-  const head='<div class="dp-head ufp-head"><div class="dp-top"><span class="dp-lg">'+esc(g.event||'UFC')+'</span><span class="dp-tr"><span id="dp-status">'+rtBadge(g)+'</span><button type="button" class="dp-x" data-dp-close aria-label="Close">✕</button></span></div>'
+  const head='<div class="dp-head ufp-head"><div class="dp-top"><span class="dp-lg">'+esc(g.event||'UFC')+'</span><span class="dp-tr"><span id="dp-status">'+rtBadge(g)+'</span><button type="button" class="dp-x" data-dp-close aria-label="Close"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></span></div>'
     +'<div class="ufp-face">'+ufPhoto(R,'ufp-ph l',rl)+ufPhoto(B,'ufp-ph r',bl)+'<div class="ufp-vs">VS</div></div>'
     +'<div class="ufp-names">'+nm(R,0,rl)+nm(B,1,bl)+'</div>'
     +'<div class="dp-sit">'+[g.weight&&'<span>'+esc(g.weight)+'</span>',g.rounds&&'<span>'+g.rounds+' rounds</span>',champ&&'<span class="uf-gold" style="margin:0">'+esc(champ)+'</span>',g.tv&&'<span style="opacity:.8">📺 '+esc(g.tv)+'</span>'].filter(Boolean).join('')+'</div>'+dpPinsHTML(g)+'</div>';
@@ -6838,12 +7065,12 @@ const laFx=(()=>{
 })();
 
 // ===== Live Animations Demo (Styles 3 · 4 · 5) =====
-window.__laDemo=false; let laDemo=false, laDemoScore=21, laDemoPop=0, laDemoSeq=0, laDemoTimer=0;
+window.__laDemo=false; let laDemo=false, laDemoScore=21, laDemoPop=0, laDemoSeq=0, laDemoTimer=0, laDemoFwAt=0, laDemoFwTick=0;
 const LA_LASER='<i class="la-laser" aria-hidden="true"><i></i></i>';
 function laDemoTile(o){
   const row=(t,score,extra,cls,side,pop)=>'<div class="rt-row '+(cls||'')+'">'+(side||'')+'<button class="star" aria-hidden="true">☆</button><span class="rt-ab" style="background:'+t.c+'">'+t.ab+'</span><span class="rt-name"><span>'+t.n+' <small>'+t.r+'</small></span></span>'+(extra||'')+(pop&&(o.plusTxt!==undefined?o.plusTxt:'TD')?'<b class="la-plus'+(o.plusCls||'')+'">'+(o.plusTxt!==undefined?o.plusTxt:'TD')+'</b>':'')+'<span class="score rt-score'+(pop?' la-pop':'')+'"'+(pop?' style="--popc:'+laPopColor(t.c)+'"':'')+'>'+laScoreSwapHTML(pop,o.popN||6,score)+(pop?'<span class="la-pop-num" aria-hidden="true">+'+(o.popN||6)+'</span>':'')+'</span>'+'</div>';
   const ping=laPing(o.cls);
-  return '<div class="la-demo-lab">'+o.lab+'</div><article class="game rt '+(o.state||'live')+' '+o.cls+'" data-la="'+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+(o.burst?' data-burst="'+o.burst+'"':'')+(/la-run/.test(o.cls)?' data-run-side="l"':'')+' style="--a:'+o.a.c+';--b:'+o.b.c+';--glow:'+o.a.c+';'+(o.style||'')+'background:linear-gradient(115deg,'+o.a.c+'6b 0%,'+o.a.c+'1f 42%,rgba(20,30,46,.80) 50%,'+o.b.c+'1f 58%,'+o.b.c+'6b 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))">'
+  return '<div class="la-demo-lab">'+o.lab+(o.replay||'')+'</div><article class="game rt '+(o.state||'live')+' '+o.cls+'" data-la="'+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+(o.burst?' data-burst="'+o.burst+'"':'')+(/la-run/.test(o.cls)?' data-run-side="l"':'')+' style="--a:'+o.a.c+';--b:'+o.b.c+';--glow:'+o.a.c+';'+(o.style||'')+'background:linear-gradient(115deg,'+o.a.c+'6b 0%,'+o.a.c+'1f 42%,rgba(20,30,46,.80) 50%,'+o.b.c+'1f 58%,'+o.b.c+'6b 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))">'
     +(o.layers||'')+'<div class="rt-top"><span class="rt-lg">'+o.lg+'</span><span class="rt-tr">'+o.pills+'<span class="tv-pill">📺 '+o.tv+'</span><span class="rt-badge '+(o.state==='final'?'final':'live')+'">'+(o.state==='final'?'FINAL':'<span class="rt-dot"></span>LIVE · '+o.clock)+'</span></span></div>'
     +row(o.a,o.sa,o.mA,o.trailA?'la-trail':'',o.sideA,o.pop===o.a.ab)+row(o.b,o.sb,'',o.trailB?'la-trail':'',o.sideB,o.pop===o.b.ab)
     +(o.sit?'<div class="live-line">'+(ping?'<i class="la-ping" aria-hidden="true"></i>':'')+'<span class="ll-txt">'+o.sit+'</span></div>':'')+'</article>';
@@ -6862,12 +7089,18 @@ function laDemoHTML(){
   const ACC='<i class="la-accent" aria-hidden="true"></i>', POSS='<i class="la-poss" aria-hidden="true"></i>', RUNB='<i class="la-accent la-accent-run" aria-hidden="true"></i>', PPB='<i class="la-poss la-poss-pp" aria-hidden="true"></i>';
   const P=!!laDemoPop, K='demo'+laDemoSeq;
   const sec=t=>'<div class="la-demo-sec">'+t+'</div>';
-  let h='<div id="la-banner"><span>✨ Live Animations Demo</span><button type="button" id="la-pop">⚡ Trigger +6 Score</button><button type="button" class="la-exit" id="la-exit">Exit Demo</button></div>';
+  let h='<div id="la-banner"><span>✨ Live Animations Demo</span><button type="button" id="la-pop">⚡ Trigger +6 Score</button><button type="button" class="la-fw-replay" id="la-fw-replay">🏁 Replay Final Whistle</button><button type="button" class="la-exit" id="la-exit">Exit Demo</button></div>';
   h+=sec('🏈 NFL · CFB');
   h+=laDemoTile({lab:'⏱ 2-Minute Drill <small>HUD + Particles</small>',cls:'la-2min',lg:'NFL',tv:'CBS',clock:'Q4 1:48',a:T.GB,b:T.DET,sa:20,sb:17,sideA:POSS,layers:LA_LASER,pills:pill('la-p-2min','⏱ 2-MIN DRILL'),sit:'GB ball · 2nd &amp; 6 · DET 41 · 1 timeout'});
   h+=laDemoTile({lab:'🏈 Red Zone · Goal-to-Go <small>Precision HUD</small>',cls:'la-rz',lg:'NFL',tv:'FOX',clock:'Q2 7:20',a:T.PHI,b:T.DAL,sa:10,sb:7,sideA:POSS,layers:LA_LASER,pills:'',sit:'RED ZONE · 1st &amp; Goal · PHI 4'});
   h+=laDemoTile({id:'la-demo-score',lab:'⚡ Touchdown · TD <small>Particles + Tactile</small>',cls:P?'la-flash la-flash-a':'',fxk:P?K:'',lg:'NFL',tv:'FOX',clock:'Q3 8:22',a:T.PHI,b:T.DAL,sa:laDemoScore,sb:17,pop:P?'PHI':null,style:'--fc:#2dd4bf;',pills:'',sit:'PHI ball · Kickoff after TD'});
   h+=laDemoTile({lab:'🏆 CFB Ranked Upset Alert <small>Particles + HUD</small>',cls:'la-upset',lg:'CFB',tv:'ABC',clock:'Q4 3:15',a:T.VAN,b:T.ALA,sa:24,sb:21,layers:LA_LASER,pills:pill('la-p-upset','UPSET ALERT'),sit:'VAN ball · ALA 42 · Underdog leads late'});
+  {
+    // SD-59 Final Whistle demo: full-tile takeover, replayable on demand
+    const fwEl=laDemoFwAt?Date.now()-laDemoFwAt:0, fwOn=!!laDemoFwAt && fwEl<=LA_FW_TAKE && !LA_RM();
+    const fwG={state:'post',teams:[{name:'PHI',nick:'Eagles',score:27,color:'#004C54',winner:true},{name:'DAL',nick:'Cowboys',score:24,color:'#003594'}]};
+    h+=laDemoTile({id:'la-demo-final',lab:'🏁 Final Whistle <small>Full-tile takeover + 60s Live hold</small>',replay:'<button type="button" class="la-fw-replay" data-fw-replay>↻ Replay</button>',cls:'la-fwkeep'+(fwOn?' la-finalfx':''),state:'final',lg:'NFL',tv:'FOX',a:T.PHI,b:T.DAL,sa:27,sb:24,style:'--fwc:#004C54;',layers:fwOn?laFwOverlay(fwG,laDemoFwAt):'',pills:'',sit:fwOn?'':'Final · PHI wins · stays in Live for 1 min'});
+  }
   h+=sec('🏀 NBA');
   h+=laDemoTile({lab:'⚡ Scoring Run <small>Particles + HUD</small>',cls:'la-run',lg:'NBA',tv:'ESPN',clock:'Q3 5:48',a:T.DEN,b:T.MIN,sa:88,sb:79,sideA:RUNB,style:'--runc:#FEC524;',layers:LA_LASER,pills:pill('la-p-run','⚡ RUN'),sit:'DEN 12-0 run'});
   h+=laDemoTile({lab:'⏱ Buzzer-Beater Crunch · ≤2:00 <small>Precision HUD</small>',cls:'la-buzzer',lg:'NBA',tv:'TNT',clock:'Q4 1:38',a:T.MIN,b:T.DEN,sa:101,sb:100,layers:LA_LASER,pills:pill('la-p-buzz','⏱ CRUNCH'),sit:'MIN ball · one-point game'});
@@ -6888,6 +7121,14 @@ function laDemoHTML(){
   h+=laDemoTile({lab:'🧊 No-Hitter / Shutout Watch <small>Canvas Micro-Particles</small>',cls:'la-nohit',lg:'MLB',tv:'FS1',clock:'▼ 7th',a:T.HOU,b:T.SEA,sa:0,sb:2,pills:pill('la-p-nohit','NO-HIT WATCH'),sit:'SEA starter · 7.0 IP · 0 hits'});
   return h;
 }
+function laFwReplayDemo(){
+  if(!laDemo) return;
+  laDemoFwAt=Date.now();
+  laShowDemo();
+  clearTimeout(laDemoFwTick);
+  laDemoFwTick=setTimeout(()=>{ if(laDemo) laShowDemo(); const el=document.getElementById('la-demo-final'); if(el) el.scrollIntoView({block:'center'}); }, LA_FW_TAKE+120);
+  const el=document.getElementById('la-demo-final'); if(el) el.scrollIntoView({block:'center'});
+}
 function laShowDemo(){
   laDemo=true; window.__laDemo=true; document.body.classList.add('la-demo-on');
   const list=$('list');
@@ -6896,7 +7137,7 @@ function laShowDemo(){
   laFx.sync();
 }
 function laExitDemo(){
-  laDemo=false; window.__laDemo=false; laDemoPop=0; laDemoScore=21; document.body.classList.remove('la-demo-on');
+  laDemo=false; window.__laDemo=false; laDemoPop=0; laDemoFwAt=0; clearTimeout(laDemoFwTick); laDemoScore=21; document.body.classList.remove('la-demo-on');
   clearTimeout(laDemoTimer);
   render(true);
 }
@@ -6905,6 +7146,7 @@ document.addEventListener('click',e=>{
   if(t.closest&&t.closest('#la-menu-btn')){const m=document.getElementById('la-menu');const r=t.closest('#la-menu-btn').getBoundingClientRect();m.hidden=!m.hidden;m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';return;}
   if(t.closest&&t.closest('#la-preview')){laShowDemo();return;}
   if(t.closest&&t.closest('#la-exit')){laExitDemo();return;}
+  if(t.closest&&(t.closest('#la-fw-replay')||t.closest('[data-fw-replay]'))){laFwReplayDemo();return;}
   if(t.closest&&t.closest('#la-pop')){
     laDemoScore=27; laDemoPop=1; laDemoSeq++;
     laShowDemo();
@@ -7092,7 +7334,7 @@ document.addEventListener('click',e=>{
   const TSDB='https://www.thesportsdb.com/api/v1/json/123/';
   const isEventSport=()=>sport==='racing'||sport==='pga';
   const RP={racing:null,pga:null,loading:{},err:{}};
-  let racingSeries=load('racingSeries','all'); if(!['all','f1','nascar','motogp','nhra'].includes(racingSeries)) racingSeries='all';
+  let racingSeries=load('racingSeries','all'); if(!['all','f1','nascar','motogp','nhra','wrc'].includes(racingSeries)) racingSeries='all';
   const expanded=new Set();
   const TTL=5*60e3;
   const j=async u=>{const r=await fetch(u,{cache:'no-store'}); if(!r.ok) throw Error('HTTP '+r.status); return r.json();};
@@ -7206,11 +7448,220 @@ document.addEventListener('click',e=>{
     if(cur.ok) for(const e of nascarEvents(cur.v)) map.set(e.id,e);
     return [...map.values()];
   }
+  // ---- WRC / Rally (Wikipedia season + rally articles via the MediaWiki API, origin=* CORS) ----
+  // Real data only: calendar (dates, HQ, surface, stages, distance), season-summary winners, and the
+  // Rally1 final classification from each rally's article. No live stage timing is available from this feed.
+  const WIKI='https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&origin=*&redirects=1&page=';
+  const WMON={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+  async function wikiText(page){
+    const d=await j(WIKI+encodeURIComponent(page.replace(/ /g,'_')));
+    if(!d||d.error||!d.parse) throw Error('wiki '+(d&&d.error?d.error.code:'missing'));
+    return {title:d.parse.title||page,text:String(d.parse.wikitext||'')};
+  }
+  function wkDropTpl(s,name){
+    const pat='{{'+name; let out='',i=0;
+    while(true){
+      const k=s.indexOf(pat,i); if(k<0){ out+=s.slice(i); break; }
+      out+=s.slice(i,k); let depth=0,p=k;
+      while(p<s.length){
+        if(s.startsWith('{{',p)){ depth++; p+=2; continue; }
+        if(s.startsWith('}}',p)){ depth--; p+=2; if(depth===0) break; continue; }
+        p++;
+      }
+      i=p;
+    }
+    return out;
+  }
+  function wkClean(s){
+    s=String(s||'').replace(/<ref[^>]*\/>/g,'').replace(/<ref[^>]*>[\s\S]*?<\/ref>/g,'');
+    s=wkDropTpl(s,'efn');
+    s=s.replace(/\{\{(?:nowrap|small|center)\|([^{}]*)\}\}/gi,'$1');
+    s=s.replace(/\{\{flagicon\|[^{}]*\}\}/gi,'').replace(/\{\{[A-Z]{3}\}\}/g,'');
+    s=s.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g,'$1');
+    s=s.replace(/'''?/g,'').replace(/&nbsp;/g,' ').replace(/<[^>]+>/g,'');
+    s=s.replace(/\{\{[^{}]*\}\}/g,'');
+    return s.replace(/\s+/g,' ').trim();
+  }
+  function wkLinks(s){ const out=[]; const re=/\[\[([^|\]]+)(?:\|([^\]]*))?\]\]/g; let m; while((m=re.exec(String(s||'')))) out.push([(m[1]||'').trim(),(m[2]||m[1]||'').trim()]); return out; }
+  function wkTables(sec){
+    const res=[]; let i=0;
+    while(true){
+      const k=sec.indexOf('{|',i); if(k<0) break;
+      let depth=0,p=k;
+      while(p<sec.length){
+        if(sec.startsWith('{|',p)){ depth++; p+=2; continue; }
+        if(sec.startsWith('|}',p)){ depth--; p+=2; if(depth===0) break; continue; }
+        p++;
+      }
+      res.push(sec.slice(k,p)); i=p;
+    }
+    return res;
+  }
+  function wkSplitCells(line){
+    const parts=[]; let buf='',depth=0,i=0;
+    while(i<line.length){
+      const two=line.slice(i,i+2);
+      if(two==='{{'||two==='[['){ depth++; buf+=two; i+=2; continue; }
+      if(two==='}}'||two===']]'){ depth--; buf+=two; i+=2; continue; }
+      if(depth===0&&(two==='||'||two==='!!')){ parts.push(buf); buf=''; i+=2; continue; }
+      buf+=line[i]; i++;
+    }
+    parts.push(buf); return parts;
+  }
+  const WK_ATTR=/^\s*(?:[a-zA-Z-]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s|]+)\s*)+\|(?!\|)/;
+  function wkCell(c){
+    c=String(c||'');
+    const m=WK_ATTR.exec(c);
+    const attrs=m?c.slice(0,m[0].length):'';
+    let v=m?c.slice(m[0].length):c;
+    v=v.replace(/^\s*nowrap\|/i,'');
+    const cs=/colspan\s*=\s*"?(\d+)/.exec(attrs);
+    return {v:v.trim(),cs:cs?+cs[1]:1};
+  }
+  function wkRows(tbl){
+    const lines=tbl.slice(2,-2).split('\n');
+    const rows=[]; let cur=null;
+    for(const ln of lines.slice(1)){
+      if(ln.startsWith('|-')){ if(cur) rows.push(cur); cur=[]; continue; }
+      if(ln.startsWith('|+')) continue;
+      if(ln.startsWith('|')||ln.startsWith('!')){ if(!cur) cur=[]; for(const p of wkSplitCells(ln.slice(1))) cur.push(wkCell(p)); }
+    }
+    if(cur) rows.push(cur);
+    return rows;
+  }
+  function wkSection(t,head){
+    const i=t.indexOf(head); if(i<0) return '';
+    const lvl=head.length-head.replace(/^=+/,'').length;
+    const rest=t.slice(i+head.length);
+    const m=new RegExp('\\n={1,'+lvl+'}[^=]').exec(rest);
+    return m?rest.slice(0,m.index):rest;
+  }
+  function wkDay(s,year,fallbackMonth){
+    s=wkClean(s);
+    let m=/(\d{1,2})\s+([A-Za-z]+)/.exec(s);
+    if(m&&WMON[m[2].toLowerCase()]!=null) return new Date(year,WMON[m[2].toLowerCase()],+m[1],12,0,0);
+    m=/([A-Za-z]+)\s+(\d{1,2})/.exec(s);
+    if(m&&WMON[m[1].toLowerCase()]!=null) return new Date(year,WMON[m[1].toLowerCase()],+m[2],12,0,0);
+    m=/^(\d{1,2})$/.exec(s);
+    if(m&&fallbackMonth!=null) return new Date(year,fallbackMonth,+m[1],12,0,0);
+    return null;
+  }
+  function parseWrcSeason(t,year){
+    const cal=wkSection(t,'==Calendar==');
+    const events=[];
+    for(const tb of wkTables(cal)){
+      if(!/Start date/i.test(tb)) continue;
+      const removed=/Removal reason/i.test(tb);
+      for(const r of wkRows(tb)){
+        const vals=r.map(c=>c.v);
+        let rnd,sd,fd,rally,hq,surf,stages,dist;
+        if(removed){ if(vals.length<5||!/\d/.test(vals[0])) continue; rnd=null;[sd,fd,rally,hq,surf]=vals; stages=vals[5]||''; dist=vals[6]||''; }
+        else { if(vals.length<6||!/^\d+$/.test(wkClean(vals[0]))) continue; rnd=+wkClean(vals[0]);[sd,fd,rally,hq,surf]=vals.slice(1,6); stages=vals[6]||''; dist=vals[7]||''; }
+        const start=wkDay(sd,year,null); if(!start) continue;
+        let finish=wkDay(fd,year,start.getMonth())||start;
+        if(finish<start) finish=new Date(finish.getFullYear()+1,finish.getMonth(),finish.getDate(),12);
+        const lk=wkLinks(rally);
+        events.push({year,round:rnd,removed,start,finish,name:wkClean(rally),hq:wkClean(hq),surface:wkClean(surf),stages:/^\d+$/.test(wkClean(stages))?wkClean(stages):'',distance:/km/i.test(wkClean(dist))?wkClean(dist):''});
+      }
+    }
+    const summ={};
+    for(const tb of wkTables(wkSection(t,'===Season summary===')).slice(0,1)){
+      for(const r of wkRows(tb)){
+        const vals=r.map(c=>c.v);
+        if(vals.length<7) continue;
+        const k=wkClean(vals[0]); if(!/^\d+$/.test(k)) continue;
+        const rep=wkLinks(vals[6])[0];
+        summ[k]={winner:wkClean(vals[2]),codriver:wkClean(vals[3]),entrant:wkClean(vals[4]),time:wkClean(vals[5]),report:rep?rep[0]:''};
+      }
+    }
+    return {events,summ};
+  }
+  function parseWrcClass(t){
+    let i=t.indexOf('===WRC Rally1==='); if(i<0) i=t.indexOf('==Report=='); if(i<0) i=0;
+    const k=t.indexOf('====Classification====',i); if(k<0) return [];
+    const tb=wkTables(t.slice(k,k+60000))[0]; if(!tb) return [];
+    const out=[];
+    for(const r of wkRows(tb)){
+      if(!r.length) continue;
+      const first=wkClean(r[0].v);
+      let retired='', rest, cls='';
+      if(/^position$/i.test(first)||/^driver$/i.test(first)) continue;
+      if(/^(retired|accident|excluded|disqualif|withdr|not classified|did not)/i.test(first)||(r[0].cs>1&&!/^\d/.test(first))){ retired=first; rest=r.slice(1); }
+      else if(/^\d+$/.test(first)){ if(r.length>2&&/^\d+$/.test(wkClean(r[1].v))){ cls=wkClean(r[1].v); rest=r.slice(2); } else rest=r.slice(1); }
+      else continue;
+      const vals=rest.map(c=>wkClean(c.v));
+      if(vals.length<5||!vals[1]) continue;
+      const pts=vals.length>7||retired?vals[vals.length-1]:'';
+      out.push({pos:retired?'':(cls||first),overall:retired?'':first,num:vals[0],name:vals[1],codriver:vals[2],team:vals[3],car:vals[4],
+        time:retired?'':(vals[5]||''),gap:retired?retired:(vals[6]||''),points:/^\d+$/.test(pts)?pts:'',retired:!!retired});
+    }
+    return out;
+  }
+  const wrcSlug=(year,name)=>year+' '+name;
+  function wrcBuild(season,year){
+    const now=Date.now();
+    return season.events.map(ev=>{
+      const sm=ev.round?season.summ[String(ev.round)]||null:null;
+      const endMs=new Date(ev.finish.getFullYear(),ev.finish.getMonth(),ev.finish.getDate(),23,59,59).getTime();
+      const startMs=new Date(ev.start.getFullYear(),ev.start.getMonth(),ev.start.getDate(),0,0,0).getTime();
+      const cancelled=!!ev.removed;
+      const state=cancelled?'canc':now>endMs?'post':now>=startMs?'in':'pre';
+      const country=(ev.hq.split(',').pop()||'').trim();
+      const report=sm&&sm.report?sm.report:'';
+      const order=state==='post'&&sm&&sm.winner?[{pos:1,name:sm.winner,team:sm.entrant||'',gap:sm.time||'',codriver:sm.codriver||''}]:[];
+      return {id:'wrc-'+year+'-'+(ev.round||'x')+'-'+ev.name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),series:'wrc',name:ev.name,date:ev.start,end:new Date(endMs),finishDate:ev.finish,state,cancelled,
+        venue:[ev.hq].filter(Boolean).join(''),city:(ev.hq.split(',')[0]||'').trim(),country,circuit:ev.hq,round:ev.round?String(ev.round):'',year,
+        surface:ev.surface,stages:ev.stages,distance:ev.distance,report,seasonPage:year+' World Rally Championship',
+        sessions:[],focus:order.length?{name:'Rally',order,state:'post'}:null,winner:sm?{name:sm.winner,team:sm.entrant,codriver:sm.codriver,time:sm.time}:null,
+        tv:'',raceDate:ev.start,src:'Wikipedia',timeKnown:false};
+    });
+  }
+  async function loadWrcSeason(year){
+    const key='rd-wrc-season-'+year;
+    try{
+      const w=await wikiText(year+' World Rally Championship');
+      const s=parseWrcSeason(w.text,year);
+      if(s.events.length){ try{save(key,{at:Date.now(),events:s.events.map(e=>({...e,start:e.start.toISOString(),finish:e.finish.toISOString()})),summ:s.summ});}catch{} return s; }
+      throw Error('no calendar');
+    }catch(err){
+      const c=load(key,null);
+      if(c&&c.events) return {events:c.events.map(e=>({...e,start:new Date(e.start),finish:new Date(e.finish)})),summ:c.summ||{}};
+      throw err;
+    }
+  }
+  async function loadWrc(){
+    const y=new Date().getFullYear();
+    const rs=await Promise.all([safe(loadWrcSeason(y)),safe(loadWrcSeason(y+1))]);
+    if(rs.every(r=>!r.ok)) throw rs[0].e;
+    const all=[];
+    rs.forEach((r,i)=>{ if(r.ok) all.push(...wrcBuild(r.v,y+i)); });
+    return all;
+  }
+  const WRC_CLASS={};
+  async function wrcClassify(e){
+    if(!e||e.series!=='wrc'||e.state!=='post'||!e.report) return;
+    if(WRC_CLASS[e.id]) return;
+    const key='rd-wrc-class-'+e.id;
+    let rows=load(key,null);
+    if(!rows||!rows.length){
+      try{ const w=await wikiText(e.report); rows=parseWrcClass(w.text); if(rows.length) try{save(key,rows);}catch{} }catch{ rows=null; }
+    }
+    if(rows&&rows.length){
+      WRC_CLASS[e.id]=rows;
+      e.classified=rows;
+      e.focus={name:'Rally',order:rows.filter(r=>!r.retired).map(r=>({...r})),state:'post'};
+    } else WRC_CLASS[e.id]=[];
+  }
+  async function enrichWrcCards(){
+    const done=(RP.racing?.events||[]).filter(e=>e.series==='wrc'&&e.state==='post'&&e.report&&!e.classified).sort((a,b)=>b.date-a.date).slice(0,3);
+    for(const e of done) await wrcClassify(e);
+    if(done.length){ if(sport==='racing'&&!$('detail').open) rpRender(); else if(RD.modal&&$('detail').open) rdPaintModal(); }
+  }
   async function loadRacing(){
-    const [f1,nc,mg,nh]=await Promise.all([safe(loadF1()),safe(loadNascar()),safe(loadTsdb('motogp',4407)),safe(loadTsdb('nhra',5309))]);
-    const all=[]; for(const r of [f1,nc,mg,nh]) if(r.ok) all.push(...r.v);
+    const [f1,nc,mg,nh,wr]=await Promise.all([safe(loadF1()),safe(loadNascar()),safe(loadTsdb('motogp',4407)),safe(loadTsdb('nhra',5309)),safe(loadWrc())]);
+    const all=[]; for(const r of [f1,nc,mg,nh,wr]) if(r.ok) all.push(...r.v);
     all.sort((a,b)=>a.date-b.date);
-    return {events:all,errors:{f1:!f1.ok,nascar:!nc.ok,motogp:!mg.ok,nhra:!nh.ok},at:Date.now()};
+    return {events:all,errors:{f1:!f1.ok,nascar:!nc.ok,motogp:!mg.ok,nhra:!nh.ok,wrc:!wr.ok},at:Date.now()};
   }
   // ---- PGA (ESPN) ----
   function pgaEvents(d){
@@ -7247,13 +7698,13 @@ document.addEventListener('click',e=>{
     const c=RP[sp]; if(!force&&c&&Date.now()-c.at<TTL) return;
     if(RP.loading[sp]) return RP.loading[sp];
     RP.loading[sp]=(async()=>{
-      try{ RP[sp]=sp==='racing'?await loadRacing():await loadPga(); RP.err[sp]=null; if(sp==='racing') setTimeout(enrichF1Cards,0); try{save('rp-cache-'+sp,RP[sp]);}catch{} }
+      try{ RP[sp]=sp==='racing'?await loadRacing():await loadPga(); RP.err[sp]=null; if(sp==='racing'){ setTimeout(enrichF1Cards,0); setTimeout(enrichWrcCards,0); } try{save('rp-cache-'+sp,RP[sp]);}catch{} }
       catch(e){ RP.err[sp]=String(e&&e.message||e); }
       finally{ RP.loading[sp]=null; if(sport===sp) rpRender(); }
     })();
     return RP.loading[sp];
   }
-  function rpCached(sp){ if(RP[sp]) return; const c=load('rp-cache-'+sp,null); if(c){ for(const e of c.events||[]){ for(const k of ['date','end','raceDate']) if(e[k]&&!(e[k] instanceof Date)) e[k]=new Date(e[k]); for(const s of e.sessions||[]) if(s.date&&!(s.date instanceof Date)) s.date=new Date(s.date); } RP[sp]=c; } }
+  function rpCached(sp){ if(RP[sp]) return; const c=load('rp-cache-'+sp,null); if(c){ for(const e of c.events||[]){ for(const k of ['date','end','raceDate','finishDate']) if(e[k]&&!(e[k] instanceof Date)) e[k]=new Date(e[k]); for(const s of e.sessions||[]) if(s.date&&!(s.date instanceof Date)) s.date=new Date(s.date); } RP[sp]=c; } }
 
   // ---- Racing details upgrade helpers ----
   const RD={stand:null,standLoading:null,standErr:null,open:false,tab:'drivers',jol:{results:null,sprint:null,qual:{}},modal:null,wx:{},pits:{},tz:{},view:'cards'};
@@ -7393,15 +7844,40 @@ document.addEventListener('click',e=>{
     return '<div class="rd-stand"><button type="button" class="rd-bar-btn" data-rd-stand aria-expanded="'+RD.open+'"><span class="rd-ico">🏆</span><span class="rd-lbl">Championship Standings · F1 &amp; NASCAR</span><span class="rd-car">▾</span></button>'+body+'</div>';
   }
   // ---- rendering ----
-  const SERIES={f1:'F1',nascar:'NASCAR',motogp:'MotoGP',nhra:'NHRA'};
+  const SERIES={f1:'F1',nascar:'NASCAR',motogp:'MotoGP',nhra:'NHRA',wrc:'WRC'};
+  const SES_SHORT={'FP1':'PRACTICE 1','FP2':'PRACTICE 2','FP3':'PRACTICE 3','Qual':'QUALIFYING','Sprint Qual':'SPRINT QUALI','SS':'SPRINT QUALI','SR':'SPRINT','Sprint':'SPRINT','Race':'RACE'};
+  const sesShort=n=>SES_SHORT[n]||String(n||'').toUpperCase();
+  function lapText(f,withTotal){
+    if(!f||!(+f.period>0)||!/^(race|sprint|sr)$/i.test(f.name||'')) return '';
+    const tot=+f.totalLaps||0;
+    return 'Lap '+f.period+(withTotal&&tot>=+f.period?'/'+tot:'');
+  }
+  const mdShort=d=>d.toLocaleDateString([], {month:'short',day:'numeric'});
+  function rallyRange(e){
+    const a=e.date, b=e.finishDate||e.end;
+    if(!a||isNaN(a)) return '';
+    if(!b||isNaN(b)||mdShort(a)===mdShort(b)) return fmtD(a);
+    const sameM=a.getMonth()===b.getMonth();
+    return mdShort(a)+' – '+(sameM?String(b.getDate()):mdShort(b))
+  }
   function statusPill(e){
     if(e.cancelled) return '<span class="rp-st">CANCELLED</span>';
-    if(e.state==='in'){ const f=e.focus; const lap=f&&f.period&&/^race$/i.test(f.name)?' · Lap '+f.period:''; return '<span class="rp-st live">● LIVE'+(f?' · '+esc(f.name.toUpperCase()):'')+lap+'</span>'; }
-    if(e.state==='post') return '<span class="rp-st">FINAL</span>';
+    if(e.series==='wrc'){
+      if(e.state==='in') return '<span class="rp-st live">● RALLY WEEKEND</span>';
+      if(e.state==='post') return '<span class="rp-st fin">FINAL</span>';
+      const cd=countdown(e.date);
+      return '<span class="rp-st pre">'+esc(rallyRange(e))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
+    }
+    if(e.state==='in'){ const f=e.focus; const lap=lapText(f,true); return '<span class="rp-st live">● LIVE'+(f&&f.name?' · '+esc(sesShort(f.name)):'')+(lap?' · '+esc(lap):'')+'</span>'; }
+    if(e.state==='post') return '<span class="rp-st fin">FINAL</span>';
     const d=e.raceDate||e.date;
     const cd=countdown(d);
-    return '<span class="rp-st">'+esc((e.timeKnown===false?fmtD(d):fmtDT(d)))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
+    const nx=e.series==='f1'?(e.sessions||[]).find(x=>x.state!=='post'):null;
+    const pre=nx&&nx.name&&!/^race$/i.test(nx.name)?sesShort(nx.name)+' · ':'';
+    return '<span class="rp-st pre">'+esc(pre+(e.timeKnown===false&&!nx?fmtD(d):fmtDT(nx?nx.date:d)))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
   }
+  const medalCls=p=>{ const n=+p; return n>=1&&n<=3?String(n):''; };
+  const tcOf=r=>{ if(r.color&&/^#[0-9a-f]{6}$/i.test(r.color)) return r.color; return r.team?teamColor(r.team):''; };
   function leadersHTML(e){
     const f=e.focus; if(!f||!f.order||!f.order.length) return '';
     const open=expanded.has(e.id);
@@ -7409,14 +7885,15 @@ document.addEventListener('click',e=>{
     const list=open?f.order.slice(0,nhra?20:10):f.order.slice(0,3);
     const rows=list.map((r,i)=>nhra
       ? '<div class="rp-row'+(isFavR(r.name)?' rd-fav':'')+'"><span class="rp-pos">🏆</span>'+starR(r.name)+'<span class="rp-name">'+esc(r.name)+'<small class="rd-team">'+esc(r.cls)+'</small></span><span class="rp-gap"></span></div>'
-      : '<div class="rp-row'+(i===0?' p1':'')+(isFavR(r.name)?' rd-fav':'')+'"><span class="rp-pos">P'+esc(r.pos||i+1)+'</span>'+starR(r.name)+'<span class="rp-name"><span>'+(r.team?'<i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i>':'')+(r.flag?'<img class="rp-flag" src="'+esc(r.flag)+'" alt="" loading="lazy">':'')+esc(r.name)+(r.fl?'<span class="rd-fl">FL</span>':'')+'</span>'+(r.team?'<small class="rd-team">'+esc(r.team)+'</small>':'')+'</span><span class="rp-gap">'+esc(r.gap||'')+'</span></div>').join('');
+      : '<div class="rp-row'+(i===0?' p1':'')+(medalCls(r.pos||i+1)?' rk'+medalCls(r.pos||i+1):'')+(tcOf(r)?' has-tc':'')+(isFavR(r.name)?' rd-fav':'')+'"'+(tcOf(r)?' style="--tc:'+tcOf(r)+'"':'')+'"><span class="rp-pos'+(medalCls(r.pos||i+1)?' medal m'+medalCls(r.pos||i+1):'')+'">P'+esc(r.pos||i+1)+'</span>'+starR(r.name)+'<span class="rp-name"><span>'+(r.flag?'<img class="rp-flag" src="'+esc(r.flag)+'" alt="" loading="lazy">':'')+esc(r.name)+(r.fl?'<span class="rd-fl">FL</span>':'')+'</span>'+(r.team?'<small class="rd-team">'+esc(r.team)+'</small>':'')+'</span><span class="rp-gap">'+esc(e.series==='wrc'&&/^0(\.0+)?$/.test(String(r.gap||'').trim())?(r.time||''):r.gap||'')+'</span></div>').join('');
     const more=f.order.length>3?'<button type="button" class="rp-more" data-rp-expand="'+esc(e.id)+'">'+(open?'Show fewer':nhra?'Show all class winners':'Show Top '+(nhra?20:10))+'</button>':'';
-    const head=e.state==='in'?'Leaders · '+f.name:(nhra?'Class winners':(/^race$/i.test(f.name)||f.name==='Sprint'?'Podium · ':'Top 3 · ')+f.name);
-    return '<div class="rp-sec" style="margin:9px 0 5px">'+esc(head)+'</div><div class="rp-lead">'+rows+'</div>'+more;
+    const head=e.series==='wrc'?(e.classified?'Podium · Final classification':'Winner'):e.state==='in'?'Leaders · '+f.name:(nhra?'Class winners':(/^race$/i.test(f.name)||f.name==='Sprint'?'Podium · ':'Top 3 · ')+f.name);
+    const lap=e.state==='in'?lapText(f,true):'';
+    return '<div class="rp-seshd"><span class="rp-sec">'+esc(head)+'</span>'+(lap&&!(f.totalLaps>0&&f.period<=f.totalLaps&&(e.series==='f1'||e.series==='nascar'))?'<span class="rp-lap">'+esc(lap)+'</span>':'')+'</div><div class="rp-lead">'+rows+'</div>'+more;
   }
   function sessionsHTML(e){
     if(!e.sessions||!e.sessions.length||e.state==='post') return '';
-    return '<div class="rp-sessions">'+e.sessions.map(s=>'<span class="rp-ses'+(s.state==='post'?' done':s.state==='in'?' now':'')+'"><b>'+esc(s.name)+'</b> '+esc(s.state==='post'?'Final':fmtDT(s.date))+'</span>').join('')+'</div>';
+    return '<div class="rp-sessions">'+e.sessions.map(s=>'<span class="rp-ses'+(s.state==='post'?' done':s.state==='in'?' now':'')+'"><b>'+esc(s.name)+'</b> '+esc(s.state==='post'?'Final':s.state==='in'?'● Live':fmtDT(s.date))+'</span>').join('')+'</div>';
   }
   function raceHudHTML(e){
     if(e.state!=='in'||(e.series!=='f1'&&e.series!=='nascar')) return '';
@@ -7442,33 +7919,46 @@ document.addEventListener('click',e=>{
       +'<div class="car" style="left:calc(28px + (100% - 54px) * '+frac.toFixed(4)+')"><span class="cartag" style="border-color:'+col+';box-shadow:0 0 8px color-mix(in srgb,'+col+' 65%,transparent);'+tagShift+'">'+esc(tagTxt)+'</span>'+carSVG+'</div>'
       +'</div><span class="laplab">Lap '+cur+' / '+tot+'</span></div></div>';
   }
+  function rallyMetaHTML(e){
+    const bits=[];
+    if(e.round) bits.push('Round '+esc(e.round));
+    if(e.surface) bits.push(esc(e.surface));
+    if(e.stages) bits.push(esc(e.stages)+' stages');
+    if(e.distance) bits.push(esc(e.distance));
+    return bits.length?'<div class="rp-rmeta">'+bits.map(b=>'<span>'+b+'</span>').join('')+'</div>':'';
+  }
   function raceCard(e){
     const live=e.state==='in';
     return '<article class="rp-card rd-click s-'+e.series+(live?' live':'')+'" data-rp-id="'+esc(e.id)+'" data-rd-open="'+esc(e.id)+'" role="button" tabindex="0" aria-label="'+esc(e.name)+' details">'+(live?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')
       +'<div class="rp-top"><span class="rp-badge">'+SERIES[e.series]+'</span>'+statusPill(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'<span class="rp-details">Details ›</span></div>'
-      +'<div class="rp-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rp-venue">'+esc(e.venue)+'</div>':'')
-      +sessionsHTML(e)+leadersHTML(e)+raceHudHTML(e)+raceLinksHTML(e,'card')+'<div class="rp-src">Source: '+esc(e.src)+(e.src==='TheSportsDB'?' · schedule & results (no live timing)':'')+'</div></article>';
+      +'<div class="rp-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rp-venue">'+esc(e.venue)+'</div>':'')+(e.series==='wrc'?rallyMetaHTML(e):'')
+      +sessionsHTML(e)+(e.series==='wrc'&&e.state==='in'?'<div class="rp-note rd-rnote">Rally in progress · final classification appears here once results are published.</div>':'')+leadersHTML(e)+raceHudHTML(e)+raceLinksHTML(e,'card')+'<div class="rp-src">Source: '+esc(e.src)+(e.src==='TheSportsDB'?' · schedule & results (no live timing)':e.series==='wrc'?' · calendar & final results (no live stage timing)':'')+'</div></article>';
   }
   function racingHTML(){
     const d=RP.racing;
-    const pills=[['all','All'],['f1','F1'],['nascar','NASCAR'],['motogp','MotoGP'],['nhra','NHRA']];
+    const pills=[['all','All'],['f1','F1'],['nascar','NASCAR'],['motogp','MotoGP'],['nhra','NHRA'],['wrc','WRC · Rally']];
     const evs=(d?.events||[]).filter(e=>racingSeries==='all'||e.series===racingSeries);
     const now=Date.now();
     const live=evs.filter(e=>e.state==='in');
     const up=evs.filter(e=>e.state==='pre'&&!e.cancelled&&(e.end?e.end.getTime():e.date.getTime()+3*864e5)>=now-864e5).slice(0,racingSeries==='all'?6:8);
     const done=evs.filter(e=>e.state==='post').sort((a,b)=>b.date-a.date);
-    const recent=racingSeries==='all'?['f1','nascar','motogp','nhra'].map(s=>done.find(e=>e.series===s)).filter(Boolean).sort((a,b)=>b.date-a.date):done.slice(0,3);
+    const recent=racingSeries==='all'?['f1','nascar','motogp','nhra','wrc'].map(s=>done.find(e=>e.series===s)).filter(Boolean).sort((a,b)=>b.date-a.date):done.slice(0,3);
     let h=standingsHTML()+'<div class="rp-series" role="tablist" aria-label="Racing series">'+pills.map(([k,l])=>{const n=(d?.events||[]).filter(e=>k==='all'||e.series===k).length;return '<button type="button" role="tab" data-rp-series="'+k+'" class="'+(racingSeries===k?'on':'')+'" aria-selected="'+(racingSeries===k)+'">'+l+(d?'<span class="n">'+n+'</span>':'')+'</button>';}).join('')+'</div>'+toolsHTML();
     if(RD.view==='mydrivers') return h+myDriversHTML();
     if(!d) return h+'<div class="empty">'+(RP.err.racing?'Could not load racing data. Pull to refresh.':'Loading racing…')+'</div>';
     const notes=[];
-    for(const s of ['f1','nascar','motogp','nhra']) if(d.errors?.[s]&&(racingSeries==='all'||racingSeries===s)) notes.push(SERIES[s]+' feed unavailable right now.');
+    for(const s of ['f1','nascar','motogp','nhra','wrc']) if(d.errors?.[s]&&(racingSeries==='all'||racingSeries===s)) notes.push(SERIES[s]+' feed unavailable right now.');
     if((racingSeries==='nascar'||racingSeries==='all')&&!d.errors?.nascar&&!(d.events||[]).some(e=>e.series==='nascar'&&e.state!=='post'&&e.date.getTime()>=now-864e5)) notes.push('NASCAR: off-season · next event TBA.');
     if(racingSeries==='motogp'||racingSeries==='nhra'||racingSeries==='all'){
       for(const s of ['motogp','nhra']) if((racingSeries==='all'||racingSeries===s)&&!d.errors?.[s]){
         const hasUp=evs.some(e=>e.series===s&&e.state==='pre'&&e.date.getTime()>=now-864e5);
         if(!hasUp) notes.push(SERIES[s]+': off-season · next event TBA.');
       }
+    }
+    if((racingSeries==='wrc'||racingSeries==='all')&&!d.errors?.wrc){
+      const hasUp=(d.events||[]).some(e=>e.series==='wrc'&&(e.state==='pre'||e.state==='in'));
+      if(!hasUp) notes.push('WRC: off-season · next rally TBA.');
+      if(racingSeries==='wrc') notes.push('Rally data: Wikipedia calendar & final classifications (no live stage timing).');
     }
     if(notes.length) h+='<div class="rp-note">'+notes.map(esc).join('<br>')+'</div>';
     const pass=e=>filter==='all'||(filter==='live'&&e.state==='in')||(filter==='upcoming'&&e.state==='pre')||(filter==='final'&&e.state==='post');
@@ -7504,9 +7994,9 @@ document.addEventListener('click',e=>{
       const dt=e.raceDate||e.date;
       const right=e.state==='post'?(w?'🏆 '+esc(w):'Final')+(e.series==='nhra'&&w?'<small>Top Fuel</small>':'<small>Winner</small>')
         :e.state==='in'?'● LIVE':e.cancelled?'Cancelled':esc(countdown(dt)||fmtD(dt))+'<small>'+esc(fmtD(dt))+'</small>';
-      const sub=[e.series==='f1'&&e.jolRound?'Round '+e.jolRound:'',e.venue||e.circuit||''].filter(Boolean).join(' · ');
+      const sub=[e.series==='f1'&&e.jolRound?'Round '+e.jolRound:'',e.series==='wrc'&&e.round?'Round '+e.round:'',e.series==='wrc'&&e.surface?e.surface:'',e.venue||e.circuit||''].filter(Boolean).join(' · ');
       return '<button type="button" class="rp-cal-row s-'+e.series+(next===e?' next':'')+'" data-rd-open="'+esc(e.id)+'" data-rp-id="'+esc(e.id)+'">'
-        +'<span class="d">'+(e.round&&e.series!=='f1'?'R'+esc(e.round):'')+'<b>'+esc(fmtD(dt))+'</b></span>'
+        +'<span class="d">'+(e.round&&e.series!=='f1'&&e.series!=='wrc'?'R'+esc(e.round):'')+'<b>'+esc(e.series==='wrc'?mdShort(dt):fmtD(dt))+'</b></span>'
         +'<span class="n"><b>'+(racingSeries==='all'?'<span class="sb">'+SERIES[e.series]+'</span>':'')+esc(e.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'
         +'<span class="r">'+right+'</span></button>';
     }).join('')+'</div>';
@@ -7639,19 +8129,28 @@ document.addEventListener('click',e=>{
     const x=e.target.closest&&e.target.closest('[data-rp-expand]');
     if(x){ const id=x.dataset.rpExpand; expanded.has(id)?expanded.delete(id):expanded.add(id); rpRender(); }
   });
+  window.__racingBridge={modal:()=>RD.modal,events:()=>RP.racing?.events||[],loaded:()=>!!RP.racing,refresh:()=>rpLoad('racing',true),
+    open:(id)=>{ const e=rdEvent(id); if(!e) return false; const card=[...document.querySelectorAll('#list [data-rd-open]')].find(a=>a.dataset.rdOpen===String(id))||null; if($('detail').open){ try{$('detail').close();}catch{} } rdOpen(id,card); return true; },
+    series:s=>SERIES[s]||s, lap:f=>lapText(f,true)};
   // ---- Racing detail modal ----
   const SES_ORDER=['Race','Sprint','Qual','Sprint Qual','FP3','FP2','FP1'];
   const sesLabel=n=>({'Qual':'Qualifying','Sprint Qual':'Sprint Qualifying'}[n])||n;
   function rdEvent(id){ return (RP.racing?.events||[]).find(e=>e.id===id)||null; }
   function rdStatus(e){
     if(e.cancelled) return '<span class="rp-st">CANCELLED</span>';
-    if(e.state==='in'){ const f=e.focus; const lap=f&&f.period&&/^race$/i.test(f.name)?' · Lap '+f.period:''; return '<span class="rp-st live">● LIVE'+(f?' · '+esc(f.name.toUpperCase()):'')+lap+'</span>'; }
-    if(e.state==='post') return '<span class="rp-st">FINAL</span>';
+    if(e.series==='wrc'){
+      if(e.state==='in') return '<span class="rp-st live">● RALLY WEEKEND</span>';
+      if(e.state==='post') return '<span class="rp-st fin">FINAL</span>';
+      const cd=countdown(e.date);
+      return '<span class="rp-st pre">'+esc(rallyRange(e))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
+    }
+    if(e.state==='in'){ const f=e.focus; const lap=lapText(f,true); return '<span class="rp-st live">● LIVE'+(f&&f.name?' · '+esc(sesShort(f.name)):'')+(lap?' · '+esc(lap):'')+'</span>'; }
+    if(e.state==='post') return '<span class="rp-st fin">FINAL</span>';
     const d=e.raceDate||e.date; const cd=countdown(d);
-    return '<span class="rp-st">'+esc(e.timeKnown===false?fmtD(d):fmtDT(d))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
+    return '<span class="rp-st pre">'+esc(e.timeKnown===false?fmtD(d):fmtDT(d))+'</span>'+(cd?'<span class="rp-count">'+esc(cd)+'</span>':'');
   }
   // ---- Race website links + Driver Quick Sheet (real API URLs only) ----
-  const SERIES_SITE={motogp:{href:'https://www.motogp.com/',label:'MotoGP.com ↗',note:'series site'},nhra:{href:'https://www.nhra.com/',label:'NHRA.com ↗',note:'series site'}};
+  const SERIES_SITE={motogp:{href:'https://www.motogp.com/',label:'MotoGP.com ↗',note:'series site'},nhra:{href:'https://www.nhra.com/',label:'NHRA.com ↗',note:'series site'},wrc:{href:'https://www.wrc.com/',label:'WRC.com ↗',note:'series site'}};
   const httpsUrl=u=>{ u=String(u||''); if(/^http:\/\//.test(u)) u='https://'+u.slice(7); return /^https:\/\//.test(u)?u:''; };
   function raceLinks(e){
     const out=[];
@@ -7663,6 +8162,10 @@ document.addEventListener('click',e=>{
       const r=e.series==='f1'?f1RoundFor(e):null;
       const wiki=httpsUrl(r?.url);
       if(wiki) out.push({href:wiki,label:'Wikipedia ↗',title:'Race article on Wikipedia (Jolpica F1)'});
+    } else if(e.series==='wrc'){
+      const pg=e.report||e.seasonPage;
+      if(pg) out.push({href:'https://en.wikipedia.org/wiki/'+encodeURIComponent(pg.replace(/ /g,'_')),label:'Wikipedia ↗',title:(e.report?'Rally article':'Season article')+' on Wikipedia'});
+      out.push({href:'https://www.wrc.com/',label:'WRC.com ↗',title:'Official WRC site'});
     } else if(SERIES_SITE[e.series]){
       const ss=SERIES_SITE[e.series];
       out.push({href:ss.href,label:ss.label,title:'Official '+SERIES[e.series]+' series site (no per-race link in the feed)'});
@@ -7724,7 +8227,7 @@ document.addEventListener('click',e=>{
     const d=driverInfo(name,series);
     const fav=isFavR(name);
     return '<div class="ds-back" data-ds-close></div><div class="ds-sheet s-'+(d.ser||'f1')+'" role="dialog" aria-label="'+esc(name)+' quick sheet">'
-      +'<div class="ds-top">'+(d.ser?'<span class="rp-badge'+(d.ser==='nascar'?' b-nascar':'')+'">'+SERIES[d.ser]+'</span>':'')+'<b>'+esc(name)+'</b>'+(d.team?'<small>'+esc(d.team)+'</small>':'')+'<button type="button" class="rd-x" data-ds-close aria-label="Close driver sheet">✕</button></div>'
+      +'<div class="ds-top">'+(d.ser?'<span class="rp-badge'+(d.ser==='nascar'?' b-nascar':'')+'">'+SERIES[d.ser]+'</span>':'')+'<b>'+esc(name)+'</b>'+(d.team?'<small>'+esc(d.team)+'</small>':'')+'<button type="button" class="rd-x" data-ds-close aria-label="Close driver sheet"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div>'
       +'<div class="ds-grid"><div><small>Championship</small><span>'+(d.pos?'P'+esc(d.pos):'—')+'</span></div><div><small>Points</small><span>'+(d.points!==''&&d.points!=null?esc(d.points):'—')+'</span></div><div><small>Wins</small><span>'+(d.wins!==''&&d.wins!=null?esc(d.wins):'—')+'</span></div></div>'
       +'<div class="ds-sec">Season results'+(d.results.length?' · '+d.results.length:'')+'</div>'
       +(d.results.length?'<div class="ds-res">'+d.results.slice(0,8).map(r=>'<div class="ds-r"'+(r.id?' data-ds-ev="'+esc(r.id)+'"':'')+'><span>'+esc(r.ev)+'</span><b>'+esc(r.res)+'</b></div>').join('')+(d.results.length>8?'<div class="rd-note">Showing latest 8 of '+d.results.length+'</div>':'')+'</div>':'<div class="rd-note">No results loaded for this driver yet.</div>')
@@ -7737,9 +8240,9 @@ document.addEventListener('click',e=>{
   }
   function dsClose(){ DS.open=null; dsMount(); const f=document.getElementById('ds-float'); if(f) f.innerHTML=''; }
   function rdHeader(e){
-    const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b'}[e.series];
-    return '<div class="rd-head" style="--lc:'+lc+'"><div class="rp-top"><span class="rp-badge'+(e.series==='nascar'?' b-nascar':'')+'">'+SERIES[e.series]+'</span>'+rdStatus(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'<button type="button" class="rd-x" data-dp-close aria-label="Close">✕</button></div>'
-      +'<div class="rd-h-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rd-h-venue">📍 '+esc(e.venue)+'</div>':'')+specsHTML(e)+raceLinksHTML(e,'modal')+'</div>';
+    const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b',wrc:'#22c55e'}[e.series];
+    return '<div class="rd-head" style="--lc:'+lc+'"><div class="rp-top"><span class="rp-badge b-'+e.series+'">'+SERIES[e.series]+'</span>'+rdStatus(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'<button type="button" class="rd-x" data-dp-close aria-label="Close"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div>'
+      +'<div class="rd-h-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rd-h-venue">📍 '+esc(e.venue)+'</div>':'')+heroMetaHTML(e)+specsHTML(e)+raceLinksHTML(e,'modal')+'</div>';
   }
   // ---- Racing upgrades helpers ----
   async function jolPits(round){
@@ -7875,7 +8378,7 @@ document.addEventListener('click',e=>{
   function f1Table(rows,kind){
     const race=kind!=='qual';
     return '<div class="rd-tbl"><div class="rd-tr hd"><span></span><span>POS</span><span>DRIVER</span>'+(race?'<span style="text-align:center">+/−</span>':'')+'<span style="text-align:right">'+(race?'GAP / STATUS':'BEST')+'</span>'+(race?'<span style="text-align:right">PTS</span>':'')+'</div>'
-      +rows.map(r=>'<div class="rd-tr'+(race?'':' moto')+(isFavR(r.name)?' rd-fav':'')+'"'+(race?'':' style="grid-template-columns:24px 26px minmax(0,1fr) 70px"')+'>'+starR(r.name)+'<span class="pos">'+esc(/^\d+$/.test(r.posText)?r.posText:r.posText)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'f1')+(r.fl?'<span class="rd-fl">FL</span>'+(r.flTime?'<span class="rd-flt">'+esc(r.flTime)+'</span>':''):'')+(race&&r.stops?'<span class="rd-stops">'+r.stops+(r.stops===1?' stop':' stops')+'</span>':'')+'</b><small>'+esc(r.team)+'</small></span></span>'+(race?deltaHTML(r):'')+'<span class="gap">'+esc(r.gap||'')+'</span>'+(race?'<span class="pts">'+(r.points!==''?'+'+esc(r.points):'')+'</span>':'')+'</div>').join('')+'</div>'
+      +rows.map(r=>'<div class="rd-tr'+(race?'':' moto')+(medalCls(r.posText)&&race?' pod'+medalCls(r.posText):'')+(isFavR(r.name)?' rd-fav':'')+'"'+(race?'':' style="grid-template-columns:24px 26px minmax(0,1fr) 70px"')+'>'+starR(r.name)+'<span class="pos'+(medalCls(r.posText||r.pos)?' medal m'+medalCls(r.posText||r.pos):'')+'">'+esc(/^\d+$/.test(r.posText)?r.posText:r.posText)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'f1')+(r.fl?'<span class="rd-fl">FL</span>'+(r.flTime?'<span class="rd-flt">'+esc(r.flTime)+'</span>':''):'')+(race&&r.stops?'<span class="rd-stops">'+r.stops+(r.stops===1?' stop':' stops')+'</span>':'')+'</b><small>'+esc(r.team)+'</small></span></span>'+(race?deltaHTML(r):'')+'<span class="gap">'+esc(r.gap||'')+'</span>'+(race?'<span class="pts">'+(r.points!==''?'+'+esc(r.points):'')+'</span>':'')+'</div>').join('')+'</div>'
       +(race?'<div class="rd-note">+/− = places gained or lost from starting grid (G = grid, shown for retirements) · FL = fastest lap · Source: Jolpica F1</div>':'<div class="rd-note">Best qualifying lap · Source: Jolpica F1</div>');
   }
   function pitsSummaryHTML(cur){
@@ -7888,13 +8391,13 @@ document.addEventListener('click',e=>{
     const rows=e.focus?.order||[];
     if(!rows.length) return '';
     return '<div class="rd-sec">Full classification · '+esc(e.focus.name)+'</div><div class="rd-tbl"><div class="rd-tr moto hd"><span></span><span>POS</span><span>RIDER</span><span style="text-align:right">TIME / GAP</span><span></span></div>'
-      +rows.map(r=>'<div class="rd-tr moto'+(isFavR(r.name)?' rd-fav':'')+'">'+starR(r.name)+'<span class="pos">'+esc(r.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'motogp')+'</b><small>'+esc(r.team||'')+'</small></span></span><span class="gap">'+esc(r.gap||'')+'</span><span></span></div>').join('')+'</div><div class="rd-note">Source: TheSportsDB · points not provided by this feed</div>';
+      +rows.map(r=>'<div class="rd-tr moto'+(medalCls(r.pos)?' pod'+medalCls(r.pos):'')+(isFavR(r.name)?' rd-fav':'')+'">'+starR(r.name)+'<span class="pos'+(medalCls(r.posText||r.pos)?' medal m'+medalCls(r.posText||r.pos):'')+'">'+esc(r.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'motogp')+'</b><small>'+esc(r.team||'')+'</small></span></span><span class="gap">'+esc(r.gap||'')+'</span><span></span></div>').join('')+'</div><div class="rd-note">Source: TheSportsDB · points not provided by this feed</div>';
   }
   function nascarTable(e){
     const rows=e.focus?.order||[];
     if(!rows.length) return '<div class="rp-note">'+(e.state==='pre'?'Starting field not posted yet.':'Classification not available yet.')+'</div>';
     return '<div class="rd-sec">'+(e.state==='in'?'Running order · Race':'Full classification · Race')+' · '+rows.length+' drivers</div><div class="rd-tbl"><div class="rd-tr moto hd" style="grid-template-columns:24px 26px minmax(0,1fr)"><span></span><span>POS</span><span>DRIVER</span></div>'
-      +rows.map(r=>'<div class="rd-tr moto'+(isFavR(r.name)?' rd-fav':'')+'" style="grid-template-columns:24px 26px minmax(0,1fr)">'+starR(r.name)+'<span class="pos">'+esc(r.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:#facc15"></i><span class="tx"><b>'+driverLink(r.name,'nascar')+'</b></span></span></div>').join('')+'</div><div class="rd-note">ESPN lists finishing order only for NASCAR (no car #, manufacturer, team or gaps in this feed).</div>';
+      +rows.map(r=>'<div class="rd-tr moto'+(medalCls(r.pos)?' pod'+medalCls(r.pos):'')+(isFavR(r.name)?' rd-fav':'')+'" style="grid-template-columns:24px 26px minmax(0,1fr)">'+starR(r.name)+'<span class="pos'+(medalCls(r.posText||r.pos)?' medal m'+medalCls(r.posText||r.pos):'')+'">'+esc(r.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:#facc15"></i><span class="tx"><b>'+driverLink(r.name,'nascar')+'</b></span></span></div>').join('')+'</div><div class="rd-note">ESPN lists finishing order only for NASCAR (no car #, manufacturer, team or gaps in this feed).</div>';
   }
   function nascarChampContext(){
     const ns=RD.nstand; if(!ns||!ns.rows.length) return '';
@@ -7935,17 +8438,23 @@ document.addEventListener('click',e=>{
         h+='<div class="rp-note">Loading session results…</div>'+scheduleHTML(e);
       } else {
         const ses=m.sessions;
-        if(ses.length) h+='<div class="rd-ses" role="tablist">'+ses.map(s=>'<button type="button" role="tab" data-rd-ses="'+esc(s.key)+'" class="'+(m.sel===s.key?'on':'')+'">'+esc(sesLabel(s.label))+'<small>'+esc(s.state==='post'?'Final':s.state==='in'?'Live':fmtD(s.date))+'</small></button>').join('')+'</div>';
+        if(ses.length) h+='<div class="rd-ses" role="tablist">'+ses.map(s=>'<button type="button" role="tab" data-rd-ses="'+esc(s.key)+'" class="'+(m.sel===s.key?'on':'')+(s.state==='in'?' rd-ses-live':'')+'">'+esc(sesLabel(s.label))+'<small>'+esc(s.state==='post'?'Final':s.state==='in'?'Live':fmtD(s.date))+'</small></button>').join('')+'</div>';
         const cur=ses.find(s=>s.key===m.sel);
         if(cur&&cur.rows&&cur.rows.length){ if(cur.key==='race'&&cur.pits&&cur.pits.total) h+=pitsSummaryHTML(cur); h+=f1Table(cur.rows,cur.kind); }
         else if(cur&&cur.state==='pre') h+='<div class="rp-note">'+esc(sesLabel(cur.label))+' starts '+esc(fmtDT(cur.date))+'.</div>';
-        else { const eo=(cur&&cur.espnOrder)||[]; h+='<div class="rp-note">'+esc(cur?sesLabel(cur.label):'This session')+': ESPN lists the running order only (no lap times or gaps)'+(eo.length?'.':' — not available yet.')+'</div>'+(eo.length?'<div class="rd-tbl">'+eo.map(o=>'<div class="rd-tr moto" style="grid-template-columns:24px 26px minmax(0,1fr)">'+starR(o.name)+'<span class="pos">'+esc(o.pos)+'</span><span class="drv"><span class="tx"><b>'+esc(o.name)+'</b></span></span></div>').join('')+'</div>':''); }
+        else { const eo=(cur&&cur.espnOrder)||[]; h+='<div class="rp-note">'+esc(cur?sesLabel(cur.label):'This session')+': ESPN lists the running order only (no lap times or gaps)'+(eo.length?'.':' — not available yet.')+'</div>'+(eo.length?'<div class="rd-tbl"><div class="rd-tr moto hd" style="grid-template-columns:24px 30px minmax(0,1fr)"><span></span><span>POS</span><span>'+(cur&&cur.state==='in'?'RUNNING ORDER':'DRIVER')+'</span></div>'+eo.map(o=>'<div class="rd-tr moto'+(medalCls(o.pos)?' pod'+medalCls(o.pos):'')+(isFavR(o.name)?' rd-fav':'')+'" style="grid-template-columns:24px 30px minmax(0,1fr)">'+starR(o.name)+'<span class="pos'+(medalCls(o.pos)?' medal m'+medalCls(o.pos):'')+'">'+esc(o.pos)+'</span><span class="drv"><i class="rd-bar" style="--tc:'+(o.color&&/^#[0-9a-f]{6}$/i.test(o.color)?o.color:teamColor(o.team))+'"></i><span class="tx"><b>'+driverLink(o.name,'f1')+'</b>'+(o.team?'<small>'+esc(o.team)+'</small>':'')+'</span></span></div>').join('')+'</div>':''); }
         h+=scheduleHTML(e);
       }
     } else if(e.series==='nascar'){
       h+=nascarTable(e);
       if(e.state!=='post'){ h+=scheduleHTML(e); h+=nascarChampContext(); }
       else h+=nascarSeasonHTML(e);
+    } else if(e.series==='wrc'){
+      if(e.state==='post'){
+        if(e.report&&!e.classified&&WRC_CLASS[e.id]===undefined) h+='<div class="rp-note">Loading final classification…</div>';
+        h+=wrcTable(e);
+        h+=wrcScheduleHTML(e);
+      } else h+=wrcScheduleHTML(e);
     } else if(e.series==='motogp'){
       h+=motoTable(e);
       if(e.state!=='post') h+=scheduleHTML(e);
@@ -7959,11 +8468,102 @@ document.addEventListener('click',e=>{
     }
     return h;
   }
+  // ---- SD-58: Racing detail "race center" upgrades ----
+  const RALLY_COLORS=[[/toyota/i,'#EB0A1E'],[/hyundai/i,'#00AAD2'],[/m-sport|ford/i,'#1E5BC6'],[/lancia/i,'#8B1E3F'],[/skoda|škoda/i,'#4BA82E']];
+  function rallyTeamColor(t){ for(const [re,c] of RALLY_COLORS) if(re.test(t||'')) return c; return '#64748b'; }
+  function heroMetaHTML(e){
+    const bits=[];
+    if(e.series==='wrc'){
+      if(e.round) bits.push('Round '+esc(e.round));
+      bits.push(esc(rallyRange(e)));
+      if(e.surface) bits.push(esc(e.surface)+' surface');
+    } else {
+      const d=e.raceDate||e.date;
+      if(d&&!isNaN(d)) bits.push(esc(e.timeKnown===false?fmtD(d):fmtDT(d)));
+      if(e.series==='f1'&&e.jolRound) bits.push('Round '+esc(e.jolRound));
+      else if(e.round) bits.push('Round '+esc(e.round));
+    }
+    return bits.length?'<div class="rd-h-meta">🗓️ '+bits.join(' · ')+'</div>':'';
+  }
+  function quickInfoHTML(e){
+    const chips=[];
+    const chip=(k,v,cls)=>'<span class="rd-chip'+(cls?' '+cls:'')+'"><small>'+esc(k)+'</small><b>'+v+'</b></span>';
+    const loc=e.circuit||e.venue||'';
+    if(e.series==='wrc'){
+      if(e.venue) chips.push(chip('HQ',esc(e.venue)));
+      if(e.surface) chips.push(chip('Surface',esc(e.surface)));
+      if(e.stages) chips.push(chip('Stages',esc(e.stages)));
+      if(e.distance) chips.push(chip('Distance',esc(e.distance)));
+      chips.push(chip('Dates',esc(rallyRange(e))));
+      chips.push(chip('Status',e.cancelled?'Cancelled':e.state==='post'?'Final':e.state==='in'?'In progress':'Upcoming'));
+      const w=e.focus&&e.focus.order&&e.focus.order[0];
+      if(e.state==='post'&&w) chips.push(chip('Winner','🏆 '+esc(w.name)+(w.team?' <i>· '+esc(w.team)+'</i>':''),'win'));
+      return chips.length?'<div class="rd-quick" aria-label="Rally info">'+chips.join('')+'</div>':'';
+    }
+    if(loc) chips.push(chip(e.series==='nascar'?'Track':'Circuit',esc(loc)));
+    if(e.series==='f1'){
+      const r=f1RoundFor(e);
+      if(r&&e.state==='post'){ const w=r.rows.find(x=>String(x.position)==='1'); if(w&&+w.laps>0) chips.push(chip('Laps',esc(w.laps))); }
+      const m=RD.f1modal&&RD.f1modal.id===e.id?RD.f1modal:null;
+      const live=(e.sessions||[]).find(s=>s.state==='in');
+      if(live){ const lap=lapText({name:live.name,period:live.period,totalLaps:live.totalLaps},true); chips.push(chip('Session','● '+esc(sesLabel(sesShort(live.name)==='RACE'?'Race':live.name))+(lap?' · '+esc(lap):''),'live')); }
+      else chips.push(chip('Status',e.cancelled?'Cancelled':e.state==='post'?'Final':'Upcoming'));
+      const fl=r&&e.state==='post'?r.rows.find(x=>String(x.FastestLap?.rank)==='1'):null;
+      if(fl&&fl.FastestLap?.Time?.time) chips.push(chip('Fastest lap','🟣 '+esc(fl.FastestLap.Time.time)+' · '+esc(fl.Driver?.familyName||'')));
+      const rr=r&&e.state==='post'?r.rows.find(x=>String(x.position)==='1'):null;
+      if(rr) chips.push(chip('Winner','🏆 '+esc(((rr.Driver?.givenName||'')+' '+(rr.Driver?.familyName||'')).trim()),'win'));
+      else if(live&&live.order&&live.order[0]) chips.push(chip('Leader',esc(live.order[0].name),'win'));
+    } else {
+      const f=e.focus;
+      if(e.series==='nascar'&&f&&+f.totalLaps>0) chips.push(chip('Laps',esc(e.state==='in'&&+f.period>0?f.period+' / '+f.totalLaps:f.totalLaps)));
+      if(e.state==='in'){ const lap=lapText(f,true); chips.push(chip('Status','● Live'+(lap&&e.series!=='nascar'?' · '+esc(lap):''),'live')); }
+      else chips.push(chip('Status',e.cancelled?'Cancelled':e.state==='post'?'Final':'Upcoming'));
+      const w=winnerOf(e);
+      if(w) chips.push(chip(e.state==='in'?'Leader':'Winner',(e.state==='in'?'':'🏆 ')+esc(w),'win'));
+    }
+    if(e.tv) chips.push(chip('Broadcast','📺 '+esc(e.tv)));
+    return chips.length?'<div class="rd-quick" aria-label="Race info">'+chips.join('')+'</div>':'';
+  }
+  function wrcTable(e){
+    const rows=e.classified||[];
+    if(!rows.length){
+      const w=e.winner;
+      if(e.state==='post'&&w&&w.name) return '<div class="rd-sec">Winner</div><div class="rd-tbl"><div class="rd-tr moto pod1"><span></span><span class="pos medal m1">1</span><span class="drv"><i class="rd-bar" style="--tc:'+rallyTeamColor(w.team)+'"></i><span class="tx"><b>'+driverLink(w.name,'wrc')+'</b><small>'+esc([w.codriver?'Co-driver '+w.codriver:'',w.team].filter(Boolean).join(' · '))+'</small></span></span><span class="gap">'+esc(w.time||'')+'</span><span></span></div></div><div class="rd-note">Full classification not published yet · Source: Wikipedia season summary</div>';
+      return '';
+    }
+    let rank=0;
+    return '<div class="rd-sec">Final classification · Rally1 · '+rows.filter(r=>!r.retired).length+' classified</div><div class="rd-tbl"><div class="rd-tr wrc hd"><span></span><span>POS</span><span>DRIVER / CO-DRIVER</span><span style="text-align:right">TIME / GAP</span><span style="text-align:right">PTS</span></div>'
+      +rows.map(r=>{
+        if(!r.retired) rank++;
+        const medal=!r.retired?medalCls(r.pos):'';
+        const gap=r.retired?r.gap:(String(r.gap||'').trim()==='0.0'?(r.time||''):(r.gap||r.time||''));
+        return '<div class="rd-tr wrc'+(medal?' pod'+medal:'')+(r.retired?' ret':'')+(isFavR(r.name)?' rd-fav':'')+'">'+starR(r.name)+'<span class="pos'+(medal?' medal m'+medal:'')+'">'+esc(r.retired?'DNF':r.pos)+'</span>'
+          +'<span class="drv"><i class="rd-bar" style="--tc:'+rallyTeamColor(r.team)+'"></i><span class="tx"><b>'+driverLink(r.name,'wrc')+'</b><small>'+(r.num?'<span class="rd-num">'+esc(r.num)+'</span>':'')+esc([r.codriver,r.team].filter(Boolean).join(' · '))+'</small></span></span>'
+          +'<span class="gap"'+(r.retired?' style="font-size:.62rem;color:#94a3b8"':'')+'>'+esc(gap)+(!r.retired&&rank===1&&r.time&&gap!==r.time?'<small class="rd-wt">'+esc(r.time)+'</small>':'')+'</span><span class="pts">'+(r.points!==''?'+'+esc(r.points):'')+'</span></div>';
+      }).join('')+'</div><div class="rd-note">POS = Rally1 class position · PTS = total points incl. Sunday & Power Stage bonuses · Source: Wikipedia rally article</div>';
+  }
+  function wrcScheduleHTML(e){
+    const season=(RP.racing?.events||[]).filter(x=>x.series==='wrc'&&x.year===e.year).sort((a,b)=>a.date-b.date);
+    let h='<div class="rd-sec">Rally schedule</div><div class="rd-sched rd-rsched"><b>Rally</b><span>'+esc(rallyRange(e))+' · '+esc(String(e.year))+'</span><span>'+esc(countdown(e.date)||(e.state==='in'?'In progress':''))+'</span>'
+      +(e.venue?'<b>HQ</b><span>'+esc(e.venue)+'</span><span></span>':'')
+      +(e.surface?'<b>Surface</b><span>'+esc(e.surface)+'</span><span></span>':'')
+      +(e.stages||e.distance?'<b>Stages</b><span>'+esc([e.stages?e.stages+' special stages':'',e.distance].filter(Boolean).join(' · '))+'</span><span></span>':'')
+      +'</div>';
+    if(e.state==='in') h+='<div class="rp-note">Rally in progress. Live stage times aren\'t available from this feed; the final classification appears once results are published.</div>';
+    if(e.cancelled) h+='<div class="rp-note">This rally was removed from the calendar.</div>';
+    if(season.length) h+='<div class="rd-sec">'+esc(String(e.year))+' WRC calendar · '+season.filter(x=>!x.cancelled).length+' rounds</div><div class="rd-sched rd-rcal">'+season.map(x=>'<b>'+esc(x.round?'R'+x.round:'–')+'</b><span>'+esc(x.name)+(x.id===e.id?' ◂':'')+'<small>'+esc(rallyRange(x))+(x.surface?' · '+x.surface:'')+'</small></span><span>'+esc(x.cancelled?'Cancelled':x.state==='post'?(x.winner&&x.winner.name?'🏆 '+lastNameW(x.winner.name):'Final'):x.state==='in'?'In progress':'')+'</span>').join('')+'</div>';
+    return h;
+  }
+  const lastNameW=n=>String(n||'').trim().split(/\s+/).slice(-1)[0]||'';
+  function upcomingTimetableHTML(e){
+    if(e.series==='f1'&&e.sessions?.length) return scheduleHTML(e);
+    return scheduleHTML(e);
+  }
   function rdPaintModal(){
     const e=rdEvent(RD.modal); const d=$('detail'); if(!e||!d.open) return;
     const body=d.querySelector('.detail-body'); if(!body) return;
     const top=body.scrollTop;
-    body.innerHTML=rdHeader(e)+rdWeatherHTML(e)+'<div id="rd-body">'+rdBody(e)+'</div>';
+    body.innerHTML=rdHeader(e)+quickInfoHTML(e)+rdWeatherHTML(e)+'<div id="rd-body">'+rdBody(e)+'</div>';
     body.scrollTop=top;
   }
   async function rdLoadF1Modal(e){
@@ -7974,18 +8574,27 @@ document.addEventListener('click',e=>{
       const sessions=[];
       const espnSes=(e.sessions||[]);
       const findSes=re=>espnSes.find(s=>re.test(s.name));
+      const rsAny=findSes(/^race$/i);
+      if(!r&&rsAny){
+        // Race weekend still under way (or results not yet in Jolpica): keep the Race session as a selectable tab
+        sessions.push({key:'race',label:'Race',kind:'espn',rows:[],espnOrder:rsAny.state==='pre'?[]:rsAny.order,state:rsAny.state,date:rsAny.date});
+      }
       if(r){
         e.lat=r.lat; e.lon=r.lon;
         const rs=findSes(/^race$/i);
         const raceRows=r.rows.map(x=>jolRow(x,'race'));
         const pits=await jolPits(r.round);
         if(pits&&pits.total) for(const x of raceRows) if(x.driverId&&pits.by[x.driverId]) x.stops=pits.by[x.driverId];
-        sessions.push({key:'race',label:'Race',kind:'race',rows:raceRows,pits,round:r.round,state:rs?.state||'post',date:rs?.date||e.raceDate});
+        sessions.push({key:'race',label:'Race',kind:raceRows.length?'race':'espn',rows:raceRows,espnOrder:raceRows.length?[]:(rs&&rs.state!=='pre'?rs.order:[]),pits,round:r.round,state:rs?.state||'post',date:rs?.date||e.raceDate});
         const sp=findSes(/sprint/i);
         if(sp){
           try{ const spr=await jolSeason('sprint'); const sr=Object.values(spr).find(x=>x.round===r.round); if(sr&&sr.rows.length) sessions.push({key:'sprint',label:sp.name,kind:'sprint',rows:sr.rows.map(x=>jolRow(x,'race')),state:sp.state,date:sp.date}); }catch{}
         }
         try{ const q=await jolQual(r.round); const qs=findSes(/^qual/i); if(q.length) sessions.push({key:'qual',label:'Qual',kind:'qual',rows:q.map(x=>jolRow(x,'qual')),state:qs?.state||'post',date:qs?.date||e.date}); }catch{}
+      }
+      if(!sessions.some(x=>x.key==='qual')){
+        const qs=findSes(/^qual/i);
+        if(qs) sessions.push({key:'qual',label:'Qual',kind:'espn',rows:[],espnOrder:qs.state==='pre'?[]:qs.order,state:qs.state,date:qs.date});
       }
       for(const s of espnSes){
         if(/^(race|qual)/i.test(s.name)||(/sprint/i.test(s.name)&&sessions.some(x=>x.key==='sprint'))) continue;
@@ -8002,13 +8611,14 @@ document.addEventListener('click',e=>{
     const e=rdEvent(id); if(!e) return;
     RD.modal=id; RD.descOpen=null;
     detailGameId=null;
-    const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b'}[e.series];
+    const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b',wrc:'#22c55e'}[e.series];
     const d=$('detail'); d.style.border='2px solid '+lc+'77'; d.style.boxShadow='0 0 50px '+lc+'66, 0 25px 70px #000c';
-    openFromCard(card, rdHeader(e)+rdWeatherHTML(e)+'<div id="rd-body">'+rdBody(e)+'</div>');
+    openFromCard(card, rdHeader(e)+quickInfoHTML(e)+rdWeatherHTML(e)+'<div id="rd-body">'+rdBody(e)+'</div>');
     d.classList.remove('dp-mode');
     rdLoadWeather(e);
     if(e.series==='f1'){ rdLoadF1Modal(e); if(e.state==='pre') loadStandings(); }
     if(e.series==='nascar'&&e.state==='pre') loadNascarStandings();
+    if(e.series==='wrc'&&e.state==='post'&&e.report&&!e.classified) wrcClassify(e).then(()=>{ if(RD.modal===e.id) rdPaintModal(); });
   }
   document.addEventListener('click',e=>{
     const t=e.target; if(!t.closest) return;
@@ -8035,7 +8645,7 @@ document.addEventListener('click',e=>{
   }
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&DS.open&&!$('detail').open){ DS.open=null; dsFloat(); } });
   window.__rpSwipeSeries=dir=>{
-    const order=['all','f1','nascar','motogp','nhra'];
+    const order=['all','f1','nascar','motogp','nhra','wrc'];
     const i=Math.max(0,order.indexOf(racingSeries)), k=i+dir;
     if(k<0||k>=order.length) return false;
     racingSeries=order[k]; save('racingSeries',racingSeries); rpRender();
@@ -8044,6 +8654,340 @@ document.addEventListener('click',e=>{
   };
   window.__rp=RP;
   if(isEventSport()) show(); // initial load ran before this wrapper existed
+})();
+
+// ===== Floating pinned-game mini-scoreboard pill =====
+(function(){
+  const KEY='scoreboardPinnedGame';
+  const STALE_MS=24*3600e3, MISSING_GRACE_MS=6*3600e3;
+  const PIN_SVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
+  let pin=null, pill=null, pollT=0, polling=false, lastPoll=0, missSince=0, lastSig='';
+  const isEv=sp=>!!(SPORTS[sp]&&SPORTS[sp].event);
+  function readPin(){
+    const p=load(KEY,null);
+    if(!p||!p.id||!p.sport||!SPORTS[p.sport]||!p.snapshot) return null;
+    if(p.sport==='racing'){ if(p.snapshot.kind!=='race') return null; }
+    else if(isEv(p.sport)||!Array.isArray(p.snapshot.teams)||p.snapshot.teams.length<2) return null;
+    if(!p.at||Date.now()-p.at>STALE_MS){ try{localStorage.removeItem(KEY)}catch{} return null; }
+    p.snapshot.date=new Date(p.snapshot.date);
+    return p;
+  }
+  function writePin(){
+    if(!pin){ try{localStorage.removeItem(KEY)}catch{} return; }
+    const s=pin.snapshot;
+    save(KEY,{id:pin.id,sport:pin.sport,at:pin.at,snapshot:{...s,date:(s.date instanceof Date?s.date:new Date(s.date)).toISOString()}});
+  }
+  function snap(g,sp){
+    const tm=t=>({name:t.name,nick:t.nick,full:t.full,logo:t.logo,score:t.score,color:t.color,tid:t.tid,winner:!!t.winner});
+    const s=g.sit||null;
+    return {id:String(g.id),sport:sp,state:g.state,detail:g.detail||'',date:(g.date instanceof Date?g.date:new Date(g.date)),slate:g.slate||'',period:g.period||0,clock:g.clock||'',
+      teams:g.teams.slice(0,2).map(tm),sit:s?{dd:s.dd||'',possId:s.possId||'',posTxt:s.posTxt||''}:null};
+  }
+  // ---- Racing pins (series badge + P1/P2 leaders or event name; real feed fields only) ----
+  const RB=()=>window.__racingBridge;
+  const RD_MODAL=()=>RB()&&RB().modal?RB().modal():null;
+  const raceEv=id=>(RB()?RB().events():[]).find(e=>String(e.id)===String(id))||null;
+  const lastNm=n=>String(n||'').trim().split(/\s+/).slice(-1)[0]||'';
+  function snapRace(e){
+    const f=e.focus||null;
+    const leaders=((f&&f.order)||[]).slice(0,2).map((o,i)=>({pos:o.pos||i+1,name:o.name||'',cls:o.cls||''}));
+    const d=e.raceDate||e.date;
+    return {kind:'race',id:String(e.id),sport:'racing',series:e.series,state:e.state,cancelled:!!e.cancelled,name:e.name||'',
+      date:(d instanceof Date?d:new Date(d)),session:f&&f.name||'',lap:f?+f.period||0:0,totalLaps:f?+f.totalLaps||0:0,leaders};
+  }
+  function raceBtnHTML(e,cls){
+    const on=isPinned(e.id,'racing');
+    const lab=(on?'Unpin ':'Pin ')+e.name+' '+(on?'from':'to')+' floating scoreboard';
+    return '<button type="button" class="gp-btn gp-race'+(cls?' '+cls:'')+(on?' on':'')+'" data-gp-pin="'+esc(e.id)+'" data-gp-sport="racing" aria-pressed="'+on+'" aria-label="'+esc(lab)+'" title="'+(on?'Unpin from floating scoreboard':'Pin to floating scoreboard')+'">'+PIN_SVG+'</button>';
+  }
+  function racePillHTML(){
+    const s=pin.snapshot;
+    const live=s.state==='in', fin=s.state==='post';
+    let st=live?'<span class="pp-live" aria-label="Live"></span>':fin?'<span class="pp-badge fin">🏁 FINAL</span>':'<span class="pp-badge pre">'+esc(clockText(s.date))+'</span>';
+    st+='<span class="pp-rbadge s-'+esc(s.series)+'">'+esc(RB()?RB().series(s.series):s.series)+'</span>';
+    const L=s.leaders||[];
+    let mid='';
+    if(L.length&&(live||fin)){
+      mid=L.map((o,i)=>'<span class="pp-rlead"><span class="pp-rp'+(i===0?' m1':i===1?' m2':'')+'">'+(s.series==='nhra'?'🏆':'P'+esc(o.pos))+'</span><span class="pp-rn'+(i?' sub':'')+'">'+esc(s.series==='nhra'&&o.cls?o.cls:lastNm(o.name))+'</span></span>'+(i<L.length-1?'<span class="pp-rsep"></span>':'')).join('');
+    } else {
+      mid='<span class="pp-rname">'+esc(String(s.name).replace(/^(NASCAR Cup Series at)\s+/i,''))+'</span>';
+    }
+    let clk='';
+    if(live){
+      const lap=s.lap>0&&/^(race|sprint|sr)$/i.test(s.session||'')?'Lap '+s.lap+(s.totalLaps>=s.lap?'/'+s.totalLaps:''):'';
+      const ses=String(s.session||'').toUpperCase();
+      clk='<span class="pp-clk"><b>'+esc(lap||'LIVE')+'</b>'+(lap&&ses?'<small style="color:#fecaca">'+esc(ses)+'</small>':'')+'</span>';
+    } else if(!fin){
+      clk='<span class="pp-clk"><b>'+esc(dayText(s.date))+'</b></span>';
+    }
+    return '<span class="pp-st">'+st+'</span>'+mid+clk
+      +'<button type="button" class="pp-x" aria-label="Unpin '+esc(s.name)+'" title="Unpin">✕</button>';
+  }
+  const isPinned=(id,sp)=>!!pin&&String(pin.id)===String(id)&&(sp||sport)===pin.sport;
+  function btnHTML(g,cls){
+    const on=isPinned(g.id);
+    const lab=(on?'Unpin ':'Pin ')+(g.teams[0].name+' vs '+g.teams[1].name)+' to floating scoreboard';
+    return '<button type="button" class="gp-btn'+(cls?' '+cls:'')+(on?' on':'')+'" data-gp-pin="'+esc(g.id)+'" aria-pressed="'+on+'" aria-label="'+esc(lab)+'" title="'+(on?'Unpin from floating scoreboard':'Pin to floating scoreboard')+'">'+PIN_SVG+'</button>';
+  }
+  // Inject pin buttons into freshly built card / popup markup (render functions stay untouched)
+  function injectCards(root){
+    if(root&&sport==='racing'&&RB()){
+      for(const a of root.querySelectorAll('article.rp-card[data-rd-open]:not(.s-pga)')){
+        if(a.querySelector(':scope > .rp-top > .gp-btn')) continue;
+        const e=raceEv(a.dataset.rdOpen); if(!e) continue;
+        const top=a.querySelector(':scope > .rp-top'); if(top) top.insertAdjacentHTML('beforeend',raceBtnHTML(e));
+      }
+      return;
+    }
+    if(!root||isEv(sport)) return;
+    for(const a of root.querySelectorAll('article.game[data-open]')){
+      if(a.querySelector(':scope > .rt-top > .rt-tr > .gp-btn, :scope > .uf-top > .gp-btn')) continue;
+      const g=games.find(x=>String(x.id)===String(a.dataset.open)); if(!g||!g.teams||g.teams.length<2) continue;
+      const host=a.querySelector(':scope > .rt-top > .rt-tr')||a.querySelector(':scope > .uf-top');
+      if(host) host.insertAdjacentHTML('beforeend',btnHTML(g));
+    }
+  }
+  function injectDetail(){
+    const d=$('detail');
+    if(d&&d.open&&sport==='racing'&&RD_MODAL()){
+      const top=d.querySelector('.rd-head .rp-top');
+      if(!d.querySelector('.rd-head .gp-btn')){ const e=raceEv(RD_MODAL()); const top=d.querySelector('.rd-head .rp-top'); const x=top&&top.querySelector('.rd-x'); if(e&&x) x.insertAdjacentHTML('beforebegin',raceBtnHTML(e,'dp-gp')); }
+      return;
+    }
+    if(!d||!d.open||detailGameId==null||isEv(sport)) return;
+    const top=d.querySelector('.dp-head .dp-top .dp-tr'); if(!top||top.querySelector('.gp-btn')) return;
+    const g=games.find(x=>String(x.id)===String(detailGameId)); if(!g||!g.teams||g.teams.length<2) return;
+    const x=top.querySelector('.dp-x');
+    if(x) x.insertAdjacentHTML('beforebegin',btnHTML(g,'dp-gp')); else top.insertAdjacentHTML('beforeend',btnHTML(g,'dp-gp'));
+  }
+  function syncButtons(){
+    for(const b of document.querySelectorAll('.gp-btn[data-gp-pin]')){
+      const inDetail=!!$('detail').contains(b);
+      const on=isPinned(b.dataset.gpPin);
+      if(b.classList.contains('on')!==on) b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',String(on));
+      b.title=on?'Unpin from floating scoreboard':'Pin to floating scoreboard';
+    }
+  }
+  function ensurePill(){
+    if(pill) return pill;
+    pill=document.createElement('div');
+    pill.id='pin-pill'; pill.hidden=true;
+    pill.setAttribute('role','button'); pill.tabIndex=0;
+    document.body.appendChild(pill);
+    pill.addEventListener('click',e=>{
+      if(e.target.closest('.pp-x')){ e.stopPropagation(); clearPin(); return; }
+      openPinned();
+    });
+    pill.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPinned(); } });
+    return pill;
+  }
+  function a2hsH(){
+    const el=document.getElementById('a2hs');
+    if(el&&el.classList.contains('on')) document.documentElement.style.setProperty('--a2hs-h',Math.round(el.getBoundingClientRect().height)+'px');
+  }
+  function shortDetail(s){
+    s=String(s||'').replace(/\s+/g,' ').trim();
+    let m=s.match(/^(\d{1,2}:\d{2})\s*-\s*(.+)$/);
+    if(m) return m[2]+' '+m[1];
+    return s.replace(/\s*-\s*/,' ');
+  }
+  function pillHTML(){
+    const s=pin.snapshot, sp=pin.sport, [A,H]=s.teams;
+    const live=s.state==='in', fin=s.state==='post';
+    const sa=parseFloat(A.score), sh=parseFloat(H.score);
+    const la=(live||fin)&&sa>sh, lh=(live||fin)&&sh>sa;
+    const other=sp!==sport;
+    let st='';
+    if(live) st='<span class="pp-live" aria-label="Live"></span>';
+    else if(fin) st='<span class="pp-badge fin">FINAL</span>';
+    else st='<span class="pp-badge pre">'+esc(clockText(s.date))+'</span>';
+    if(other) st+='<span class="pp-sport">'+esc(SPORTS[sp].label)+'</span>';
+    const lg=(t,cls)=>t.logo?'<img src="'+esc(espnImg(t.logo,44))+'" alt="" class="'+cls+'">':'';
+    const nm=t=>sp==='ufc'?String(t.full||t.name).split(' ').slice(-1)[0]:t.name;
+    const score=t=>(live||fin)?esc(t.score):'';
+    let clk='';
+    if(live){
+      let sub='';
+      if((sp==='nfl'||sp==='cfb')&&s.sit&&s.sit.dd){
+        const pt=s.teams?null:s.teams;
+        const who=[A,H].find(t=>s.sit.possId&&String(t.tid)===String(s.sit.possId));
+        sub=(who?'🏈 '+who.name+' · ':'')+s.sit.dd;
+      }
+      clk='<span class="pp-clk"><b>'+esc(shortDetail(s.detail)||'LIVE')+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>';
+    }else if(fin){
+      const d=shortDetail(s.detail);
+      clk=d&&!/^final$/i.test(d)?'<span class="pp-clk"><b>'+esc(d.replace(/^final\/?/i,''))+'</b></span>':'';
+    }else{
+      clk='<span class="pp-clk"><b>'+esc(dayText(s.date))+'</b></span>';
+    }
+    return '<span class="pp-st">'+st+'</span>'
+      +'<span class="pp-side a'+(la?' lead':'')+'">'+lg(A,'')+'<span class="pp-ab">'+esc(nm(A))+'</span>'+(score(A)?'<span class="pp-sc">'+score(A)+'</span>':'')+'</span>'
+      +'<span class="pp-div"></span>'
+      +'<span class="pp-side h'+(lh?' lead':'')+'">'+(score(H)?'<span class="pp-sc">'+score(H)+'</span>':'')+'<span class="pp-ab">'+esc(nm(H))+'</span>'+lg(H,'')+'</span>'
+      +clk
+      +'<button type="button" class="pp-x" aria-label="Unpin '+esc(A.name+' vs '+H.name)+'" title="Unpin">✕</button>';
+  }
+  function renderPill(anim){
+    const p=ensurePill();
+    if(!pin){ p.hidden=true; document.body.classList.remove('has-pin-pill'); lastSig=''; return; }
+    const isRace=pin.sport==='racing';
+    const html=isRace?racePillHTML():pillHTML();
+    const sig=pin.sport+'|'+pin.id+'|'+html;
+    if(sig!==lastSig){
+      const wasShown=!p.hidden, prevKey=lastSig.split('|').slice(0,2).join('|'), key=pin.sport+'|'+pin.id;
+      p.innerHTML=html; lastSig=sig;
+      p.classList.toggle('live',pin.snapshot.state==='in');
+      if(isRace){
+        const rc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b',wrc:'#22c55e'}[pin.snapshot.series]||'#f43f5e';
+        p.style.setProperty('--pa',pin.snapshot.state==='in'?rc:'transparent');
+        p.style.setProperty('--pb',pin.snapshot.state==='in'?rc:'transparent');
+        p.setAttribute('aria-label','Pinned racing event: '+pin.snapshot.name+((pin.snapshot.leaders||[])[0]?', leader '+pin.snapshot.leaders[0].name:'')+'. Tap to open.');
+      } else {
+      const [A,H]=pin.snapshot.teams;
+      p.style.setProperty('--pa',pin.snapshot.state==='in'?rtA(rtHex(A.color),.9):'transparent');
+      p.style.setProperty('--pb',pin.snapshot.state==='in'?rtA(rtHex(H.color),.9):'transparent');
+      p.setAttribute('aria-label','Pinned '+(SPORTS[pin.sport].label)+' game: '+A.name+' '+A.score+', '+H.name+' '+H.score+(pin.snapshot.detail?', '+pin.snapshot.detail:'')+'. Tap to open.');
+      }
+      if(anim==='in'||!wasShown){ p.classList.remove('pp-in','pp-swap'); void p.offsetWidth; p.classList.add('pp-in'); }
+      else if(prevKey&&prevKey!==key){ p.classList.remove('pp-in','pp-swap'); void p.offsetWidth; p.classList.add('pp-swap'); }
+    }
+    p.hidden=false;
+    document.body.classList.add('has-pin-pill');
+    a2hsH();
+  }
+  function setSnapshot(g,sp){
+    if(!pin) return;
+    pin.snapshot=snap(g,sp);
+    pin.at=Date.now();
+    missSince=0;
+    writePin();
+  }
+  function clearPin(){
+    pin=null; missSince=0; writePin();
+    clearTimeout(pollT);
+    renderPill(); syncButtons();
+  }
+  function togglePin(id,sp){
+    if((sp||sport)==='racing'){
+      const e=raceEv(id); if(!e) return;
+      if(isPinned(id,'racing')){ clearPin(); return; }
+      const had=!!pin;
+      pin={id:String(e.id),sport:'racing',at:Date.now(),snapshot:snapRace(e)};
+      missSince=0; writePin();
+      renderPill(had?'swap':'in'); syncButtons(); schedulePoll();
+      return;
+    }
+    const g=games.find(x=>String(x.id)===String(id)); if(!g||isEv(sport)) return;
+    if(isPinned(id)){ clearPin(); return; }
+    const had=!!pin;
+    pin={id:String(g.id),sport,at:Date.now(),snapshot:snap(g,sport)};
+    missSince=0; writePin();
+    renderPill(had?'swap':'in'); syncButtons(); schedulePoll();
+  }
+  // Same-sport sync: whenever the viewed sport's games include the pinned game, refresh its snapshot.
+  function syncFromCurrent(){
+    if(pin&&pin.sport==='racing'){
+      const e=raceEv(pin.id);
+      if(e){ pin.snapshot=snapRace(e); pin.at=Date.now(); missSince=0; writePin(); return; }
+      if(sport!=='racing'||!RB()||!RB().loaded()) return;
+      const s=pin.snapshot, started=s.date instanceof Date&&Date.now()-s.date.getTime()>0;
+      if(s.state==='post'||started){ if(!missSince) missSince=Date.now(); if(Date.now()-missSince>MISSING_GRACE_MS) clearPin(); }
+      else clearPin();
+      return;
+    }
+    if(!pin||pin.sport!==sport||isEv(sport)) return;
+    const g=games.find(x=>String(x.id)===String(pin.id));
+    if(g){ setSnapshot(g,sport); return; }
+    if(!updated||!games.length) return; // not loaded yet: keep the saved snapshot
+    // Not in the feed: keep a final/started snapshot briefly (feeds drop older games), otherwise clear.
+    const s=pin.snapshot, started=s.date instanceof Date&&Date.now()-s.date.getTime()>0;
+    if(s.state==='post'||started){
+      if(!missSince) missSince=Date.now();
+      if(Date.now()-missSince>MISSING_GRACE_MS) clearPin();
+    }else clearPin();
+  }
+  function afterRender(){
+    try{ injectCards($('list')); injectDetail(); syncFromCurrent(); renderPill(); syncButtons(); schedulePoll(); }catch(e){ console.error(e); }
+  }
+  // Cross-sport refresh: only when viewing a different sport and the pinned game isn't final.
+  function needsPoll(){ return !!pin && pin.sport!==sport && pin.snapshot.state!=='post' && !document.hidden; }
+  function schedulePoll(delay){
+    clearTimeout(pollT);
+    if(!needsPoll()) return;
+    const live=pin.snapshot.state==='in'||(pin.snapshot.date instanceof Date&&Date.now()>=pin.snapshot.date.getTime()-5*60e3);
+    const wait=delay!=null?delay:(live?25000:120000);
+    pollT=setTimeout(poll,wait);
+  }
+  async function poll(){
+    if(!needsPoll()||polling) return;
+    polling=true; lastPoll=Date.now();
+    const sp=pin.sport, id=String(pin.id), cfg=SPORTS[sp];
+    if(sp==='racing'){
+      try{ if(RB()){ await RB().refresh(); const e=raceEv(id); if(pin&&pin.sport==='racing'&&String(pin.id)===id&&e){ pin.snapshot=snapRace(e); pin.at=Date.now(); writePin(); renderPill(); } } }
+      catch(e){}
+      finally{ polling=false; schedulePoll(); }
+      return;
+    }
+    try{
+      const ds=pin.snapshot.slate||etYmd(pin.snapshot.date);
+      const data=await getJSON(API+cfg.path+'/scoreboard?dates='+ds+'&limit='+(sp==='cfb'?CFB_DAY_LIMIT:SCORE_MONTH_LIMIT));
+      if(!pin||pin.sport!==sp||String(pin.id)!==id) return;
+      const prevSport=sport; let list;
+      try{ sport=sp; list=bucketGames(data,ds); } finally { sport=prevSport; } // parse with the pinned sport's rules
+      const g=list.find(x=>String(x.id)===id);
+      if(g){ setSnapshot(g,sp); renderPill(); }
+    }catch(e){}
+    finally{ polling=false; schedulePoll(); }
+  }
+  function openPinned(){
+    if(!pin) return;
+    const sp=pin.sport, id=String(pin.id);
+    const d=$('detail');
+    if(d.open&&String(detailGameId)===id&&sport===sp) return;
+    const tryOpen=()=>{
+      if(sport!==sp) return false;
+      if(sp==='racing'){ if(!raceEv(id)) return false; return RB().open(id); }
+      const g=games.find(x=>String(x.id)===id);
+      if(!g) return false;
+      const card=[...document.querySelectorAll('#list article.game[data-open]')].find(a=>String(a.dataset.open)===id)||null;
+      if(d.open){ try{ d.close(); }catch{} }
+      details(g,card);
+      return true;
+    };
+    if(sport!==sp){
+      sport=sp; save('sport',sport);
+      recentExpanded=false; upcomingExpanded=false; resultsExpanded=false;
+      show();
+      window.scrollTo({top:0});
+    }
+    if(tryOpen()) return;
+    let n=0;
+    const iv=setInterval(()=>{ if(tryOpen()||++n>48||sport!==sp) clearInterval(iv); },250);
+  }
+  // Pin button clicks (capture so cards/popups don't also open)
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('.gp-btn[data-gp-pin]');
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    togglePin(b.dataset.gpPin,b.dataset.gpSport);
+  },true);
+  const _render=render;
+  render=function(){ const r=_render.apply(this,arguments); afterRender(); return r; };
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){ clearTimeout(pollT); return; }
+    if(needsPoll()) schedulePoll(Date.now()-lastPoll>20000?800:undefined);
+  });
+  // Detail popup can be (re)built without a list render; watch for it.
+  new MutationObserver(()=>{ try{ injectDetail(); syncButtons(); }catch{} }).observe($('detail'),{childList:true,subtree:true});
+  const a2=new MutationObserver(()=>{ try{ a2hsH(); }catch{} });
+  a2.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  // Racing/PGA paint the list directly (rpRender), bypassing render(); watch #list so racing pin buttons get injected.
+  let rpTick=0;
+  new MutationObserver(()=>{ if(sport!=='racing'||rpTick) return; rpTick=1; queueMicrotask(()=>{ rpTick=0; try{ afterRender(); }catch{} }); }).observe($('list'),{childList:true,subtree:true});
+  pin=readPin();
+  afterRender();
+  window.__pinGame={get:()=>pin,toggle:togglePin,clear:clearPin,poll};
 })();
 </script>
 <div id="la-menu" hidden role="menu"><button type="button" id="la-preview" role="menuitem">✨ Preview Live Animations</button></div>
