@@ -1071,21 +1071,20 @@ article.game.rt,article.game.uf{overflow:hidden}
 .rt-row.la-trail{opacity:.55}
 
 /* ---- Style 4 · Tactile Motion: blowout weighted lean ---- */
-.game.la-blow{overflow:visible;transform-origin:50% 60%}
-.game.la-tilt-l{animation:laLeanL 4.6s infinite}
-.game.la-tilt-r{animation:laLeanR 4.6s infinite}
+/* ---- Style 4 · Tactile Motion: blowout seesaw driven by the unbalanced Win% meter (all text stays still) ---- */
+.game.la-blow{overflow:visible;transform-origin:50% 62%}
+.game.la-tilt-l{animation:laLeanL 4.8s infinite}
+.game.la-tilt-r{animation:laLeanR 4.8s infinite}
 @keyframes laLeanL{
- 0%,14%{transform:rotate(0deg) translateY(0);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:rotate(-2.2deg) translateY(1px);box-shadow:7px 12px 24px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:rotate(.45deg);box-shadow:-2px 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
- 80%{transform:rotate(-.15deg)}
- 88%,100%{transform:rotate(0deg);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}}
+ 0%,22%{transform:rotate(0deg) translateY(0);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.4,.05,.25,1)}
+ 42%,64%{transform:rotate(-2.4deg) translateY(1.5px);box-shadow:-9px 15px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.35,1.15,.55,1)}
+ 75%{transform:rotate(.35deg) translateY(0);box-shadow:2px 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 84%,100%{transform:rotate(0deg) translateY(0);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}}
 @keyframes laLeanR{
- 0%,14%{transform:rotate(0deg) translateY(0);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:rotate(2.2deg) translateY(1px);box-shadow:-7px 12px 24px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:rotate(-.45deg);box-shadow:2px 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
- 80%{transform:rotate(.15deg)}
- 88%,100%{transform:rotate(0deg);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}}
+ 0%,22%{transform:rotate(0deg) translateY(0);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.4,.05,.25,1)}
+ 42%,64%{transform:rotate(2.4deg) translateY(1.5px);box-shadow:9px 15px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.35,1.15,.55,1)}
+ 75%{transform:rotate(-.35deg) translateY(0);box-shadow:-2px 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);animation-timing-function:cubic-bezier(.4,0,.3,1)}
+ 84%,100%{transform:rotate(0deg) translateY(0);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.07)}}
 .game.rt>.rt-row{position:relative}
 .la-accent{position:absolute;left:-8px;top:6px;bottom:6px;width:3px;border-radius:3px;background:#22c55e;pointer-events:none;animation:laBreathe 2.2s ease-in-out infinite}
 @keyframes laBreathe{0%,100%{opacity:.5;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
@@ -1292,6 +1291,10 @@ body.compact .hudt{display:none!important}
 .dock-sports #sports.sports-row::-webkit-scrollbar{display:none}
 .dock-sports #sports.sports-row button[data-sports]{flex:0 0 65px!important;width:65px!important;min-width:65px!important;scroll-snap-align:start;font-size:.66rem!important;padding:6px 0 5px!important;gap:2px!important}
 .dock-sports #sports.sports-row button[data-sports] img{width:21px!important;height:21px!important}
+/* Wide view: remaining dock tabs center when some sports are hidden (safe center falls back to left-start only when overflowing) */
+@media (min-width:640px){
+ .dock-sports #sports.sports-row{justify-content:safe center!important;max-width:none;padding-left:38px!important;padding-right:1px!important}
+}
 #sport-more{order:1;flex:0 0 32px;width:32px;margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:10px;font-size:.6rem;font-weight:850;letter-spacing:.03em;color:#dbe5f1;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(17,28,46,.9));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .16s ease,border-color .16s ease}
 #sport-more>span:not(.sm-dots){display:none}#sport-more .sm-dots{display:grid!important;grid-template-columns:repeat(2,4px);gap:3px}#sport-more .sm-dots i{width:4px;height:4px;border-radius:50%;background:currentColor;display:block}#sport-more .sm-dots-old{font-size:1.05rem;line-height:.8;letter-spacing:1px;font-weight:900}
 #sport-more[aria-expanded=true]{color:#fff;background:linear-gradient(180deg,rgba(251,191,36,.42),rgba(251,191,36,.14));border-color:rgba(251,191,36,.6)}
@@ -1658,59 +1661,57 @@ body.compact .game.rt.live:has(>.hudt .hudseg)>.rt-el{display:block}
 /* breathing room between Q/P labels and the segmented track */
 .hudt .seg{height:32px}
 .hudt .seg .bars{top:21px}
-/* Blowout tilt + weighted downhill text slide, locked to the same 4.6s loop as laLeanL/laLeanR (text follows the lean with a slight lag) */
-.game.la-blow .rt-row:not(.la-trail)>.rt-logo,.game.la-blow .rt-row:not(.la-trail)>.rt-ab,.game.la-blow .rt-row:not(.la-trail)>.rt-score:not(.score-flash):not(.score-red){animation:laJumpL 4.6s infinite;transform-origin:50% 80%;will-change:transform}
-.game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-logo,.game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-ab,.game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-score:not(.score-flash):not(.score-red){animation-name:laJumpR}
-.game.la-blow .rt-row:not(.la-trail)>.rt-name{animation:laJumpNameL 4.6s infinite;transform-origin:left center;will-change:transform}
-.game.la-blow.la-tilt-r .rt-row:not(.la-trail)>.rt-name{animation-name:laJumpNameR}
-.game.la-blow .rt-row.la-trail>.rt-name{animation:laDipNameL 4.6s infinite;transform-origin:left center;will-change:transform}
-.game.la-blow.la-tilt-r .rt-row.la-trail>.rt-name{animation-name:laDipNameR}
-@keyframes laJumpL{
- 0%,16%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.35,.05,.25,1)}
- 38%,60%{transform:translate(-4px,1.5px) scale(1.01);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 4px color-mix(in srgb,var(--a,#fbbf24) 45%,transparent))}
- 72%{transform:translate(1.2px,-0.3px) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.4,0,.3,1)}
- 82%{transform:translate(-0.4px,0.1px) scale(1)}
- 88%,100%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}}
-@keyframes laJumpR{
- 0%,16%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.35,.05,.25,1)}
- 38%,60%{transform:translate(4px,1.5px) scale(1.01);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55)) drop-shadow(0 0 4px color-mix(in srgb,var(--b,#fbbf24) 45%,transparent))}
- 72%{transform:translate(-1.2px,-0.3px) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));animation-timing-function:cubic-bezier(.4,0,.3,1)}
- 82%{transform:translate(0.4px,0.1px) scale(1)}
- 88%,100%{transform:translate(0,0) scale(1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))}}
-@keyframes laJumpName{
- 0%,14%{transform:translateY(0);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
- 36%,58%{transform:translateY(-2.5px);animation-timing-function:cubic-bezier(.34,1.4,.5,1)}
- 70%{transform:translateY(.6px)}
- 80%{transform:translateY(-.2px)}
- 88%,100%{transform:translateY(0)}}
+/* Blowout · unbalanced Win% meter as a weighted balance scale (SD-60). Text, logos, abbreviations and scores stay completely still. */
+/* standard live cards keep the single .hudt WIN % meter; only compact mode and the Settings demo tile show .rt-wp */
+body.compact .game.rt.live.la-blow>.rt-wp,body.la-demo-on .game.rt.live.la-blow>.rt-wp{display:block;margin:8px 0 3px}
+.game.la-blow>.rt-wp{position:relative;padding-bottom:6px}
+.game.la-blow .rt-wpb{position:relative;height:10px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(4,8,16,.85) 55%,rgba(4,8,16,.95));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 3px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.45);overflow:hidden}
+body.compact .game.la-blow .rt-wpb{height:9px}
+.game.la-blow .rt-wpb i{position:relative;overflow:hidden}
+.game.la-blow .rt-wpb i::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);background-size:60% 100%;background-repeat:no-repeat}
+/* center pivot fulcrum pip (▲) directly beneath the meter */
+.game.la-blow>.rt-wp::after{content:"";position:absolute;left:50%;top:11px;width:0;height:0;margin-left:-5px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid rgba(226,232,240,.92);filter:drop-shadow(0 1px 1px rgba(0,0,0,.8));pointer-events:none;z-index:3}
+body.compact .game.la-blow>.rt-wp::after{top:10px}
+.game.la-blow .rt-wpl{margin-top:9px}
+/* standard live cards: the same weighted balance-meter treatment on the .hudt WIN % bar (logo puck kept) */
+.game.la-blow .hudt .tugwrap{position:relative;padding-bottom:8px}
+.game.la-blow .hudt .tug{height:8px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(4,8,16,.85) 55%,rgba(4,8,16,.95));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 3px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.45)}
+.game.la-blow .hudt .tug i{position:relative;overflow:hidden}
+.game.la-blow .hudt .tug i::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%);background-size:60% 100%;background-repeat:no-repeat}
+.game.la-blow .hudt .tugwrap::after{content:"";position:absolute;left:50%;top:calc(50% + 5px);width:0;height:0;margin-left:-5px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:6px solid rgba(226,232,240,.92);filter:drop-shadow(0 1px 1px rgba(0,0,0,.8));pointer-events:none;z-index:3}
+.game.la-blow.la-tilt-l .hudt .tug i:first-child{animation:laMeterL 4.8s infinite;transform-origin:0 50%}
+.game.la-blow.la-tilt-r .hudt .tug i:nth-child(2){animation:laMeterR 4.8s infinite;transform-origin:100% 50%}
+.game.la-blow.la-tilt-l .hudt .tug i:first-child::after{animation:laMeterSweepL 4.8s infinite}
+.game.la-blow.la-tilt-r .hudt .tug i:nth-child(2)::after{animation:laMeterSweepR 4.8s infinite}
+/* winning side loads up with a glowing weight surge that sweeps toward the heavy end, then stays pegged while the card holds its lean */
+.game.la-blow.la-tilt-l .rt-wpb i:first-child{animation:laMeterL 4.8s infinite;transform-origin:0 50%}
+.game.la-blow.la-tilt-r .rt-wpb i:last-child{animation:laMeterR 4.8s infinite;transform-origin:100% 50%}
+.game.la-blow.la-tilt-l .rt-wpb i:first-child::after{animation:laMeterSweepL 4.8s infinite}
+.game.la-blow.la-tilt-r .rt-wpb i:last-child::after{animation:laMeterSweepR 4.8s infinite}
+@keyframes laMeterL{
+ 0%,14%{filter:brightness(1) saturate(1);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
+ 34%,64%{filter:brightness(1.4) saturate(1.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.2),0 0 9px rgba(255,255,255,.45),0 0 18px rgba(255,255,255,.22)}
+ 84%,100%{filter:brightness(1) saturate(1);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25)}}
+@keyframes laMeterR{
+ 0%,14%{filter:brightness(1) saturate(1);box-shadow:inset 2px 0 0 #fff,inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25);animation-timing-function:cubic-bezier(.3,.6,.3,1)}
+ 34%,64%{filter:brightness(1.4) saturate(1.25);box-shadow:inset 2px 0 0 #fff,inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.2),0 0 9px rgba(255,255,255,.45),0 0 18px rgba(255,255,255,.22)}
+ 84%,100%{filter:brightness(1) saturate(1);box-shadow:inset 2px 0 0 #fff,inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25)}}
+@keyframes laMeterSweepL{
+ 0%,14%{opacity:0;background-position:110% 0}
+ 20%{opacity:.9}
+ 34%{opacity:.35;background-position:-20% 0}
+ 42%,64%{opacity:0;background-position:-20% 0}
+ 100%{opacity:0;background-position:110% 0}}
+@keyframes laMeterSweepR{
+ 0%,14%{opacity:0;background-position:-10% 0}
+ 20%{opacity:.9}
+ 34%{opacity:.35;background-position:120% 0}
+ 42%,64%{opacity:0;background-position:120% 0}
+ 100%{opacity:0;background-position:-10% 0}}
 .game.la-blow .rt-row{overflow:visible}
 @media (prefers-reduced-motion:reduce){
- .game.la-blow .rt-row>.rt-logo,.game.la-blow .rt-row>.rt-ab,.game.la-blow .rt-row>.rt-score,.game.la-blow .rt-row>.rt-name{animation:none!important;transform:none!important}}
-/* Winning / trailing team name interaction, same 4.6s loop and stops as the blowout tilt */
-@keyframes laJumpNameL{
- 0%,16%{transform:translate(0,0) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.35,.05,.25,1)}
- 38%,60%{transform:translate(-4px,1.5px) scale(1.01);text-shadow:0 0 5px color-mix(in srgb,var(--a,#fbbf24) 40%,transparent)}
- 72%{transform:translate(1.2px,-0.3px) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}
- 82%{transform:translate(-0.4px,0.1px) scale(1)}
- 88%,100%{transform:translate(0,0) scale(1);text-shadow:none}}
-@keyframes laJumpNameR{
- 0%,16%{transform:translate(0,0) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.35,.05,.25,1)}
- 38%,60%{transform:translate(4px,1.5px) scale(1.01);text-shadow:0 0 5px color-mix(in srgb,var(--b,#fbbf24) 40%,transparent)}
- 72%{transform:translate(-1.2px,-0.3px) scale(1);text-shadow:none;animation-timing-function:cubic-bezier(.4,0,.3,1)}
- 82%{transform:translate(0.4px,0.1px) scale(1)}
- 88%,100%{transform:translate(0,0) scale(1);text-shadow:none}}
-@keyframes laDipNameL{
- 0%,16%{transform:translate(0,0);animation-timing-function:cubic-bezier(.35,.05,.25,1)}
- 38%,60%{transform:translate(-2.5px,1.8px)}
- 72%{transform:translate(0.8px,-0.3px);animation-timing-function:cubic-bezier(.4,0,.3,1)}
- 82%{transform:translate(-0.25px,0.1px)}
- 88%,100%{transform:translate(0,0)}}
-@keyframes laDipNameR{
- 0%,16%{transform:translate(0,0);animation-timing-function:cubic-bezier(.35,.05,.25,1)}
- 38%,60%{transform:translate(2.5px,1.8px)}
- 72%{transform:translate(-0.8px,-0.3px);animation-timing-function:cubic-bezier(.4,0,.3,1)}
- 82%{transform:translate(0.25px,0.1px)}
- 88%,100%{transform:translate(0,0)}}
+ .game.la-blow.la-tilt-l .rt-wpb i:first-child,.game.la-blow.la-tilt-r .rt-wpb i:last-child,.game.la-blow .rt-wpb i::after,.game.la-blow.la-tilt-l .hudt .tug i:first-child,.game.la-blow.la-tilt-r .hudt .tug i:nth-child(2),.game.la-blow .hudt .tug i::after{animation:none!important;filter:none!important}
+ .game.la-blow .rt-wpb i::after,.game.la-blow .hudt .tug i::after{opacity:0!important}}
 
 /* iOS standalone: keep dialogs and sheets clear of the Dynamic Island / notch and the home indicator */
 dialog[open]{max-height:min(92vh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px))}
@@ -7073,6 +7074,7 @@ function laDemoTile(o){
   return '<div class="la-demo-lab">'+o.lab+(o.replay||'')+'</div><article class="game rt '+(o.state||'live')+' '+o.cls+'" data-la="'+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+(o.burst?' data-burst="'+o.burst+'"':'')+(/la-run/.test(o.cls)?' data-run-side="l"':'')+' style="--a:'+o.a.c+';--b:'+o.b.c+';--glow:'+o.a.c+';'+(o.style||'')+'background:linear-gradient(115deg,'+o.a.c+'6b 0%,'+o.a.c+'1f 42%,rgba(20,30,46,.80) 50%,'+o.b.c+'1f 58%,'+o.b.c+'6b 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))">'
     +(o.layers||'')+'<div class="rt-top"><span class="rt-lg">'+o.lg+'</span><span class="rt-tr">'+o.pills+'<span class="tv-pill">📺 '+o.tv+'</span><span class="rt-badge '+(o.state==='final'?'final':'live')+'">'+(o.state==='final'?'FINAL':'<span class="rt-dot"></span>LIVE · '+o.clock)+'</span></span></div>'
     +row(o.a,o.sa,o.mA,o.trailA?'la-trail':'',o.sideA,o.pop===o.a.ab)+row(o.b,o.sb,'',o.trailB?'la-trail':'',o.sideB,o.pop===o.b.ab)
+    +(o.wp?'<div class="rt-wp"><div class="rt-wpb"><i style="width:'+o.wp[0]+'%;background:'+o.a.c+'"></i><i style="width:'+o.wp[1]+'%;background:'+o.b.c+'"></i></div><div class="rt-wpl"><span><span style="color:'+oddsTeamColor(o.a.c)+'">'+o.a.ab+'</span> <b class="rt-wpp">'+o.wp[0]+'%</b></span><span>Win probability</span><span><b class="rt-wpp">'+o.wp[1]+'%</b> <span style="color:'+oddsTeamColor(o.b.c)+'">'+o.b.ab+'</span></span></div></div>':'')
     +(o.sit?'<div class="live-line">'+(ping?'<i class="la-ping" aria-hidden="true"></i>':'')+'<span class="ll-txt">'+o.sit+'</span></div>':'')+'</article>';
 }
 function laDemoUfc(o){
@@ -7104,7 +7106,7 @@ function laDemoHTML(){
   h+=sec('🏀 NBA');
   h+=laDemoTile({lab:'⚡ Scoring Run <small>Particles + HUD</small>',cls:'la-run',lg:'NBA',tv:'ESPN',clock:'Q3 5:48',a:T.DEN,b:T.MIN,sa:88,sb:79,sideA:RUNB,style:'--runc:#FEC524;',layers:LA_LASER,pills:pill('la-p-run','⚡ RUN'),sit:'DEN 12-0 run'});
   h+=laDemoTile({lab:'⏱ Buzzer-Beater Crunch · ≤2:00 <small>Precision HUD</small>',cls:'la-buzzer',lg:'NBA',tv:'TNT',clock:'Q4 1:38',a:T.MIN,b:T.DEN,sa:101,sb:100,layers:LA_LASER,pills:pill('la-p-buzz','⏱ CRUNCH'),sit:'MIN ball · one-point game'});
-  h+=laDemoTile({lab:'📐 Blowout · +20 <small>Tactile Motion</small>',cls:'la-blow la-tilt-l',lg:'NBA',tv:'ESPN',clock:'Q4 6:05',a:T.BOS,b:T.WAS,sa:118,sb:84,mA:'<span class="la-margin">+34</span>',sideA:ACC,trailB:true,pills:pill('la-p-blow','BLOWOUT'),sit:'BOS bench closing it out'});
+  h+=laDemoTile({lab:'📐 Blowout · +20 <small>Tactile Motion</small>',cls:'la-blow la-tilt-l',lg:'NBA',tv:'ESPN',clock:'Q4 6:05',a:T.BOS,b:T.WAS,sa:118,sb:84,mA:'<span class="la-margin">+34</span>',sideA:ACC,trailB:true,wp:[98,2],pills:pill('la-p-blow','BLOWOUT'),sit:'BOS bench closing it out'});
   h+=laDemoTile({lab:'❄️ Ice-Cold Quarter <small>Canvas Micro-Particles</small>',cls:'la-cold',lg:'NBA',tv:'NBA TV',clock:'Q3 6:10',a:T.MIN,b:T.DEN,sa:58,sb:55,pills:pill('la-p-cold','❄️ COLD'),sit:'Slow quarter · 113 combined'});
   h+=sec('🏒 NHL');
   h+=laDemoTile({lab:'⚡ Power Play <small>Precision HUD</small>',cls:'la-pp',lg:'NHL',tv:'ESPN+',clock:'P2 11:05',a:T.NYR,b:T.BOS2,sa:1,sb:1,sideA:PPB,layers:LA_LASER,pills:pill('la-p-pp','PP'),sit:'NYR on the power play · 1:24'});
