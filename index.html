@@ -1102,6 +1102,11 @@ article.game.rt,article.game.uf{overflow:hidden}
 .la-plus{position:static;transform:none;flex:0 0 auto;flex-shrink:0;margin-left:auto;margin-right:8px;align-self:center;padding:0 5px;line-height:14px;border-radius:999px;font-size:.56rem;font-weight:850;letter-spacing:.02em;white-space:nowrap;color:#d1fae5;background:rgba(6,40,22,.86);border:1px solid rgba(110,231,183,.5);pointer-events:none;animation:laPlus 2.4s cubic-bezier(.2,.8,.2,1) both}
 .la-plus.la-plus-ice{color:#f0f9ff;background:rgba(8,30,52,.88);border-color:rgba(186,230,253,.55)}
 .la-plus.la-plus-gold{color:#fef3c7;background:rgba(46,32,6,.88);border-color:rgba(253,230,138,.55)}
+/* SD-62 MLB Grand Slam: crisp golden GRAND SLAM badge (stays in the .la-plus slot left of the score) + subtle golden shimmer border on the card */
+.la-plus.la-plus-slam{color:#fff7d6;background:linear-gradient(135deg,rgba(120,74,6,.95),rgba(58,36,4,.95) 55%,rgba(120,74,6,.95));border-color:rgba(253,224,71,.95);box-shadow:0 0 0 1px rgba(251,191,36,.35),0 0 10px rgba(251,191,36,.75),0 0 22px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,247,214,.45);text-shadow:0 0 6px rgba(253,224,71,.8);letter-spacing:.06em;animation:laPlus 2.4s cubic-bezier(.2,.8,.2,1) both,laSlamBadge 1.1s ease-in-out 2}
+@keyframes laSlamBadge{0%,100%{box-shadow:0 0 0 1px rgba(251,191,36,.35),0 0 10px rgba(251,191,36,.75),0 0 22px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,247,214,.45)}50%{box-shadow:0 0 0 1px rgba(254,243,199,.7),0 0 16px rgba(253,224,71,.95),0 0 30px rgba(245,158,11,.6),inset 0 1px 0 rgba(255,247,214,.7)}}
+.game.la-slam::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;box-shadow:inset 0 0 0 2px rgba(253,224,71,.9),inset 0 0 22px rgba(251,191,36,.38),0 0 18px rgba(251,191,36,.45);opacity:0;animation:laSlamBorder 2.6s ease both;animation-delay:var(--fd,0ms)}
+@keyframes laSlamBorder{0%{opacity:0}8%{opacity:1}22%{opacity:.45}36%{opacity:.95}52%{opacity:.4}66%{opacity:.8}100%{opacity:0}}
 @keyframes laPlus{0%{opacity:0;transform:translateY(4px)}14%{opacity:1;transform:translateY(0)}80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
 .score.la-pop{animation:laPop .7s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes laPop{0%{transform:scale(1)}35%{transform:scale(1.1)}100%{transform:scale(1)}}
@@ -1183,6 +1188,9 @@ article.game.rt,article.game.uf{overflow:hidden}
 .la-demo-lab{white-space:nowrap;margin:8px 2px 4px;font-size:.7rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:#cbd5e1}
 body.la-demo-on #list .game.uf .uf-face{height:92px}
 body.la-demo-on #list .la-demo-lab{margin:6px 2px 3px}
+.la-demo-lab{display:flex;align-items:center;gap:8px}
+.la-demo-lab .la-demo-labt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.la-demo-lab .la-fw-replay{margin-left:auto;flex:0 0 auto;white-space:nowrap;line-height:1.35}
 .la-demo-lab small{font-weight:650;letter-spacing:.03em;color:#7d8aa0;text-transform:none;font-size:.68rem;margin-left:6px}
 
 @media (prefers-reduced-motion:reduce){
@@ -1191,6 +1199,9 @@ body.la-demo-on #list .la-demo-lab{margin:6px 2px 3px}
  .game.la-finalfx .la-laser i{opacity:.7}
  .la-ping::after{opacity:0}
   canvas.la-fx{display:none}
+ .la-plus.la-plus-slam{animation:none!important;opacity:1}
+ .game.la-slam::after{animation:none!important;opacity:.8}
+
  .game.uf.la-ko{animation:none!important}
 }
 
@@ -1663,7 +1674,10 @@ body.compact .game.rt.live:has(>.hudt .hudseg)>.rt-el{display:block}
 .hudt .seg .bars{top:21px}
 /* Blowout · unbalanced Win% meter as a weighted balance scale (SD-60). Text, logos, abbreviations and scores stay completely still. */
 /* standard live cards keep the single .hudt WIN % meter; only compact mode and the Settings demo tile show .rt-wp */
-body.compact .game.rt.live.la-blow>.rt-wp,body.la-demo-on .game.rt.live.la-blow>.rt-wp{display:block;margin:8px 0 3px}
+body.compact .game.rt.live.la-blow>.rt-wp{display:block;margin:8px 0 3px}
+/* Settings demo tiles render the real .hudt sport HUD (incl. the blowout WIN % balance meter), so never show the duplicate .rt-wp bar there */
+body.la-demo-on .game.rt>.rt-wp{display:none!important}
+body.la-demo-on.compact .game.rt>.hudt{display:block!important}
 .game.la-blow>.rt-wp{position:relative;padding-bottom:6px}
 .game.la-blow .rt-wpb{position:relative;height:10px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(4,8,16,.85) 55%,rgba(4,8,16,.95));border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 3px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.45);overflow:hidden}
 body.compact .game.la-blow .rt-wpb{height:9px}
@@ -1900,6 +1914,57 @@ body.compact .rp-card:not(.s-pga) .rp-row{padding:4px 8px 4px 10px}
 #detail .rd-ses button small{margin-top:1px}
 .rd-ses button.rd-ses-live small{color:#fecaca}
 
+
+/* ---- SD-63 · five high-leverage live situations ---- */
+/* 1. NFL/CFB Turnover: urgent crimson/amber siren edge pulse */
+.game.la-to::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;animation:laToSiren 1.15s ease-in-out 5 both;animation-delay:var(--tod,0ms)}
+@keyframes laToSiren{0%,100%{box-shadow:inset 0 0 0 2px rgba(239,68,68,.95),inset 0 0 26px rgba(220,38,38,.45),0 0 18px rgba(239,68,68,.5)}50%{box-shadow:inset 0 0 0 2px rgba(251,191,36,.95),inset 0 0 26px rgba(245,158,11,.42),0 0 18px rgba(251,191,36,.5)}}
+.game.la-pick6::after{animation-name:laPick6Siren}
+@keyframes laPick6Siren{0%,100%{box-shadow:inset 0 0 0 2px rgba(253,224,71,.95),inset 0 0 26px rgba(239,68,68,.5),0 0 20px rgba(251,191,36,.55)}50%{box-shadow:inset 0 0 0 2px rgba(248,113,113,.95),inset 0 0 28px rgba(251,191,36,.5),0 0 20px rgba(239,68,68,.5)}}
+.la-pill.la-p-to{color:#fff1f2;background:linear-gradient(135deg,rgba(153,27,27,.92),rgba(120,53,15,.85));border:1px solid rgba(252,165,165,.85);box-shadow:0 0 10px rgba(239,68,68,.55);animation:laSitPill 5.5s ease both;animation-delay:var(--tod,0ms)}
+.la-pill.la-p-pick6{color:#fff7d6;background:linear-gradient(135deg,rgba(153,27,27,.95),rgba(146,64,14,.92) 55%,rgba(161,98,7,.95));border:1px solid rgba(253,224,71,.95);box-shadow:0 0 0 1px rgba(251,191,36,.35),0 0 12px rgba(251,191,36,.75),0 0 22px rgba(239,68,68,.4);text-shadow:0 0 6px rgba(253,224,71,.8);letter-spacing:.06em;animation:laSitPill 5.5s ease both,laSlamBadge 1.1s ease-in-out 3;animation-delay:var(--tod,0ms),0s}
+@keyframes laSitPill{0%{opacity:0;transform:scale(.7)}5%{opacity:1;transform:scale(1.08)}9%{transform:scale(1)}88%{opacity:1}100%{opacity:0}}
+/* 2. NFL/CFB 4th Down / 4th & Goal crunch: amber-red spotlight pulse + amplified down pill */
+.game.la-4th::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;animation:la4thSpot 1.6s ease-in-out infinite}
+@keyframes la4thSpot{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(251,146,60,.75),inset 0 0 18px rgba(220,38,38,.22),0 0 10px rgba(249,115,22,.3)}50%{box-shadow:inset 0 0 0 2px rgba(248,113,113,.95),inset 0 0 30px rgba(220,38,38,.42),0 0 20px rgba(239,68,68,.55)}}
+.game.la-4th .hudt .hud-dd.d-4th{animation:la4thPill 1.6s ease-in-out infinite}
+@keyframes la4thPill{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1.5px rgba(253,186,116,.7),0 0 8px rgba(249,115,22,.5);transform:scale(1)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 2.5px rgba(254,202,202,.95),0 0 16px rgba(239,68,68,.85),0 0 26px rgba(249,115,22,.55);transform:scale(1.06)}}
+.la-pill.la-p-4th{color:#fff7ed;background:linear-gradient(135deg,rgba(194,65,12,.9),rgba(153,27,27,.9));border:1px solid rgba(253,186,116,.9);box-shadow:0 0 10px rgba(249,115,22,.55);animation:la4thPillTxt 1.6s ease-in-out infinite}
+@keyframes la4thPillTxt{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+/* 3. MLB Walk-Off Win: golden-emerald Final Whistle variant */
+.la-fw.la-fw-wo .la-fw-burst{background:radial-gradient(circle,rgba(255,255,255,.6) 0%,rgba(253,224,71,.55) 22%,rgba(16,185,129,.38) 46%,rgba(16,185,129,0) 70%)}
+.la-fw.la-fw-wo .la-fw-sweep{background:linear-gradient(100deg,transparent,rgba(52,211,153,.12) 30%,rgba(255,255,255,.55) 50%,rgba(253,230,138,.45) 62%,transparent)}
+.la-fw.la-fw-wo .la-fw-ring{border-color:rgba(110,231,183,.8);box-shadow:0 0 18px rgba(52,211,153,.55),inset 0 0 10px rgba(253,224,71,.35)}
+.la-fw.la-fw-wo .la-fw-badge{border-color:rgba(253,224,71,.9);background:linear-gradient(160deg,rgba(6,44,30,.78),rgba(8,14,26,.7));box-shadow:0 0 0 1px rgba(52,211,153,.35),0 0 26px rgba(251,191,36,.55)}
+.la-fw.la-fw-wo .la-fw-badge b{color:#fff7d6;text-shadow:0 0 14px rgba(253,224,71,.85)}
+.la-fw.la-fw-wo .la-fw-badge small{color:#6ee7b7;letter-spacing:.2em}
+.game.la-walkoff.la-fwkeep{border-color:rgba(253,224,71,.6);box-shadow:0 0 0 1.5px rgba(253,224,71,.6),0 0 22px rgba(16,185,129,.45),0 10px 26px rgba(0,0,0,.42),inset 0 0 18px rgba(251,191,36,.18)}
+/* 4. NHL 5-on-3 Power Play: intensified double-bolt icy-gold edge pulse */
+.game.la-pp53::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;animation:laPP53 1.05s ease-in-out infinite}
+@keyframes laPP53{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(186,230,253,.7),inset 0 0 16px rgba(56,189,248,.25),0 0 10px rgba(125,211,252,.35)}50%{box-shadow:inset 0 0 0 2.5px rgba(253,224,71,.95),inset 0 0 30px rgba(125,211,252,.45),0 0 22px rgba(253,224,71,.6)}}
+.hudt.hud-nhl.hud-pp53x{animation:laPP53Tray 1.05s ease-in-out infinite}
+@keyframes laPP53Tray{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(186,230,253,.35),0 0 8px rgba(56,189,248,.25)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 1.5px rgba(253,224,71,.8),0 0 16px rgba(125,211,252,.55)}}
+.la-pill.la-p-pp53{color:#fffbeb;background:linear-gradient(135deg,rgba(12,74,110,.92),rgba(120,83,10,.85));border:1px solid rgba(253,224,71,.85);box-shadow:0 0 10px rgba(253,224,71,.5),0 0 14px rgba(56,189,248,.35);letter-spacing:.04em}
+/* NHL Hat Trick badge */
+.la-plus.la-plus-hat{color:#fffbeb;background:linear-gradient(135deg,rgba(12,74,110,.95),rgba(30,58,90,.95) 55%,rgba(120,83,10,.9));border-color:rgba(253,224,71,.9);box-shadow:0 0 0 1px rgba(186,230,253,.35),0 0 10px rgba(125,211,252,.7),0 0 20px rgba(251,191,36,.45);text-shadow:0 0 6px rgba(253,224,71,.75);letter-spacing:.05em;animation:laPlus 5.2s cubic-bezier(.2,.8,.2,1) both,laSlamBadge 1.1s ease-in-out 2}
+.game.la-hat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;box-shadow:inset 0 0 0 2px rgba(253,224,71,.85),inset 0 0 22px rgba(125,211,252,.4),0 0 18px rgba(186,230,253,.45);opacity:0;animation:laSlamBorder 4.6s ease both;animation-delay:var(--fd,0ms)}
+/* 5. NBA Late Lead Change: spark wave across the WIN % rail + electric border flash */
+.game.la-leadchg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;animation:laLeadBorder 5s ease both;animation-delay:var(--lcd,0ms)}
+@keyframes laLeadBorder{0%{box-shadow:inset 0 0 0 2px rgba(255,255,255,0),0 0 0 rgba(255,255,255,0)}4%{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--lcc,#fde68a) 90%,#fff),0 0 22px var(--lcc,#fde68a)}12%{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lcc,#fde68a) 45%,transparent),0 0 10px color-mix(in srgb,var(--lcc,#fde68a) 40%,transparent)}20%{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--lcc,#fde68a) 85%,#fff),0 0 18px var(--lcc,#fde68a)}40%,88%{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lcc,#fde68a) 55%,transparent),0 0 12px color-mix(in srgb,var(--lcc,#fde68a) 35%,transparent)}100%{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0),0 0 0 rgba(255,255,255,0)}}
+.la-pill.la-p-leadchg{color:#f8fafc;background:color-mix(in srgb,var(--lcc,#f59e0b) 38%,rgba(8,14,26,.9));border:1px solid color-mix(in srgb,var(--lcc,#fde68a) 70%,#fff);box-shadow:0 0 10px color-mix(in srgb,var(--lcc,#f59e0b) 55%,transparent);animation:laSitPill 5s ease both;animation-delay:var(--lcd,0ms)}
+.game.la-leadchg .hudt .tugwrap::after{content:"";position:absolute;top:5px;height:8px;left:0;width:34%;border-radius:999px;pointer-events:none;z-index:8;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.75) 35%,#fff 50%,rgba(255,255,255,.75) 65%,rgba(255,255,255,0) 100%);filter:drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 9px color-mix(in srgb,var(--lcc,#fde68a) 50%,#bfdbfe));animation:laLeadSpark 1.5s cubic-bezier(.3,.6,.3,1) 2 both;animation-delay:var(--lcd,0ms)}
+@keyframes laLeadSpark{0%{transform:translateX(-110%);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(400%);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ .game.la-to::after,.game.la-pick6::after{animation:none!important;box-shadow:inset 0 0 0 2px rgba(239,68,68,.85),inset 0 0 18px rgba(220,38,38,.3)}
+ .la-pill.la-p-to,.la-pill.la-p-pick6,.la-pill.la-p-leadchg{animation:none!important;opacity:1;transform:none}
+ .game.la-4th::before,.game.la-4th .hudt .hud-dd.d-4th,.la-pill.la-p-4th{animation:none!important}
+ .game.la-4th::before{box-shadow:inset 0 0 0 2px rgba(248,113,113,.85),inset 0 0 18px rgba(220,38,38,.3)}
+ .game.la-pp53::after,.hudt.hud-nhl.hud-pp53x{animation:none!important}
+ .game.la-pp53::after{box-shadow:inset 0 0 0 2px rgba(253,224,71,.85),inset 0 0 18px rgba(125,211,252,.35)}
+ .la-plus.la-plus-hat,.game.la-hat::after{animation:none!important;opacity:1}
+ .game.la-leadchg::after{animation:none!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lcc,#fde68a) 60%,transparent)}
+ .game.la-leadchg .hudt .tugwrap::after{display:none!important;animation:none!important}
+}
 /* ---- SD-59 · Final Whistle full-tile takeover + 60s grace hold in Live ---- */
 .game.la-fwkeep{border-color:rgba(253,230,138,.55);box-shadow:0 0 0 1.5px rgba(253,230,138,.55),0 0 20px color-mix(in srgb,var(--fwc,#fde68a) 55%,rgba(253,230,138,.35)),0 10px 26px rgba(0,0,0,.42),inset 0 0 18px color-mix(in srgb,var(--fwc,#fde68a) 22%,transparent)}
 .game.la-fwkeep>.rt-badge.final,.game.la-fwkeep .rt-badge.final{color:#fef3c7;border-color:rgba(253,230,138,.55);background:rgba(253,230,138,.10)}
@@ -1921,6 +1986,231 @@ body.compact .rp-card:not(.s-pga) .rp-row{padding:4px 8px 4px 10px}
 @media (prefers-reduced-motion:reduce){
  .la-fw,.la-fw-burst,.la-fw-sweep,.la-fw-ring{display:none!important;animation:none!important}
  .la-fw-badge{animation:none!important}
+}
+
+/* ===== SD-61 sport character for live HUD trays (visual only; all values come from real live game data) ===== */
+/* row labels: sport-matched accent pip + color */
+.hudt.hud-fb .hudtag,.hudt.hud-nba .hudtag,.hudt.hud-nhl .hudtag,.hudt.hud-mlb .hudtag{display:flex;align-items:center;gap:3px;width:40px;white-space:nowrap}
+.hudt.hud-fb .hudtag::before,.hudt.hud-nba .hudtag::before,.hudt.hud-nhl .hudtag::before,.hudt.hud-mlb .hudtag::before{content:"";flex:none;width:4px;height:4px;border-radius:50%}
+.hudt .hudrow.hudfield>.hudtag{margin-top:11px}
+/* --- NFL / CFB: turf & telemetry broadcast strip --- */
+.hudt.hud-fb{background:linear-gradient(180deg,rgba(13,34,25,.72),rgba(9,24,18,.66));border-color:rgba(134,239,172,.16);box-shadow:inset 0 1px 0 rgba(187,247,208,.08),inset 0 0 18px rgba(0,0,0,.25)}
+.hudt.hud-fb>.hudrow+.hudrow{position:relative}
+.hudt.hud-fb>.hudrow+.hudrow::before{content:"";position:absolute;left:47px;right:0;top:-4px;height:3px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(226,245,233,.16) 0 1px,transparent 1px 10%)}
+.hudt.hud-fb .hudtag{color:#d9c27a}
+.hudt.hud-fb .hudtag::before{background:#facc15;box-shadow:0 0 4px rgba(250,204,21,.8)}
+.hudt.hud-fb.hud-rz{border-color:rgba(250,204,21,.42);box-shadow:inset 0 1px 0 rgba(254,240,138,.12),inset 0 0 0 1px rgba(239,68,68,.22),0 0 12px rgba(239,68,68,.12)}
+.hudt.hud-fb .track{height:8px;border-radius:3px;background:repeating-linear-gradient(90deg,#123d27 0 9.6%,#16472e 9.6% 10%),linear-gradient(180deg,#16502f,#0f3a23);box-shadow:inset 0 0 0 1px rgba(226,245,233,.22),inset 0 1px 2px rgba(0,0,0,.35)}
+.hudt.hud-fb .track .ez{top:-2px;bottom:-2px;width:7px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 0 5px rgba(0,0,0,.4)}
+.hudt.hud-fb .track .rz-zone{border-radius:0 3px 3px 0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 3px,transparent 3px 7px),linear-gradient(90deg,rgba(239,68,68,.38),rgba(220,38,38,.82))}
+.hudt.hud-fb .track .rz-zone.l{border-radius:3px 0 0 3px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 3px,transparent 3px 7px),linear-gradient(270deg,rgba(239,68,68,.38),rgba(220,38,38,.82))}
+.hudt.hud-fb .tick{top:-2px;height:12px;background:rgba(236,253,245,.55)}
+.hudt.hud-fb .tick[style*="left:20%"],.hudt.hud-fb .tick[style*="left:80%"]{width:2px;top:-4px;height:16px;background:#f5d76e;box-shadow:0 0 3px rgba(250,204,21,.55)}
+.hudt.hud-fb .tick.mid{width:2px;top:-4px;height:16px;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.7)}
+.hudt.hud-fb .driven{height:3px;opacity:.9}
+.hudt.hud-fb .fdl{position:absolute;top:-6px;height:20px;width:2px;margin-left:-1px;border-radius:1px;background:#fde047;box-shadow:0 0 5px 1px rgba(250,204,21,.85);z-index:2;pointer-events:none}
+.hudt.hud-fb .fmkr::before{content:"";position:absolute;left:50%;top:-7px;height:23px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.92);box-shadow:0 0 4px rgba(255,255,255,.6);z-index:-1}
+.hudt.hud-fb .yl{color:#d5e3da}
+.hudt.hud-fb .yl span:not(.ezl):not(.ezr){color:#f1e3a8}
+.hudt .hud-dd{flex:none;align-self:center;margin-top:2px;padding:3px 7px;border-radius:6px;font-size:.58rem;font-weight:900;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#1c1403;background:linear-gradient(180deg,#fde68a,#f5b82e);border:1px solid #fef3c7;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.45),0 0 8px rgba(245,184,46,.28);text-shadow:0 1px 0 rgba(255,255,255,.25)}
+.hudt .hud-dd.d-3rd{background:linear-gradient(180deg,#fcd34d,#f59e0b)}
+.hudt .hud-dd.d-4th{color:#fff7ed;background:linear-gradient(180deg,#f97316,#dc2626);border-color:#fdba74;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1.5px rgba(251,146,60,.85),0 0 9px rgba(239,68,68,.45)}
+.hudt.hud-fb.hud-rz .hud-dd:not(.d-4th){box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 1.5px rgba(248,113,113,.7),0 0 9px rgba(239,68,68,.35)}
+/* --- NBA: hardwood / shot-clock arena strip --- */
+.hudt.hud-nba{background:linear-gradient(180deg,rgba(38,27,18,.66),rgba(22,16,12,.62));border-color:rgba(217,160,102,.26);box-shadow:inset 0 1px 0 rgba(253,186,116,.14),inset 0 -1px 0 rgba(120,72,30,.25)}
+.hudt.hud-nba .hudtag{color:#e8b27a}
+.hudt.hud-nba .hudtag::before{background:#fb923c;box-shadow:0 0 4px rgba(251,146,60,.85)}
+.hudt.hud-nba .seg .labs span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:800;letter-spacing:.08em;color:#8a7563;padding:1px 0;border-radius:4px;background:rgba(0,0,0,.28);border:1px solid rgba(217,160,102,.12)}
+.hudt.hud-nba .seg .labs span.on{color:#ffedd5;background:rgba(234,88,12,.28);border-color:rgba(251,146,60,.7);text-shadow:0 0 6px rgba(251,146,60,.9);box-shadow:0 0 8px rgba(249,115,22,.35)}
+.hudt.hud-nba .seg .s{background:rgba(120,90,60,.28);box-shadow:inset 0 0 0 1px rgba(217,160,102,.14)}
+.hudt.hud-nba .hudclk{color:#ffedd5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-shadow:0 0 5px rgba(251,146,60,.45)}
+.hudt.hud-nba .tugwrap::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1px solid rgba(253,186,116,.55);box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none;z-index:6}
+.hudt.hud-nba .tug{box-shadow:0 0 0 1px rgba(217,160,102,.18)}
+.hudt.hud-nba.hud-clutch{border-color:rgba(251,146,60,.6);animation:hudClutch 2.4s ease-in-out infinite}
+@keyframes hudClutch{0%,100%{box-shadow:inset 0 1px 0 rgba(253,186,116,.14),0 0 0 0 rgba(251,146,60,0)}50%{box-shadow:inset 0 1px 0 rgba(253,186,116,.2),0 0 14px 1px rgba(251,146,60,.38)}}
+/* --- NHL: frosted ice rink strip --- */
+.hudt.hud-nhl{background:linear-gradient(180deg,rgba(20,36,58,.7),rgba(10,20,34,.68));border-color:rgba(186,230,253,.24);box-shadow:inset 0 1px 0 rgba(224,242,254,.16),inset 0 0 20px rgba(125,211,252,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hudt.hud-nhl .hudtag{color:#a5d8f3}
+.hudt.hud-nhl .hudtag::before{background:#67e8f9;box-shadow:0 0 4px rgba(103,232,249,.85)}
+.hudt.hud-nhl .seg .labs span{color:#7f9bb5;letter-spacing:.08em}
+.hudt.hud-nhl .seg .labs span.on{color:#f0f9ff;text-shadow:0 0 6px rgba(125,211,252,.9)}
+.hudt.hud-nhl .seg .s{background:rgba(148,197,230,.16);box-shadow:inset 0 0 0 1px rgba(186,230,253,.12)}
+.hudt.hud-nhl .seg .s .f.nhl{background:linear-gradient(90deg,#0ea5e9,#a5f3fc);box-shadow:0 0 7px rgba(103,232,249,.6)}
+.hudt.hud-nhl .seg .bars::before{content:"";position:absolute;left:50%;top:-5px;height:16px;width:2px;margin-left:-1px;border-radius:1px;background:rgba(239,68,68,.85);box-shadow:0 0 3px rgba(239,68,68,.5);pointer-events:none;z-index:1}
+.hudt.hud-nhl .seg .bars::after{content:"";position:absolute;left:0;right:0;top:-4px;height:14px;pointer-events:none;z-index:1;background:linear-gradient(90deg,transparent calc(31% - 1px),rgba(59,130,246,.9) calc(31% - 1px) calc(31% + 1px),transparent calc(31% + 1px) calc(69% - 1px),rgba(59,130,246,.9) calc(69% - 1px) calc(69% + 1px),transparent calc(69% + 1px))}
+.hudt.hud-nhl .hudclk{color:#f0f9ff;text-shadow:0 0 5px rgba(125,211,252,.4)}
+.hudt.hud-nhl.hud-ppx{border-color:rgba(251,191,36,.55);animation:hudIcePP 2.6s ease-in-out infinite}
+.hudt.hud-nhl.hud-enx{border-color:rgba(248,113,113,.6);animation:hudIceEN 2.2s ease-in-out infinite}
+@keyframes hudIcePP{0%,100%{box-shadow:inset 0 1px 0 rgba(224,242,254,.16),0 0 0 0 rgba(251,191,36,0)}50%{box-shadow:inset 0 1px 0 rgba(254,243,199,.22),0 0 13px 1px rgba(251,191,36,.4)}}
+@keyframes hudIceEN{0%,100%{box-shadow:inset 0 1px 0 rgba(224,242,254,.16),0 0 0 0 rgba(239,68,68,0)}50%{box-shadow:inset 0 1px 0 rgba(254,226,226,.2),0 0 13px 1px rgba(239,68,68,.42)}}
+/* --- MLB: ballpark diamond / dirt-and-chalk strip --- */
+.hudt.hud-mlb{background:linear-gradient(180deg,rgba(17,28,52,.74),rgba(9,17,36,.72));border-color:rgba(226,232,240,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.hudt.hud-mlb .hudtag{color:#e7dcc0}
+.hudt.hud-mlb .hudtag::before{background:#f8fafc;border-radius:1px;transform:rotate(45deg);box-shadow:0 0 4px rgba(248,250,252,.6)}
+.hudt.hud-mlb .mb-dia{padding:2px;border-radius:10px;background:radial-gradient(circle at 50% 55%,rgba(146,98,57,.42),rgba(120,78,44,.18) 62%,transparent 72%)}
+.hudt.hud-mlb .mb-dia path{stroke:rgba(241,245,249,.6);stroke-dasharray:3 2}
+.hudt.hud-mlb .mb-b.on{filter:drop-shadow(0 0 5px #facc15) drop-shadow(0 0 9px rgba(250,204,21,.55))}
+.hudt.hud-mlb .mb-cnt{padding:4px 7px;border-radius:8px;background:rgba(2,6,23,.42);border:1px solid rgba(226,232,240,.12)}
+.hudt.hud-mlb .mb-cnt .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e2e8f0}
+.hudt.hud-mlb .mb-dots.b b.on{background:#fbbf24;border-color:#fde68a;box-shadow:0 0 6px #f59e0b}
+.hudt.hud-mlb .mb-dots.s b.on{background:#fb923c;border-color:#fed7aa;box-shadow:0 0 6px #f97316}
+.hudt.hud-mlb .mb-bat{background:rgba(255,255,255,.05);border-color:rgba(226,232,240,.16)}
+.hudt.hud-mlb .mb-inn{margin-top:6px}
+.hudt.hud-mlb .mb-innb{flex:1;min-width:0;display:grid;grid-template-columns:repeat(var(--n,9),1fr);gap:3px;height:6px}
+.hudt.hud-mlb .mb-innb i{display:block;border-radius:2px;background:rgba(226,232,240,.14);box-shadow:inset 0 0 0 1px rgba(226,232,240,.1)}
+.hudt.hud-mlb .mb-innb i.done{background:linear-gradient(180deg,#f8fafc,#cbd5e1)}
+.hudt.hud-mlb .mb-innb i.cur{background:linear-gradient(180deg,#fde68a,#f59e0b);box-shadow:0 0 6px rgba(251,191,36,.7)}
+.hudt.hud-mlb .mb-inn .hudclk{color:#f8fafc}
+@media (prefers-reduced-motion:reduce){.hudt.hud-nba.hud-clutch,.hudt.hud-nhl.hud-ppx,.hudt.hud-nhl.hud-enx{animation:none!important}}
+/* ===== SD-65: dramatic state intros (neutral → intro slam → ongoing loop) ===== */
+.game .si-fx{position:absolute;pointer-events:none}
+.game .si-sweep{inset:0;border-radius:inherit;overflow:hidden;z-index:7}
+.game .si-sweep::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:46%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.05) 30%,rgba(255,255,255,.42) 50%,rgba(255,255,255,.05) 70%,transparent 100%);transform:translateX(-130%) skewX(-14deg);animation:siSweep 1.1s cubic-bezier(.3,.6,.3,1) .12s both;animation-delay:calc(var(--sid,0ms) + 120ms)}
+.game .si-sweep::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--sic,#fff),0 0 26px 4px var(--sic,#fff);opacity:0;animation:siShock 1.25s ease-out both;animation-delay:var(--sid,0ms)}
+@keyframes siSweep{0%{transform:translateX(-130%) skewX(-14deg);opacity:0}15%{opacity:1}100%{transform:translateX(330%) skewX(-14deg);opacity:0}}
+@keyframes siShock{0%{opacity:0;box-shadow:inset 0 0 0 1px var(--sic,#fff),0 0 0 0 var(--sic,#fff)}18%{opacity:.95;box-shadow:inset 0 0 0 2px var(--sic,#fff),0 0 22px 3px var(--sic,#fff)}55%{opacity:.45;box-shadow:inset 0 0 0 2px var(--sic,#fff),0 0 34px 10px transparent}100%{opacity:0;box-shadow:inset 0 0 0 2px transparent,0 0 40px 14px transparent}}
+/* title / pill slam + specular sheen */
+.game.fx-state-intro .si-slam{position:relative;overflow:hidden;transform-origin:50% 60%;animation:siSlam 1.25s cubic-bezier(.2,.9,.25,1.1) both!important;animation-delay:var(--sid,0ms)!important;will-change:transform}
+@keyframes siSlam{0%{transform:scale(1.55) translateY(-6px);opacity:0;filter:brightness(2.4) saturate(1.3)}22%{opacity:1}46%{transform:scale(.95) translateY(0);filter:brightness(1.5)}66%{transform:scale(1.04)}84%{transform:scale(1);filter:brightness(1)}100%{transform:scale(1);opacity:1;filter:none}}
+.game.fx-state-intro .si-slam::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.15) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.15) 70%,transparent);transform:translateX(-160%) skewX(-18deg);animation:siSheen 1.25s ease-out both;animation-delay:var(--sid,0ms)}
+@keyframes siSheen{0%,24%{transform:translateX(-160%) skewX(-18deg);opacity:0}34%{opacity:1}72%{transform:translateX(260%) skewX(-18deg);opacity:.9}73%,100%{opacity:0}}
+.game .si-banner{position:absolute;left:50%;top:7px;z-index:9;padding:3px 11px;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.08em;white-space:nowrap;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--sic,#ef4444) 85%,#000),color-mix(in srgb,var(--sic,#ef4444) 55%,#000));border:1px solid color-mix(in srgb,var(--sic,#ef4444) 60%,#fff);box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 16px var(--sic,#ef4444);translate:-50% 0;animation:siBanner 2.1s ease both;animation-delay:var(--sid,0ms)}
+@keyframes siBanner{0%{opacity:0}8%{opacity:1}78%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-50% -4px}}
+/* preview neutral reset */
+.game.si-neutral .la-pill,.game.si-neutral .la-laser,.game.si-neutral .la-poss,.game.si-neutral .la-accent,.game.si-neutral .la-ping,.game.si-neutral .la-margin,.game.si-neutral .hud-run,.game.si-neutral .hud-pp,.game.si-neutral .hud-en{visibility:hidden!important}
+.game.si-neutral,.game.si-neutral *{animation:none!important;transition:none!important}
+.game.si-neutral>canvas.la-fx{display:none!important}
+.game.si-neutral .hudt{filter:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+/* 🏈 Pick-6 laser → opposite end zone */
+.hudt .track>.si-fx{z-index:6}
+.hudt .track .fb-pick6-laser{top:-3px;height:14px;border-radius:7px}
+.hudt .track .fb-pick6-laser.r{left:var(--los,50%);right:0;transform-origin:0 50%}
+.hudt .track .fb-pick6-laser.l{left:0;right:calc(100% - var(--los,50%));transform-origin:100% 50%}
+.hudt .track .fb-pick6-laser::before{content:"";position:absolute;left:0;right:0;top:4.5px;height:5px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--lzc,#fde047) 45%,transparent),color-mix(in srgb,var(--lzc,#fde047) 70%,#fff) 70%,#fff);box-shadow:0 0 6px 1px #fff,0 0 12px 3px var(--lzc,#fde047),0 0 26px 7px color-mix(in srgb,var(--lzc,#fde047) 70%,transparent)}
+.hudt .track .fb-pick6-laser.l::before{background:linear-gradient(270deg,color-mix(in srgb,var(--lzc,#fde047) 45%,transparent),color-mix(in srgb,var(--lzc,#fde047) 70%,#fff) 70%,#fff)}
+.hudt .track .fb-pick6-laser::after{content:"";position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff,0 0 18px 7px var(--lzc,#fde047),0 0 30px 10px var(--lzc,#fde047)}
+.hudt .track .fb-pick6-laser.r::after{right:-6px}
+.hudt .track .fb-pick6-laser.l::after{left:-6px}
+.game.fx-state-intro .fb-pick6-laser{animation:siLaserGrow .95s cubic-bezier(.3,.1,.2,1) both;animation-delay:calc(var(--sid,0ms) + 120ms)}
+@keyframes siLaserGrow{0%{transform:scaleX(0);opacity:0}6%{opacity:1}62%{transform:scaleX(1);opacity:1}88%{opacity:1}100%{transform:scaleX(1);opacity:0}}
+.hudt .track .fb-ez-flash{top:-9px;bottom:-9px;width:11px;border-radius:3px;z-index:7;background:radial-gradient(ellipse at 50% 50%,#fff 0%,var(--lzc,#fde047) 45%,transparent 78%);opacity:0}
+.hudt .track .fb-ez-flash.l{left:-3px}
+.hudt .track .fb-ez-flash.r{right:-3px}
+.game.fx-state-intro .fb-ez-flash{animation:siEzFlash .9s ease-out both;animation-delay:calc(var(--sid,0ms) + 640ms)}
+@keyframes siEzFlash{0%{opacity:0;transform:scaleY(.4)}18%{opacity:1;transform:scaleY(1.35) scaleX(1.8);filter:brightness(2)}55%{opacity:.9;transform:scaleY(1.1) scaleX(1.2)}100%{opacity:0;transform:scaleY(1)}}
+.game.fx-state-intro .fb-pick6-laser ~ .fb-ez-flash{animation-name:siEzFlash}
+/* regular turnover: short bolt that flips direction */
+.hudt .track .fb-to-laser{top:1px;height:6px;width:26%;border-radius:3px;background:linear-gradient(90deg,transparent,#fff,var(--lzc,#f87171),transparent);box-shadow:0 0 10px 2px var(--lzc,#f87171);opacity:0}
+.hudt .track .fb-to-laser.r{left:var(--los,50%)}
+.hudt .track .fb-to-laser.l{right:calc(100% - var(--los,50%))}
+.game.fx-state-intro .fb-to-laser.r{animation:siToFlipR 1.2s ease-in-out both;animation-delay:calc(var(--sid,0ms) + 100ms)}
+.game.fx-state-intro .fb-to-laser.l{animation:siToFlipL 1.2s ease-in-out both;animation-delay:calc(var(--sid,0ms) + 100ms)}
+@keyframes siToFlipR{0%{opacity:0;transform:translateX(0) scaleX(.3)}15%{opacity:1}40%{transform:translateX(-10%) scaleX(1)}62%{transform:translateX(-95%) scaleX(-1)}90%{opacity:1}100%{opacity:0;transform:translateX(-110%) scaleX(-1)}}
+@keyframes siToFlipL{0%{opacity:0;transform:translateX(0) scaleX(.3)}15%{opacity:1}40%{transform:translateX(10%) scaleX(1)}62%{transform:translateX(95%) scaleX(-1)}90%{opacity:1}100%{opacity:0;transform:translateX(110%) scaleX(-1)}}
+.game.fx-state-intro.si-k-to .si-sweep::after,.game.fx-state-intro.si-k-pick6 .si-sweep::after{animation-name:siSirenShock}
+@keyframes siSirenShock{0%,30%{opacity:0}40%{opacity:1;box-shadow:inset 0 0 0 2px #f87171,0 0 24px 4px #ef4444}50%{opacity:.3}60%{opacity:1;box-shadow:inset 0 0 0 2px #fde047,0 0 26px 5px #f59e0b}100%{opacity:0}}
+/* 🏈 Red zone: crimson scan from the 20 into the attacking end zone */
+.hudt .track .fb-rz-scan{top:-5px;height:18px;border-radius:3px;opacity:0;background:linear-gradient(90deg,transparent,rgba(239,68,68,.55) 40%,#fecaca 85%,#fff)}
+.hudt .track .fb-rz-scan.r{left:80%;right:0;transform-origin:0 50%}
+.hudt .track .fb-rz-scan.l{left:0;right:80%;transform-origin:100% 50%;background:linear-gradient(270deg,transparent,rgba(239,68,68,.55) 40%,#fecaca 85%,#fff)}
+.game.fx-state-intro .fb-rz-scan{animation:siRzScan 1.15s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--sid,0ms) + 80ms)}
+@keyframes siRzScan{0%{opacity:0;transform:scaleX(.05)}12%{opacity:1}75%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+/* 🏈 4th & goal: goal line / first-down line laser flare */
+.game.fx-state-intro .hudt .fdl{animation:siFdlFlare 1.25s ease-out both;animation-delay:var(--sid,0ms)}
+@keyframes siFdlFlare{0%{background:#fde047;box-shadow:0 0 5px 1px rgba(250,204,21,.85)}20%{background:#fff;box-shadow:0 0 10px 4px #fff,0 0 26px 9px #fbbf24,0 0 40px 12px rgba(251,191,36,.6);transform:scaleX(2.2)}60%{box-shadow:0 0 8px 3px rgba(253,224,71,.9),0 0 18px 6px rgba(251,191,36,.5)}100%{box-shadow:0 0 5px 1px rgba(250,204,21,.85);transform:none}}
+.game.fx-state-intro .hudt .hud-dd{animation:siAmberRing 1.25s ease-out both!important;animation-delay:var(--sid,0ms)!important}
+@keyframes siAmberRing{0%{box-shadow:0 0 0 0 rgba(251,191,36,.9)}35%{box-shadow:0 0 0 5px rgba(251,191,36,.55),0 0 18px 4px rgba(249,115,22,.7)}100%{box-shadow:0 0 0 12px rgba(251,191,36,0)}}
+/* 🏈 2-min drill: amber/white strobe across clock + card */
+.game .si-strobe{inset:0;border-radius:inherit;z-index:7;background:linear-gradient(100deg,transparent 20%,rgba(251,191,36,.45) 42%,rgba(255,255,255,.75) 50%,rgba(251,191,36,.45) 58%,transparent 80%);background-size:250% 100%;background-repeat:no-repeat;opacity:0;mix-blend-mode:screen}
+.game.fx-state-intro .si-strobe{animation:siStrobe 1.2s steps(1,end) both;animation-delay:var(--sid,0ms)}
+@keyframes siStrobe{0%{opacity:0;background-position:120% 0}8%{opacity:.9;background-position:100% 0}16%{opacity:.15}24%{opacity:.95;background-position:70% 0}32%{opacity:.1}42%{opacity:.9;background-position:40% 0}52%{opacity:.2}64%{opacity:.7;background-position:10% 0}100%{opacity:0;background-position:-40% 0}}
+.game.fx-state-intro.si-k-twoMin .rt-badge,.game.fx-state-intro.si-k-crunch .rt-badge{animation:siClockStrobe 1.2s ease both;animation-delay:var(--sid,0ms)}
+@keyframes siClockStrobe{0%,100%{filter:none}10%{filter:brightness(2.2)}20%{filter:none}30%{filter:brightness(2.4)}42%{filter:none}55%{filter:brightness(1.8)}}
+/* 🏀 scoring run: fiery heat wave + embers */
+.game .si-heat{inset:0;border-radius:inherit;overflow:hidden;z-index:6;mix-blend-mode:screen}
+.game .si-heat::before{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(90deg,transparent,rgba(249,115,22,.55) 35%,rgba(251,191,36,.8) 55%,rgba(255,247,237,.85) 62%,rgba(239,68,68,.35) 75%,transparent);transform:translateX(-110%);opacity:0}
+.game.fx-state-intro .si-heat::before{animation:siHeat 1.25s cubic-bezier(.35,.1,.3,1) both;animation-delay:var(--sid,0ms)}
+@keyframes siHeat{0%{transform:translateX(-110%);opacity:0}12%{opacity:1}80%{opacity:.9}100%{transform:translateX(290%);opacity:0}}
+.game .si-ember{width:4px;height:4px;border-radius:50%;z-index:8;background:#fde68a;box-shadow:0 0 6px 2px #fb923c;opacity:0}
+.game.fx-state-intro .si-ember{animation:siEmber 1.1s ease-out both;animation-delay:calc(var(--sid,0ms) + var(--d,0ms))}
+@keyframes siEmber{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,10px),-26px) scale(.2)}}
+/* 🏀 lead change: WIN % needle whips across the 50% tick */
+.game.fx-state-intro .hudt .tug-puck{animation:siNeedleWhip 1.2s cubic-bezier(.3,1.4,.4,1) both;animation-delay:var(--sid,0ms)}
+@keyframes siNeedleWhip{0%{margin-left:var(--whip,0%);transform:translate(-50%,-50%) scale(1)}30%{margin-left:calc(var(--whip,0%) * .45);transform:translate(-50%,-50%) scale(1.35)}55%{margin-left:0%;transform:translate(-50%,-50%) scale(1.5)}100%{margin-left:0%;transform:translate(-50%,-50%) scale(1)}}
+.hudt .tugwrap .si-midtick{top:2px;bottom:auto;height:16px;left:50%;width:2px;margin-left:-1px;border-radius:1px;background:#fde047;opacity:0;z-index:8}
+.game.fx-state-intro .si-midtick{animation:siMidTick 1.2s ease both;animation-delay:var(--sid,0ms)}
+@keyframes siMidTick{0%,40%{opacity:0}52%{opacity:1;box-shadow:0 0 8px 3px #fde047,0 0 18px 6px rgba(253,224,71,.7);background:#fff}100%{opacity:0}}
+/* 🏀 ice-cold quarter: crystalline frost wave */
+.game .si-frost{inset:0;border-radius:inherit;overflow:hidden;z-index:6}
+.game .si-frost::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(224,242,254,.0) 0%,rgba(186,230,253,.55) 30%,rgba(255,255,255,.85) 46%,rgba(125,211,252,.45) 60%,transparent 78%),repeating-linear-gradient(60deg,transparent 0 9px,rgba(255,255,255,.22) 9px 10px);transform:translateX(-105%);opacity:0}
+.game.fx-state-intro .si-frost::before{animation:siFrost 1.3s cubic-bezier(.3,.2,.3,1) both;animation-delay:var(--sid,0ms)}
+@keyframes siFrost{0%{transform:translateX(-105%);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:translateX(0);opacity:0}}
+.game.fx-state-intro .si-frost::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(224,242,254,.9),inset 0 0 20px rgba(125,211,252,.6);opacity:0;animation:siFrostRim 1.3s ease both;animation-delay:var(--sid,0ms)}
+@keyframes siFrostRim{0%,45%{opacity:0}65%{opacity:1}100%{opacity:0}}
+/* 🏀 blowout: seesaw starts level, badge stamps, then tips */
+.game.fx-state-intro.si-k-blowout.la-tilt-l{animation:siBlowTipL 1.3s cubic-bezier(.3,.8,.3,1) both!important;animation-delay:var(--sid,0ms)!important}
+.game.fx-state-intro.si-k-blowout.la-tilt-r{animation:siBlowTipR 1.3s cubic-bezier(.3,.8,.3,1) both!important;animation-delay:var(--sid,0ms)!important}
+@keyframes siBlowTipL{0%,42%{transform:rotate(0) translateY(0)}70%{transform:rotate(-1.5deg) translateY(1px)}86%{transform:rotate(-.7deg)}100%{transform:rotate(-1.1deg)}}
+@keyframes siBlowTipR{0%,42%{transform:rotate(0) translateY(0)}70%{transform:rotate(1.5deg) translateY(1px)}86%{transform:rotate(.7deg)}100%{transform:rotate(1.1deg)}}
+.game.fx-state-intro.si-k-blowout .si-slam{animation-name:siStamp!important}
+@keyframes siStamp{0%{transform:scale(2.1);opacity:0;filter:brightness(2)}30%{opacity:1}44%{transform:scale(.9);filter:brightness(1.4)}58%{transform:scale(1.05)}72%,100%{transform:scale(1);opacity:1;filter:none}}
+/* 🏒 power play: electric bolts crackle across the blue lines */
+.hudt .seg .si-bolt{top:9px;height:14px;width:3px;z-index:7;border-radius:2px;background:linear-gradient(180deg,#fff,#7dd3fc 40%,#fde047);box-shadow:0 0 8px 2px #38bdf8,0 0 16px 4px rgba(253,224,71,.6);opacity:0;transform:skewX(-18deg)}
+.hudt .seg .si-bolt.b1{left:33%}
+.hudt .seg .si-bolt.b2{left:66%}
+.game.fx-state-intro .si-bolt{animation:siBolt .95s steps(1,end) both;animation-delay:calc(var(--sid,0ms) + 60ms)}
+.game.fx-state-intro .si-bolt.b2{animation-delay:calc(var(--sid,0ms) + 200ms)}
+@keyframes siBolt{0%{opacity:0}10%{opacity:1;transform:skewX(-18deg) scaleY(1.4)}18%{opacity:.2}28%{opacity:1}36%{opacity:.35}48%{opacity:1;transform:skewX(12deg) scaleY(1.2)}60%{opacity:.4}72%{opacity:.9}100%{opacity:0}}
+.game.fx-state-intro.si-k-pp53 .si-bolt{width:4px;box-shadow:0 0 10px 3px #fde047,0 0 22px 6px #38bdf8}
+.hudt .seg .si-arc{top:14px;height:2px;left:33%;right:34%;z-index:6;background:linear-gradient(90deg,#7dd3fc,#fff,#fde047,#fff,#7dd3fc);box-shadow:0 0 8px #38bdf8;opacity:0;transform-origin:50% 50%}
+.game.fx-state-intro .si-arc{animation:siArc .9s ease both;animation-delay:calc(var(--sid,0ms) + 120ms)}
+@keyframes siArc{0%{opacity:0;transform:scaleX(0)}20%{opacity:1;transform:scaleX(1)}40%{opacity:.4}55%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+/* 🏒 empty net: crease warning strobe */
+.hudt .seg .si-crease{top:10px;height:12px;width:16%;z-index:6;border-radius:4px;opacity:0;background:repeating-linear-gradient(90deg,rgba(239,68,68,.85) 0 3px,rgba(251,191,36,.75) 3px 6px)}
+.hudt .seg .si-crease.l{left:0}
+.hudt .seg .si-crease.r{right:0}
+.game.fx-state-intro .si-crease{animation:siCrease 1.25s steps(1,end) both;animation-delay:var(--sid,0ms)}
+@keyframes siCrease{0%{opacity:0}8%{opacity:1}18%{opacity:.1}28%{opacity:1}38%{opacity:.1}50%{opacity:1}62%{opacity:.2}76%{opacity:.8}100%{opacity:0}}
+/* 🏒 hat trick: mini hats + icy-gold sparks rain */
+.game .si-hatfall{top:-14px;z-index:8;font-size:13px;line-height:1;opacity:0;filter:drop-shadow(0 0 4px rgba(253,224,71,.8))}
+.game.fx-state-intro .si-hatfall{animation:siHatFall 1.35s cubic-bezier(.4,.1,.6,1) both;animation-delay:calc(var(--sid,0ms) + var(--d,0ms))}
+@keyframes siHatFall{0%{opacity:0;transform:translateY(0) rotate(-25deg)}12%{opacity:1}100%{opacity:0;transform:translateY(150px) rotate(35deg)}}
+.game .si-spark{width:3px;height:3px;border-radius:50%;z-index:8;background:#e0f2fe;box-shadow:0 0 5px 2px #fde047;opacity:0}
+.game.fx-state-intro .si-spark{animation:siSparkFall 1.2s ease-in both;animation-delay:calc(var(--sid,0ms) + var(--d,0ms))}
+@keyframes siSparkFall{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(120px) translateX(6px)}}
+/* ⚾ bases loaded / grand slam: bases ignite in order with golden rings */
+.hudt .hudmlb{position:relative}
+.hudt .hudmlb .si-bring{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;z-index:7;border:2px solid #fde047;box-shadow:0 0 8px 2px rgba(253,224,71,.8),inset 0 0 6px rgba(253,224,71,.8);opacity:0}
+.game.fx-state-intro .si-bring{animation:siBaseRing .8s ease-out both;animation-delay:calc(var(--sid,0ms) + var(--d,0ms))}
+@keyframes siBaseRing{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1);background:rgba(253,224,71,.75)}100%{opacity:0;transform:scale(2.6);background:rgba(253,224,71,0)}}
+.game.fx-state-intro .hudt .mb-dia .mb-b{animation:siBaseLit 1.3s ease both;animation-delay:calc(var(--sid,0ms) + var(--d,0ms))}
+@keyframes siBaseLit{0%{filter:brightness(1)}20%{filter:brightness(3) drop-shadow(0 0 4px #fff)}100%{filter:none}}
+.game .si-fw{width:5px;height:5px;border-radius:50%;z-index:8;background:#fde047;box-shadow:0 0 6px 2px #fbbf24;opacity:0}
+.game.fx-state-intro .si-fw{animation:siFw 1s ease-out both;animation-delay:calc(var(--sid,0ms) + var(--d,0ms))}
+@keyframes siFw{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.3)}}
+/* ⚾ no-hitter watch: frosted gleam locks onto the 0 */
+.game .si-gleam{inset:0;border-radius:inherit;overflow:hidden;z-index:6}
+.game .si-gleam::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(105deg,transparent,rgba(226,232,240,.18) 30%,rgba(255,255,255,.7) 50%,rgba(186,230,253,.25) 70%,transparent);transform:translateX(-120%) skewX(-12deg);opacity:0}
+.game.fx-state-intro .si-gleam::before{animation:siGleam 1.25s ease-in-out both;animation-delay:var(--sid,0ms)}
+@keyframes siGleam{0%{transform:translateX(-120%) skewX(-12deg);opacity:0}15%{opacity:1}85%{opacity:.9}100%{transform:translateX(330%) skewX(-12deg);opacity:0}}
+.game.fx-state-intro .si-zero{animation:siZeroLock 1.3s ease both;animation-delay:var(--sid,0ms)}
+@keyframes siZeroLock{0%,55%{text-shadow:none}70%{text-shadow:0 0 10px #fff,0 0 20px #7dd3fc,0 0 30px #38bdf8;transform:scale(1.18)}100%{text-shadow:none;transform:none}}
+/* 🥊 UFC: crossed gold arena spotlights */
+.game .si-spots{inset:0;border-radius:inherit;overflow:hidden;z-index:6;mix-blend-mode:screen}
+.game .si-spots::before,.game .si-spots::after{content:"";position:absolute;top:-40%;height:180%;width:34%;background:linear-gradient(180deg,rgba(253,224,71,.75),rgba(253,224,71,.18) 70%,transparent);filter:blur(1px);opacity:0}
+.game .si-spots::before{left:0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0}
+.game .si-spots::after{right:0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0}
+.game.fx-state-intro .si-spots::before{animation:siSpotL 1.35s ease-in-out both;animation-delay:var(--sid,0ms)}
+.game.fx-state-intro .si-spots::after{animation:siSpotR 1.35s ease-in-out both;animation-delay:var(--sid,0ms)}
+@keyframes siSpotL{0%{opacity:0;transform:translateX(-30%) rotate(-32deg)}25%{opacity:.95}60%{opacity:.9;transform:translateX(60%) rotate(-8deg)}100%{opacity:0;transform:translateX(110%) rotate(14deg)}}
+@keyframes siSpotR{0%{opacity:0;transform:translateX(30%) rotate(32deg)}25%{opacity:.95}60%{opacity:.9;transform:translateX(-60%) rotate(8deg)}100%{opacity:0;transform:translateX(-110%) rotate(-14deg)}}
+/* generic intro tints */
+.game.si-k-rz{--sic:#ef4444}.game.si-k-twoMin{--sic:#fbbf24}.game.si-k-fourthDown{--sic:#fb923c}.game.si-k-upset,.game.si-k-ufcTitle,.game.si-k-ufcChamp,.game.si-k-slam,.game.si-k-hat{--sic:#fde047}
+.game.si-k-run{--sic:#fb923c}.game.si-k-crunch{--sic:#fb7185}.game.si-k-blowout{--sic:#e2e8f0}.game.si-k-cold,.game.si-k-noHitter{--sic:#bae6fd}.game.si-k-pp,.game.si-k-pp53,.game.si-k-ot{--sic:#7dd3fc}
+.game.si-k-emptyNet,.game.si-k-pick6,.game.si-k-to{--sic:#f87171}.game.si-k-basesLoaded{--sic:#fcd34d}.game.si-k-lead{--sic:#fde68a}.game.si-k-clutch{--sic:#fdba74}
+@media (prefers-reduced-motion:reduce){
+ .game .si-fx,.game .si-banner{display:none!important;animation:none!important}
+ .game.fx-state-intro .si-slam,.game.fx-state-intro .si-slam::after,.game.fx-state-intro .hudt .fdl,.game.fx-state-intro .hudt .hud-dd,.game.fx-state-intro .rt-badge,.game.fx-state-intro .hudt .tug-puck,.game.fx-state-intro.si-k-blowout,.game.fx-state-intro .hudt .mb-dia .mb-b,.game.fx-state-intro .si-zero{animation:none!important}
 }
 </style>
 </head>
@@ -2610,6 +2900,7 @@ function paintList(html){
   if(!same){
     list.replaceChildren(...next);
     fitParlayPills(list);
+    try{ siSyncLive(); }catch(e){}
     return;
   }
   const touched=[];
@@ -2624,12 +2915,15 @@ function paintList(html){
       if(newEl.getAttribute('style')!=null) oldEl.setAttribute('style', newEl.getAttribute('style'));
       else oldEl.removeAttribute('style');
       if(newEl.dataset.open) oldEl.dataset.open=newEl.dataset.open;
+      // SD-62: keep per-event animation keys in sync on in-place card updates (otherwise data-fxk / data-burst were dropped and live bursts lost their sport kind)
+      for(const at of ['data-la','data-fxk','data-burst','data-run-side']){ if(newEl.hasAttribute(at)) oldEl.setAttribute(at,newEl.getAttribute(at)); else oldEl.removeAttribute(at); }
       oldEl.innerHTML=newEl.innerHTML;
       [...oldEl.querySelectorAll('img')].forEach((img,n)=>{if(oldImgs[n]) img.replaceWith(oldImgs[n]);});
     }else oldEl.replaceWith(newEl);
     touched.push(list.children[i]);
   }
   for(const el of touched) fitParlayPills(el);
+  try{ siSyncLive(); }catch(e){}
 }
 // ---- Playoff Picture bar ----
 let ppOpen=false;
@@ -2975,6 +3269,7 @@ async function refresh(){
         if(ch.some(Boolean)) flashMap.set(String(g.id),{at:Date.now(),ch});
       }
       try{laTrack(prev,found,updated,sport);}catch(e){}
+      try{laSitDetect(prev,found,updated,sport);}catch(e){}
     }
     for(const g of found){const o=prev.get(g.id);if(o&&o.state===g.state){g.weather=o.weather;g.weatherLong=o.weatherLong;if(o.poly)g.poly=o.poly;if(o.pmMkts)g.pmMkts=o.pmMkts;}}
     games=found;updated=new Date();
@@ -5278,11 +5573,12 @@ function laFwWinner(g){
   if(Number.isFinite(a)&&Number.isFinite(b)){ if(a>b) return 0; if(b>a) return 1; }
   return -1;
 }
-function laFwOverlay(g,at,force){
+function laFwOverlay(g,at,force,walk){
   const w=laFwWinner(g), t=(g.teams||[])[w];
   const col=w>=0?rtHex(t.color):'#fde68a';
   const d=force!=null?force:Math.max(0,Date.now()-at);
   const win=w>=0?'<em>🏆 '+esc(t.nick||t.name||'')+' win'+(/s$/i.test(String(t.nick||''))?'':'s')+'</em>':'';
+  if(walk) return '<i class="la-fw la-fw-wo" aria-hidden="true" style="--fwc:'+col+';--fwd:-'+Math.round(d)+'ms;--fwx:'+(w===0?'28%':w===1?'72%':'50%')+'"><i class="la-fw-burst"></i><i class="la-fw-ring"></i><i class="la-fw-sweep"></i><span class="la-fw-badge"><b>🎉 WALK-OFF</b><small>⚾ WALK-OFF WIN</small>'+win+'</span></i>';
   return '<i class="la-fw" aria-hidden="true" style="--fwc:'+col+';--fwd:-'+Math.round(d)+'ms;--fwx:'+(w===0?'28%':w===1?'72%':'50%')+'"><i class="la-fw-burst"></i><i class="la-fw-ring"></i><i class="la-fw-sweep"></i><span class="la-fw-badge"><b>🏁 FINAL</b><small>FINAL WHISTLE</small>'+win+'</span></i>';
 }
 function laClockSec(c){const m=/^(\d+):(\d+)/.exec(String(c||''));return m?(+m[1])*60+(+m[2]):null;}
@@ -5294,6 +5590,8 @@ function laScoreLabel(sp,d){
   if(sp==='mlb') return '+'+d;
   return '+'+d;
 }
+// SD-62 MLB Grand Slam: +4 in one jump, or a multi-run jump (>=2) whose last play text says "grand slam"
+function laIsSlam(sp,d,g){ if(sp!=='mlb') return false; d=Number(d)||0; if(d>=4) return true; return d>=2 && /grand slam/i.test(String(g&&g.sit&&g.sit.play||'')); }
 function laTagText(sp,d){
   if(sp==='nfl'||sp==='cfb'){ if(d===6||d===7||d===8) return 'TD'; if(d===3) return 'FG'; return ''; }
   if(sp==='nhl') return d===1?'GOAL':'';
@@ -5361,6 +5659,124 @@ function laTrack(prev,found,updated,sp){
   }
 }
 function in_(){return 'in';}
+
+// ===== SD-63: five high-leverage live situations =====
+const laSit=new Map();      // sport:id -> turnover / hat-trick event {kind, at, i, key}
+const laSitSeen=new Map();  // sport:id -> last turnover / hat-trick play key (dedupe across refreshes)
+const laWalk=new Map();     // sport:id -> {at, how}
+const laLeadMem=new Map();  // id -> {lead, lastNonZero}
+const laLeadEvt=new Map();  // id -> {i, at}
+const LA_SIT_MS=6000, LA_HAT_MS=5200, LA_LEAD_MS=5000;
+let laSitTimer=0;
+const laSitKey=(id,sp)=>(sp||sport)+':'+String(id);
+function laSitSchedule(ms){
+  if(window.__laDemo) return;
+  clearTimeout(laSitTimer);
+  laSitTimer=setTimeout(()=>{laSitTimer=0;try{if(!window.__laDemo) render(true);}catch(e){}},Math.max(50,ms));
+}
+function laSitGet(id,sp){
+  const k=laSitKey(id,sp), e=laSit.get(k); if(!e) return null;
+  const dur=e.kind==='hat'?LA_HAT_MS:LA_SIT_MS;
+  if(Date.now()-e.at>dur){laSit.delete(k);return null;}
+  return e;
+}
+const LA_TO_RE=/intercepted|\bINT\b|interception|fumble.*recover|turnover on downs/i;
+const LA_P6_RE=/pick[- ]?six|scoop[- ]?(?:and|&)[- ]?score|returned.*for.*touchdown|(?:interception|fumble).*touchdown|touchdown.*(?:interception|fumble)/i;
+function laSitDetect(prev,found,updated,sp){
+  const now=Date.now();
+  const fb=sp==='nfl'||sp==='cfb';
+  for(const g of found){
+    const id=String(g.id), o=prev.get(g.id), k=laSitKey(id,sp);
+    const sc=[parseFloat(g.teams[0]?.score)||0, parseFloat(g.teams[1]?.score)||0];
+    const play=String(g.sit?.play||'');
+    if(!updated || !o){
+      // first sight: remember current play so a stale last-play text never fires later
+      if(fb) laSitSeen.set(k, LA_TO_RE.test(play)?play:'');
+      if(sp==='nba'){ const l=sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1; laLeadMem.set(id,{lead:l,lastNonZero:l}); }
+      continue;
+    }
+    if(o.state==='in' && g.state==='in'){
+      const osc=[parseFloat(o.teams?.[0]?.score)||0, parseFloat(o.teams?.[1]?.score)||0];
+      // 1. NFL/CFB turnover / Pick-6
+      if(fb && LA_TO_RE.test(play) && laSitSeen.get(k)!==play){
+        laSitSeen.set(k,play);
+        const d=[sc[0]-osc[0], sc[1]-osc[1]];
+        const scorer=d[0]>0?0:d[1]>0?1:-1;
+        const oPoss=String(o.sit?.possId||''); const oi=o.teams.findIndex(t=>String(t.tid)===oPoss);
+        const nPoss=String(g.sit?.possId||''); const ni=g.teams.findIndex(t=>String(t.tid)===nPoss);
+        const defense = oi>=0 ? 1-oi : -1;
+        const td = scorer>=0 && (d[scorer]===6||d[scorer]===7||d[scorer]===8) && (defense<0 || defense===scorer);
+        const pick6 = LA_P6_RE.test(play) || td;
+        const team = pick6 && scorer>=0 ? scorer : (ni>=0 ? ni : defense);
+        laSit.set(k,{kind:pick6?'pick6':'to',at:now,i:team,key:play});
+        laSitSchedule(LA_SIT_MS+80);
+      } else if(fb && !LA_TO_RE.test(play) && play && laSitSeen.get(k)) {
+        laSitSeen.delete(k);
+      }
+      // 4b. NHL hat trick
+      if(sp==='nhl'){
+        const d=[sc[0]-osc[0], sc[1]-osc[1]];
+        const scorer=d[0]>0?0:d[1]>0?1:-1;
+        const hk=k+'|hat';
+        if(scorer>=0 && /hat[- ]?trick|3rd goal of the game|third goal/i.test(play) && laSitSeen.get(hk)!==play+'|'+sc.join('-')){
+          laSitSeen.set(hk,play+'|'+sc.join('-'));
+          laSit.set(k,{kind:'hat',at:now,i:scorer,key:play});
+          laSitSchedule(LA_HAT_MS+80);
+        }
+      }
+      // 5. NBA late lead change (final 2:00 of Q4 / OT)
+      if(sp==='nba'){
+        const l=sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1;
+        const mem=laLeadMem.get(id)||{lead:l,lastNonZero:l};
+        const per=+g.period||0, sec=laClockSec(g.clock);
+        const late=per>=4 && sec!=null && sec<=120;
+        let flip=false;
+        if(l!==mem.lead){
+          if(mem.lead!==-1 && l!==-1) flip=true;                                  // direct flip
+          else if(mem.lead===-1 && l!==-1 && mem.lastNonZero!==-1 && l!==mem.lastNonZero) flip=true; // tie broken by the other team
+        }
+        if(flip && late){ laLeadEvt.set(id,{i:l,at:now}); laSitSchedule(LA_LEAD_MS+80); }
+        laLeadMem.set(id,{lead:l,lastNonZero:l!==-1?l:mem.lastNonZero});
+      }
+    }
+    // 3. MLB walk-off: in -> post, home wins in the 9th or extras
+    if(sp==='mlb' && o.state==='in' && g.state==='post'){
+      const hs=parseFloat(g.teams[1]?.score), as=parseFloat(g.teams[0]?.score);
+      const per=Math.max(+g.period||0, +o.period||0);
+      const op=String(o.sit?.play||'')+' '+String(o.detail||'');
+      const txt=play+' '+String(g.detail||'')+' '+op;
+      const ohs=parseFloat(o.teams?.[1]?.score)||0, oas=parseFloat(o.teams?.[0]?.score)||0;
+      const bottom=/bottom|bot\b/i.test(op);
+      const wonRightThere = hs>ohs && ohs<=oas && (bottom || (+o.period||0)>=9);
+      if(hs>as && per>=9 && (/walk[- ]?off/i.test(txt) || wonRightThere)){
+        laWalk.set(k,{at:now});
+      }
+    }
+    if(g.state!=='in' && sp!=='mlb'){ laLeadMem.delete(id); }
+  }
+}
+function laLeadGet(id){const e=laLeadEvt.get(String(id));if(!e) return null;if(Date.now()-e.at>LA_LEAD_MS){laLeadEvt.delete(String(id));return null;}return e;}
+function laIsWalk(g){ const sp=g._laSport||sport; if(sp!=='mlb'||g.state!=='post') return false; const w=laWalk.get(laSitKey(g.id,sp)); return !!w && !!laFinalAt(g.id,sp); }
+function la4thInfo(g){
+  const sp=g._laSport||sport;
+  if(g.state!=='in' || !(sp==='nfl'||sp==='cfb') || !g.sit) return null;
+  const dd=String(g.sit.dd||g.sit.ddLong||'').trim();
+  if(!/^4th\b/i.test(dd)) return null;
+  if(laTheme(g)==='blow') return null;
+  const yl=Number(g.sit.yl);
+  const rz=!!g.sit.rz || (g.sit.yl!=null && g.sit.yl!=='' && Number.isFinite(yl) && yl>0 && yl<=20) || /goal/i.test(dd);
+  const a=parseFloat(g.teams[0]?.score)||0, h=parseFloat(g.teams[1]?.score)||0, m=Math.abs(a-h);
+  const per=+g.period||0, sec=laClockSec(g.clock);
+  const late=per>=4 && (m<=8 || (sec!=null && sec<=300));
+  if(!rz && !late) return null;
+  return {goal:/goal/i.test(dd)};
+}
+function laPP53(g){
+  const sp=g._laSport||sport;
+  if(g.state!=='in' || sp!=='nhl') return false;
+  const txt=String(g.sit?.play||'')+' '+String(g.detail||'')+' '+String(g.sit?.dd||'');
+  return /5[- ]on[- ]3|two[- ]man advantage|5v3/i.test(txt);
+}
 function laEvent(id){const e=laEvents.get(String(id));if(!e) return null;if(Date.now()-e.at>2600){laEvents.delete(String(id));return null;}return e;}
 // Football (NFL/CFB) run = one team scores on 3+ consecutive scoring possessions with 0 opponent points in between.
 function fbRunFromSummary(g,d){
@@ -5510,6 +5926,39 @@ function laDecor(g){
     const hits=(g.teams||[]).map(t=>t.hits).filter(h=>h!=null);
     if(hits.length===2 && hits.some(h=>+h===0) && (+g.period||0)>=6) out.cls+=' la-nohit';
   }
+  // SD-63 high-leverage situations
+  const sitEv=g.state==='in'?laSitGet(id,sp):null;
+  if(sitEv && (sitEv.kind==='to'||sitEv.kind==='pick6')){
+    const p6=sitEv.kind==='pick6';
+    out.cls+=' la-to'+(p6?' la-pick6':'');
+    out.style+='--tod:-'+(Date.now()-sitEv.at)+'ms;';
+    if(p6 && sitEv.i>=0){ out.style+='--fc:'+rtHex(g.teams[sitEv.i].color)+';'; if(!out.fxk){ out.cls+=' la-flash'+(sitEv.i?' la-flash-h':' la-flash-a'); out.fxk='p6'+sitEv.at; } }
+    out.p6=p6; out.sitAt=sitEv.at;
+    out.pills+=laPill(p6?'la-p-pick6':'la-p-to',p6?'🚨 PICK-6':'🚨 TURNOVER');
+  }
+  if(sitEv && sitEv.kind==='hat'){
+    out.hat=true; out.hatI=sitEv.i; out.hatAt=sitEv.at;
+    out.cls+=' la-hat';
+    if(!out.fxk){ out.cls+=' la-flash'+(sitEv.i?' la-flash-h':' la-flash-a'); out.style+='--fc:'+rtHex(g.teams[sitEv.i].color)+';--fd:-'+(Date.now()-sitEv.at)+'ms;'; out.fxk='hat'+sitEv.at; }
+  }
+  const f4=la4thInfo(g);
+  if(f4){ out.cls+=' la-4th'; out.pills+=laPill('la-p-4th',f4.goal?'🔥 4TH &amp; GOAL':'🔥 4TH DOWN'); }
+  if(laPP53(g)){
+    out.cls=out.cls.replace(/ la-pp(?!\w)/g,'');
+    out.pills=out.pills.replace(/<span class="la-pill la-p-pp">PP<\/span>/,'');
+    out.cls+=' la-pp la-pp53'; out.pills+=laPill('la-p-pp53','⚡⚡ 5-ON-3 PP');
+    if(!/la-laser/.test(out.layers)) out.layers+='<i class="la-laser" aria-hidden="true"><i></i></i>';
+  }
+  const lc=sp==='nba'&&g.state==='in'?laLeadGet(id):null;
+  if(lc){
+    out.cls+=' la-leadchg'; out.style+='--lcc:'+rtHex(g.teams[lc.i]?.color)+';--lcd:-'+(Date.now()-lc.at)+'ms;';
+    out.pills+=laPill('la-p-leadchg','🔄 LEAD CHANGE');
+  }
+  if(g.state==='post' && laIsWalk(g)){
+    out.cls+=' la-walkoff';
+    const fwAt=laFinalAt(id,sp);
+    if(Date.now()-fwAt<=LA_FW_TAKE && !LA_RM()){ out.layers=laFwOverlay(g,fwAt,null,true); }
+  }
   return out;
 }
 function laPlusKind(sp){return sp==='nhl'?' la-plus-ice':'';}
@@ -5636,7 +6085,17 @@ function mlbHudHTML(g){
     const lg=bt&&bt.logo?'<img src="'+esc(bt.logo)+'" alt="" loading="lazy" onerror="this.remove()">':'';
     bat='<div class="mb-bat">'+lg+'<div class="t"><span>'+tri+esc(d)+'</span>'+(bt?'<small>'+esc(bt.name)+' at bat</small>':'')+'</div></div>';
   }
-  return '<div class="hudrow hudmlb">'+dia+cnt+bat+'</div>';
+  let inn='';
+  const ip=+g.period||0;
+  if(ip>0){
+    const tot=Math.max(9,ip);
+    const hm=/\b(top|bot(?:tom)?|mid|end)\b/i.exec(d);
+    const halfDone=hm&&/^(mid|end)/i.test(hm[1]);
+    let cells='';
+    for(let i=1;i<=tot;i++) cells+='<i class="'+(i<ip?'done':(i===ip?(halfDone?'done':'cur'):''))+'"></i>';
+    inn='<div class="hudrow mb-inn"><span class="hudtag">INN</span><div class="mb-innb" style="--n:'+tot+'">'+cells+'</div><span class="hudclk">'+esc(d||('Inn '+ip))+'</span></div>';
+  }
+  return '<div class="hudrow hudmlb">'+dia+cnt+bat+'</div>'+inn;
 }
 function nhlHudHTML(g){
   const per=+g.period||0; if(!per) return '';
@@ -5703,6 +6162,35 @@ function hudDupCls(g){
   if(sport==='nhl'){ const t=String(liveSitLine(g)); return (hud.includes('hud-pp')&&/power[ -]?play|\bPP\b/i.test(t))||(hud.includes('hud-en')&&/empty net|pulled/i.test(t))?' hud-dup':''; }
   return '';
 }
+// SD-61 football down & distance (real ESPN down/distance text only)
+function hudDDInfo(g){
+  const dd=String(g.sit?.dd||g.sit?.ddLong||'').replace(/\s+/g,' ').trim();
+  if(!dd) return null;
+  const m=/^\s*(1st|2nd|3rd|4th)\b/i.exec(dd);
+  const dm=/&\s*(\d{1,2})\b/.exec(dd);
+  const goal=/goal/i.test(dd);
+  const short=dd.replace(/\s+(at|on)\s+.*$/i,'').trim();
+  return {txt:short||dd, down:m?m[1].toLowerCase():'', dist:dm?+dm[1]:null, goal};
+}
+function hudDDPillHTML(g){
+  const d=hudDDInfo(g); if(!d) return '';
+  return '<span class="hud-dd'+(d.down?' d-'+d.down:'')+'">'+esc(d.txt)+'</span>';
+}
+function hudFirstDownHTML(g,homeBall,awayBall,pos){
+  if(!homeBall&&!awayBall) return '';
+  const d=hudDDInfo(g); if(!d||(d.dist==null&&!d.goal)) return '';
+  let fd;
+  if(d.goal) fd=homeBall?0:100;
+  else {
+    const yl=Number(g.sit?.yl);
+    const toGoal=(Number.isFinite(yl)&&yl>0)?yl:null;
+    fd=homeBall?pos-d.dist:pos+d.dist;
+    if(toGoal!=null&&d.dist>=toGoal) fd=homeBall?0:100;
+  }
+  if(!Number.isFinite(fd)) return '';
+  fd=Math.max(0.5,Math.min(99.5,fd));
+  return '<span class="fdl" style="left:'+fd.toFixed(1)+'%" aria-hidden="true"></span>';
+}
 function hudTrayHTML(g,wp){
   if(g.state!=='in') return '';
   let h='';
@@ -5723,8 +6211,8 @@ function hudTrayHTML(g,wp){
       h+='<div class="hudrow hudfield"><span class="hudtag">FIELD</span><div class="field"><div class="track">'+driven+zone
         +'<span class="ez l" style="background:'+ca+'"></span><span class="ez r" style="background:'+ch+'"></span>'
         +[20,30,40].map(x=>'<span class="tick" style="left:'+x+'%"></span>').join('')+'<span class="tick mid" style="left:50%"></span>'+[60,70,80].map(x=>'<span class="tick" style="left:'+x+'%"></span>').join('')
-        +fieldMarkerHTML(g,homeBall,awayBall,pos)+'</div>'
-        +'<div class="yl"><span class="ezl" style="color:'+oddsTeamColor(A.color)+'">'+esc(A.name)+'</span><span style="left:20%">'+l1+'</span><span style="left:50%">50</span><span style="left:80%">'+l2+'</span><span class="ezr" style="color:'+oddsTeamColor(H.color)+'">'+esc(H.name)+'</span></div></div></div>';
+        +hudFirstDownHTML(g,homeBall,awayBall,pos)+fieldMarkerHTML(g,homeBall,awayBall,pos)+'</div>'
+        +'<div class="yl"><span class="ezl" style="color:'+oddsTeamColor(A.color)+'">'+esc(A.name)+'</span><span style="left:20%">'+l1+'</span><span style="left:50%">50</span><span style="left:80%">'+l2+'</span><span class="ezr" style="color:'+oddsTeamColor(H.color)+'">'+esc(H.name)+'</span></div></div>'+hudDDPillHTML(g)+'</div>';
     }
   }else if(sport==='nba'){
     h+=nbaHudHTML(g);
@@ -5733,7 +6221,14 @@ function hudTrayHTML(g,wp){
   }else if(sport==='nhl'){
     h+=nhlHudHTML(g);
   }
-  return h?'<div class="hudt" aria-label="Live game tracker">'+h+'</div>':'';
+  if(!h) return '';
+  const sp=g._laSport||sport;
+  const hc=['hudt'];
+  if(sp==='nfl'||sp==='cfb'){ hc.push('hud-fb','hud-'+sp); if(isRedZoneGame(g)) hc.push('hud-rz'); }
+  else if(sp==='nba'){ hc.push('hud-nba'); if(isCrunchGame(g)) hc.push('hud-clutch'); }
+  else if(sp==='nhl'){ hc.push('hud-nhl'); if(h.includes('hud-pp')) hc.push('hud-ppx'); if(laPP53(g)) hc.push('hud-pp53x'); if(h.includes('hud-en')) hc.push('hud-enx'); }
+  else if(sp==='mlb'){ hc.push('hud-mlb'); }
+  return '<div class="'+hc.join(' ')+'" aria-label="Live game tracker">'+h+'</div>';
 }
 function card(g){
   if(sport==='ufc') return ufcCard(g);
@@ -5745,6 +6240,7 @@ function card(g){
   const favored=g.state==='pre'&&g.spread?(g.spread.toUpperCase().includes(g.teams[0].name)?g.teams[0]:g.teams[1]):null;
   const kh=kalshiHref(g);
   const laD=laDecor(g);
+  const laSlamEv=laEvent(g.id), laSlamCard=!!(laSlamEv&&g.state==='in'&&laIsSlam(g._laSport||sport,laSlamEv.d,g));
   const rows=g.teams.map((t,i)=>{
     const lost=rtLost(g,i);
     const logo=t.logo?'<img class="rt-logo" src="'+esc(espnImg(t.logo,g.state==='post'?60:80))+'" alt="" loading="lazy" data-team="'+esc(t.name)+'" data-game="'+esc(g.id)+'">':'<span class="rt-ab" style="background:'+rtHex(t.color)+'" data-team="'+esc(t.name)+'" data-game="'+esc(g.id)+'">'+esc(t.name)+'</span>';
@@ -5754,6 +6250,7 @@ function card(g){
     const laTrail=laT==='blow' && ((i===0&&laSA<laSH)||(i===1&&laSH<laSA));
     const laLead=laT==='blow' && ((i===0&&laSA>laSH)||(i===1&&laSH>laSA));
     const laPop=laEv&&laEv.i===i&&g.state==='in';
+    const laHatRow=!!(laD.hat&&laD.hatI===i&&g.state==='in');
     let right='';
     if(g.state==='pre'){
       const isF=favored&&t.name===favored.name;
@@ -5761,7 +6258,7 @@ function card(g){
       right='<span class="rt-ml">'+(t.ml!==''&&t.ml!=null?'<a href="'+esc(kh)+'" target="_blank" rel="noopener" class="rt-mlb '+oddsPriceCls(t.ml)+(isF?' rt-fav':'')+'" style="font-weight:800;font-size:.9rem;background:#000c;padding:2px 7px;border-radius:6px;border:1px solid currentColor;text-decoration:none">'+esc(mlFmt(t.ml))+'</a>':'')+pctMove(g,i)+'</span>';
     }else{
       const flash=fl&&fl.ch[i]&&g.state==='in';
-      right=(laLead?'<span class="la-margin">+'+Math.abs(laSA-laSH)+'</span>':'')+(laPop&&laTagText(g._laSport||sport,laEv.d)?'<b class="la-plus'+laPlusKind(g._laSport||sport)+'">'+esc(laTagText(g._laSport||sport,laEv.d))+'</b>':'')+'<span class="score rt-score'+(flash?' score-flash score-red':'')+(laPop?' la-pop':'')+'" data-open="'+esc(g.id)+'"'+(laPop?' style="--popc:'+laPopColor(t.color)+(flash?';animation-delay:-'+fl.el+'ms':'')+'"':(flash?' style="animation-delay:-'+fl.el+'ms"':''))+'>'+laScoreSwapHTML(laPop,laPop?laEv.d:0,t.score)+(laPop&&laEv.d>0?'<span class="la-pop-num" aria-hidden="true">+'+esc(String(laEv.d))+'</span>':'')+'</span>';
+      right=(laLead?'<span class="la-margin">+'+Math.abs(laSA-laSH)+'</span>':'')+(laHatRow?'<b class="la-plus la-plus-hat">🎩 HAT TRICK</b>':'')+(laPop&&laIsSlam(g._laSport||sport,laEv.d,g)?'<b class="la-plus la-plus-slam">GRAND SLAM</b>':!laHatRow&&laPop&&laTagText(g._laSport||sport,laEv.d)?'<b class="la-plus'+laPlusKind(g._laSport||sport)+'">'+esc(laTagText(g._laSport||sport,laEv.d))+'</b>':'')+'<span class="score rt-score'+(flash?' score-flash score-red':'')+(laPop?' la-pop':'')+'" data-open="'+esc(g.id)+'"'+(laPop?' style="--popc:'+laPopColor(t.color)+(flash?';animation-delay:-'+fl.el+'ms':'')+'"':(flash?' style="animation-delay:-'+fl.el+'ms"':''))+'>'+laScoreSwapHTML(laPop,laPop?laEv.d:0,t.score)+(laPop&&laEv.d>0?'<span class="la-pop-num" aria-hidden="true">+'+esc(String(laEv.d))+'</span>':'')+'</span>';
     }
     const laSide=(laLead?'<i class="la-accent" aria-hidden="true"></i>':'')+(/(^| )la-run( |$)/.test(laD.cls)&&laD.rteam===i?'<i class="la-accent la-accent-run" aria-hidden="true"></i>':'')+(/la-pp/.test(laD.cls)&&laD.pp===i?'<i class="la-poss la-poss-pp" aria-hidden="true"></i>':'')+(/la-(rz|run|en|buzzer|2min)/.test(laD.cls)&&laD.poss===i?'<i class="la-poss" aria-hidden="true"></i>':'');
     return '<div class="rt-row'+(lost?' dim':'')+(laTrail?' la-trail':'')+'">'+laSide+'<button class="star '+(isFav(t.name)?'on':'')+'" data-fav="'+esc(t.name)+'" aria-label="Favorite '+esc(t.name)+'">'+(isFav(t.name)?'★':'☆')+'</button>'+logo+'<span class="rt-name"><span class="team-hit" data-team="'+esc(t.name)+'" data-game="'+esc(g.id)+'" style="cursor:pointer">'+esc(t.name)+' <small>'+esc(t.record)+'</small></span>'+poss+'</span>'+right+'</div>';
@@ -5781,7 +6278,7 @@ function card(g){
   // odds line only when there is no parlay strip (the strip already shows spread/total); no Details link
   const meta=(!ps&&line)?'<div class="meta" style="flex-wrap:nowrap;overflow:hidden;gap:6px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+line.split(' · ').map(x=>/^O\/U\s/i.test(x)?'<span class="od-tot">O/U</span> <span class="od-totn">'+esc(x.replace(/^O\/U\s*/i,''))+'</span>':oddsLegHTML(g,x)).join('<span class="od-sep"> · </span>')+(g.state==='pre'?spreadMove(g):'')+'</span></div>':'';
   const cls=g.state==='in'?' live':g.state==='post'?' final':' pre';
-  return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+laD.cls+'" data-open="'+esc(g.id)+'" data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="goal"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="hr"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
+  return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+laD.cls+(laD.fxk&&laSlamCard?' la-slam':'')+'" data-open="'+esc(g.id)+'" data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="'+(laD.hat?'hat':'goal')+'"':'')+(laD.fxk&&laD.p6?' data-burst="pick6"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="'+(laSlamCard?'slam':'hr')+'"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
     +laD.layers+'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+wxTop+'</span><span class="rt-tr">'+(hot?'<span class="hot-pill">'+hot+'</span>':'')+(upset&&laTheme(g)!=='upset'?'<span class="upset-pill">'+upset+'</span>':'')+laD.pills+tvPill(g)+rtBadge(g)+'</span></div>'
     +rows+wpHTML
     +(sitLine?'<div class="live-line'+hudDupCls(g)+'" title="'+esc(sitLine)+'">'+(laPing(laD.cls)?'<i class="la-ping" aria-hidden="true"></i>':hot==='RED ZONE'?'<span class="ll-ico">🏈</span>':'')+'<span class="ll-txt">'+esc(sitLine)+'</span></div>':(laPing(laD.cls)?'<div class="live-line"><i class="la-ping" aria-hidden="true"></i><span class="ll-txt">'+(/la-rz/.test(laD.cls)?'Red zone':/la-ot/.test(laD.cls)?'Overtime':/la-en/.test(laD.cls)?'Empty net':/la-buzzer/.test(laD.cls)?'Crunch time':'Momentum run')+'</span></div>':''))
@@ -6976,16 +7473,30 @@ const laFx=(()=>{
     if(it.burstKey===key) return;
     it.burstKey=key;
     it.burst=[];
-    const N=kind==='ko'?34:28;
+    const slam=kind==='slam';
+    const pick6=kind==='pick6', hat=kind==='hat';
+    const N=slam?96:pick6?64:hat?56:kind==='ko'?34:28;
     for(let i=0;i<N;i++){
       const a=Math.random()*Math.PI*2, sp=kind==='ko'?30+Math.random()*64:22+Math.random()*52;
       let bc=col;
       if(kind==='goal') bc=Math.random()<0.45?[240,249,255]:mix(col,[224,242,254],0.35);
       if(kind==='hr') bc=Math.random()<0.55?[253,224,71]:col;
+      if(pick6){ const q=Math.random(); bc=q<0.4?[253,224,71]:q<0.7?[239,68,68]:q<0.85?[255,247,214]:mix(col,[255,255,255],0.3); }
+      if(hat){ const q=Math.random(); bc=q<0.38?[253,224,71]:q<0.62?[224,242,254]:q<0.8?[251,191,36]:mix(col,[255,255,255],0.3); }
+      if(slam){ const q=Math.random(); bc=q<0.42?[253,224,71]:q<0.62?[251,191,36]:q<0.74?[255,247,214]:q<0.88?mix(col,[255,255,255],0.25):[245,158,11]; }
       if(kind==='ko') bc=Math.random()<0.45?[255,255,255]:(Math.random()<0.5?[239,68,68]:[251,113,133]);
-      const up=kind==='hr';
+      const up=kind==='hr'||slam||pick6||hat;
+      if(pick6||hat){
+        const sa=Math.random()*Math.PI*2, ssp=(hat?26:36)+Math.random()*(hat?80:110);
+        it.burst.push({x:ox,y:oy,vx:Math.cos(sa)*ssp,vy:-(36+Math.random()*(hat?80:105))+Math.sin(sa)*ssp*0.35,r:(hat?1.4:1.2)+Math.random()*1.5,life:0,max:1.6+Math.random()*0.8,col:bc,g:hat?52:66,tw:Math.random()*6.28});
+      } else if(slam){
+        // dense golden starburst: launch high and wide, then rain down across the tile
+        const sa=Math.random()*Math.PI*2, ssp=40+Math.random()*120;
+        it.burst.push({x:ox,y:oy,vx:Math.cos(sa)*ssp,vy:-(40+Math.random()*110)+Math.sin(sa)*ssp*0.35,r:1.2+Math.random()*1.5,life:0,max:1.7+Math.random()*0.8,col:bc,g:70,tw:Math.random()*6.28});
+      } else
       it.burst.push({x:ox,y:oy,vx:Math.cos(a)*sp*(up?0.7:1),vy:up?-(30+Math.random()*60):Math.sin(a)*sp,r:(kind==='ko'?1.8+Math.random()*1.0:1.0+Math.random()*1.0),life:0,max:(kind==='ko'?1.5:1.2)+Math.random()*0.5,col:bc,g:up?46:22});
     }
+    it.slam=slam?{ox,oy,col}:null;
     it.burstT=performance.now();
   }
   function dot(ctx,x,y,r,col,a){
@@ -7018,9 +7529,25 @@ const laFx=(()=>{
         b.life+=dt; if(b.life>b.max) continue; alive=true;
         b.vy+=(b.g||22)*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.vx*=(1-1.2*dt);
         const k=1-b.life/b.max;
-        dot(ctx,b.x,b.y,b.r,b.col.join(','),Math.min(1,k*1.4));
+        const tw=b.tw!=null?(0.72+0.28*Math.sin(b.life*26+b.tw)):1;
+        dot(ctx,b.x,b.y,b.r,b.col.join(','),Math.min(1,k*1.4)*tw);
       }
-      if(!alive) it.burst=null;
+      if(it.slam){
+        const age=(now-(it.burstT||now))/1000, S=it.slam, R=Math.max(it.w,it.h)*0.62;
+        // central golden flash
+        if(age<0.5) dot(ctx,S.ox,S.oy,10+age*30,'255,236,160',(1-age/0.5)*0.75);
+        // multi-ring shockwave: gold, white-gold, team color
+        const rings=[[0,1.0,'253,224,71',2.4],[0.10,0.8,'255,247,214',1.6],[0.22,1.15,S.col.join(','),2.0],[0.36,0.9,'251,191,36',1.4]];
+        for(const [dl,sc,c,lw] of rings){
+          const t=(age-dl)/1.15; if(t<=0||t>=1) continue; alive=true;
+          const rad=6+R*sc*(1-Math.pow(1-t,2.2));
+          ctx.save(); ctx.globalAlpha=(1-t)*0.85; ctx.strokeStyle='rgba('+c+',1)'; ctx.lineWidth=lw*(1-t*0.6);
+          ctx.shadowColor='rgba('+c+',.9)'; ctx.shadowBlur=10;
+          ctx.beginPath(); ctx.ellipse(S.ox,S.oy,rad,rad*0.82,0,0,Math.PI*2); ctx.stroke(); ctx.restore();
+        }
+        if(age>2.6) it.slam=null;
+      }
+      if(!alive){ it.burst=null; it.slam=null; }
     }
   }
   function tick(now){
@@ -7067,18 +7594,38 @@ const laFx=(()=>{
 
 // ===== Live Animations Demo (Styles 3 · 4 · 5) =====
 window.__laDemo=false; let laDemo=false, laDemoScore=21, laDemoPop=0, laDemoSeq=0, laDemoTimer=0, laDemoFwAt=0, laDemoFwTick=0;
+let laDemoWoAt=0, laDemoWoTick=0; // SD-63 walk-off demo takeover
+// SD-64: per-card ↻ Replay in the demo. laDemoRP[id]=fresh key seq while that event card replays on its own; laDemoRT holds its reset timers.
+const laDemoRP={}, laDemoRT={};
+const laRP=(id,P)=>P||!!laDemoRP[id];
+const laRK=(id,K,suf)=>K+(suf||'')+(laDemoRP[id]?'r'+laDemoRP[id]:'');
 const LA_LASER='<i class="la-laser" aria-hidden="true"><i></i></i>';
+// SD-61: Settings → Live Animations demo tiles reuse the REAL live-card HUD tray builder (hudTrayHTML), so demo HUDs match live production 1:1.
+function laDemoHUD(sp,o){
+  if(!o.hud) return '';
+  const H=o.hud;
+  const tm=(t,i)=>({tid:String(i+1),name:t.ab,nick:t.n,record:t.r,color:t.c,logo:t.logo||'',score:String(i===0?o.sa:o.sb)});
+  const g={id:'la-demo-'+(o.id||sp+'-'+String(o.lab||'').replace(/\W+/g,'')),state:o.state==='final'?'post':'in',_laSport:sp,
+    period:H.per,clock:H.clk||'',detail:H.detail||'',teams:[tm(o.a,0),tm(o.b,1)],
+    sit:Object.assign({dd:'',possId:'',rz:false,posTxt:'',play:''},H.sit||{})};
+  if(H.poss===0) g.sit.possId='1'; else if(H.poss===1) g.sit.possId='2';
+  if(H.wp){ g.sit.wpA=H.wp[0]; g.sit.wpH=H.wp[1]; }
+  const prev=sport; sport=sp;
+  try{ return hudTrayHTML(g,H.wp?wpPair(H.wp[0],H.wp[1]):null); }
+  catch(e){ return ''; }
+  finally{ sport=prev; }
+}
 function laDemoTile(o){
-  const row=(t,score,extra,cls,side,pop)=>'<div class="rt-row '+(cls||'')+'">'+(side||'')+'<button class="star" aria-hidden="true">☆</button><span class="rt-ab" style="background:'+t.c+'">'+t.ab+'</span><span class="rt-name"><span>'+t.n+' <small>'+t.r+'</small></span></span>'+(extra||'')+(pop&&(o.plusTxt!==undefined?o.plusTxt:'TD')?'<b class="la-plus'+(o.plusCls||'')+'">'+(o.plusTxt!==undefined?o.plusTxt:'TD')+'</b>':'')+'<span class="score rt-score'+(pop?' la-pop':'')+'"'+(pop?' style="--popc:'+laPopColor(t.c)+'"':'')+'>'+laScoreSwapHTML(pop,o.popN||6,score)+(pop?'<span class="la-pop-num" aria-hidden="true">+'+(o.popN||6)+'</span>':'')+'</span>'+'</div>';
+  const row=(t,score,extra,cls,side,pop,plusX)=>'<div class="rt-row '+(cls||'')+'">'+(side||'')+'<button class="star" aria-hidden="true">☆</button><span class="rt-ab" style="background:'+t.c+'">'+t.ab+'</span><span class="rt-name"><span>'+t.n+' <small>'+t.r+'</small></span></span>'+(extra||'')+(pop&&(o.plusTxt!==undefined?o.plusTxt:'TD')?'<b class="la-plus'+(o.plusCls||'')+'">'+(o.plusTxt!==undefined?o.plusTxt:'TD')+'</b>':'')+(plusX||'')+'<span class="score rt-score'+(pop?' la-pop':'')+'"'+(pop?' style="--popc:'+laPopColor(t.c)+'"':'')+'>'+laScoreSwapHTML(pop,o.popN||6,score)+(pop?'<span class="la-pop-num" aria-hidden="true">+'+(o.popN||6)+'</span>':'')+'</span>'+'</div>';
   const ping=laPing(o.cls);
-  return '<div class="la-demo-lab">'+o.lab+(o.replay||'')+'</div><article class="game rt '+(o.state||'live')+' '+o.cls+'" data-la="'+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+(o.burst?' data-burst="'+o.burst+'"':'')+(/la-run/.test(o.cls)?' data-run-side="l"':'')+' style="--a:'+o.a.c+';--b:'+o.b.c+';--glow:'+o.a.c+';'+(o.style||'')+'background:linear-gradient(115deg,'+o.a.c+'6b 0%,'+o.a.c+'1f 42%,rgba(20,30,46,.80) 50%,'+o.b.c+'1f 58%,'+o.b.c+'6b 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))">'
+  return '<div class="la-demo-lab"><span class="la-demo-labt">'+o.lab+'</span>'+(o.replay||'<button type="button" class="la-fw-replay" data-la-replay>↻ Replay</button>')+'</div><article class="game rt '+(o.state||'live')+' '+o.cls+'" data-la="'+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+(o.burst?' data-burst="'+o.burst+'"':'')+(/la-run/.test(o.cls)?' data-run-side="l"':'')+' style="--a:'+o.a.c+';--b:'+o.b.c+';--glow:'+o.a.c+';'+(o.style||'')+'background:linear-gradient(115deg,'+o.a.c+'6b 0%,'+o.a.c+'1f 42%,rgba(20,30,46,.80) 50%,'+o.b.c+'1f 58%,'+o.b.c+'6b 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))">'
     +(o.layers||'')+'<div class="rt-top"><span class="rt-lg">'+o.lg+'</span><span class="rt-tr">'+o.pills+'<span class="tv-pill">📺 '+o.tv+'</span><span class="rt-badge '+(o.state==='final'?'final':'live')+'">'+(o.state==='final'?'FINAL':'<span class="rt-dot"></span>LIVE · '+o.clock)+'</span></span></div>'
-    +row(o.a,o.sa,o.mA,o.trailA?'la-trail':'',o.sideA,o.pop===o.a.ab)+row(o.b,o.sb,'',o.trailB?'la-trail':'',o.sideB,o.pop===o.b.ab)
+    +row(o.a,o.sa,(o.mA||'')+(o.plusA||''),o.trailA?'la-trail':'',o.sideA,o.pop===o.a.ab)+row(o.b,o.sb,o.plusB||'',o.trailB?'la-trail':'',o.sideB,o.pop===o.b.ab)
     +(o.wp?'<div class="rt-wp"><div class="rt-wpb"><i style="width:'+o.wp[0]+'%;background:'+o.a.c+'"></i><i style="width:'+o.wp[1]+'%;background:'+o.b.c+'"></i></div><div class="rt-wpl"><span><span style="color:'+oddsTeamColor(o.a.c)+'">'+o.a.ab+'</span> <b class="rt-wpp">'+o.wp[0]+'%</b></span><span>Win probability</span><span><b class="rt-wpp">'+o.wp[1]+'%</b> <span style="color:'+oddsTeamColor(o.b.c)+'">'+o.b.ab+'</span></span></div></div>':'')
-    +(o.sit?'<div class="live-line">'+(ping?'<i class="la-ping" aria-hidden="true"></i>':'')+'<span class="ll-txt">'+o.sit+'</span></div>':'')+'</article>';
+    +(o.sit?'<div class="live-line">'+(ping?'<i class="la-ping" aria-hidden="true"></i>':'')+'<span class="ll-txt">'+o.sit+'</span></div>':'')+(o.hud?laDemoHUD(o.sp||String(o.lg||'').toLowerCase(),o):'')+'</article>';
 }
 function laDemoUfc(o){
-  return '<div class="la-demo-lab">'+o.lab+'</div><article class="game uf '+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+' style="cursor:pointer">'+(o.layers||'')
+  return '<div class="la-demo-lab"><span class="la-demo-labt">'+o.lab+'</span>'+(o.replay||'<button type="button" class="la-fw-replay" data-la-replay>↻ Replay</button>')+'</div><article class="game uf '+o.cls+'"'+(o.id?' id="'+o.id+'"':'')+(o.fxk?' data-fxk="'+o.fxk+'"':'')+' style="cursor:pointer">'+(o.layers||'')
     +'<div class="uf-top"><span class="rt-lg">UFC · <span style="color:#fca5a5">Red</span> vs <span style="color:#93c5fd">Blue</span></span>'+o.pills+'<span class="rt-badge '+(o.final?'final':'live')+'">'+(o.final?'FINAL':'<span class="rt-dot"></span>LIVE · '+o.clock)+'</span></div>'
     +'<div class="uf-face"><div class="uf-ph l"><span class="uf-ini">'+o.r[0]+'</span></div><div class="uf-ph r"><span class="uf-ini">'+o.b[0]+'</span></div><div class="uf-vs">VS</div></div>'
     +'<div class="uf-names"><div class="uf-f"><div><b><span class="cdot red"></span>'+o.r+'</b><small>'+o.rr+'</small></div></div><div class="uf-f r"><div><b>'+o.b+'<span class="cdot blue"></span></b><small>'+o.br+'</small></div></div></div>'
@@ -7093,10 +7640,14 @@ function laDemoHTML(){
   const sec=t=>'<div class="la-demo-sec">'+t+'</div>';
   let h='<div id="la-banner"><span>✨ Live Animations Demo</span><button type="button" id="la-pop">⚡ Trigger +6 Score</button><button type="button" class="la-fw-replay" id="la-fw-replay">🏁 Replay Final Whistle</button><button type="button" class="la-exit" id="la-exit">Exit Demo</button></div>';
   h+=sec('🏈 NFL · CFB');
-  h+=laDemoTile({lab:'⏱ 2-Minute Drill <small>HUD + Particles</small>',cls:'la-2min',lg:'NFL',tv:'CBS',clock:'Q4 1:48',a:T.GB,b:T.DET,sa:20,sb:17,sideA:POSS,layers:LA_LASER,pills:pill('la-p-2min','⏱ 2-MIN DRILL'),sit:'GB ball · 2nd &amp; 6 · DET 41 · 1 timeout'});
-  h+=laDemoTile({lab:'🏈 Red Zone · Goal-to-Go <small>Precision HUD</small>',cls:'la-rz',lg:'NFL',tv:'FOX',clock:'Q2 7:20',a:T.PHI,b:T.DAL,sa:10,sb:7,sideA:POSS,layers:LA_LASER,pills:'',sit:'RED ZONE · 1st &amp; Goal · PHI 4'});
-  h+=laDemoTile({id:'la-demo-score',lab:'⚡ Touchdown · TD <small>Particles + Tactile</small>',cls:P?'la-flash la-flash-a':'',fxk:P?K:'',lg:'NFL',tv:'FOX',clock:'Q3 8:22',a:T.PHI,b:T.DAL,sa:laDemoScore,sb:17,pop:P?'PHI':null,style:'--fc:#2dd4bf;',pills:'',sit:'PHI ball · Kickoff after TD'});
-  h+=laDemoTile({lab:'🏆 CFB Ranked Upset Alert <small>Particles + HUD</small>',cls:'la-upset',lg:'CFB',tv:'ABC',clock:'Q4 3:15',a:T.VAN,b:T.ALA,sa:24,sb:21,layers:LA_LASER,pills:pill('la-p-upset','UPSET ALERT'),sit:'VAN ball · ALA 42 · Underdog leads late'});
+  h+=laDemoTile({id:'la-demo-2min',lab:'⏱ 2-Minute Drill <small>HUD + Particles</small>',cls:'la-2min',lg:'NFL',tv:'CBS',clock:'Q4 1:48',a:T.GB,b:T.DET,sa:20,sb:17,sideA:POSS,layers:LA_LASER,pills:pill('la-p-2min','⏱ 2-MIN DRILL'),sit:'GB ball · 2nd &amp; 6 · DET 41 · 1 timeout',hud:{per:4,clk:'1:48',poss:0,sit:{posTxt:'DET 41',yl:41,dd:'2nd & 6'},wp:[64,36]}});
+  h+=laDemoTile({id:'la-demo-rz',lab:'🏈 Red Zone · Goal-to-Go <small>Precision HUD</small>',cls:'la-rz',lg:'NFL',tv:'FOX',clock:'Q2 7:20',a:T.PHI,b:T.DAL,sa:10,sb:7,sideA:POSS,layers:LA_LASER,pills:'',sit:'RED ZONE · 1st &amp; Goal · DAL 4',hud:{per:2,clk:'7:20',poss:0,sit:{posTxt:'DAL 4',yl:4,rz:true,dd:'1st & Goal'},wp:[71,29]}});
+  h+=laDemoTile({id:'la-demo-score',lab:'⚡ Touchdown · TD <small>Particles + Tactile</small>',cls:laRP('la-demo-score',P)?'la-flash la-flash-a':'',fxk:laRP('la-demo-score',P)?laRK('la-demo-score',K):'',lg:'NFL',tv:'FOX',clock:'Q3 8:22',a:T.PHI,b:T.DAL,sa:laRP('la-demo-score',P)?27:laDemoScore,sb:17,pop:laRP('la-demo-score',P)?'PHI':null,style:'--fc:#2dd4bf;',pills:'',sit:'PHI ball · 1st &amp; 10 · PHI 35',hud:{per:3,clk:'8:22',poss:0,sit:{posTxt:'PHI 35',yl:65,dd:'1st & 10'},wp:[laRP('la-demo-score',P)?79:68,laRP('la-demo-score',P)?21:32]}});
+  h+=laDemoTile({id:'la-demo-upset',lab:'🏆 CFB Ranked Upset Alert <small>Particles + HUD</small>',cls:'la-upset',lg:'CFB',tv:'ABC',clock:'Q4 3:15',a:T.VAN,b:T.ALA,sa:24,sb:21,layers:LA_LASER,pills:pill('la-p-upset','UPSET ALERT'),sit:'VAN ball · 4th &amp; 2 · ALA 42 · Underdog leads late',hud:{per:4,clk:'3:15',poss:0,sit:{posTxt:'ALA 42',yl:42,dd:'4th & 2'},wp:[58,42]}});
+  // SD-63 Turnover / Pick-6: siren pulse at rest, Pick-6 burst + golden-red badge on the demo cycle
+  h+=laDemoTile({id:'la-demo-to',lab:'🚨 Turnover / Pick-6 <small>Siren Pulse + Pick-6 Burst</small>',cls:laRP('la-demo-to',P)?'la-to la-pick6 la-flash la-flash-h':'la-to',fxk:laRP('la-demo-to',P)?laRK('la-demo-to',K,'p6'):'',burst:laRP('la-demo-to',P)?'pick6':'',lg:'NFL',tv:'CBS',clock:'Q3 6:12',a:T.KC,b:T.BUF,sa:17,sb:laRP('la-demo-to',P)?21:14,pop:laRP('la-demo-to',P)?'BUF':null,plusTxt:'',popN:7,style:laRP('la-demo-to',P)?'--fc:#00338D;':'',pills:pill(laRP('la-demo-to',P)?'la-p-pick6':'la-p-to',laRP('la-demo-to',P)?'🚨 PICK-6':'🚨 TURNOVER'),sit:laRP('la-demo-to',P)?'BUF · interception returned 64 yds for a TD':'BUF · intercepted at the BUF 36 · turnover',hud:{per:3,clk:'6:12',poss:1,sit:{posTxt:laRP('la-demo-to',P)?'KC 25':'BUF 36',yl:laRP('la-demo-to',P)?75:36,dd:'1st & 10'},wp:laRP('la-demo-to',P)?[24,76]:[58,42]}});
+  // SD-63 4th Down / 4th & Goal crunch
+  h+=laDemoTile({id:'la-demo-4th',lab:'🔥 4th &amp; Goal Crunch <small>Spotlight Pulse + Urgent Down Pill</small>',cls:'la-4th',lg:'NFL',tv:'FOX',clock:'Q4 2:41',a:T.PHI,b:T.DAL,sa:24,sb:21,sideA:POSS,pills:pill('la-p-4th','🔥 4TH &amp; GOAL'),sit:'PHI ball · 4th &amp; Goal · DAL 2 · go for it?',hud:{per:4,clk:'2:41',poss:0,sit:{posTxt:'DAL 2',yl:2,rz:true,dd:'4th & Goal'},wp:[58,42]}});
   {
     // SD-59 Final Whistle demo: full-tile takeover, replayable on demand
     const fwEl=laDemoFwAt?Date.now()-laDemoFwAt:0, fwOn=!!laDemoFwAt && fwEl<=LA_FW_TAKE && !LA_RM();
@@ -7104,23 +7655,35 @@ function laDemoHTML(){
     h+=laDemoTile({id:'la-demo-final',lab:'🏁 Final Whistle <small>Full-tile takeover + 60s Live hold</small>',replay:'<button type="button" class="la-fw-replay" data-fw-replay>↻ Replay</button>',cls:'la-fwkeep'+(fwOn?' la-finalfx':''),state:'final',lg:'NFL',tv:'FOX',a:T.PHI,b:T.DAL,sa:27,sb:24,style:'--fwc:#004C54;',layers:fwOn?laFwOverlay(fwG,laDemoFwAt):'',pills:'',sit:fwOn?'':'Final · PHI wins · stays in Live for 1 min'});
   }
   h+=sec('🏀 NBA');
-  h+=laDemoTile({lab:'⚡ Scoring Run <small>Particles + HUD</small>',cls:'la-run',lg:'NBA',tv:'ESPN',clock:'Q3 5:48',a:T.DEN,b:T.MIN,sa:88,sb:79,sideA:RUNB,style:'--runc:#FEC524;',layers:LA_LASER,pills:pill('la-p-run','⚡ RUN'),sit:'DEN 12-0 run'});
-  h+=laDemoTile({lab:'⏱ Buzzer-Beater Crunch · ≤2:00 <small>Precision HUD</small>',cls:'la-buzzer',lg:'NBA',tv:'TNT',clock:'Q4 1:38',a:T.MIN,b:T.DEN,sa:101,sb:100,layers:LA_LASER,pills:pill('la-p-buzz','⏱ CRUNCH'),sit:'MIN ball · one-point game'});
-  h+=laDemoTile({lab:'📐 Blowout · +20 <small>Tactile Motion</small>',cls:'la-blow la-tilt-l',lg:'NBA',tv:'ESPN',clock:'Q4 6:05',a:T.BOS,b:T.WAS,sa:118,sb:84,mA:'<span class="la-margin">+34</span>',sideA:ACC,trailB:true,wp:[98,2],pills:pill('la-p-blow','BLOWOUT'),sit:'BOS bench closing it out'});
-  h+=laDemoTile({lab:'❄️ Ice-Cold Quarter <small>Canvas Micro-Particles</small>',cls:'la-cold',lg:'NBA',tv:'NBA TV',clock:'Q3 6:10',a:T.MIN,b:T.DEN,sa:58,sb:55,pills:pill('la-p-cold','❄️ COLD'),sit:'Slow quarter · 113 combined'});
+  h+=laDemoTile({id:'la-demo-run',lab:'⚡ Scoring Run <small>Particles + HUD</small>',cls:'la-run',lg:'NBA',tv:'ESPN',clock:'Q3 5:48',a:T.DEN,b:T.MIN,sa:88,sb:79,sideA:RUNB,style:'--runc:#FEC524;',layers:LA_LASER,pills:pill('la-p-run','⚡ RUN'),sit:'DEN 12-0 run',hud:{per:3,clk:'5:48',detail:'5:48 - 3rd',sit:{play:'DEN 12-0 run'},wp:[82,18]}});
+  h+=laDemoTile({id:'la-demo-buzzer',lab:'⏱ Buzzer-Beater Crunch · ≤2:00 <small>Precision HUD</small>',cls:'la-buzzer',lg:'NBA',tv:'TNT',clock:'Q4 1:38',a:T.MIN,b:T.DEN,sa:101,sb:100,layers:LA_LASER,pills:pill('la-p-buzz','⏱ CRUNCH'),sit:'MIN ball · one-point game',hud:{per:4,clk:'1:38',detail:'1:38 - 4th',wp:[53,47]}});
+  // SD-63 NBA Late Lead Change: MIN leads at rest; on the demo cycle DEN flips the lead with a spark wave
+  h+=laDemoTile({id:'la-demo-lead',lab:'🔄 Late Lead Change <small>Spark Wave across WIN %</small>',cls:laRP('la-demo-lead',P)?'la-leadchg':'',lg:'NBA',tv:'TNT',clock:laRP('la-demo-lead',P)?'Q4 1:12':'Q4 1:27',a:T.MIN,b:T.DEN,sa:101,sb:laRP('la-demo-lead',P)?102:100,style:laRP('la-demo-lead',P)?'--lcc:#0E2240;':'',pills:laRP('la-demo-lead',P)?pill('la-p-leadchg','🔄 LEAD CHANGE'):'',sit:laRP('la-demo-lead',P)?'DEN takes the lead · 1:12 left':'MIN up 1 · under 2:00',hud:{per:4,clk:laRP('la-demo-lead',P)?'1:12':'1:27',detail:(laRP('la-demo-lead',P)?'1:12':'1:27')+' - 4th',wp:laRP('la-demo-lead',P)?[44,56]:[55,45]}});
+  h+=laDemoTile({id:'la-demo-blow',lab:'📐 Blowout · +20 <small>Tactile Motion</small>',cls:'la-blow la-tilt-l',lg:'NBA',tv:'ESPN',clock:'Q4 6:05',a:T.BOS,b:T.WAS,sa:118,sb:84,mA:'<span class="la-margin">+34</span>',sideA:ACC,trailB:true,wp:[98,2],pills:pill('la-p-blow','BLOWOUT'),sit:'BOS bench closing it out',hud:{per:4,clk:'6:05',detail:'6:05 - 4th',wp:[98,2]}});
+  h+=laDemoTile({id:'la-demo-cold',lab:'❄️ Ice-Cold Quarter <small>Canvas Micro-Particles</small>',cls:'la-cold',lg:'NBA',tv:'NBA TV',clock:'Q3 6:10',a:T.MIN,b:T.DEN,sa:58,sb:55,pills:pill('la-p-cold','❄️ COLD'),sit:'Slow quarter · 113 combined',hud:{per:3,clk:'6:10',detail:'6:10 - 3rd',wp:[57,43]}});
   h+=sec('🏒 NHL');
-  h+=laDemoTile({lab:'⚡ Power Play <small>Precision HUD</small>',cls:'la-pp',lg:'NHL',tv:'ESPN+',clock:'P2 11:05',a:T.NYR,b:T.BOS2,sa:1,sb:1,sideA:PPB,layers:LA_LASER,pills:pill('la-p-pp','PP'),sit:'NYR on the power play · 1:24'});
-  h+=laDemoTile({id:'la-demo-goal',lab:'🚨 Goal Scored · GOAL <small>Particles + Tactile</small>',cls:P?'la-flash la-flash-h':'',fxk:P?K+'g':'',burst:'goal',lg:'NHL',tv:'TNT',clock:'P3 6:40',a:T.NYR,b:T.BOS2,sa:2,sb:P?3:2,pop:P?'BOS':null,plusTxt:'GOAL',plusCls:' la-plus-ice',popN:1,popCls:' la-pop-ice',style:'--fc:#FFB81C;',pills:'',sit:'BOS goal · wrist shot'});
-  h+=laDemoTile({lab:'🥅 Empty Net <small>Precision HUD</small>',cls:'la-en',lg:'NHL',tv:'ESPN+',clock:'P3 1:12',a:T.NYR,b:T.BOS2,sa:2,sb:3,layers:LA_LASER,pills:pill('la-p-en','🥅 EMPTY NET'),sit:'NYR pulled the goalie'});
-  h+=laDemoTile({lab:'🟣 Overtime / Shootout <small>Precision HUD</small>',cls:'la-ot',lg:'NHL',tv:'TNT',clock:'OT 2:31',a:T.NYR,b:T.BOS2,sa:3,sb:3,layers:LA_LASER,pills:pill('la-p-ot','OT'),sit:'3-on-3 overtime'});
+  h+=laDemoTile({id:'la-demo-pp',lab:'⚡ Power Play <small>Precision HUD</small>',cls:'la-pp',lg:'NHL',tv:'ESPN+',clock:'P2 11:05',a:T.NYR,b:T.BOS2,sa:1,sb:1,sideA:PPB,layers:LA_LASER,pills:pill('la-p-pp','PP'),sit:'NYR on the power play · 1:24',hud:{per:2,clk:'11:05',detail:'11:05 - 2nd',sit:{pp:true,ppId:'1',ppClock:'1:24',play:'NYR on the power play'},wp:[56,44]}});
+  h+=laDemoTile({id:'la-demo-goal',lab:'🚨 Goal Scored · GOAL <small>Particles + Tactile</small>',cls:laRP('la-demo-goal',P)?'la-flash la-flash-h':'',fxk:laRP('la-demo-goal',P)?laRK('la-demo-goal',K,'g'):'',burst:'goal',lg:'NHL',tv:'TNT',clock:'P3 6:40',a:T.NYR,b:T.BOS2,sa:2,sb:laRP('la-demo-goal',P)?3:2,pop:laRP('la-demo-goal',P)?'BOS':null,plusTxt:'GOAL',plusCls:' la-plus-ice',popN:1,popCls:' la-pop-ice',style:'--fc:#FFB81C;',pills:'',sit:'BOS goal · wrist shot',hud:{per:3,clk:'6:40',detail:'6:40 - 3rd',wp:laRP('la-demo-goal',P)?[44,56]:[52,48]}});
+  h+=laDemoTile({id:'la-demo-en',lab:'🥅 Empty Net <small>Precision HUD</small>',cls:'la-en',lg:'NHL',tv:'ESPN+',clock:'P3 1:12',a:T.NYR,b:T.BOS2,sa:2,sb:3,layers:LA_LASER,pills:pill('la-p-en','🥅 EMPTY NET'),sit:'NYR pulled the goalie',hud:{per:3,clk:'1:12',detail:'1:12 - 3rd · NYR pulled the goalie',wp:[17,83]}});
+  // SD-63 NHL 5-on-3 Power Play + Hat Trick
+  h+=laDemoTile({id:'la-demo-pp53',lab:'⚡⚡ 5-on-3 Power Play <small>Double-Bolt Icy-Gold Pulse</small>',cls:'la-pp la-pp53',lg:'NHL',tv:'ESPN+',clock:'P2 8:14',a:T.NYR,b:T.BOS2,sa:2,sb:2,sideA:PPB,layers:LA_LASER,pills:pill('la-p-pp53','⚡⚡ 5-ON-3 PP'),sit:'NYR 5-on-3 power play · two-man advantage · 1:38',hud:{per:2,clk:'8:14',detail:'8:14 - 2nd',sit:{pp:true,ppId:'1',ppClock:'1:38',play:'NYR 5-on-3 power play'},wp:[64,36]}});
+  h+=laDemoTile({id:'la-demo-hat',lab:'🎩 Hat Trick <small>Icy-Gold Burst + +1 Pop</small>',cls:laRP('la-demo-hat',P)?'la-hat la-flash la-flash-h':'',fxk:laRP('la-demo-hat',P)?laRK('la-demo-hat',K,'hat'):'',burst:laRP('la-demo-hat',P)?'hat':'',lg:'NHL',tv:'TNT',clock:'P3 9:48',a:T.NYR,b:T.BOS2,sa:2,sb:laRP('la-demo-hat',P)?4:3,pop:laRP('la-demo-hat',P)?'BOS':null,plusB:laRP('la-demo-hat',P)?'<b class="la-plus la-plus-hat">🎩 HAT TRICK</b>':'',plusTxt:'',popN:1,popCls:' la-pop-ice',style:laRP('la-demo-hat',P)?'--fc:#FFB81C;':'',pills:'',sit:laRP('la-demo-hat',P)?'BOS · hat trick goal · 3rd of the game':'BOS · 2 goals tonight',hud:{per:3,clk:'9:48',detail:'9:48 - 3rd',wp:laRP('la-demo-hat',P)?[30,70]:[44,56]}});
+  h+=laDemoTile({id:'la-demo-ot',lab:'🟣 Overtime / Shootout <small>Precision HUD</small>',cls:'la-ot',lg:'NHL',tv:'TNT',clock:'OT 2:31',a:T.NYR,b:T.BOS2,sa:3,sb:3,layers:LA_LASER,pills:pill('la-p-ot','OT'),sit:'3-on-3 overtime',hud:{per:4,clk:'2:31',detail:'2:31 - OT',wp:[50,50]}});
   h+=sec('🥊 UFC');
   h+=laDemoUfc({id:'la-demo-title',lab:'🏆 Title Fight / Main Event <small>Particles + HUD</small>',cls:'live la-champ',layers:LA_LASER,clock:'R2 3:10',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Lightweight title · 5 rds'});
-  h+=laDemoUfc({id:'la-demo-ufc',lab:'🥊 KO / TKO Finish <small>Tactile + Particles</small>',cls:'final la-champ'+(P?' la-ko la-ufc-ko':''),final:true,fxk:P?K+'k':'',ko:P?'KO · R4':'',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Topuria wins · KO/TKO · Round 4'});
+  h+=laDemoUfc({id:'la-demo-ufc',lab:'🥊 KO / TKO Finish <small>Tactile + Particles</small>',cls:'final la-champ'+(laRP('la-demo-ufc',P)?' la-ko la-ufc-ko':''),final:true,fxk:laRP('la-demo-ufc',P)?laRK('la-demo-ufc',K,'k'):'',ko:laRP('la-demo-ufc',P)?'KO · R4':'',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Topuria wins · KO/TKO · Round 4'});
   h+=laDemoUfc({id:'la-demo-cr',lab:'🔥 Championship Rounds · R4/R5 <small>Precision HUD</small>',cls:'live la-champ la-cr',layers:LA_LASER,ping:true,clock:'R4 2:05',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Championship rounds · judges watching'});
   h+=sec('⚾ MLB');
-  h+=laDemoTile({lab:'⚾ Bases Loaded / RISP Crunch <small>Precision HUD</small>',cls:'la-risp',lg:'MLB',tv:'FOX',clock:'▲ 8th',a:T.NYY,b:T.LAD,sa:3,sb:3,layers:LA_LASER,pills:pill('la-p-risp','BASES LOADED'),sit:'1 out · bases loaded · 2-2 count'});
-  h+=laDemoTile({id:'la-demo-hr',lab:'💥 Home Run <small>Particles + Tactile</small>',cls:P?'la-flash la-flash-a':'',fxk:P?K+'h':'',burst:'hr',lg:'MLB',tv:'ESPN',clock:'▼ 7th',a:T.SEA,b:T.HOU,sa:P?4:1,sb:2,pop:P?'SEA':null,plusTxt:'',popN:3,popCls:' la-pop-gold',style:'--fc:#005C5C;',pills:'',sit:'SEA · 3-run homer to right'});
-  h+=laDemoTile({lab:'🧊 No-Hitter / Shutout Watch <small>Canvas Micro-Particles</small>',cls:'la-nohit',lg:'MLB',tv:'FS1',clock:'▼ 7th',a:T.HOU,b:T.SEA,sa:0,sb:2,pills:pill('la-p-nohit','NO-HIT WATCH'),sit:'SEA starter · 7.0 IP · 0 hits'});
+  h+=laDemoTile({id:'la-demo-risp',lab:'⚾ Bases Loaded / RISP Crunch <small>Precision HUD</small>',cls:'la-risp',lg:'MLB',tv:'FOX',clock:'▲ 8th',a:T.NYY,b:T.LAD,sa:3,sb:3,layers:LA_LASER,pills:pill('la-p-risp','BASES LOADED'),sit:'1 out · bases loaded · 2-2 count',hud:{per:8,detail:'Top 8th',sit:{on1:true,on2:true,on3:true,balls:2,strikes:2,outs:1},wp:[55,45]}});
+  h+=laDemoTile({id:'la-demo-hr',lab:'💥 Home Run <small>Particles + Tactile</small>',cls:laRP('la-demo-hr',P)?'la-flash la-flash-a':'',fxk:laRP('la-demo-hr',P)?laRK('la-demo-hr',K,'h'):'',burst:'hr',lg:'MLB',tv:'ESPN',clock:'▼ 7th',a:T.SEA,b:T.HOU,sa:laRP('la-demo-hr',P)?4:1,sb:2,pop:laRP('la-demo-hr',P)?'SEA':null,plusTxt:'',popN:3,popCls:' la-pop-gold',style:'--fc:#005C5C;',pills:'',sit:'SEA · 3-run homer to right',hud:{per:7,detail:'Bottom 7th',sit:{on1:false,on2:false,on3:false,balls:0,strikes:0,outs:1},wp:laRP('la-demo-hr',P)?[74,26]:[41,59]}});
+  h+=laDemoTile({id:'la-demo-slam',lab:'💥 Grand Slam · +4 <small>Golden Fireworks + Tactile</small>',cls:laRP('la-demo-slam',P)?'la-flash la-flash-h la-slam':'',fxk:laRP('la-demo-slam',P)?laRK('la-demo-slam',K,'s'):'',burst:'slam',lg:'MLB',tv:'FOX',clock:'▼ 7th',a:T.NYY,b:T.LAD,sa:3,sb:laRP('la-demo-slam',P)?6:2,pop:laRP('la-demo-slam',P)?'LAD':null,plusTxt:'GRAND SLAM',plusCls:' la-plus-slam',popN:4,popCls:' la-pop-gold',style:'--fc:#005A9C;',pills:'',sit:laRP('la-demo-slam',P)?'LAD · grand slam to left-center':'Bases loaded · 1 out',hud:{per:7,detail:'Bottom 7th',sit:laRP('la-demo-slam',P)?{on1:false,on2:false,on3:false,balls:0,strikes:0,outs:1}:{on1:true,on2:true,on3:true,balls:1,strikes:1,outs:1},wp:laRP('la-demo-slam',P)?[14,86]:[52,48]}});
+  h+=laDemoTile({id:'la-demo-nohit',lab:'🧊 No-Hitter / Shutout Watch <small>Canvas Micro-Particles</small>',cls:'la-nohit',lg:'MLB',tv:'FS1',clock:'▼ 7th',a:T.HOU,b:T.SEA,sa:0,sb:2,pills:pill('la-p-nohit','NO-HIT WATCH'),sit:'SEA starter · 7.0 IP · 0 hits',hud:{per:7,detail:'Bottom 7th',sit:{on1:false,on2:true,on3:false,balls:1,strikes:2,outs:2},wp:[22,78]}});
+  {
+    // SD-63 MLB Walk-Off Win demo: golden-emerald takeover, replayable on demand
+    const woEl=laDemoWoAt?Date.now()-laDemoWoAt:0, woOn=!!laDemoWoAt && woEl<=LA_FW_TAKE && !LA_RM();
+    const woG={state:'post',teams:[{name:'NYY',nick:'Yankees',score:3,color:'#0C2340'},{name:'LAD',nick:'Dodgers',score:4,color:'#005A9C',winner:true}]};
+    h+=laDemoTile({id:'la-demo-walkoff',lab:'🎉 Walk-Off Win <small>Golden Takeover</small>',replay:'<button type="button" class="la-fw-replay" data-wo-replay>↻ Replay</button>',cls:'la-fwkeep la-walkoff'+(woOn?' la-finalfx':''),state:'final',lg:'MLB',tv:'FOX',a:T.NYY,b:T.LAD,sa:3,sb:4,style:'--fwc:#005A9C;',layers:woOn?laFwOverlay(woG,laDemoWoAt,null,true):'',pills:'',sit:woOn?'':'Final · LAD walk-off in the 9th · stays in Live for 1 min'});
+  }
   return h;
 }
 function laFwReplayDemo(){
@@ -7131,6 +7694,276 @@ function laFwReplayDemo(){
   laDemoFwTick=setTimeout(()=>{ if(laDemo) laShowDemo(); const el=document.getElementById('la-demo-final'); if(el) el.scrollIntoView({block:'center'}); }, LA_FW_TAKE+120);
   const el=document.getElementById('la-demo-final'); if(el) el.scrollIntoView({block:'center'});
 }
+function laWoReplayDemo(){
+  if(!laDemo) return;
+  laDemoWoAt=Date.now();
+  laShowDemo();
+  clearTimeout(laDemoWoTick);
+  laDemoWoTick=setTimeout(()=>{ if(laDemo) laShowDemo(); const el=document.getElementById('la-demo-walkoff'); if(el) el.scrollIntoView({block:'center'}); }, LA_FW_TAKE+120);
+  const el=document.getElementById('la-demo-walkoff'); if(el) el.scrollIntoView({block:'center'});
+}
+// SD-64: ↻ Replay on every demo card
+const LA_DEMO_EVENTS=new Set(['la-demo-score','la-demo-to','la-demo-lead','la-demo-goal','la-demo-hat','la-demo-ufc','la-demo-hr','la-demo-slam']);
+function laDemoSwapCard(id){
+  const card=document.getElementById(id); if(!card||!laDemo) return null;
+  const tpl=document.createElement('template'); tpl.innerHTML=laDemoHTML();
+  const fresh=tpl.content.querySelector('#'+id); if(!fresh) return null;
+  const lab=card.previousElementSibling, flab=fresh.previousElementSibling;
+  if(lab&&flab&&lab.classList.contains('la-demo-lab')&&flab.classList.contains('la-demo-lab')) lab.replaceWith(flab);
+  card.replaceWith(fresh);
+  laFx.sync();
+  return fresh;
+}
+function laDemoRestartAnims(card){
+  // ambient/looping cards: restart every CSS animation on the tile from 0% (Blowout starts level, then leans with the WIN % surge)
+  const els=[card,...card.querySelectorAll('*')];
+  const saved=els.map(e=>[e,e.style.animation]);
+  for(const e of els) e.style.animation='none';
+  void card.offsetWidth;
+  for(const [e,v] of saved) e.style.animation=v;
+  // canvas micro-particles: respawn from their initial spread
+  for(const cv of card.querySelectorAll(':scope > canvas.la-fx')) cv.remove();
+  laFx.sync();
+}
+// ===== SD-65: dramatic state-intro engine (neutral → intro slam → ongoing loop) =====
+const SI_MS=1500, SI_NEUTRAL=240;
+const SI_TITLE={run:'🔥 SCORING RUN',rz:'🏈 RED ZONE',twoMin:'⏱ 2-MIN DRILL',fourthDown:'🔥 4TH DOWN',upset:'🏆 UPSET ALERT',crunch:'⏱ CRUNCH',blowout:'BLOWOUT',cold:'❄️ COLD QTR',clutch:'🔥 CLUTCH',pp:'⚡ POWER PLAY',pp53:'⚡⚡ 5-ON-3 PP',emptyNet:'🥅 EMPTY NET',ot:'OT',basesLoaded:'⚾ BASES LOADED',noHitter:'🧊 NO-HIT WATCH',ufcTitle:'🏆 TITLE FIGHT',ufcChamp:'🔥 CHAMP RDS',pick6:'🚨 PICK-6',to:'🚨 TURNOVER',hat:'🎩 HAT TRICK',lead:'🔄 LEAD CHANGE',slam:'💥 GRAND SLAM'};
+const SI_PRIO=['pick6','slam','hat','to','lead','run','rz','fourthDown','twoMin','basesLoaded','pp53','pp','emptyNet','crunch','upset','ufcChamp','ufcTitle','blowout','cold','noHitter','ot','clutch'];
+const siPrev=new Map(), siSeen=new Set(), siAct=new Map(), siCleanT=new Map();
+let siSport=null;
+function siFlags(card){
+  const c=card.classList, f=[];
+  if(c.contains('la-run')) f.push('run');
+  if(c.contains('la-rz')) f.push('rz');
+  if(c.contains('la-2min')) f.push('twoMin');
+  if(c.contains('la-4th')) f.push('fourthDown');
+  if(c.contains('la-upset')) f.push('upset');
+  if(c.contains('la-buzzer')) f.push('crunch');
+  if(c.contains('la-blow')) f.push('blowout');
+  if(c.contains('la-cold')) f.push('cold');
+  if(c.contains('la-fire')) f.push('clutch');
+  if(c.contains('la-pp53')) f.push('pp53'); else if(c.contains('la-pp')) f.push('pp');
+  if(c.contains('la-en')) f.push('emptyNet');
+  if(c.contains('la-ot')) f.push('ot');
+  if(c.contains('la-risp')) f.push('basesLoaded');
+  if(c.contains('la-nohit')) f.push('noHitter');
+  if(c.contains('uf')&&c.contains('la-champ')) f.push('ufcTitle');
+  if(c.contains('la-cr')) f.push('ufcChamp');
+  if(c.contains('la-pick6')) f.push('pick6'); else if(c.contains('la-to')) f.push('to');
+  if(c.contains('la-hat')) f.push('hat');
+  if(c.contains('la-leadchg')) f.push('lead');
+  if(c.contains('la-slam')&&!c.contains('la-hat')) f.push('slam');
+  return f;
+}
+function siSyncLive(){
+  if(window.__laDemo) return;
+  const list=document.getElementById('list'); if(!list) return;
+  if(siSport!==sport){ siSport=sport; }
+  const now=Date.now();
+  for(const card of list.querySelectorAll(':scope > article.game')){
+    const gid=card.dataset.open; if(!gid) continue;
+    const key=sport+':'+gid, flags=siFlags(card), set=new Set(flags);
+    if(!siSeen.has(key)){ siSeen.add(key); siPrev.set(key,set); siClearIntro(card); continue; }
+    const prev=siPrev.get(key)||new Set();
+    const born=flags.filter(f=>!prev.has(f));
+    siPrev.set(key,set);
+    if(born.length && !LA_RM() && card.classList.contains('live')){
+      born.sort((a,b)=>SI_PRIO.indexOf(a)-SI_PRIO.indexOf(b));
+      siAct.set(key,{kind:born[0],at:now});
+    }
+    const act=siAct.get(key);
+    if(act && now-act.at<SI_MS && !LA_RM() && flags.includes(act.kind)){
+      if(card.getAttribute('data-si')!==String(act.at) || !card.classList.contains('fx-state-intro')) siStartIntro(card,act.kind,now-act.at,act.at);
+      else siKeepDelay(card,now-act.at);
+      siScheduleClean(card,key,SI_MS-(now-act.at));
+    }else{ if(act) siAct.delete(key); siClearIntro(card); }
+  }
+}
+function siScheduleClean(card,key,ms){
+  clearTimeout(siCleanT.get(key));
+  siCleanT.set(key,setTimeout(()=>{ siCleanT.delete(key); siAct.delete(key); const c=card.isConnected?card:null; if(c) siClearIntro(c); },Math.max(30,ms)+40));
+}
+function siKeepDelay(card,el){ card.style.setProperty('--sid',(-Math.max(0,el))+'ms'); }
+const SI_KINDS=Object.keys(SI_TITLE);
+function siClearIntro(card){
+  if(!card.classList.contains('fx-state-intro') && !card.hasAttribute('data-si') && !card.querySelector(':scope .si-fx, :scope .si-banner')) return;
+  card.classList.remove('fx-state-intro'); for(const k of SI_KINDS) card.classList.remove('si-k-'+k);
+  card.removeAttribute('data-si'); card.style.removeProperty('--sid');
+  for(const e of card.querySelectorAll('.si-fx, .si-banner')) e.remove();
+  for(const e of card.querySelectorAll('.si-slam')) e.classList.remove('si-slam');
+  for(const e of card.querySelectorAll('.si-zero')) e.classList.remove('si-zero');
+  for(const e of card.querySelectorAll('[style*="--d:"],[style*="--whip"]')){ e.style.removeProperty('--d'); e.style.removeProperty('--whip'); }
+}
+function siEl(cls,style){ const i=document.createElement('i'); i.className='si-fx '+cls; i.setAttribute('aria-hidden','true'); if(style) i.setAttribute('style',style); return i; }
+function siTeamColor(card,side){ const v=getComputedStyle(card).getPropertyValue(side==='r'?'--b':'--a').trim(); return /^#[0-9a-f]{6}$/i.test(v)?v:''; }
+// football geometry: which way does the (new) offense attack, and where is the line of scrimmage
+function siFbGeo(card){
+  const mk=card.querySelector('.hudt .fmkr');
+  let los=50; if(mk){ const l=parseFloat(mk.style.left); if(Number.isFinite(l)) los=l; }
+  let dir=mk&&mk.classList.contains('dl')?'l':mk&&mk.classList.contains('dr')?'r':'r';
+  return {los:Math.max(2,Math.min(98,los)),dir};
+}
+function siStartIntro(card,kind,elapsed,stamp){
+  siClearIntro(card);
+  card.classList.add('fx-state-intro','si-k-'+kind);
+  card.setAttribute('data-si',String(stamp||Date.now()));
+  siKeepDelay(card,elapsed||0);
+  card.appendChild(siEl('si-sweep'));
+  // title slam target: matching pill, else slam badge, else a transient banner
+  const pills=[...card.querySelectorAll('.la-pill, .la-plus-hat, .la-plus-slam')];
+  let tgt=null;
+  const want={run:/RUN/,upset:/UPSET/,twoMin:/2-MIN/,fourthDown:/4TH/,crunch:/CRUNCH/,blowout:/BLOWOUT/,cold:/COLD/,pp:/^PP$|POWER/,pp53:/5-ON-3/,emptyNet:/EMPTY/,ot:/OT|SHOOTOUT/,basesLoaded:/BASES|RISP/,noHitter:/NO-HIT/,ufcTitle:/TITLE|MAIN/,ufcChamp:/TITLE|MAIN|CHAMP/,pick6:/PICK/,to:/TURNOVER/,lead:/LEAD/,hat:/HAT/,slam:/SLAM/,clutch:/CLUTCH/,rz:/RED ZONE/}[kind];
+  if(want) tgt=pills.find(p=>want.test(p.textContent.toUpperCase()))||null;
+  if(!tgt && pills.length && kind!=='rz') tgt=pills[0];
+  if(tgt) tgt.classList.add('si-slam');
+  else if(kind==='rz' || !pills.length){
+    const b=document.createElement('b'); b.className='si-banner si-slam'; b.setAttribute('aria-hidden','true');
+    let t=SI_TITLE[kind]||'';
+    if(kind==='rz'){ const ll=card.querySelector('.live-line .ll-txt'); if(ll&&/goal/i.test(ll.textContent)) t='🏈 RED ZONE · GOAL TO GO'; }
+    if(kind==='run'){ const hr=card.querySelector('.hud-run'); const m=hr&&/(\d+-0)/.exec(hr.textContent); if(m) t='🔥 '+m[1]+' RUN'; }
+    b.textContent=t; card.appendChild(b);
+  }
+  siChoreo(card,kind);
+}
+function siChoreo(card,kind){
+  const hud=card.querySelector('.hudt');
+  const track=card.querySelector('.hudt.hud-fb .track');
+  const seg=hud&&hud.querySelector('.seg');
+  if(kind==='pick6' && track){
+    const G=siFbGeo(card);
+    // the returning team attacks the opposite end zone from where the offense was driving: direction = new possession's attack
+    const col=siTeamColor(card,G.dir)||'#fde047';
+    // Pick-6: the INT happens deep in the returning team's own territory, so launch the bolt from there (at least ~2/3 of the field away)
+    // and let it streak across the whole field into the opposite end zone.
+    const start=G.dir==='l'?Math.max(G.los,68):Math.min(G.los,32);
+    track.appendChild(siEl('fb-pick6-laser '+G.dir,'--los:'+start+'%;--lzc:'+col));
+    track.appendChild(siEl('fb-ez-flash '+G.dir,'--lzc:'+col));
+  }else if(kind==='to' && track){
+    const G=siFbGeo(card);
+    // short bolt leaves the line of scrimmage heading the old offense's way, then flips back
+    const old=G.dir==='l'?'r':'l';
+    track.appendChild(siEl('fb-to-laser '+old,'--los:'+G.los+'%;--lzc:#f87171'));
+  }else if(kind==='rz' && track){
+    const G=siFbGeo(card);
+    track.appendChild(siEl('fb-rz-scan '+G.dir));
+  }else if(kind==='run'){
+    card.appendChild(siEl('si-heat'));
+    const pill=card.querySelector('.si-slam')||card.querySelector('.rt-top');
+    const cr=card.getBoundingClientRect(), pr=pill?pill.getBoundingClientRect():cr;
+    for(let n=0;n<7;n++){ const e=siEl('si-ember','left:'+Math.round(pr.left-cr.left+Math.random()*Math.max(20,pr.width))+'px;top:'+Math.round(pr.top-cr.top+pr.height*(0.3+Math.random()*0.6))+'px;--d:'+(260+n*55)+'ms;--dx:'+Math.round((Math.random()-.5)*30)+'px'); card.appendChild(e); }
+  }else if(kind==='twoMin' || kind==='crunch'){
+    card.appendChild(siEl('si-strobe'));
+  }else if(kind==='cold'){
+    card.appendChild(siEl('si-frost'));
+  }else if(kind==='lead' && hud){
+    const tw=hud.querySelector('.tugwrap'), puck=hud.querySelector('.tug-puck');
+    if(tw&&puck){
+      const lp=parseFloat(puck.style.left); const side=lp>=50?1:-1;
+      const w=tw.getBoundingClientRect().width||200;
+      puck.style.setProperty('--whip',(side*Math.max(12,Math.min(40,Math.abs(50-lp)+14))/100*w).toFixed(1)+'px');
+      tw.appendChild(siEl('si-midtick'));
+    }
+  }else if((kind==='pp'||kind==='pp53') && seg){
+    seg.appendChild(siEl('si-bolt b1')); seg.appendChild(siEl('si-bolt b2')); seg.appendChild(siEl('si-arc'));
+    if(kind==='pp53'){ const b3=siEl('si-bolt b1','left:36.5%'); b3.style.animationDelay='calc(var(--sid,0ms) + 140ms)'; seg.appendChild(b3); }
+  }else if(kind==='emptyNet' && seg){
+    // trailing team = lower score; its end is the left (away) or right (home) side of the ice bar
+    const sc=[...card.querySelectorAll('.rt-score')].map(e=>parseFloat(e.textContent)||0);
+    const side=sc.length>=2&&sc[1]<sc[0]?'r':'l';
+    seg.appendChild(siEl('si-crease '+side));
+  }else if(kind==='hat'){
+    for(let n=0;n<6;n++) card.appendChild(Object.assign(siEl('si-hatfall','left:'+(6+n*15.5)+'%;--d:'+(n%3)*110+'ms'),{textContent:'🎩'}));
+    for(let n=0;n<12;n++) card.appendChild(siEl('si-spark','left:'+(3+Math.random()*94).toFixed(1)+'%;top:-6px;--d:'+Math.round(Math.random()*420)+'ms'));
+  }else if(kind==='basesLoaded' || kind==='slam'){
+    const row=card.querySelector('.hudt .hudmlb'), svg=row&&row.querySelector('.mb-dia');
+    if(row&&svg){
+      const rr=row.getBoundingClientRect(), sr=svg.getBoundingClientRect();
+      const bases=svg.querySelectorAll('.mb-b'); // order in markup: 2nd, 3rd, 1st
+      const pos=(el)=>{ const b=el.getBoundingClientRect(); return [b.left-rr.left+b.width/2, b.top-rr.top+b.height/2]; };
+      const seq=[];
+      if(bases.length>=3){ seq.push([bases[2],0],[bases[0],1],[bases[1],2]); }
+      const step=kind==='slam'?150:230;
+      for(const [el,n] of seq){ const [x,y]=pos(el); row.appendChild(siEl('si-bring','left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;--d:'+(120+n*step)+'ms')); el.style.setProperty('--d',(120+n*step)+'ms'); }
+      if(kind==='slam'){
+        const hp=svg.querySelector('polygon');
+        if(hp){ const [x,y]=pos(hp); row.appendChild(siEl('si-bring','left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;--d:'+(120+3*step)+'ms;border-color:#fff')); }
+        const cr=card.getBoundingClientRect();
+        const cx=sr.left-cr.left+sr.width/2, cy=sr.top-cr.top+sr.height/2;
+        for(let n=0;n<14;n++){ const a=n/14*Math.PI*2, d=26+Math.random()*26; card.appendChild(siEl('si-fw','left:'+cx.toFixed(1)+'px;top:'+cy.toFixed(1)+'px;--dx:'+(Math.cos(a)*d).toFixed(1)+'px;--dy:'+(Math.sin(a)*d).toFixed(1)+'px;--d:'+(560+Math.round(Math.random()*160))+'ms')); }
+      }
+    }
+  }else if(kind==='noHitter'){
+    card.appendChild(siEl('si-gleam'));
+    const z=[...card.querySelectorAll('.rt-score')].find(e=>/^\s*0\b/.test(e.textContent));
+    if(z) z.classList.add('si-zero');
+  }else if(kind==='ufcTitle' || kind==='ufcChamp'){
+    card.appendChild(siEl('si-spots'));
+  }
+}
+// ---- Settings → Live Animations preview: ↻ Replay intros ----
+const SI_DEMO_LOOP={'la-demo-2min':['twoMin',['la-2min']],'la-demo-rz':['rz',['la-rz']],'la-demo-upset':['upset',['la-upset']],'la-demo-4th':['fourthDown',['la-4th']],'la-demo-run':['run',['la-run']],'la-demo-buzzer':['crunch',['la-buzzer']],'la-demo-blow':['blowout',['la-blow','la-tilt-l','la-tilt-r']],'la-demo-cold':['cold',['la-cold']],'la-demo-pp':['pp',['la-pp']],'la-demo-en':['emptyNet',['la-en']],'la-demo-pp53':['pp53',['la-pp','la-pp53']],'la-demo-ot':['ot',['la-ot']],'la-demo-title':['ufcTitle',['la-champ']],'la-demo-cr':['ufcChamp',['la-cr','la-champ']],'la-demo-risp':['basesLoaded',['la-risp']],'la-demo-nohit':['noHitter',['la-nohit']]};
+const SI_DEMO_EVT={'la-demo-to':'pick6','la-demo-hat':'hat','la-demo-lead':'lead','la-demo-slam':'slam'};
+const siDemoSeq={}, siDemoT={}, siDemoPrev={};
+function siDemoCancel(id){ for(const t of (siDemoT[id]||[])) clearTimeout(t); siDemoT[id]=[]; siDemoSeq[id]=(siDemoSeq[id]||0)+1; return siDemoSeq[id]; }
+function siDemoLater(id,seq,ms,fn){ siDemoT[id].push(setTimeout(()=>{ if(siDemoSeq[id]!==seq||!laDemo) return; fn(); },ms)); }
+function siDemoRestoreLoop(id){
+  const card=document.getElementById(id), P=siDemoPrev[id]; if(!card||!P) return card;
+  card.classList.remove('si-neutral');
+  for(const c of P.cls) card.classList.add(c);
+  for(const cv of card.querySelectorAll(':scope > canvas.la-fx')) cv.remove();
+  laFx.sync();
+  delete siDemoPrev[id];
+  return card;
+}
+function siDemoLoopReplay(id){
+  const [kind,cls]=SI_DEMO_LOOP[id];
+  siDemoCancel(id); const seq=siDemoSeq[id];
+  // clean slate from the template (also clears any in-flight intro)
+  if(siDemoPrev[id]) siDemoRestoreLoop(id);
+  let card=laDemoSwapCard(id); if(!card) return;
+  if(LA_RM()){ laDemoRestartAnims(card); return; }
+  // 1) calm neutral ~240ms
+  const had=cls.filter(c=>card.classList.contains(c));
+  siDemoPrev[id]={cls:had};
+  for(const c of had) card.classList.remove(c);
+  card.classList.add('si-neutral');
+  for(const cv of card.querySelectorAll(':scope > canvas.la-fx')) cv.remove();
+  laFx.sync();
+  // 2) dramatic intro
+  siDemoLater(id,seq,SI_NEUTRAL,()=>{
+    const c=siDemoRestoreLoop(id); if(!c) return;
+    laDemoRestartAnims(c);
+    siStartIntro(c,kind,0);
+  });
+  // 3) settle into the ongoing loop
+  siDemoLater(id,seq,SI_NEUTRAL+SI_MS,()=>{ const c=document.getElementById(id); if(c) siClearIntro(c); });
+}
+function siDemoEventIntro(id){
+  const kind=SI_DEMO_EVT[id];
+  const seq=siDemoCancel(id);
+  const card=document.getElementById(id); if(!card||LA_RM()) return;
+  siStartIntro(card,kind,0);
+  siDemoLater(id,seq,SI_MS+(kind==='hat'?300:0),()=>{ const c=document.getElementById(id); if(c) siClearIntro(c); });
+}
+function siDemoResetAll(){ for(const id of Object.keys(siDemoSeq)){ siDemoCancel(id); if(siDemoPrev[id]) delete siDemoPrev[id]; } }
+
+function laDemoReplayCard(btn){
+  if(!laDemo) return;
+  const lab=btn.closest('.la-demo-lab'); const card=lab&&lab.nextElementSibling;
+  if(!card||!card.id) return;
+  const id=card.id;
+  if(LA_DEMO_EVENTS.has(id)){
+    laDemoRP[id]=(laDemoRP[id]||0)+1;
+    laDemoSwapCard(id);
+    if(SI_DEMO_EVT[id]) siDemoEventIntro(id); // SD-65: signature intro choreography
+    clearTimeout(laDemoRT[id]);
+    laDemoRT[id]=setTimeout(()=>{ delete laDemoRT[id]; delete laDemoRP[id]; if(laDemo&&!laDemoPop) laDemoSwapCard(id); },9000);
+    return;
+  }
+  if(SI_DEMO_LOOP[id]){ siDemoLoopReplay(id); return; } // SD-65: neutral → dramatic intro → loop
+  const fresh=laDemoSwapCard(id);
+  if(fresh) laDemoRestartAnims(fresh);
+}
 function laShowDemo(){
   laDemo=true; window.__laDemo=true; document.body.classList.add('la-demo-on');
   const list=$('list');
@@ -7139,8 +7972,10 @@ function laShowDemo(){
   laFx.sync();
 }
 function laExitDemo(){
-  laDemo=false; window.__laDemo=false; laDemoPop=0; laDemoFwAt=0; clearTimeout(laDemoFwTick); laDemoScore=21; document.body.classList.remove('la-demo-on');
+  laDemo=false; window.__laDemo=false; laDemoPop=0; laDemoFwAt=0; clearTimeout(laDemoFwTick); laDemoWoAt=0; clearTimeout(laDemoWoTick); laDemoScore=21; document.body.classList.remove('la-demo-on');
+  for(const k in laDemoRP) delete laDemoRP[k]; for(const k in laDemoRT){clearTimeout(laDemoRT[k]); delete laDemoRT[k];}
   clearTimeout(laDemoTimer);
+  siDemoResetAll();
   render(true);
 }
 document.addEventListener('click',e=>{
@@ -7149,8 +7984,11 @@ document.addEventListener('click',e=>{
   if(t.closest&&t.closest('#la-preview')){laShowDemo();return;}
   if(t.closest&&t.closest('#la-exit')){laExitDemo();return;}
   if(t.closest&&(t.closest('#la-fw-replay')||t.closest('[data-fw-replay]'))){laFwReplayDemo();return;}
+  if(t.closest&&t.closest('[data-wo-replay]')){laWoReplayDemo();return;}
+  if(t.closest&&t.closest('[data-la-replay]')){laDemoReplayCard(t.closest('[data-la-replay]'));return;}
   if(t.closest&&t.closest('#la-pop')){
     laDemoScore=27; laDemoPop=1; laDemoSeq++;
+    for(const k in laDemoRP) delete laDemoRP[k]; for(const k in laDemoRT){clearTimeout(laDemoRT[k]); delete laDemoRT[k];}
     laShowDemo();
     clearTimeout(laDemoTimer);
     if(laDemoPop) laDemoTimer=setTimeout(()=>{if(laDemo&&laDemoPop){laDemoPop=0;laShowDemo();}},9000);
