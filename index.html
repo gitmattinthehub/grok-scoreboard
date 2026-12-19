@@ -1049,6 +1049,12 @@ body{padding-bottom:calc(155px + env(safe-area-inset-bottom))!important}
 body.compact .rt-wpb{height:7px}
 .rt-wpl{color:#f1f5f9}
 .rt-wpl .rt-wpp{color:#f8fafc;font-weight:850;font-variant-numeric:tabular-nums}
+/* SD-69: muted fallback when no market/ESPN line exists (no fake percentages) */
+.rt-wpb.rt-wpb-none{background:rgba(148,163,184,.10);border:1px dashed rgba(148,163,184,.38);box-shadow:none;height:6px}
+body.compact .rt-wpb.rt-wpb-none{height:5px}
+.rt-wpl.rt-wpl-none{justify-content:center}
+.rt-wpl.rt-wpl-none span,.rt-wpl.rt-wpl-none span:nth-child(2){color:rgba(148,163,184,.9);font-weight:650;font-style:italic;letter-spacing:.02em}
+.dp-wp:has(.rt-wpb-none){background:rgba(7,12,21,.3);border-style:dashed}
 .rt-wpl span:nth-child(2){color:rgba(241,245,249,.85);font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.75)}
 
 /* ===== Live tile animations (SD-35) · restrained system: Canvas Micro-Particles · Tactile Motion · Precision HUD ===== */
@@ -1398,6 +1404,18 @@ body.compact .pg-row{padding:3px 8px}
 .rp-row .rd-star,.rd-tr .rd-star{appearance:none;border:0;background:none;padding:0;font-size:.95rem;line-height:1;color:#64748b;cursor:pointer}
 .rp-row .rd-star.on,.rd-tr .rd-star.on{color:#fbbf24;text-shadow:0 0 8px rgba(251,191,36,.55)}
 .rp-row.rd-fav,.rd-tr.rd-fav{background:linear-gradient(90deg,rgba(251,191,36,.12),transparent 70%)}
+/* SD-67: favorite stars beside every racing driver name */
+.rd-star.mini{appearance:none;border:0;background:none;padding:0 1px;margin:0 1px;font-size:.82rem;line-height:1;color:#64748b;cursor:pointer;vertical-align:-1px;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:18px}
+.rd-star.mini.on{color:#fbbf24;text-shadow:0 0 8px rgba(251,191,36,.55)}
+.rd-star.mini:active{transform:scale(.9)}
+.rd-st-row.drv{grid-template-columns:26px 20px minmax(0,1fr) 44px 36px}
+.rd-champ.drv{grid-template-columns:22px 20px minmax(0,1fr) auto}
+.rd-st-row .rd-star,.rd-champ .rd-star{justify-self:center}
+.rd-st-row.rd-fav,.rd-champ.rd-fav{background:linear-gradient(90deg,rgba(251,191,36,.12),transparent 70%)}
+.rd-chip .rd-star.mini,.rd-spec .rd-star.mini,.rd-pit .rd-star.mini{font-size:.78rem;min-width:16px}
+.rp-cal-row .r .rd-star.mini{margin-right:1px}
+.ds-top .rd-star.mini{font-size:1.05rem}
+.cartag .rd-star.mini{font-size:.66rem;min-width:12px;margin:0 2px 0 0;vertical-align:0;padding:0}
 .rd-bar{display:inline-block;width:4px;height:16px;border-radius:2px;background:var(--tc,#64748b);vertical-align:middle;margin-right:6px;flex:none}
 .rp-name .rd-team{display:block;color:#94a3b8;font-weight:600;font-size:.64rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-name small{margin-left:0}
@@ -2212,6 +2230,300 @@ body.compact .rp-card:not(.s-pga) .rp-row{padding:4px 8px 4px 10px}
  .game .si-fx,.game .si-banner{display:none!important;animation:none!important}
  .game.fx-state-intro .si-slam,.game.fx-state-intro .si-slam::after,.game.fx-state-intro .hudt .fdl,.game.fx-state-intro .hudt .hud-dd,.game.fx-state-intro .rt-badge,.game.fx-state-intro .hudt .tug-puck,.game.fx-state-intro.si-k-blowout,.game.fx-state-intro .hudt .mb-dia .mb-b,.game.fx-state-intro .si-zero{animation:none!important}
 }
+
+/* ===================== SD-66 UFC Fight Night revamp ===================== */
+/* Vivid split Red-corner vs Blue-corner identity on every UFC card */
+.game.uf{background:
+  radial-gradient(120% 90% at 0% 30%,rgba(239,40,70,.62) 0%,rgba(200,16,46,.30) 32%,transparent 60%),
+  radial-gradient(120% 90% at 100% 30%,rgba(45,110,255,.62) 0%,rgba(29,78,216,.30) 32%,transparent 60%),
+  linear-gradient(90deg,rgba(190,18,52,.55) 0%,rgba(24,32,50,.88) 50%,rgba(30,70,200,.55) 100%),#14203a;
+  border-color:rgba(255,255,255,.14)}
+.game.uf.final{opacity:.9}
+.game.uf.final .uf-face{height:112px}
+.game.uf .uf-f small,.game.uf .uf-mid{color:#e6edf7;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.game.uf .uf-names b{text-shadow:0 1px 4px rgba(0,0,0,.75)}
+/* Event card frame + headers */
+.uf-evcard{position:relative;margin:4px 0 18px;padding:10px 10px 2px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.uf-evcard.active{border-color:rgba(248,113,113,.28);background:linear-gradient(180deg,rgba(220,38,38,.07),rgba(37,99,235,.05))}
+.uf-evhd{display:flex;align-items:center;gap:8px;padding:2px 4px 8px;font-weight:900;letter-spacing:.02em;color:#f8fafc}
+.uf-evhd-t{flex:1 1 auto;min-width:0;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.uf-evhd-n{flex:none;font-size:.66rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:#fecaca;padding:2px 8px;border-radius:999px;background:rgba(220,38,38,.22);border:1px solid rgba(248,113,113,.45)}
+.uf-evcard .game.uf .meta{display:none}
+/* Card progress */
+.uf-prog{margin:0 2px 10px;padding:8px 10px 9px;border-radius:14px;background:rgba(6,10,20,.62);border:1px solid rgba(255,255,255,.1)}
+.uf-prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.74rem;font-weight:800;color:#e2e8f0;margin-bottom:7px}
+.uf-prog-n b{color:#fff;font-size:.86rem}
+.uf-prog-tail{flex:none;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 9px;border-radius:999px;font-size:.68rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#fde68a;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.45)}
+.uf-prog-tail.live{color:#fff;background:linear-gradient(90deg,#dc2626,#f43f5e);border-color:rgba(254,202,202,.7);box-shadow:0 0 12px rgba(239,68,68,.55)}
+.uf-segs{display:flex;gap:3px;height:8px}
+.uf-seg{flex:1;min-width:0;border-radius:3px;background:rgba(148,163,184,.22)}
+.uf-seg.ko{background:linear-gradient(90deg,#f97316,#ef4444);box-shadow:0 0 6px rgba(249,115,22,.55)}
+.uf-seg.sub{background:linear-gradient(90deg,#a855f7,#7c3aed);box-shadow:0 0 6px rgba(168,85,247,.55)}
+.uf-seg.dec{background:linear-gradient(90deg,#60a5fa,#3b82f6);box-shadow:0 0 6px rgba(96,165,250,.45)}
+.uf-seg.nc,.uf-seg.fin{background:#94a3b8}
+.uf-seg.live{background:linear-gradient(90deg,#fbbf24,#ef4444);animation:ufSegLive 1.1s ease-in-out infinite}
+@keyframes ufSegLive{0%,100%{box-shadow:0 0 4px rgba(251,191,36,.6);filter:brightness(1)}50%{box-shadow:0 0 12px rgba(239,68,68,.95);filter:brightness(1.35)}}
+/* Section headers */
+.uf-sechd{display:flex;align-items:center;gap:8px;margin:12px 2px 8px;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#f1f5f9}
+.uf-sechd::before{content:"";width:4px;height:14px;border-radius:2px;background:#ef4444;box-shadow:0 0 8px #ef4444}
+.uf-sechd.s-prelim::before{background:#10b981;box-shadow:0 0 8px #10b981}
+.uf-sechd.s-early::before{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.uf-sechd::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent)}
+.uf-sechd small{order:3;font-size:.62rem;letter-spacing:.06em;color:#94a3b8;font-weight:800}
+.uf-sechd span{order:1}.uf-sechd::before{order:0}.uf-sechd::after{order:2}
+/* Hero Main Event poster */
+#list>article.game.uf-hero,#list .pin-team>article.game.uf-hero{grid-column:1/-1}
+.game.uf.uf-hero{border-radius:22px;border:1.5px solid rgba(255,255,255,.22);
+  background:
+   radial-gradient(90% 80% at 0% 40%,rgba(255,40,70,.78) 0%,rgba(200,16,46,.42) 36%,transparent 64%),
+   radial-gradient(90% 80% at 100% 40%,rgba(50,120,255,.78) 0%,rgba(29,78,216,.42) 36%,transparent 64%),
+   radial-gradient(60% 50% at 50% 0%,rgba(255,255,255,.12),transparent 70%),
+   linear-gradient(180deg,#1a1428,#0f1728);
+  box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 26px rgba(239,68,68,.22),0 0 26px rgba(59,130,246,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+.game.uf.uf-hero .uf-face{height:214px;margin-top:4px}
+.game.uf.uf-hero .uf-names b,.game.uf.uf-hero .uf-f b{font-size:1.16rem}
+.game.uf.uf-hero .uf-vs{font-size:1.9rem}
+.game.uf.uf-hero .la-p-champ{display:none}
+.uf-hero-tag{position:relative;z-index:3;display:flex;justify-content:center;padding:10px 12px 0}
+.uf-hero-tag span{padding:3px 14px;border-radius:999px;font-size:.7rem;font-weight:900;letter-spacing:.14em;color:#fff;background:linear-gradient(90deg,#b91c1c,#7f1d1d 48%,#1e3a8a 52%,#1d4ed8);border:1px solid rgba(255,255,255,.35);box-shadow:0 0 14px rgba(239,68,68,.35),0 0 14px rgba(59,130,246,.35)}
+.uf-hero-tag.title span{color:#3b2503;background:linear-gradient(90deg,#f59e0b,#fde68a 45%,#fbbf24 55%,#d97706);border-color:#fef3c7;box-shadow:0 0 16px rgba(251,191,36,.6)}
+/* Title fight gold championship belt stripe / border */
+.game.uf.uf-hero.uf-title{border:2px solid #f5c542;box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 0 1px rgba(254,243,199,.55),0 0 30px rgba(245,158,11,.45),inset 0 0 0 1px rgba(120,53,15,.6)}
+.game.uf.uf-hero.uf-title>i.uf-belt{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:4;pointer-events:none;background:repeating-linear-gradient(90deg,#b45309 0 10px,#fbbf24 10px 22px,#fde68a 22px 26px,#fbbf24 26px 34px,#92400e 34px 38px)}
+.game.uf.uf-hero.uf-title{padding-top:4px}
+/* Finish badges */
+.uf-finrow{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 1px;position:relative;z-index:3}
+.uf-fin{display:inline-flex;align-items:center;gap:4px;padding:3px 11px;border-radius:999px;font-size:.74rem;font-weight:900;letter-spacing:.06em;color:#fff;border:1px solid rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.uf-fin.ko{background:linear-gradient(90deg,#f97316,#ef4444 55%,#dc2626);box-shadow:0 0 12px rgba(249,115,22,.6)}
+.uf-fin.sub{background:linear-gradient(90deg,#c026d3,#9333ea 55%,#7c3aed);box-shadow:0 0 12px rgba(168,85,247,.65)}
+.uf-fin.dec{background:linear-gradient(90deg,#64748b,#3b82f6 60%,#1d4ed8);box-shadow:0 0 10px rgba(59,130,246,.5)}
+.uf-fin.nc,.uf-fin.fin{background:linear-gradient(90deg,#475569,#64748b)}
+.uf-finrt{font-size:.74rem;font-weight:850;color:#f8fafc;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.game.uf .uf-res{padding-top:2px;color:#f8fafc}
+/* Up Next / Walkouts spotlight */
+.game.uf.uf-upnext{border:1.5px solid rgba(251,191,36,.75);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 22px rgba(251,191,36,.38),inset 0 0 30px rgba(251,191,36,.08)}
+.game.uf.uf-upnext>i.uf-spot{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:45%;z-index:2;pointer-events:none;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(253,230,138,.22) 45%,rgba(255,255,255,.28) 50%,rgba(253,230,138,.22) 55%,transparent);animation:ufSpot 3.6s ease-in-out infinite}
+@keyframes ufSpot{0%{left:-60%}55%,100%{left:120%}}
+.uf-upnext-tag{position:relative;z-index:3;display:flex;justify-content:center;padding:9px 12px 0}
+.uf-upnext-tag span{padding:2px 12px;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.12em;color:#3b2503;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);border:1px solid #fef3c7;box-shadow:0 0 12px rgba(251,191,36,.6);animation:ufUpPulse 2s ease-in-out infinite}
+@keyframes ufUpPulse{0%,100%{box-shadow:0 0 8px rgba(251,191,36,.45)}50%{box-shadow:0 0 18px rgba(251,191,36,.9)}}
+/* Octagon live HUD */
+.game.uf>.hudt.hud-ufc{position:relative;z-index:2;margin:8px 12px 4px;padding:7px 9px 8px;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(90deg,rgba(220,38,38,.42) 0%,rgba(10,14,24,.92) 26%,rgba(10,14,24,.92) 74%,rgba(37,99,235,.42) 100%);
+  box-shadow:inset 10px 0 22px -12px rgba(239,68,68,.9),inset -10px 0 22px -12px rgba(59,130,246,.9),inset 0 1px 0 rgba(255,255,255,.07)}
+.hud-ufc .uf-cage{position:absolute;inset:0;pointer-events:none;opacity:.55;background:
+  repeating-linear-gradient(60deg,rgba(255,255,255,.07) 0 1px,transparent 1px 11px),
+  repeating-linear-gradient(-60deg,rgba(255,255,255,.07) 0 1px,transparent 1px 11px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 11px)}
+.hud-ufc .hudrow{position:relative;z-index:1}
+.hud-ufc.hud-cr{border-color:rgba(251,191,36,.55);background:linear-gradient(90deg,rgba(217,119,6,.42) 0%,rgba(14,12,10,.92) 28%,rgba(14,12,10,.92) 72%,rgba(217,119,6,.42) 100%);box-shadow:inset 12px 0 24px -12px rgba(251,191,36,.95),inset -12px 0 24px -12px rgba(251,191,36,.95),0 0 14px rgba(245,158,11,.25)}
+.ufh-top{justify-content:space-between;margin-bottom:6px}
+.ufh-rd{font-size:.66rem;font-weight:900;letter-spacing:.1em;color:#fff;white-space:nowrap;flex:none}
+.ufh-rd small{color:#cbd5e1;font-weight:800;margin-left:1px}
+.ufh-top{flex-wrap:nowrap}.ufh-cr{white-space:nowrap;font-size:.58rem;font-weight:900;letter-spacing:.1em;color:#fde68a;padding:1px 7px;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(120,53,15,.45)}
+.ufh-cr.bout{color:#e2e8f0;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.ufh-clap{white-space:nowrap;flex:none;font-size:.56rem;font-weight:900;letter-spacing:.08em;color:#fff;padding:1px 7px;border-radius:999px;background:#dc2626;box-shadow:0 0 10px #ef4444}
+.hud-ufc .oct{height:26px}
+.hud-ufc .oct .o{background:rgba(15,23,42,.75);color:#94a3b8;box-shadow:inset 0 0 0 1px rgba(148,163,184,.35)}
+.hud-ufc .oct .o.done{background:linear-gradient(90deg,#991b1b,#dc2626);color:#fff}
+.hud-ufc .oct .o.cur{background:linear-gradient(90deg,#ef4444,#3b82f6);color:#fff;box-shadow:inset 0 0 0 1.5px #fff,0 0 10px rgba(248,113,113,.6)}
+.hud-ufc .oct .o.cr{box-shadow:inset 0 0 0 1.5px rgba(251,191,36,.75);color:#fde68a}
+.hud-ufc .oct .o.cr.done{background:linear-gradient(90deg,#92400e,#d97706);color:#fffbeb}
+.hud-ufc .oct .o.cr.cur{background:linear-gradient(90deg,#b45309,#f59e0b 50%,#b45309);color:#fff;box-shadow:inset 0 0 0 1.5px #fde68a,0 0 12px rgba(251,191,36,.75)}
+.hud-ufc .oct .o span{text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ufh-clkrow{margin-top:6px;gap:8px}
+.ufh-clk{flex:none;font-size:.92rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 8px rgba(255,255,255,.25)}
+.ufh-clk small{font-size:.6rem;color:#cbd5e1;font-weight:800;margin-left:3px;letter-spacing:.06em;text-transform:uppercase}
+.ufh-tot{flex:none;font-size:.6rem;font-weight:800;color:#94a3b8;font-variant-numeric:tabular-nums}
+.ufh-bar{position:relative;flex:1;height:8px;border-radius:999px;background:rgba(148,163,184,.22);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ufh-bar i{position:absolute;right:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#ef4444,#f8fafc 50%,#3b82f6);box-shadow:0 0 8px rgba(255,255,255,.35)}
+.hud-cr .ufh-bar i{background:linear-gradient(90deg,#f59e0b,#fde68a 50%,#f59e0b)}
+.hud-ufc.hud-clap{animation:ufClapHud .6s ease-in-out infinite}
+.hud-clap .ufh-clk{color:#fecaca;text-shadow:0 0 10px #ef4444}
+.hud-clap .ufh-bar i{background:linear-gradient(90deg,#ef4444,#fca5a5);box-shadow:0 0 10px #ef4444}
+@keyframes ufClapHud{0%,100%{box-shadow:inset 0 0 0 1px rgba(239,68,68,.5),0 0 6px rgba(239,68,68,.35)}50%{box-shadow:inset 0 0 0 2px rgba(248,113,113,.95),0 0 20px rgba(239,68,68,.85)}}
+/* Submission tap-out animation */
+.uf-subfx{position:absolute;inset:0;z-index:6;pointer-events:none;display:block}
+.uf-subwave{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,254,.75) 0%,rgba(168,85,247,.55) 35%,rgba(124,58,237,.25) 60%,transparent 72%);animation:ufSubSqueeze 1.5s cubic-bezier(.3,.7,.3,1) both}
+@keyframes ufSubSqueeze{0%{transform:scale(.2);opacity:0}18%{opacity:1}55%{transform:scale(9);opacity:.85}72%{transform:scale(6.2)}100%{transform:scale(7);opacity:0}}
+.uf-subshock{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px rgba(192,132,252,.95),inset 0 0 34px rgba(168,85,247,.75),0 0 26px rgba(168,85,247,.8);animation:ufSubShock 1.6s ease-out both}
+@keyframes ufSubShock{0%{opacity:0;transform:scale(1.02)}15%{opacity:1}40%{transform:scale(1)}65%{opacity:.55}100%{opacity:0}}
+.uf-subbadge{position:absolute;left:50%;top:44%;z-index:7;padding:6px 16px;border-radius:12px;font-size:1.05rem;font-weight:950;letter-spacing:.1em;white-space:nowrap;color:#fff;background:linear-gradient(135deg,#a21caf,#7c3aed 60%,#5b21b6);border:2px solid #e9d5ff;box-shadow:0 0 24px rgba(168,85,247,.9),0 6px 18px rgba(0,0,0,.55);text-shadow:0 1px 3px rgba(0,0,0,.6);transform:translate(-50%,-50%);animation:ufSubSlam 3.4s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes ufSubSlam{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(-6deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(1deg)}22%{transform:translate(-50%,-50%) scale(1.04)}30%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.96)}}
+.game.uf.la-ufc-sub{animation:ufSubLock .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ufSubLock{0%{transform:scale(1)}25%{transform:scale(.975)}50%{transform:scale(1.012)}75%{transform:scale(.995)}100%{transform:scale(1)}}
+/* Tale of the Tape: number-vs-number comparison with corner-tinted edge highlights + difference pills */
+.ut-r.ut-cmp{padding:6px 6px;min-height:34px}
+.ut-cmp .ut-v{display:inline-flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.ut-cmp .rv .ut-v{align-items:flex-end}.ut-cmp .bv .ut-v{align-items:flex-start}
+.ut-cmp .ut-v small{font-size:.62rem;font-weight:800;color:#94a3b8;margin-top:1px}
+.ut-cmp .edge .ut-v{padding:3px 8px;border-radius:9px;font-weight:900;font-size:.92rem}
+.ut-cmp .rv.edge .ut-v{color:#fecaca;background:linear-gradient(180deg,rgba(239,68,68,.30),rgba(185,28,28,.22));box-shadow:inset 0 0 0 1.5px rgba(248,113,113,.85),0 0 10px rgba(239,68,68,.45)}
+.ut-cmp .bv.edge .ut-v{color:#bfdbfe;background:linear-gradient(180deg,rgba(59,130,246,.30),rgba(29,78,216,.22));box-shadow:inset 0 0 0 1.5px rgba(96,165,250,.85),0 0 10px rgba(59,130,246,.45)}
+.ut-cmp .edge .ut-v small{color:inherit;opacity:.9}
+.ut-cmp .trail{color:#94a3b8;font-weight:600}
+.ut-cmp .trail .ut-v small{color:#64748b}
+.ut-cmp .ut-d{flex:none;font-size:.6rem;font-weight:900;line-height:1;padding:3px 5px;border-radius:999px;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ut-cmp .ut-d.r{color:#fee2e2;background:rgba(220,38,38,.55);border:1px solid rgba(252,165,165,.75)}
+.ut-cmp .ut-d.b{color:#dbeafe;background:rgba(37,99,235,.55);border:1px solid rgba(147,197,253,.75)}
+.ut-wl i.has-m{width:auto;min-width:19px;height:26px;padding:1px 3px;flex-direction:column;line-height:1}
+.ut-wl i b{font-weight:900;font-size:.62rem}
+.ut-wl i small{font-size:.46rem;font-weight:850;letter-spacing:.02em;opacity:.9;margin-top:1px}
+/* Last 5 row: auto-width center label so both 5-chip groups fit inside the tape card on phones */
+.ut-r:has(> .ut-wl),.ut-r:has(> span > .ut-wl){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:6px;padding-left:4px;padding-right:4px}
+.ut-r:has(.ut-wl) .ut-wl{gap:2px}
+.ut-r:has(.ut-wl) .ut-wl i.has-m{min-width:17px;padding:1px 2px}
+@media (prefers-reduced-motion:reduce){
+ .uf-seg.live,.game.uf.uf-upnext>i.uf-spot,.uf-upnext-tag span,.hud-ufc.hud-clap,.game.uf.la-ufc-sub,.uf-subwave,.uf-subshock,.uf-subbadge{animation:none!important}
+ .game.uf.uf-upnext>i.uf-spot{display:none}
+ .uf-subwave,.uf-subshock{display:none}
+ .uf-subbadge{opacity:1;transform:translate(-50%,-50%)}
+}
+
+/* ===== SD-66 UFC: clickable progress, compact view, event summary ===== */
+button.uf-prog{display:block;width:calc(100% - 4px);box-sizing:border-box;text-align:left;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,filter .15s}
+button.uf-prog:hover,button.uf-prog:focus-visible{border-color:rgba(253,230,138,.55);filter:brightness(1.12)}
+button.uf-prog:active{filter:brightness(1.25)}
+.uf-prog-top{display:flex}
+.uf-prog-right{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto;justify-content:flex-end}
+.uf-prog-tail{max-width:none;flex:0 1 auto;min-width:0}
+.uf-prog-cue{flex:none;padding:2px 8px;border-radius:999px;font-size:.64rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#0b1220;background:linear-gradient(90deg,#fde68a,#fbbf24);box-shadow:0 0 8px rgba(251,191,36,.45)}
+.uf-prog .uf-segs{display:flex}
+.uf-sechd.s-me::before{background:linear-gradient(#fde68a,#f59e0b);box-shadow:0 0 8px #fbbf24}
+.uf-sechd.s-me{color:#fde68a}
+/* Compact event card */
+.uf-evcard.uf-compact{margin:4px 0 10px;padding:8px 8px 6px;border-radius:18px}
+.uf-evcard.uf-compact.collapsed{padding-bottom:8px}
+.uf-cevhd{display:flex;flex-direction:column;gap:6px}
+.uf-cevtog{display:flex;align-items:center;gap:9px;width:100%;padding:4px 4px 2px;border:0;background:transparent;color:#f8fafc;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.uf-cev-chev{flex:none;width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;color:#fde68a;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35)}
+.uf-cev-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.uf-cev-name{font-size:.95rem;font-weight:900;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.uf-cev-sub{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+.uf-cev-st{flex:none;padding:2px 9px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.08em;color:#dbeafe;background:rgba(59,130,246,.22);border:1px solid rgba(96,165,250,.5)}
+.uf-cev-st.live{color:#fff;background:linear-gradient(90deg,#dc2626,#f43f5e);border-color:rgba(254,202,202,.7);box-shadow:0 0 10px rgba(239,68,68,.55)}
+.uf-cev-st.final{color:#cbd5e1;background:rgba(100,116,139,.25);border-color:rgba(148,163,184,.45)}
+.uf-evcard.uf-compact .uf-prog{margin:0;padding:6px 9px 7px;border-radius:12px}
+.uf-evcard.uf-compact .uf-prog-top{margin-bottom:5px}
+.uf-evcard.uf-compact .uf-segs{height:6px}
+.uf-evcard.uf-compact .uf-sechd{margin:9px 2px 5px;font-size:.66rem}
+.uf-evcard.uf-compact .uf-sechd:first-child{margin-top:8px}
+/* Compact fight row */
+body.ufc-compact .game.uf.ufc-row{display:flex;align-items:center;gap:9px;min-height:52px;margin:0 0 5px;padding:5px 9px 5px 7px;border-radius:13px;overflow:hidden;position:relative;
+  background:linear-gradient(90deg,rgba(200,16,46,.46) 0%,rgba(200,16,46,.12) 28%,rgba(16,24,40,.9) 50%,rgba(29,78,216,.12) 72%,rgba(29,78,216,.46) 100%),#141d2e;
+  border:1px solid rgba(255,255,255,.1);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 3px 0 0 rgba(239,68,68,.85),inset -3px 0 0 rgba(59,130,246,.85)}
+body.ufc-compact .game.uf.ufc-row.live{border-color:rgba(248,113,113,.6);box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 12px rgba(239,68,68,.35),inset 3px 0 0 #ef4444,inset -3px 0 0 #3b82f6}
+body.ufc-compact .game.uf.ufc-row.uf-upnext{border-color:rgba(251,191,36,.8);box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 12px rgba(251,191,36,.4),inset 3px 0 0 rgba(239,68,68,.85),inset -3px 0 0 rgba(59,130,246,.85)}
+body.ufc-compact .game.uf.ufc-row.uf-title{border-color:rgba(245,197,66,.7)}
+.ufc-faces{flex:none;display:flex;align-items:center}
+.ufc-av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:#1e293b;border:2px solid #ef4444;box-shadow:0 0 6px rgba(239,68,68,.5)}
+.ufc-av.b{border-color:#3b82f6;box-shadow:0 0 6px rgba(59,130,246,.5);margin-left:-9px}
+.ufc-av img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.ufc-av.lost img{filter:grayscale(.8) brightness(.7)}
+.ufc-av .ufc-ini,.ufc-av .uf-ini{font-size:.66rem;font-weight:900;color:#fff;margin:0;height:auto;width:auto;background:transparent}
+.ufc-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ufc-names{display:flex;align-items:baseline;gap:5px;min-width:0;font-size:.84rem;font-weight:850;color:#f1f5f9;line-height:1.15}
+.ufc-nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.ufc-nm.won{color:#fde68a;text-shadow:0 0 8px rgba(251,191,36,.35)}
+.ufc-nm.lost{color:#94a3b8;font-weight:700}
+.ufc-vs{flex:none;font-style:normal;font-size:.62rem;font-weight:800;color:#94a3b8}
+.ufc-tag{align-self:flex-start;font-size:.6rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ufc-tag.title{color:#3b2503;background:linear-gradient(90deg,#f59e0b,#fde68a,#fbbf24);border-color:#fef3c7}
+.ufc-tag.main{color:#fff;background:linear-gradient(90deg,#b91c1c,#1d4ed8);border-color:rgba(255,255,255,.35)}
+.ufc-tag.up{color:#3b2503;background:linear-gradient(90deg,#f59e0b,#fde68a,#f59e0b);border-color:#fef3c7}
+.ufc-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.ufc-st{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:900;letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ufc-st.live{color:#fff;background:linear-gradient(90deg,#dc2626,#f43f5e);box-shadow:0 0 10px rgba(239,68,68,.55)}
+.ufc-st.pre{color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.ufc-st.pre.up{color:#3b2503;background:linear-gradient(90deg,#f59e0b,#fde68a);border-color:#fef3c7}
+.ufc-10s{font-size:.58rem;font-weight:900;color:#fecaca;animation:ufUpPulse 1s ease-in-out infinite}
+.uf-fin.ufc-fin{padding:2px 8px;font-size:.66rem;letter-spacing:.04em;white-space:nowrap}
+/* Event Card Summary popup */
+.ufs-head{background:linear-gradient(115deg,rgba(185,28,28,.85),rgba(60,20,40,.9) 45%,rgba(30,58,138,.85)),#16243a;padding-bottom:12px}
+.ufs-title{margin-top:8px;font-size:1.18rem;font-weight:900;color:#fff;line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ufs-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:.72rem;font-weight:750;color:#e2e8f0}
+.ufs-strip{margin:10px 0 4px;padding:9px 10px;border-radius:14px;background:rgba(6,10,20,.62);border:1px solid rgba(255,255,255,.1)}
+.ufs-strip .uf-segs{height:8px;margin-bottom:8px}
+.ufs-tally{display:flex;flex-wrap:wrap;gap:5px}
+.ufs-t{padding:2px 9px;border-radius:999px;font-size:.68rem;font-weight:900;letter-spacing:.03em;color:#e2e8f0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.ufs-t b{color:#fff}
+.ufs-t.ko{color:#fff;background:linear-gradient(90deg,#f97316,#dc2626);border-color:rgba(255,255,255,.3)}
+.ufs-t.sub{color:#fff;background:linear-gradient(90deg,#c026d3,#7c3aed);border-color:rgba(255,255,255,.3)}
+.ufs-t.dec{color:#fff;background:linear-gradient(90deg,#64748b,#1d4ed8);border-color:rgba(255,255,255,.3)}
+.ufs-t.live{color:#fff;background:linear-gradient(90deg,#dc2626,#f43f5e);border-color:rgba(254,202,202,.7)}
+.ufs-t.pre{color:#fde68a;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.45)}
+.ufs-panel .uf-sechd{margin:12px 2px 6px}
+.ufs-bout{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:0 0 5px;border-radius:12px;cursor:pointer;border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(90deg,rgba(200,16,46,.32),rgba(16,24,40,.9) 50%,rgba(29,78,216,.32));box-shadow:inset 3px 0 0 rgba(239,68,68,.8),inset -3px 0 0 rgba(59,130,246,.8)}
+.ufs-bout.live{border-color:rgba(248,113,113,.65);box-shadow:0 0 12px rgba(239,68,68,.35),inset 3px 0 0 #ef4444,inset -3px 0 0 #3b82f6}
+.ufs-bout:active{filter:brightness(1.2)}
+.ufs-fs{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ufs-f{display:flex;align-items:center;gap:6px;min-width:0;font-size:.84rem;font-weight:800;color:#f1f5f9}
+.ufs-f>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ufs-f .cdot{flex:none;margin:0}
+.ufs-f.won{color:#fde68a}
+.ufs-f.won em{font-style:normal;font-size:.7rem;color:#fbbf24}
+.ufs-f.lost{color:#94a3b8;font-weight:700}
+.ufs-vs{display:none}
+.ufs-wl{font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;margin-top:1px}
+.ufs-res{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.ufs-fin{padding:2px 8px;font-size:.64rem;white-space:nowrap}
+.ufs-rt{font-size:.64rem;font-weight:850;color:#f8fafc;font-variant-numeric:tabular-nums}
+.ufs-go{flex:none;color:#94a3b8;font-size:1.1rem;font-weight:700}
+.ufs-hint{margin:10px 2px 4px;text-align:center;font-size:.66rem;font-weight:750;color:#94a3b8}
+
+.ufc-names{flex-direction:column;align-items:flex-start;gap:1px}
+.ufc-nm{max-width:100%;flex:none;display:block}
+.ufc-nm.b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:#3b82f6;margin:0 5px 1px 0;vertical-align:middle}
+.ufc-nm:not(.b)::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:#ef4444;margin:0 5px 1px 0;vertical-align:middle}
+body.ufc-compact .game.uf.ufc-row{min-height:64px;padding-top:6px;padding-bottom:6px}
+.ufc-mid{gap:3px}
+.uf-prog-n{white-space:nowrap}
+.uf-cev-name{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.uf-evcard.uf-compact .uf-prog-tail{display:none}
+/* UFC view toggle: Compact is the default; "Expanded view" checkbox switches to full portrait cards */
+.uf-viewbar{display:flex;justify-content:flex-end;align-items:center;margin:2px 0 8px}
+.uf-exp-toggle{display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:7px 14px 7px 11px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;
+  font-size:.8rem;font-weight:800;letter-spacing:.02em;color:#e2e8f0;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(30,41,59,.78));border:1px solid rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.3);transition:border-color .15s,background .15s,color .15s}
+.uf-exp-toggle input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:20px;height:20px;border-radius:6px;border:2px solid rgba(253,230,138,.7);background:rgba(8,12,24,.75);display:inline-grid;place-content:center;cursor:pointer;transition:background .15s,border-color .15s}
+.uf-exp-toggle input::before{content:"";width:10px;height:6px;border-left:2.5px solid #1f1303;border-bottom:2.5px solid #1f1303;transform:rotate(-45deg) scale(0) translate(1px,-1px);transition:transform .12s ease-out}
+.uf-exp-toggle input:checked{background:linear-gradient(135deg,#fde68a,#f59e0b);border-color:#fef3c7;box-shadow:0 0 8px rgba(251,191,36,.55)}
+.uf-exp-toggle input:checked::before{transform:rotate(-45deg) scale(1) translate(1px,-1px)}
+.uf-exp-toggle input:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}
+.uf-exp-toggle.on{color:#fde68a;border-color:rgba(251,191,36,.6);background:linear-gradient(160deg,rgba(251,191,36,.2),rgba(120,53,15,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 12px rgba(251,191,36,.25)}
+/* ===== SD-68: highlight video links on final results ===== */
+.hl-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:999px;font-size:.64rem;font-weight:850;letter-spacing:.02em;line-height:1.45;white-space:nowrap;text-decoration:none;color:#fecaca;
+  background:linear-gradient(180deg,rgba(239,68,68,.30),rgba(153,27,27,.28));border:1px solid rgba(251,191,36,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 8px rgba(239,68,68,.18);position:relative;z-index:3}
+.hl-pill:active{transform:scale(.96)}
+.hl-foot{display:flex;justify-content:flex-end;margin-top:6px;position:relative;z-index:3}
+body.compact .hl-foot{margin-top:3px}
+body.compact .hl-pill{font-size:.58rem;padding:1px 7px}
+.hl-pill.uf-hl{font-size:.6rem;padding:1px 7px}
+.ufc-row .hl-pill.uf-hl{font-size:.56rem;padding:0 6px}
+.uf-evhd .hl-pill,.uf-cevhd .hl-pill{margin-left:auto;flex:none}
+.uf-evhd:has(.hl-pill) .uf-evhd-t{white-space:normal;line-height:1.15}
+.uf-cevhd .hl-pill{align-self:flex-end;margin-top:-2px}
+.rl-wrap .hl-pill{font-size:.66rem;padding:3px 9px}
+.hl-pga{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-top:7px}
+.hl-strip{margin:10px 0;padding:10px 11px;border-radius:14px;border:1px solid rgba(251,191,36,.38);
+  background:linear-gradient(135deg,rgba(239,68,68,.16),rgba(15,23,42,.55) 55%,rgba(251,191,36,.10));box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.hl-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.hl-h{font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fde68a}
+.hl-src{font-size:.58rem;font-weight:900;letter-spacing:.06em;color:#fecaca;border:1px solid rgba(248,113,113,.5);border-radius:999px;padding:0 6px}
+.hl-body{display:flex;flex-direction:column;gap:6px}
+.hl-main{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:11px;text-decoration:none;font-size:.84rem;font-weight:850;color:#fff;
+  background:linear-gradient(180deg,#ef4444,#b91c1c);border:1px solid rgba(254,202,202,.55);box-shadow:0 4px 14px rgba(239,68,68,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.hl-yt{display:flex;align-items:center;justify-content:center;min-height:30px;padding:5px 10px;border-radius:10px;text-decoration:none;font-size:.74rem;font-weight:800;color:#fecaca;background:rgba(2,6,23,.45);border:1px solid rgba(248,113,113,.45)}
+.hl-clip{display:flex;align-items:stretch;gap:10px;padding:6px;border-radius:12px;text-decoration:none;color:#f1f5f9;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.12)}
+.hl-thumb{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,#7f1d1d,#1e293b);display:flex;align-items:center;justify-content:center}
+.hl-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hl-play{position:relative;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;color:#fff;background:rgba(220,38,38,.92);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 2px 8px #000a;padding-left:2px}
+.hl-dur{position:absolute;right:4px;bottom:4px;font-size:.6rem;font-weight:850;color:#fff;background:#000c;border-radius:4px;padding:0 4px}
+.hl-clip-tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.hl-clip-tx small{font-size:.56rem;font-weight:900;letter-spacing:.08em;color:#fca5a5}
+.hl-clip-tx b{font-size:.8rem;font-weight:800;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hl-clip-tx em{font-style:normal;font-size:.68rem;font-weight:800;color:#fde68a}
 </style>
 </head>
 <body>
@@ -3078,7 +3390,7 @@ function nhlPuckLine(odds,list){
   return /[+-]1\.5\b/.test(d)?d:'';
 }
 function parse(data){
-  return (data.events||[]).flatMap(ev=>(ev.competitions||[]).map(c=>{
+  return (data.events||[]).flatMap(ev=>(ev.competitions||[]).map((c,ufIdx)=>{
     const list=c.competitors||[];
     if(list.length<2)return null;
     const status=c.status||ev.status||{},odds=c.odds?.[0]||{};
@@ -3107,7 +3419,7 @@ function parse(data){
       venue:c.venue?.fullName||'',city:c.venue?.address?.city||'',st:c.venue?.address?.state||'',indoor:!!c.venue?.indoor,
       event:ev.name||ev.shortName||'',notes:c.notes||'',weight:c.type?.abbreviation||c.weightClass||c.notes||'',
       tv:tvNames(c),
-      link:ev.links?.[0]?.href||'',eventId:ev.id||'',rounds:c.format?.regulation?.periods||0,period:status.period||0,clock:status.displayClock||'',fightDetails:(c.details||[]).map(d=>d.type?.text||''),links:[...(ev.links||[]),...(c.links||[])].map(l=>({rel:l.rel||[],href:l.href||''})),eventLinks:(ev.links||[]).map(l=>({rel:l.rel||[],href:l.href||''}))};
+      link:ev.links?.[0]?.href||'',eventId:ev.id||'',ufIdx,cardSeg:String((c.cardSegment&&(c.cardSegment.description||c.cardSegment.name||c.cardSegment.type))||c.segment||''),rounds:c.format?.regulation?.periods||0,period:status.period||0,clock:status.displayClock||'',fightDetails:(c.details||[]).map(d=>d.type?.text||''),links:[...(ev.links||[]),...(c.links||[])].map(l=>({rel:l.rel||[],href:l.href||''})),eventLinks:(ev.links||[]).map(l=>({rel:l.rel||[],href:l.href||''}))};
   }).filter(Boolean));
 }
 
@@ -4354,6 +4666,9 @@ function render(skipTimer){
   const recentTotal=capRecent?rest.filter(g=>g.state==='post'&&!isJustFinal(g)).length:0;
   let recentSeen=0;
   const moreBtn=()=>recentTotal>3?`<div class="show-more-wrap"><button class="show-more" data-recent-toggle aria-expanded="${recentExpanded}">${recentExpanded?'Show less':'Show more'}</button></div>`:'';
+  if(sport==='ufc'){
+    html+=ufGroupedHTML(rest,filter,recentHeader).html;
+  } else
   for(const g of rest){
     if(capRecent && !(g.state==='post'&&!isJustFinal(g)) && recentHeader && recentSeen===recentTotal){
       // leaving the recent section: place the toggle after it
@@ -4395,6 +4710,7 @@ function render(skipTimer){
   const emptyMsg=filter==='live'&&liveSub==='close'?`No close live ${gw} right now.`:filter==='favs'?`No favorite ${gw}. Tap ☆ next to a team to pin it.`:filter==='live'?`No live ${gw} right now.`:`No ${gw} in this range.`;
   if(filter==='live' && !shown.length) html+=`<div class="empty">${emptyMsg}</div>`;
   if(sportLoading && !games.length && !updated) html=skeletonHTML();
+  if(sport==='ufc') html=ufViewBarHTML()+html;
   paintList((html||`<div class="empty">${emptyMsg}</div>`)+(sport==='mlb'?mlbCapNote:''));
   try{verifyCardMilestones()}catch{}
   try{if($('detail').open&&detailGameId!=null) dpLive(games.find(x=>String(x.id)===String(detailGameId)));}catch{}
@@ -4831,6 +5147,55 @@ function moveSegIndicator(){
   ind.style.transform='translate3d('+x+'px,0,0)';
   ind.classList.add('ready');
 }
+
+// ===== SD-68: highlight links on final results — always a clean YouTube highlights search (Matt: "make the highlights for games go to youtube") =====
+const HL_SPORT={nfl:'NFL',cfb:'college football',nba:'NBA',nhl:'NHL',mlb:'MLB'};
+const HL_SERIES={f1:'F1',nascar:'NASCAR',motogp:'MotoGP',wrc:'WRC',nhra:'NHRA'};
+function hlYT(q){ return 'https://www.youtube.com/results?search_query='+encodeURIComponent(String(q||'').replace(/\s+/g,' ').trim()); }
+function hlDateWords(d){
+  try{ if(!(d instanceof Date)||isNaN(d)) return ''; return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'}).replace(',',''); }catch{ return ''; }
+}
+function hlYear(d){ try{ if(!(d instanceof Date)||isNaN(d)) return ''; return d.toLocaleDateString('en-US',{year:'numeric',timeZone:'America/New_York'}); }catch{ return ''; } }
+function hlTeamName(t){ return String(t?.nick||t?.full||t?.name||'').trim(); }
+// Team sports + UFC bouts. Returns {href, src:'youtube', q}
+function highlightsLink(g,sp){
+  if(!g||g.state!=='post') return null;
+  sp=sp||g._laSport||sport;
+  let q='';
+  if(sp==='ufc'){
+    const [R,B]=g.teams||[];
+    q=[R?.full||R?.name,B?.full||B?.name].filter(Boolean).join(' vs ')+' '+(g.event||'')+' UFC highlights';
+  } else {
+    const [A,H]=g.teams||[];
+    q=[hlTeamName(A),hlTeamName(H)].filter(Boolean).join(' vs ')+' '+(HL_SPORT[sp]||String(sp||'').toUpperCase())+' highlights '+hlDateWords(g.date);
+  }
+  return {href:hlYT(q),src:'youtube',q};
+}
+function hlEventHighlights(bouts){
+  if(!bouts||!bouts.length||!bouts.every(b=>b.state==='post')) return null;
+  const q=(bouts[0].event||'UFC')+' UFC highlights';
+  return {href:hlYT(q),src:'youtube',q};
+}
+function hlAttr(h,label){ return 'href="'+esc(h.href)+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="'+esc(label+' — YouTube search: '+h.q)+'"'; }
+// Slim card-footer pill
+function hlPillHTML(h,cls){
+  if(!h) return '';
+  return '<a class="hl-pill'+(cls?' '+cls:'')+'" '+hlAttr(h,'Highlights')+'>▶ Highlights</a>';
+}
+function hlFootHTML(g,sp){ const h=highlightsLink(g,sp); return h?'<div class="hl-foot">'+hlPillHTML(h)+'</div>':''; }
+// Fuller strip inside the detail popup
+function hlStripHTML(g,sp,kind){
+  sp=sp||sport;
+  if(g && g.href && g.q!=null && !g.teams) return hlStripFrom(g,kind,'rp:'+(g.id||''));
+  const h=kind==='event'?hlEventHighlights(g):highlightsLink(g,sp);
+  return hlStripFrom(h,kind,kind==='event'?'ev:'+ufEvKey(g[0]):String(g.id));
+}
+function hlStripFrom(h,kind,id){
+  if(!h) return '';
+  const lab=kind==='fight'?'▶ Fight Highlights ↗':kind==='event'?'▶ Event Highlights ↗':kind==='race'?'▶ Race Highlights ↗':kind==='pga'?'▶ Tournament Highlights ↗':'▶ Watch Game Highlights ↗';
+  return '<section class="hl-strip" data-hl-id="'+esc(id)+'" data-hl-kind="'+(kind||'game')+'" data-hl-src="youtube"><div class="hl-hd"><span class="hl-h">🎬 Highlights</span><span class="hl-src hl-src-yt">YouTube</span></div>'
+    +'<div class="hl-body"><a class="hl-main" '+hlAttr(h,lab.replace(/[▶↗]/g,'').trim())+'><span>'+lab+'</span></a></div></section>';
+}
 // ===== Compact view (persisted) =====
 let compactOn=load('scoreboardCompact',false)===true;
 function applyCompact(){
@@ -4839,7 +5204,7 @@ function applyCompact(){
   if(b){b.classList.toggle('on',compactOn);b.setAttribute('aria-pressed',String(compactOn));}
 }
 applyCompact();
-$('compact-toggle')?.addEventListener('click',()=>{compactOn=!compactOn;save('scoreboardCompact',compactOn);applyCompact();});
+$('compact-toggle')?.addEventListener('click',()=>{compactOn=!compactOn;save('scoreboardCompact',compactOn);applyCompact(); if(sport==='ufc') render(true);});
 
 // ===== Swipe down to close popup (iOS sheet feel) =====
 function sheetReset(d){
@@ -4997,6 +5362,7 @@ function show(){
   refresh();
 }
 
+document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('[data-ufs-bout]')){ e.preventDefault(); e.target.click(); } });
 document.addEventListener('click',e=>{
   const openEl=e.target.closest&&e.target.closest('[data-open]');
   const teamEl=e.target.closest&&e.target.closest('[data-team]');
@@ -5017,6 +5383,12 @@ document.addEventListener('click',e=>{
     return;
   }
   if(a) return;
+  if(b && b.dataset && b.dataset.ufCollapse!==undefined){
+    const k=b.dataset.ufCollapse, card=b.closest('.uf-evcard');
+    ufEvCollapsed.set(k, !(card && card.classList.contains('collapsed')));
+    render(true); return;
+  }
+  if(b && b.dataset && b.dataset.ufSum!==undefined){ ufOpenSummary(b.dataset.ufSum, b); return; }
   if(openEl && !b){
     const wantBets=!!(e.target.closest && e.target.closest('.parlay-strip'));
     details(games.find(g=>g.id===openEl.dataset.open), card);
@@ -5300,6 +5672,70 @@ function wpFromPredictor(d){
   const pr=d&&d.predictor; if(!pr) return null;
   return wpPair(pr.awayTeam&&pr.awayTeam.gameProjection, pr.homeTeam&&pr.homeTeam.gameProjection);
 }
+// SD-69: market odds bar fallback chain (real data only, never fabricated numbers).
+// Upcoming: 1) Polymarket % (existing) 2) ESPN moneyline implied (de-vigged) 3) ESPN spread implied 4) ESPN Matchup Predictor 5) "No market line posted"
+// Live: existing ESPN live win probability first, then the same fallbacks 2-5.
+const SPREAD_SIGMA={nfl:13.5,cfb:16,nba:12};
+function mlImpliedPair(a,h){
+  a=mlNum(a); h=mlNum(h);
+  if(a==null||h==null) return null;
+  const imp=m=>m<0?-m/(-m+100):100/(m+100);
+  const pa=imp(a), ph=imp(h);
+  if(!(pa+ph>0)) return null;
+  return [pa/(pa+ph)*100, ph/(pa+ph)*100];
+}
+function normCdf69(x){
+  const t=1/(1+0.2316419*Math.abs(x));
+  const d=0.3989422804*Math.exp(-x*x/2);
+  const p=d*t*(0.319381530+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return x>=0?1-p:p;
+}
+function spreadImplied69(g,sp){
+  const sig=SPREAD_SIGMA[sp]; if(!sig) return null;
+  let fav=-1, mag=null, txt='';
+  const si=spreadInfo(g);
+  if(si){ fav=si.fav; mag=Math.abs(si.favLine); txt=String(g.spread||'').trim(); }
+  else {
+    const sm=sumWPCache.get(sp+':'+String(g.id));
+    const pc=sm&&sm.pc;
+    if(pc&&pc.spread){ const m=String(pc.spread).trim().match(/^(.+?)\s*([+-]\d+(?:\.\d+)?)$/);
+      if(m){ const team=m[1].trim().toUpperCase(); let fi=g.teams.findIndex(t=>t.name.toUpperCase()===team);
+        if(fi<0) fi=g.teams.findIndex(t=>[t.nick,t.loc,t.full].filter(Boolean).some(x=>x.toUpperCase()===team));
+        const v=parseFloat(m[2]); if(fi>=0&&v!==0){ fav=v>0?1-fi:fi; mag=Math.abs(v); txt=String(pc.spread).trim(); } } }
+  }
+  if(fav<0||!(mag>0)) return null;
+  const pf=normCdf69(mag/sig)*100;
+  const wp=fav===0?[pf,100-pf]:[100-pf,pf];
+  return {wp, txt};
+}
+function rtWPInfo(g,sp){
+  sp=sp||sport;
+  if(!g||g.state==='post'||sp==='ufc'||!g.teams||g.teams.length<2) return null;
+  const sm=sumWPCache.get(sp+':'+String(g.id));
+  if(g.state==='in'){
+    const live=rtWP(g);
+    if(live) return {wp:live, src:'live', label:'Win probability'};
+  } else {
+    const a=teamPct(g,g.teams[0]),h=teamPct(g,g.teams[1]);
+    if(a!=null&&h!=null&&a+h>0) return {wp:[a/(a+h)*100,h/(a+h)*100], src:'pm', label:'Market odds'};
+  }
+  let ml=mlImpliedPair(g.teams[0].ml,g.teams[1].ml);
+  if(!ml&&sm&&sm.pc) ml=mlImpliedPair(sm.pc.mla,sm.pc.mlh);
+  if(ml) return {wp:ml, src:'ml', label:'ESPN ML implied'};
+  const spr=spreadImplied69(g,sp);
+  if(spr) return {wp:spr.wp, src:'spread', label:'Spread implied'+(spr.txt?' \u00b7 '+spr.txt:'')};
+  if(sm&&sm.pred) return {wp:sm.pred, src:'pred', label:'ESPN Predictor'};
+  return {wp:null, src:'none', label:'No market line posted'};
+}
+function rtWPBarHTML(g,info,cls){
+  const [A,H]=g.teams;
+  if(!info) return '';
+  if(!info.wp) return '<div class="'+(cls||'rt-wp')+' rt-wp-none"><div class="rt-wpb rt-wpb-none"></div><div class="rt-wpl rt-wpl-none"><span>No market line posted</span></div></div>';
+  const wp=info.wp, bc=wpBarColors(A,H);
+  const mid=info.src==='live'&&cls?'ESPN win probability':info.label;
+  const nm=t=>cls?(t.nick||t.name):t.name;
+  return '<div class="'+(cls||'rt-wp')+'" data-wp-src="'+info.src+'"'+(cls?'':'')+'><div class="rt-wpb"><i style="width:'+wp[0].toFixed(1)+'%;background:'+bc[0]+'"></i><i style="width:'+wp[1].toFixed(1)+'%;background:'+bc[1]+'"></i></div><div class="rt-wpl"><span><span style="color:'+oddsTeamColor(A.color)+'">'+esc(nm(A))+'</span> <b class="rt-wpp">'+Math.round(wp[0])+'%</b></span><span title="'+esc(info.label)+'">'+esc(mid)+'</span><span><b class="rt-wpp">'+Math.round(wp[1])+'%</b> <span style="color:'+oddsTeamColor(H.color)+'">'+esc(nm(H))+'</span></span></div></div>';
+}
 function rtWP(g){
   if(g.state==='post'||sport==='ufc') return null;
   if(g.state==='in'){
@@ -5322,14 +5758,22 @@ function wpNoteSummary(g,d,sp){
   const k=S+':'+String(g.id);
   let fbRun=null;
   try{ if(S==='nfl'||S==='cfb') fbRun=fbRunFromSummary(g,d); }catch(e){}
-  sumWPCache.set(k,{wp:wpFromSummary(d),pred:wpFromPredictor(d),fbRun:fbRun,at:Date.now()});
+  let pc69=null;
+  try{ const p=(Array.isArray(d.pickcenter)&&d.pickcenter[0])||(Array.isArray(d.odds)&&d.odds[0])||null;
+    if(p){ const mla=p.moneyline?.away?.close?.odds??p.awayTeamOdds?.moneyLine??'', mlh=p.moneyline?.home?.close?.odds??p.homeTeamOdds?.moneyLine??'';
+      pc69={mla,mlh,spread:/[+-]\d/.test(String(p.details||''))?String(p.details):''}; } }catch(e){}
+  sumWPCache.set(k,{wp:wpFromSummary(d),pred:wpFromPredictor(d),fbRun:fbRun,pc:pc69,at:Date.now()});
 }
 function dpWPHTML(g){
-  if(!g||g.state!=='in'||sport==='ufc') return '';
-  const wp=rtWP(g); if(!wp) return '';
+  if(!g||g.state==='post'||sport==='ufc') return '';
+  const info=rtWPInfo(g); if(!info) return '';
+  if(!info.wp) return '<div class="rt-wpb rt-wpb-none"></div><div class="rt-wpl rt-wpl-none"><span>No market line posted</span></div>';
+  const wp=info.wp;
   const A=g.teams[0], H=g.teams[1], bc=wpBarColors(A,H);
-  return '<div class="dp-hk">Win probability</div><div class="rt-wpb"><i style="width:'+wp[0].toFixed(1)+'%;background:'+bc[0]+'"></i><i style="width:'+wp[1].toFixed(1)+'%;background:'+bc[1]+'"></i></div>'
-    +'<div class="rt-wpl"><span><span style="color:'+oddsTeamColor(A.color)+'">'+esc(A.nick||A.name)+'</span> <b class="rt-wpp">'+Math.round(wp[0])+'%</b></span><span>ESPN win probability</span><span><b class="rt-wpp">'+Math.round(wp[1])+'%</b> <span style="color:'+oddsTeamColor(H.color)+'">'+esc(H.nick||H.name)+'</span></span></div>';
+  const head=g.state==='in'?(info.src==='live'?'Win probability':'Win probability · pregame line'):'Market odds';
+  const mid=info.src==='live'?'ESPN win probability':info.label;
+  return '<div class="dp-hk" data-wp-src="'+info.src+'">'+esc(head)+'</div><div class="rt-wpb"><i style="width:'+wp[0].toFixed(1)+'%;background:'+bc[0]+'"></i><i style="width:'+wp[1].toFixed(1)+'%;background:'+bc[1]+'"></i></div>'
+    +'<div class="rt-wpl"><span><span style="color:'+oddsTeamColor(A.color)+'">'+esc(A.nick||A.name)+'</span> <b class="rt-wpp">'+Math.round(wp[0])+'%</b></span><span>'+esc(mid)+'</span><span><b class="rt-wpp">'+Math.round(wp[1])+'%</b> <span style="color:'+oddsTeamColor(H.color)+'">'+esc(H.nick||H.name)+'</span></span></div>';
 }
 function dpWPSync(g){
   const box=document.getElementById('dp-wp'); if(!box) return;
@@ -6141,17 +6585,25 @@ function ufcHudHTML(g){
   const lt=ufcCardType(g);
   const tot=Math.max(per, g.rounds>=5?5:(g.rounds===3?3:(lt==='champ'||lt==='main'?5:3)));
   const secs=clockSecs(g.clock);
-  // ESPN MMA clock counts down from 5:00 (300s)
-  const pct=secs==null?50:Math.max(4,Math.min(100,((300-Math.min(300,secs))/300)*100));
+  // ESPN MMA clock counts down from 5:00 (300s) — bar shows time remaining in the round
+  const left=secs==null?50:Math.max(0,Math.min(100,(Math.min(300,secs)/300)*100));
+  const clap=secs!=null && secs<=10;
+  const champR=tot>=5 && per>=4;
   let oct='';
   for(let i=1;i<=tot;i++){
-    if(i<per) oct+='<div class="o done"><span>R'+i+' ✓</span></div>';
-    else if(i===per) oct+='<div class="o cur"><div class="f" style="width:'+pct.toFixed(1)+'%"></div><span>R'+i+'</span></div>';
-    else oct+='<div class="o"><span>R'+i+'</span></div>';
+    const cr=tot>=5 && i>=4?' cr':'';
+    if(i<per) oct+='<div class="o done'+cr+'"><span>R'+i+' ✓</span></div>';
+    else if(i===per) oct+='<div class="o cur'+cr+'"><span>R'+i+'</span></div>';
+    else oct+='<div class="o'+cr+'"><span>R'+i+'</span></div>';
   }
-  const sub='Round '+per+(g.clock?' · '+g.clock:'')+' · '+tot+'-rd '+(tot>=5?'main/title':'bout');
-  return '<div class="hudt hud-ufc" aria-label="Round progress"><div class="hudrow"><span class="hudtag">ROUNDS</span><div class="oct">'+oct+'</div></div>'
-    +'<div class="hudrow hudsub"><span class="hudtag"></span><span class="hudnote">'+esc(sub)+'</span></div></div>';
+  const clk=g.clock?esc(g.clock):'—';
+  return '<div class="hudt hud-ufc'+(champR?' hud-cr':'')+(clap?' hud-clap':'')+'" aria-label="Round progress"><i class="uf-cage" aria-hidden="true"></i>'
+    +'<div class="hudrow ufh-top"><span class="ufh-rd">ROUND '+per+'<small>/'+tot+'</small></span>'+(champR?'<span class="ufh-cr">🏆 CHAMPIONSHIP ROUNDS</span>':'<span class="ufh-cr bout">OCTAGON</span>')+(clap?'<span class="ufh-clap">🔔 10-SEC</span>':'')+'</div>'
+    +'<div class="hudrow"><div class="oct">'+oct+'</div></div>'
+    +'<div class="hudrow ufh-clkrow"><span class="ufh-clk">'+clk+'<small> left</small></span><div class="ufh-bar" role="progressbar" aria-label="Round clock"><i style="width:'+left.toFixed(1)+'%"></i></div><span class="ufh-tot">5:00</span></div></div>';
+}
+function ufSubFxHTML(g){
+  return '<i class="uf-subfx" aria-hidden="true"><i class="uf-subwave"></i><i class="uf-subshock"></i><b class="uf-subbadge">🔒 SUBMISSION</b></i>';
 }
 // When the live HUD tray shows the same info, hide the duplicate middle situation pill on live NBA/MLB/NHL cards (normal mode only).
 function hudDupCls(g){
@@ -6264,7 +6716,8 @@ function card(g){
     return '<div class="rt-row'+(lost?' dim':'')+(laTrail?' la-trail':'')+'">'+laSide+'<button class="star '+(isFav(t.name)?'on':'')+'" data-fav="'+esc(t.name)+'" aria-label="Favorite '+esc(t.name)+'">'+(isFav(t.name)?'★':'☆')+'</button>'+logo+'<span class="rt-name"><span class="team-hit" data-team="'+esc(t.name)+'" data-game="'+esc(g.id)+'" style="cursor:pointer">'+esc(t.name)+' <small>'+esc(t.record)+'</small></span>'+poss+'</span>'+right+'</div>';
   }).join('');
   const wp=rtWP(g);
-  const wpHTML=wp?'<div class="rt-wp"><div class="rt-wpb">'+(()=>{const bc=wpBarColors(A,H);return '<i style="width:'+wp[0].toFixed(1)+'%;background:'+bc[0]+'"></i><i style="width:'+wp[1].toFixed(1)+'%;background:'+bc[1]+'"></i>'})()+'</div><div class="rt-wpl"><span><span style="color:'+oddsTeamColor(A.color)+'">'+esc(A.name)+'</span> <b class="rt-wpp">'+Math.round(wp[0])+'%</b></span><span>'+(g.state==='in'?'Win probability':'Market odds')+'</span><span><b class="rt-wpp">'+Math.round(wp[1])+'%</b> <span style="color:'+oddsTeamColor(H.color)+'">'+esc(H.name)+'</span></span></div></div>':'';
+  const wpi=g.state==='post'?null:rtWPInfo(g);
+  const wpHTML=rtWPBarHTML(g,wpi);
   const sitLine=liveSitLine(g);
   const hot=hotLabel(g);
   const upset=upsetLabel(g);
@@ -6283,7 +6736,7 @@ function card(g){
     +rows+wpHTML
     +(sitLine?'<div class="live-line'+hudDupCls(g)+'" title="'+esc(sitLine)+'">'+(laPing(laD.cls)?'<i class="la-ping" aria-hidden="true"></i>':hot==='RED ZONE'?'<span class="ll-ico">🏈</span>':'')+'<span class="ll-txt">'+esc(sitLine)+'</span></div>':(laPing(laD.cls)?'<div class="live-line"><i class="la-ping" aria-hidden="true"></i><span class="ll-txt">'+(/la-rz/.test(laD.cls)?'Red zone':/la-ot/.test(laD.cls)?'Overtime':/la-en/.test(laD.cls)?'Empty net':/la-buzzer/.test(laD.cls)?'Crunch time':'Momentum run')+'</span></div>':''))
     +(el!=null?'<div class="rt-el" title="Game elapsed"><i style="transform:scaleX('+(el/100).toFixed(3)+')"></i></div>':'')
-    +meta+ps+storyLineHTML(g)+hudTrayHTML(g,wp)+(fl?'<i class="flash-glow" aria-hidden="true" style="animation-delay:-'+fl.el+'ms"></i>':'')+'</article>';
+    +meta+ps+storyLineHTML(g)+hudTrayHTML(g,wp)+hlFootHTML(g,g._laSport||sport)+(fl?'<i class="flash-glow" aria-hidden="true" style="animation-delay:-'+fl.el+'ms"></i>':'')+'</article>';
 }
 function ufHead(t){return t.tid?'https://a.espncdn.com/i/headshots/mma/players/full/'+encodeURIComponent(t.tid)+'.png':''}
 function ufPhoto(t,cls,lost,tall){
@@ -6306,32 +6759,332 @@ function ufResultLine(g){
   const last=t=>String(t.full||t.name).split(' ').slice(-1)[0];
   return [last(w)+' def. '+last(l),m,rt].filter(Boolean).join(' · ');
 }
-function ufcCard(g){
+
+// ===== SD-66 UFC Fight Night revamp: card segments, progress, finish badges, Up Next =====
+const ufEvKey=g=>String(g.eventId||g.event||'');
+function ufEventBouts(g){
+  const k=ufEvKey(g);
+  return games.filter(x=>ufEvKey(x)===k).sort((a,b)=>((a.ufIdx??0)-(b.ufIdx??0))||(a.date-b.date));
+}
+// Segment per bout: ESPN card segment tags when present, else ESPN's segment start times, else position
+// (card runs early prelims → prelims → main card, main event last). Returns Map id → 'main'|'prelim'|'early'.
+function ufSegMap(bouts){
+  const m=new Map(), n=bouts.length;
+  const tag=b=>{const t=String(b.cardSeg||'').toLowerCase(); if(/early/.test(t)) return 'early'; if(/prelim/.test(t)) return 'prelim'; if(/main/.test(t)) return 'main'; return '';};
+  if(n && bouts.every(b=>tag(b))){ bouts.forEach(b=>m.set(String(b.id),tag(b))); return m; }
+  const times=[...new Set(bouts.map(b=>b.date.getTime()))].sort((a,b)=>a-b);
+  if(times.length>=2){
+    const last=times[times.length-1];
+    const before=bouts.filter(b=>b.date.getTime()!==last);
+    before.forEach((b,i)=>{
+      let seg;
+      if(times.length>=3) seg=b.date.getTime()===times[0]?'early':'prelim';
+      else seg=(before.length>4 && i<before.length-4)?'early':'prelim';
+      m.set(String(b.id),seg);
+    });
+    bouts.forEach(b=>{ if(b.date.getTime()===last) m.set(String(b.id),'main'); });
+    return m;
+  }
+  bouts.forEach((b,i)=>{ const fromEnd=n-1-i; m.set(String(b.id), fromEnd<5?'main':fromEnd<9?'prelim':'early'); });
+  return m;
+}
+function ufMainEvent(bouts){ return bouts.length?bouts[bouts.length-1]:null; }
+function ufIsTitle(g,bouts){
+  const txt=((g.event||'')+' '+(Array.isArray(g.notes)?g.notes.map(n=>n?.headline||'').join(' '):String(g.notes||''))).toLowerCase();
+  if(/champ|title|belt/.test(txt)) return true;
+  const main=ufMainEvent(bouts);
+  return !!main && String(main.id)===String(g.id) && (+g.rounds||0)>=5;
+}
+function ufBoutLabel(g,bouts){
+  const i=bouts.findIndex(b=>String(b.id)===String(g.id));
+  if(i===bouts.length-1) return ufIsTitle(g,bouts)?'Title Fight':'Main Event';
+  if(i===bouts.length-2 && bouts.length>2) return 'Co-Main';
+  const seg=ufSegMap(bouts).get(String(g.id));
+  return seg==='main'?'Main Card':seg==='prelim'?'Prelims':'Early Prelims';
+}
+function ufFinishKind(g){
+  const m=ufcMethodFromDetails(g);
+  if(/no contest/i.test(m)) return 'nc';
+  if(/KO|TKO/i.test(m)) return 'ko';
+  if(/Submission/i.test(m)) return 'sub';
+  if(/Decision/i.test(m)) return 'dec';
+  if(!g.teams.some(t=>t.winner)) return 'nc';
+  return '';
+}
+const UF_SEG_NAME={main:'Main Card',prelim:'Prelims',early:'Early Prelims'};
+// Next scheduled bout during an active event: earliest-card pre bout after the live/last finished bout (falls back to earliest pre)
+function ufUpNextId(bouts){
+  const active=bouts.some(b=>b.state==='in'||b.state==='post');
+  if(!active || !bouts.some(b=>b.state==='pre')) return '';
+  let anchor=-1;
+  bouts.forEach((b,i)=>{ if(b.state==='in') anchor=i; });
+  if(anchor<0) bouts.forEach((b,i)=>{ if(b.state==='post') anchor=i; });
+  let nx=bouts.find((b,i)=>i>anchor && b.state==='pre');
+  if(!nx) nx=bouts.find(b=>b.state==='pre');
+  return nx?String(nx.id):'';
+}
+function ufFinishBadgeHTML(g){
+  const k=ufFinishKind(g);
+  const per=+g.period||0, clk=String(g.clock||'');
+  const sched=+g.rounds||0;
+  let rt='';
+  if(k==='dec' && sched && per>=sched) rt=sched+' Rds';
+  else rt=(per?'R'+per:'')+(per&&clk?' · '+clk:'');
+  const lab={ko:'💥 KO/TKO',sub:'🔒 SUB',dec:'📋 DEC',nc:'NC / Draw'}[k]||'FINAL';
+  return '<div class="uf-finrow"><span class="uf-fin '+(k||'fin')+'">'+lab+'</span>'+(rt?'<span class="uf-finrt">'+esc(rt)+'</span>':'')+'</div>';
+}
+function ufProgressHTML(bouts){
+  const n=bouts.length; if(n<2) return '';
+  const done=bouts.filter(b=>b.state==='post').length;
+  const live=bouts.find(b=>b.state==='in');
+  const nxId=ufUpNextId(bouts);
+  const nx=nxId?bouts.find(b=>String(b.id)===nxId):null;
+  let tail='';
+  if(live) tail='Live Now: '+ufBoutLabel(live,bouts);
+  else if(nx) tail='Up Next: '+ufBoutLabel(nx,bouts);
+  else if(done===n) tail='Card complete';
+  const segs=bouts.map(b=>{
+    let cls='up', t='';
+    if(b.state==='in'){cls='live';t='LIVE';}
+    else if(b.state==='post'){const k=ufFinishKind(b);cls=k||'fin';}
+    const nm=b.teams.map(x=>String(x.full||x.name).split(' ').slice(-1)[0]).join(' vs ');
+    return '<i class="uf-seg '+cls+'" title="'+esc(nm)+'"></i>';
+  }).join('');
+  const key=ufEvKey(bouts[0]);
+  const started=done>0||!!live;
+  const cnt=started?'<span class="uf-prog-n"><b>'+done+'</b> of '+n+' fights done</span>':'<span class="uf-prog-n"><b>'+n+'</b> fights on the card</span>';
+  const tl=started?tail:(tail||'Starts '+clockText(bouts[0].date));
+  return '<button type="button" class="uf-prog'+(live?' is-live':'')+(started?'':' is-pre')+'" data-uf-sum="'+esc(key)+'" aria-label="Open event card summary"><span class="uf-prog-top">'+cnt+'<span class="uf-prog-right">'+(tl?'<span class="uf-prog-tail'+(live?' live':'')+'">'+(live?'🔴 ':'')+esc(tl)+'</span>':'')+'<span class="uf-prog-cue">Summary ▸</span></span></span><span class="uf-segs" aria-hidden="true">'+segs+'</span></button>';
+}
+
+// ===== SD-66 UFC compact view, collapsible event cards, Event Card Summary =====
+const ufEvCollapsed=new Map(); // event key → user override (compact view only)
+// UFC has its own view preference: Compact by default; the "Expanded view" checkbox switches to full portrait cards. Independent of the global Compact toggle.
+let ufcExpanded=load('ufcExpanded',false)===true;
+function isUfcCompact(){ return !ufcExpanded; }
+function applyUfcView(){ document.body.classList.toggle('ufc-compact', isUfcCompact()); }
+applyUfcView();
+function ufViewBarHTML(){
+  return '<div class="uf-viewbar"><label class="uf-exp-toggle'+(ufcExpanded?' on':'')+'"><input type="checkbox" id="ufc-expanded-toggle"'+(ufcExpanded?' checked':'')+'><span>Expanded view</span></label></div>';
+}
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(!t || t.id!=='ufc-expanded-toggle') return;
+  ufcExpanded=!!t.checked;
+  save('ufcExpanded',ufcExpanded);
+  applyUfcView();
+  if(sport==='ufc') render(true);
+});
+function ufEvStatus(bouts){ return bouts.some(b=>b.state==='in')?'live':bouts.every(b=>b.state==='post')?'final':'pre'; }
+function ufEvDate(bouts){ const t=Math.min(...bouts.map(b=>+b.date)); return dayText(new Date(t)); }
+function ufClockSecs(c){ const m=String(c||'').match(/^(\d+):(\d\d)$/); return m?(+m[1]*60+ +m[2]):null; }
+function ufWtShort(w){
+  const s=String(w||'').trim(); if(!s) return '';
+  if(/^[A-Z]{1,4}$/.test(s)) return s;
+  const m={'flyweight':'FLW','bantamweight':'BW','featherweight':'FW','lightweight':'LW','welterweight':'WW','middleweight':'MW','light heavyweight':'LHW','heavyweight':'HW','catch weight':'CW',"women's strawweight":'WSW',"women's flyweight":'WFLW',"women's bantamweight":'WBW',"women's featherweight":'WFW'};
+  const k=s.toLowerCase().replace(/^w\s+/,'women\'s ');
+  return m[k]||s;
+}
+function ufMiniFace(t,i,lost){
+  const raw=ufHead(t), src=raw?espnPhoto(raw,80):'', ini=rtIni(t.full||t.name);
+  return '<span class="ufc-av '+(i?'b':'r')+(lost?' lost':'')+'">'+(src?'<img src="'+esc(src)+'" alt="" loading="lazy" data-ini="'+esc(ini)+'" onerror="rtImgFail(this,\'ufc-ini\')">':'<span class="ufc-ini">'+esc(ini)+'</span>')+'</span>';
+}
+// Compact horizontal fight row (~52px)
+function ufCompactRow(g,opt){
+  opt=opt||{};
+  const bouts=opt.bouts||[], main=ufMainEvent(bouts);
+  const isMain=!!main && String(main.id)===String(g.id);
+  const [R,B]=g.teams, done=g.state==='post', live=g.state==='in';
+  const rl=done&&B.winner, bl=done&&R.winner;
+  const up=!!opt.upId && String(opt.upId)===String(g.id) && g.state==='pre';
+  const title=isMain && ufIsTitle(g,bouts);
+  const tag=up?'<span class="ufc-tag up">🚶 UP NEXT</span>':title?'<span class="ufc-tag title">🏆 TITLE · 5 RDS</span>':isMain?'<span class="ufc-tag main">🔥 MAIN EVENT</span>':'<span class="ufc-tag">'+esc([ufWtShort(g.weight),g.rounds?g.rounds+' rds':''].filter(Boolean).join(' · '))+'</span>';
+  let right='';
+  if(live){
+    const secs=ufClockSecs(g.clock);
+    right='<span class="ufc-st live"><span class="rt-dot"></span>LIVE'+(g.period?' · R'+g.period:'')+(g.clock?' '+esc(g.clock):'')+'</span>'+(secs!=null&&secs<=10&&secs>=0?'<span class="ufc-10s">🔔 10s</span>':'');
+  } else if(done){
+    const k=ufFinishKind(g), per=+g.period||0, sched=+g.rounds||0;
+    const lab={ko:'💥 KO',sub:'🔒 SUB',dec:'📋 DEC',nc:'NC'}[k]||'FINAL';
+    const rt=(k==='dec'&&sched&&per>=sched)?'':(per?' R'+per:'');
+    right='<span class="uf-fin ufc-fin '+(k||'fin')+'">'+lab+rt+'</span>';
+  } else right='<span class="ufc-st pre">'+esc(clockText(g.date))+'</span>';
+  const nm=(t,i,lost)=>'<span class="ufc-nm'+(i?' b':'')+(lost?' lost':'')+(done&&t.winner?' won':'')+'">'+esc(t.full||t.name)+'</span>';
+  return '<article class="game uf ufc-row'+(live?' live':done?' final':' pre')+(up?' uf-upnext':'')+(title?' uf-title':'')+'" data-open="'+esc(g.id)+'" style="cursor:pointer">'
+    +'<span class="ufc-faces">'+ufMiniFace(R,0,rl)+ufMiniFace(B,1,bl)+'</span>'
+    +'<span class="ufc-mid"><span class="ufc-names">'+nm(R,0,rl)+nm(B,1,bl)+'</span>'+tag+'</span>'
+    +'<span class="ufc-right">'+right+(done?hlPillHTML(highlightsLink(g,'ufc'),'uf-hl'):'')+'</span></article>';
+}
+// Compact event header: collapse toggle + status + progress/summary bar
+function ufCompactHeadHTML(bouts,collapsed){
+  const ev=bouts[0]?.event||'UFC', st=ufEvStatus(bouts), key=ufEvKey(bouts[0]);
+  const stLab=st==='live'?'🔴 LIVE':st==='final'?'FINAL':'UPCOMING';
+  return '<div class="uf-cevhd">'
+    +'<button type="button" class="uf-cevtog" data-uf-collapse="'+esc(key)+'" aria-expanded="'+(!collapsed)+'" aria-label="'+(collapsed?'Expand ':'Collapse ')+esc(ev)+'">'
+    +'<span class="uf-cev-chev" aria-hidden="true">'+(collapsed?'▸':'▾')+'</span>'
+    +'<span class="uf-cev-txt"><span class="uf-cev-name">🥊 '+esc(ev)+'</span><span class="uf-cev-sub">'+esc(ufEvDate(bouts))+' · '+bouts.length+' fight'+(bouts.length===1?'':'s')+'</span></span>'
+    +'<span class="uf-cev-st '+st+'">'+stLab+'</span></button>'
+    +(ufProgressHTML(bouts)||'<button type="button" class="uf-prog is-pre" data-uf-sum="'+esc(key)+'"><span class="uf-prog-top"><span class="uf-prog-n">Card Summary</span><span class="uf-prog-cue">Summary ▸</span></span></button>')
+    +(st==='final'?hlPillHTML(hlEventHighlights(bouts),'uf-evhl'):'')
+    +'</div>';
+}
+function ufSumBoutHTML(g,bouts,upId){
+  const [R,B]=g.teams, done=g.state==='post', live=g.state==='in';
+  let res='';
+  if(live) res='<span class="ufc-st live"><span class="rt-dot"></span>LIVE'+(g.period?' · R'+g.period:'')+(g.clock?' '+esc(g.clock):'')+'</span>';
+  else if(done){
+    const k=ufFinishKind(g), per=+g.period||0, clk=String(g.clock||''), sched=+g.rounds||0;
+    const lab={ko:'💥 KO/TKO',sub:'🔒 SUB',dec:'📋 DEC',nc:'NC / Draw'}[k]||'FINAL';
+    const rt=(k==='dec'&&sched&&per>=sched)?sched+' Rds':(per?'R'+per:'')+(per&&clk?' '+clk:'');
+    res='<span class="uf-fin ufs-fin '+(k||'fin')+'">'+lab+'</span>'+(rt?'<small class="ufs-rt">'+esc(rt)+'</small>':'');
+  } else res='<span class="ufc-st pre'+(upId&&String(upId)===String(g.id)?' up':'')+'">'+(upId&&String(upId)===String(g.id)?'UP NEXT · ':'')+esc(clockText(g.date))+'</span>';
+  const f=(t,i)=>'<span class="ufs-f '+(i?'b':'r')+(done&&!t.winner&&g.teams.some(x=>x.winner)?' lost':'')+(done&&t.winner?' won':'')+'"><i class="cdot '+(i?'blue':'red')+'"></i><span>'+esc(t.full||t.name)+'</span>'+(done&&t.winner?'<em>✓</em>':'')+'</span>';
+  const wl=[g.weight,g.rounds?g.rounds+' rds':''].filter(Boolean).join(' · ');
+  return '<div class="ufs-bout'+(live?' live':'')+'" role="button" tabindex="0" data-open="'+esc(g.id)+'" data-ufs-bout="'+esc(g.id)+'">'
+    +'<span class="ufs-fs">'+f(R,0)+'<span class="ufs-vs">vs</span>'+f(B,1)+(wl?'<small class="ufs-wl">'+esc(wl)+'</small>':'')+'</span>'
+    +'<span class="ufs-res">'+res+'</span><span class="ufs-go" aria-hidden="true">›</span></div>';
+}
+function ufSummaryHTML(bouts){
+  const g0=bouts[0], n=bouts.length, st=ufEvStatus(bouts);
+  const done=bouts.filter(b=>b.state==='post');
+  const cnt={ko:0,sub:0,dec:0,nc:0};
+  done.forEach(b=>{ const k=ufFinishKind(b)||'nc'; cnt[k]=(cnt[k]||0)+1; });
+  const liveN=bouts.filter(b=>b.state==='in').length;
+  const segs=bouts.map(b=>{ let cls='up'; if(b.state==='in') cls='live'; else if(b.state==='post') cls=ufFinishKind(b)||'fin'; return '<i class="uf-seg '+cls+'"></i>'; }).join('');
+  const tally=(done.length?'<span class="ufs-t done"><b>'+done.length+'</b> / '+n+' Done</span>':'<span class="ufs-t done"><b>'+n+'</b> fights</span>')
+    +(cnt.ko?'<span class="ufs-t ko">💥 '+cnt.ko+' KO/TKO</span>':'')
+    +(cnt.sub?'<span class="ufs-t sub">🔒 '+cnt.sub+' SUB</span>':'')
+    +(cnt.dec?'<span class="ufs-t dec">📋 '+cnt.dec+' DEC</span>':'')
+    +(cnt.nc?'<span class="ufs-t nc">'+cnt.nc+' NC/Draw</span>':'')
+    +(liveN?'<span class="ufs-t live">🔴 '+liveN+' LIVE</span>':'')
+    +(!done.length&&!liveN?'<span class="ufs-t pre">Starts '+esc(clockText(g0.date))+'</span>':'');
+  const segsMap=ufSegMap(bouts), main=ufMainEvent(bouts), upId=ufUpNextId(bouts);
+  const title=main&&ufIsTitle(main,bouts);
+  let list='';
+  if(main) list+='<div class="uf-sechd s-me"><span>'+(title?'🏆 Title Fight · Main Event':'🔥 Main Event')+'</span></div>'+ufSumBoutHTML(main,bouts,upId);
+  for(const seg of ['main','prelim','early']){
+    const l=bouts.filter(b=>segsMap.get(String(b.id))===seg && !(main&&String(b.id)===String(main.id))).reverse();
+    if(!l.length) continue;
+    list+=ufSecHeadHTML(seg,l.length)+l.map(b=>ufSumBoutHTML(b,bouts,upId)).join('');
+  }
+  const loc=[g0.venue,[g0.city,g0.st].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+  const tv=(g0.tv||'').split(', ').slice(0,2).join(', ');
+  const stLab=st==='live'?'🔴 LIVE':st==='final'?'FINAL':'UPCOMING';
+  const xbtn='<button type="button" class="dp-x" data-dp-close aria-label="Close"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button>';
+  const head='<div class="dp-head ufs-head"><div class="dp-top"><span class="dp-lg">🥊 EVENT CARD SUMMARY</span><span class="dp-tr"><span class="uf-cev-st '+st+'">'+stLab+'</span>'+xbtn+'</span></div>'
+    +'<div class="ufs-title">'+esc(g0.event||'UFC')+'</div>'
+    +'<div class="ufs-meta"><span>📅 '+esc(ufEvDate(bouts))+'</span>'+(loc?'<span>📍 '+esc(loc)+'</span>':'')+(tv?'<span>📺 '+esc(tv)+'</span>':'')+'</div></div>';
+  return '<div class="dp-stick" style="position:relative">'+head+'</div><div class="dp-panels"><div class="dp-panel ufs-panel" data-panel="ufc-summary"><div class="ufs-strip"><div class="uf-segs" aria-hidden="true">'+segs+'</div><div class="ufs-tally">'+tally+'</div>'+(st==='final'?hlStripHTML(bouts,'ufc','event'):'')+'</div>'+list+'<div class="ufs-hint">Tap any fight for Tale of the Tape, rounds &amp; odds</div></div></div>';
+}
+let ufSummaryKey=null, ufSummaryCard=null;
+function ufOpenSummary(key,fromEl){
+  const bouts=games.filter(x=>ufEvKey(x)===String(key)).sort((a,b)=>((a.ufIdx??0)-(b.ufIdx??0))||(a.date-b.date));
+  if(!bouts.length) return;
+  const d=$('detail');
+  d.style.boxShadow='0 0 50px rgba(239,68,68,.45), 0 0 90px rgba(59,130,246,.25), 0 25px 70px #000c';
+  d.style.border='2px solid rgba(248,113,113,.45)';
+  ufSummaryKey=String(key); ufSummaryCard=fromEl||null;
+  openFromCard(fromEl, ufSummaryHTML(bouts));
+}
+function ufEventHeadHTML(bouts){
+  const ev=bouts[0]?.event||'UFC';
+  const st=bouts.some(b=>b.state==='in')?'live':bouts.every(b=>b.state==='post')?'final':'pre';
+  return '<div class="uf-evhd '+st+'"><span class="uf-evhd-t">🥊 '+esc(ev)+'</span><span class="uf-evhd-n">'+bouts.length+' fight'+(bouts.length===1?'':'s')+'</span>'+(st==='final'?hlPillHTML(hlEventHighlights(bouts),'uf-evhl'):'')+'</div>';
+}
+function ufSecHeadHTML(seg,count){
+  return '<div class="uf-sechd s-'+seg+'"><span>'+UF_SEG_NAME[seg]+'</span><small>'+count+' fight'+(count===1?'':'s')+'</small></div>';
+}
+// Build the UFC list grouped by event → Main Card / Prelims / Early Prelims, keeping day / Recent results headers.
+function ufGroupedHTML(rest,filter,recentHeaderStart){
+  let html='', recentHeader=recentHeaderStart, lastDay='';
+  const groups=[], byKey=new Map();
+  for(const g of rest){
+    const k=ufEvKey(g);
+    if(!byKey.has(k)){ const grp={k,shown:[]}; byKey.set(k,grp); groups.push(grp); }
+    byKey.get(k).shown.push(g);
+  }
+  const compact=isUfcCompact();
+  // Compact default: live/current event expanded (else the first event), the rest collapsed for fast week-to-week scrolling
+  let defOpenIdx=groups.findIndex(grp=>{ const b=ufEventBouts(grp.shown[0]); return (b.length?b:grp.shown).some(x=>x.state==='in'); });
+  if(defOpenIdx<0) defOpenIdx=0;
+  groups.forEach((grp,gi)=>{
+    const bouts=ufEventBouts(grp.shown[0]);
+    const all=bouts.length?bouts:grp.shown;
+    const anyLive=grp.shown.some(g=>laIsLive(g));
+    const rep=grp.shown.find(g=>laIsLive(g))||grp.shown[0];
+    const isRecent=filter==='all' && !anyLive && grp.shown.every(g=>g.state==='post' && !isJustFinal(g));
+    if(isRecent && !recentHeader){ recentHeader=true; html+='<h2>Recent results</h2>'; lastDay=''; }
+    const day=anyLive?'Live now':dayName(rep.date);
+    if(day!==lastDay){ html+='<h2>'+esc(day)+'</h2>'; lastDay=day; }
+    const segs=ufSegMap(all), main=ufMainEvent(all);
+    const shownIds=new Set(grp.shown.map(g=>String(g.id)));
+    const upId=ufUpNextId(all);
+    const evActive=all.some(b=>b.state==='in'||b.state==='post');
+    const key=ufEvKey(all[0]);
+    const collapsed=compact && (ufEvCollapsed.has(key)?ufEvCollapsed.get(key):gi!==defOpenIdx);
+    html+='<div class="uf-evcard'+(evActive?' active':'')+(compact?' uf-compact':'')+(collapsed?' collapsed':'')+'" data-uf-ev="'+esc(key)+'">';
+    if(compact){
+      html+=ufCompactHeadHTML(all,collapsed);
+    } else {
+      html+=ufEventHeadHTML(all);
+      html+=ufProgressHTML(all); // active → progress; upcoming → "N fights on the card · Summary ▸"
+    }
+    if(!collapsed){
+      html+='<div class="uf-evbody">';
+      const heroShown=main && shownIds.has(String(main.id));
+      if(compact){
+        if(heroShown) html+='<div class="uf-sechd s-me"><span>'+(ufIsTitle(main,all)?'🏆 Title Fight · Main Event':'🔥 Main Event')+'</span><small>1 fight</small></div>'+ufCompactRow(main,{bouts:all,upId});
+      } else if(heroShown) html+=ufcCard(main,{hero:true,bouts:all,upId});
+      let lastSeg='';
+      for(const seg of ['main','prelim','early']){
+        const list=all.filter(b=>segs.get(String(b.id))===seg && shownIds.has(String(b.id)) && !(heroShown && String(b.id)===String(main.id))).reverse();
+        if(!list.length) continue;
+        if(seg!==lastSeg){ html+=ufSecHeadHTML(seg,list.length); lastSeg=seg; }
+        for(const b of list) html+=compact?ufCompactRow(b,{bouts:all,upId}):ufcCard(b,{bouts:all,upId});
+      }
+      html+='</div>';
+    }
+    html+='</div>';
+  });
+  return {html,recentHeader};
+}
+function ufcCard(g,opt){
+  opt=opt||{};
   const hasFav=g.teams.some(t=>isFav(t.name));
   const fl=flashInfo(g);
   const [R,B]=g.teams, done=g.state==='post';
   const rl=done&&B.winner, bl=done&&R.winner;
   const champ=ufcChampLabel(g);
   const fname=(t,i,lost)=>'<div class="uf-f'+(i?' r':'')+(lost?' lost':'')+'"><button class="star '+(isFav(t.name)?'on':'')+'" data-fav="'+esc(t.name)+'" aria-label="Favorite '+esc(t.name)+'" style="padding:0 2px;font-size:1rem">'+(isFav(t.name)?'★':'☆')+'</button><div style="min-width:0"><b>'+(i?'':'<span class="cdot red"></span>')+esc(t.full||t.name)+(i?'<span class="cdot blue"></span>':'')+'</b><small>'+esc(t.record)+'</small>'+(done&&t.winner?'<span class="win">WINNER</span>':'')+'</div></div>';
-  const bottom=done?'<div class="uf-res">'+esc(ufResultLine(g))+'</div>':ufMlBar(g);
+  const bottom=done?ufFinishBadgeHTML(g)+'<div class="uf-res">'+esc(ufResultLine(g))+'</div>':ufMlBar(g);
   const meta=g.event?'<div class="meta" style="flex-wrap:nowrap;overflow:hidden;gap:6px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(g.event)+'</span></div>':'';
   const laType=ufcCardType(g), laChamp=(laType==='champ'||laType==='main');
   const laMeth=done?ufcMethodFromDetails(g):'';
-  const laKo=!!(g._laKo || (done && laFinalFx(g.id) && /KO|SUB/i.test(laMeth)));
+  const laSub=!!(g._laSub || (done && laFinalFx(g.id) && /Submission/i.test(laMeth)));
+  const laKo=!laSub && !!(g._laKo || (done && laFinalFx(g.id) && /KO/i.test(laMeth)));
   const fwAtU=done?laFinalAt(g.id):0, fwTakeU=!!fwAtU && Date.now()-fwAtU<=LA_FW_TAKE && !LA_RM();
   const fwWU=fwAtU?laFwWinner(g):-1;
-  const laTitle=laChamp&&(g.state==='in'||g._laDemo);
+  const ufMainB=sport==='ufc'?ufMainEvent(ufEventBouts(g)):null;
+  const ufIsMainB=!ufMainB || String(ufMainB.id)===String(g.id);
+  const laTitle=laChamp&&ufIsMainB&&(g.state==='in'||g._laDemo);
   const laCR=laType==='champ'&&g.state==='in'&&(+g.period||0)>=4;
-  const laUC=(laTitle?' la-champ':'')+(laCR?' la-cr':'')+(laKo?' la-ko la-ufc-ko':'')+(fwAtU?' la-fwkeep':'')+(fwTakeU?' la-finalfx':'');
-  const laUL=((laTitle||laCR)&&!laKo?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')+(fwTakeU?laFwOverlay(g,fwAtU):'');
-  const laUP=laChamp?'<span class="la-pill la-p-champ">'+(laType==='champ'?'🏆 TITLE FIGHT':'MAIN EVENT')+'</span>':'';
-  return '<article class="game uf'+(g.state==='in'?' live':done?' final':' pre')+(hasFav?' fav':'')+(fl?' flash':'')+laUC+'" data-open="'+esc(g.id)+'" style="'+(fwAtU?'--fwc:'+(fwWU>=0?rtHex(g.teams[fwWU].color):'#fde68a')+';':'')+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+ufcGlow(g)+';cursor:pointer">'+laUL
+  const laUC=(laTitle?' la-champ':'')+(laCR?' la-cr':'')+(laKo?' la-ko la-ufc-ko':'')+(laSub?' la-ufc-sub':'')+(fwAtU?' la-fwkeep':'')+(fwTakeU?' la-finalfx':'');
+  const laUL=((laTitle||laCR)&&!laKo&&!laSub?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')+(laSub?ufSubFxHTML(g):'')+(fwTakeU?laFwOverlay(g,fwAtU):'');
+  const laUP=laChamp&&ufIsMainB?'<span class="la-pill la-p-champ">'+(laType==='champ'?'🏆 TITLE FIGHT':'MAIN EVENT')+'</span>':'';
+  const ufBouts=opt.bouts||(sport==='ufc'?ufEventBouts(g):[]);
+  const ufHero=!!opt.hero;
+  const ufTitle=ufHero && ufIsTitle(g,ufBouts);
+  const ufUpId=opt.upId!=null?opt.upId:(sport==='ufc'?ufUpNextId(ufBouts):'');
+  const ufUp=!!ufUpId && String(ufUpId)===String(g.id) && g.state==='pre';
+  const ufHeroTag=(ufTitle?'<i class="uf-belt" aria-hidden="true"></i>':'')+(ufHero?'<div class="uf-hero-tag'+(ufTitle?' title':'')+'"><span>'+(ufTitle?'🏆 TITLE FIGHT · MAIN EVENT':'🔥 MAIN EVENT')+'</span></div>':'');
+  const ufUpTag=ufUp?'<i class="uf-spot" aria-hidden="true"></i><div class="uf-upnext-tag"><span>🚶 UP NEXT · WALKOUTS</span></div>':'';
+  return '<article class="game uf'+(g.state==='in'?' live':done?' final':' pre')+(hasFav?' fav':'')+(fl?' flash':'')+laUC+(ufHero?' uf-hero':'')+(ufTitle?' uf-title':'')+(ufUp?' uf-upnext':'')+'" data-open="'+esc(g.id)+'" style="'+(fwAtU?'--fwc:'+(fwWU>=0?rtHex(g.teams[fwWU].color):'#fde68a')+';':'')+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+ufcGlow(g)+';cursor:pointer">'+laUL+ufHeroTag+ufUpTag
     +'<div class="uf-top"><span class="rt-lg">UFC · <span style="color:#fca5a5">Red</span> vs <span style="color:#93c5fd">Blue</span>'+(hasFav?' · <span class="pinned">★</span>':'')+'</span>'+laUP+rtBadge(g)+'</div>'
     +'<div class="uf-face">'+ufPhoto(R,'uf-ph l',rl,300)+ufPhoto(B,'uf-ph r',bl,300)+'<div class="uf-vs">VS</div></div>'
     +'<div class="uf-names">'+fname(R,0,rl)+fname(B,1,bl)+'</div>'
     +'<div class="uf-mid">'+(laCR?'<i class="la-ping" aria-hidden="true"></i>':'')+esc([g.weight,g.rounds?g.rounds+' rds':''].filter(Boolean).join(' · '))+(champ?'<span class="uf-gold">'+esc(champ)+'</span>':'')+'</div>'
     +(liveSitLine(g)?'<div class="live-line ufl"><span class="ll-txt">'+esc(liveSitLine(g))+'</span></div>':'')
-    +'<div class="uf-bot">'+bottom+'</div>'+ufcHudHTML(g)+meta+(fl?'<i class="flash-glow" aria-hidden="true" style="animation-delay:-'+fl.el+'ms"></i>':'')+'</article>';
+    +'<div class="uf-bot">'+bottom+'</div>'+ufcHudHTML(g)+meta+(done?hlFootHTML(g,'ufc'):'')+(fl?'<i class="flash-glow" aria-hidden="true" style="animation-delay:-'+fl.el+'ms"></i>':'')+'</article>';
 }
 
 // ---- Detail popup ----
@@ -6423,7 +7176,7 @@ function details(g, cardEl){
   $('detail').style.border='2px solid '+glowColor+'77';
   const fin=g.state==='post', liveOrDone=g.state==='in'||fin;
   const panels={
-    overview:fin?'':'<div id="dp-wp" class="dp-wp rt-wp" hidden></div><div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
+    overview:fin?hlStripHTML(g,sport,'game'):'<div id="dp-wp" class="dp-wp rt-wp" hidden></div><div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
     stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
     bets:fin?'':'<section class="dp-sec" id="dp-odds-sec"><h4>Odds &amp; lines</h4>'+oddsBarHTML(g,g.total)+trackerHTML(g)+'</section>'+dpSlipHTML(g),
     info:dpInfoHTML(g)
@@ -6858,6 +7611,7 @@ function ufcDetails(g,cardEl){
     +'<div class="dp-sit">'+[g.weight&&'<span>'+esc(g.weight)+'</span>',g.rounds&&'<span>'+g.rounds+' rounds</span>',champ&&'<span class="uf-gold" style="margin:0">'+esc(champ)+'</span>',g.tv&&'<span style="opacity:.8">📺 '+esc(g.tv)+'</span>'].filter(Boolean).join('')+'</div>'+dpPinsHTML(g)+'</div>';
   const body=[
     done?'<section class="dp-sec" id="fight-result">'+ufcResultHTML(g,null)+'</section>':'',
+    done?hlStripHTML(g,'ufc','fight'):'',
     dpRoundsHTML(g),
     '<section class="dp-sec" id="dp-tot"><h4>Tale of the tape</h4><div class="dp-loading">Loading fighter stats…</div></section>',
     done?'':'<section class="dp-sec" id="dp-uodds" hidden></section>',
@@ -6900,7 +7654,7 @@ async function dpLoadTape(g){
       ['Weight',a=>a?.displayWeight||''],
       ['Stance',a=>a?.stance?.text||''],
       ['g','Record'],
-      ['Record',a=>stat(a,'wins-losses-draws')||'',a=>pct(stat(a,'wins-losses-draws'))],
+      ['Record',a=>stat(a,'wins-losses-draws')||'',a=>pct(stat(a,'wins-losses-draws')),a=>{const p=pct(stat(a,'wins-losses-draws'));return p==null?'':Math.round(p*100)+'%'}],
       ['KO/TKO wins',a=>{const v=first(stat(a,'tkos-tkoLosses'));return v==null?'':String(v)},a=>first(stat(a,'tkos-tkoLosses'))],
       ['Submission wins',a=>{const v=first(stat(a,'submissions-submissionLosses'));return v==null?'':String(v)},a=>first(stat(a,'submissions-submissionLosses'))],
       ['Fighting style',a=>a?.displayFightingStyle||'']
@@ -6908,16 +7662,40 @@ async function dpLoadTape(g){
     let html='<div class="ut-hd"><span class="rv"><span class="ut-e" style="background:#dc2626"></span>'+esc(String(g.teams[0].full||g.teams[0].name).split(' ').slice(-1)[0])+'</span><span class="lb"></span><span class="bv">'+esc(String(g.teams[1].full||g.teams[1].name).split(' ').slice(-1)[0])+'<span class="ut-e" style="background:#2563eb"></span></span></div>';
     let group='', groupHTML='';
     const flush=()=>{if(groupHTML) html+='<div class="ut-g">'+group+'</div>'+groupHTML; groupHTML='';};
+    const CMPROWS=new Set(['Height','Reach','Record','KO/TKO wins','Submission wins']);
+    const fmtDiff=d=>{const n=Math.round(Math.abs(d)*10)/10;return Number.isInteger(n)?String(n):n.toFixed(1)};
     for(const r of rows){
       if(r[0]==='g'){flush();group=r[1];continue;}
-      const [lab,val,num]=r; const v=A.map(a=>val(a));
+      const [lab,val,num,sub]=r; const v=A.map(a=>val(a));
       if(!v[0]&&!v[1]) continue;
-      let e=-1; if(num){const n=A.map(a=>num(a)); if(n[0]!=null&&n[1]!=null&&n[0]!==n[1]) e=n[0]>n[1]?0:1;}
+      let e=-1; const n=num?A.map(a=>num(a)):[null,null]; if(num){ if(n[0]!=null&&n[1]!=null&&n[0]!==n[1]) e=n[0]>n[1]?0:1;}
+      if(CMPROWS.has(lab) && num){
+        // Clean number-to-number comparison: winner's value in a corner-tinted pill, loser muted, difference pill beside the winner
+        let diff='';
+        if(e>=0){
+          if(lab==='Record'){
+            const p=n.map(x=>Math.round(x*100)); const d=Math.abs(p[0]-p[1]);
+            if(!d) e=-1; else diff='+'+d+'%';
+          } else if(lab==='Height'||lab==='Reach') diff='+'+fmtDiff(n[0]-n[1])+'"';
+          else diff='+'+fmtDiff(n[0]-n[1]);
+        }
+        const sv=sub?A.map(a=>sub(a)):['',''];
+        const side=i=>{
+          const cls=e===i?' edge':e===1-i?' trail':'';
+          const pill=(e===i&&diff)?'<span class="ut-d '+(i?'b':'r')+'">'+esc(diff)+'</span>':'';
+          const val='<span class="ut-v">'+esc(v[i]||'—')+(sv[i]?'<small>'+esc(sv[i])+'</small>':'')+'</span>';
+          return '<span class="'+(i?'bv':'rv')+cls+'">'+(i?pill+val:val+pill)+'</span>';
+        };
+        groupHTML+='<div class="ut-r ut-cmp">'+side(0)+'<span class="lb">'+lab+'</span>'+side(1)+'</div>';
+        continue;
+      }
+
       groupHTML+='<div class="ut-r"><span class="rv'+(e===0?' edge':'')+'">'+(e===0?'<span class="ut-e" style="background:#ef4444"></span>':'')+esc(v[0]||'—')+'</span><span class="lb">'+lab+'</span><span class="bv'+(e===1?' edge':'')+'">'+esc(v[1]||'—')+(e===1?'<span class="ut-e" style="background:#3b82f6"></span>':'')+'</span></div>';
     }
     const l5=res.map(last5);
     if(l5[0].length||l5[1].length){
-      const chips=L=>L.length?'<span class="ut-wl">'+L.map(e=>'<i class="'+e.gameResult+'" title="'+esc(e.gameResult+' vs '+(e.opponent?.displayName||'')+' · '+new Date(e.gameDate).toLocaleDateString())+'">'+e.gameResult+'</i>').join('')+'</span>':'—';
+      const methHint=e=>{const r=e?.status?.result||{}; const t=String((r.name||'')+' '+(r.displayName||'')).toLowerCase(); if(!t.trim()) return ''; if(/no contest|draw/.test(t)) return 'NC'; if(/sub/.test(t)) return 'SUB'; if(/ko|tko/.test(t)) return 'KO'; if(/dec/.test(t)) return 'DEC'; return '';};
+      const chips=L=>L.length?'<span class="ut-wl">'+L.map(e=>{const mh=methHint(e);return '<i class="'+e.gameResult+(mh?' has-m':'')+'" title="'+esc(e.gameResult+(mh?' · '+(e.status?.result?.displayName||mh):'')+' vs '+(e.opponent?.displayName||'')+' · '+new Date(e.gameDate).toLocaleDateString())+'"><b>'+e.gameResult+'</b>'+(mh?'<small>'+mh+'</small>':'')+'</i>';}).join('')+'</span>':'—';
       groupHTML+='<div class="ut-r"><span class="rv">'+chips(l5[0])+'</span><span class="lb">Last 5</span><span class="bv">'+chips(l5[1])+'</span></div>';
     }
     flush();
@@ -7629,7 +8407,7 @@ function laDemoUfc(o){
     +'<div class="uf-top"><span class="rt-lg">UFC · <span style="color:#fca5a5">Red</span> vs <span style="color:#93c5fd">Blue</span></span>'+o.pills+'<span class="rt-badge '+(o.final?'final':'live')+'">'+(o.final?'FINAL':'<span class="rt-dot"></span>LIVE · '+o.clock)+'</span></div>'
     +'<div class="uf-face"><div class="uf-ph l"><span class="uf-ini">'+o.r[0]+'</span></div><div class="uf-ph r"><span class="uf-ini">'+o.b[0]+'</span></div><div class="uf-vs">VS</div></div>'
     +'<div class="uf-names"><div class="uf-f"><div><b><span class="cdot red"></span>'+o.r+'</b><small>'+o.rr+'</small></div></div><div class="uf-f r"><div><b>'+o.b+'<span class="cdot blue"></span></b><small>'+o.br+'</small></div></div></div>'
-    +'<div class="uf-mid">'+(o.ping?'<i class="la-ping" aria-hidden="true"></i>':'')+o.mid+'</div></article>';
+    +(o.fin||'')+'<div class="uf-mid">'+(o.ping?'<i class="la-ping" aria-hidden="true"></i>':'')+o.mid+'</div></article>';
 }
 function laDemoHTML(){
   const T={BUF:{ab:'BUF',n:'Bills',r:'11-2',c:'#00338D'},KC:{ab:'KC',n:'Chiefs',r:'9-4',c:'#E31837'},PIT:{ab:'PIT',n:'Steelers',r:'7-6',c:'#FFB612'},BAL:{ab:'BAL',n:'Ravens',r:'8-5',c:'#241773'},BOS:{ab:'BOS',n:'Celtics',r:'19-8',c:'#007A33'},WAS:{ab:'WAS',n:'Wizards',r:'5-22',c:'#002B5C'},PHI:{ab:'PHI',n:'Eagles',r:'9-4',c:'#004C54'},DAL:{ab:'DAL',n:'Cowboys',r:'6-6-1',c:'#003594'},VAN:{ab:'VAN',n:'Vanderbilt',r:'9-3',c:'#866D4B'},ALA:{ab:'ALA',n:'#3 Alabama',r:'10-2',c:'#9E1B32'},NYR:{ab:'NYR',n:'Rangers',r:'18-9-3',c:'#0038A8'},BOS2:{ab:'BOS',n:'Bruins',r:'17-12-2',c:'#FFB81C'},MIN:{ab:'MIN',n:'Timberwolves',r:'15-11',c:'#0C2340'},DEN:{ab:'DEN',n:'Nuggets',r:'16-9',c:'#0E2240'},
@@ -7673,6 +8451,8 @@ function laDemoHTML(){
   h+=laDemoUfc({id:'la-demo-title',lab:'🏆 Title Fight / Main Event <small>Particles + HUD</small>',cls:'live la-champ',layers:LA_LASER,clock:'R2 3:10',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Lightweight title · 5 rds'});
   h+=laDemoUfc({id:'la-demo-ufc',lab:'🥊 KO / TKO Finish <small>Tactile + Particles</small>',cls:'final la-champ'+(laRP('la-demo-ufc',P)?' la-ko la-ufc-ko':''),final:true,fxk:laRP('la-demo-ufc',P)?laRK('la-demo-ufc',K,'k'):'',ko:laRP('la-demo-ufc',P)?'KO · R4':'',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Topuria wins · KO/TKO · Round 4'});
   h+=laDemoUfc({id:'la-demo-cr',lab:'🔥 Championship Rounds · R4/R5 <small>Precision HUD</small>',cls:'live la-champ la-cr',layers:LA_LASER,ping:true,clock:'R4 2:05',pills:pill('la-p-champ','🏆 TITLE FIGHT'),r:'TOPURIA',rr:'16-0 · Red',b:'VOLKANOVSKI',br:'27-4 · Blue',mid:'Championship rounds · judges watching'});
+  { const subOn=laRP('la-demo-sub',P);
+    h+=laDemoUfc({id:'la-demo-sub',lab:'🔒 Submission · Tap-Out <small>Purple Lock-In</small>',cls:'final'+(subOn?' la-ufc-sub':''),final:true,layers:subOn?ufSubFxHTML({}):'',pills:'',r:'OLIVEIRA',rr:'35-10 · Red',b:'DARIUSH',br:'23-6-1 · Blue',mid:subOn?'Oliveira wins · Submission · R2 3:14':'Oliveira vs Dariush · Round 2',fin:subOn?'<div class="uf-finrow" style="padding:2px 12px 6px"><span class="uf-fin sub">🔒 SUB</span><span class="uf-finrt">R2 · 3:14</span></div>':''}); }
   h+=sec('⚾ MLB');
   h+=laDemoTile({id:'la-demo-risp',lab:'⚾ Bases Loaded / RISP Crunch <small>Precision HUD</small>',cls:'la-risp',lg:'MLB',tv:'FOX',clock:'▲ 8th',a:T.NYY,b:T.LAD,sa:3,sb:3,layers:LA_LASER,pills:pill('la-p-risp','BASES LOADED'),sit:'1 out · bases loaded · 2-2 count',hud:{per:8,detail:'Top 8th',sit:{on1:true,on2:true,on3:true,balls:2,strikes:2,outs:1},wp:[55,45]}});
   h+=laDemoTile({id:'la-demo-hr',lab:'💥 Home Run <small>Particles + Tactile</small>',cls:laRP('la-demo-hr',P)?'la-flash la-flash-a':'',fxk:laRP('la-demo-hr',P)?laRK('la-demo-hr',K,'h'):'',burst:'hr',lg:'MLB',tv:'ESPN',clock:'▼ 7th',a:T.SEA,b:T.HOU,sa:laRP('la-demo-hr',P)?4:1,sb:2,pop:laRP('la-demo-hr',P)?'SEA':null,plusTxt:'',popN:3,popCls:' la-pop-gold',style:'--fc:#005C5C;',pills:'',sit:'SEA · 3-run homer to right',hud:{per:7,detail:'Bottom 7th',sit:{on1:false,on2:false,on3:false,balls:0,strikes:0,outs:1},wp:laRP('la-demo-hr',P)?[74,26]:[41,59]}});
@@ -7703,7 +8483,7 @@ function laWoReplayDemo(){
   const el=document.getElementById('la-demo-walkoff'); if(el) el.scrollIntoView({block:'center'});
 }
 // SD-64: ↻ Replay on every demo card
-const LA_DEMO_EVENTS=new Set(['la-demo-score','la-demo-to','la-demo-lead','la-demo-goal','la-demo-hat','la-demo-ufc','la-demo-hr','la-demo-slam']);
+const LA_DEMO_EVENTS=new Set(['la-demo-score','la-demo-to','la-demo-lead','la-demo-goal','la-demo-hat','la-demo-ufc','la-demo-sub','la-demo-hr','la-demo-slam']);
 function laDemoSwapCard(id){
   const card=document.getElementById(id); if(!card||!laDemo) return null;
   const tpl=document.createElement('template'); tpl.innerHTML=laDemoHTML();
@@ -8199,7 +8979,7 @@ document.addEventListener('click',e=>{
       const state=stOf(ev.status)==='post'?'post':liveS?'in':(sessions.some(s=>s.state==='post')?'in':stOf(ev.status));
       const focus=liveS||(state==='post'?race:[...sessions].reverse().find(s=>s.state==='post'))||null;
       const cir=ev.circuit||{};
-      return {id:'f1-'+ev.id,series:'f1',name:ev.name||ev.shortName||'Grand Prix',date:new Date(ev.date),end:ev.endDate?new Date(ev.endDate):null,state,
+      return {id:'f1-'+ev.id,eid:String(ev.id||''),series:'f1',name:ev.name||ev.shortName||'Grand Prix',date:new Date(ev.date),end:ev.endDate?new Date(ev.endDate):null,state,
         venue:[cir.fullName,[cir.address?.city,cir.address?.country].filter(Boolean).join(', ')].filter(Boolean).join(' · '),city:cir.address?.city||'',country:cir.address?.country||'',circuit:cir.fullName||'',
         sessions,focus,tv:(race&&race.tv)||sessions[0]?.tv||'',raceDate:race?.date||new Date(ev.date),src:'ESPN',links:(ev.links||[]).filter(l=>/^https:\/\//.test(l.href||'')).map(l=>({rel:(l.rel||[])[0]||'',text:l.text||'',href:l.href}))};
     });
@@ -8521,7 +9301,7 @@ document.addEventListener('click',e=>{
       const tv=c.broadcast||(c.broadcasts||[]).flatMap(b=>b.names||[]).join('/');
       const venue=c.venue||ev.venue||(c.courses||ev.courses||[])[0]||null;
       const vtxt=venue?[venue.fullName||venue.courseName||venue.name,[venue.address?.city,venue.address?.state||venue.address?.country].filter(Boolean).join(', ')].filter(Boolean).join(' · '):'';
-      return {id:'pga-'+ev.id,name:ev.name||ev.shortName||'PGA Tour',date:new Date(c.date||ev.date),end:ev.endDate?new Date(ev.endDate):null,state:stOf(status),round:+status.period||0,detail:status.type?.shortDetail||status.type?.detail||'',tv,venue:vtxt,rows,timeValid:c.timeValid!==false};
+      return {id:'pga-'+ev.id,eid:String(ev.id||''),name:ev.name||ev.shortName||'PGA Tour',date:new Date(c.date||ev.date),end:ev.endDate?new Date(ev.endDate):null,state:stOf(status),round:+status.period||0,detail:status.type?.shortDetail||status.type?.detail||'',tv,venue:vtxt,rows,timeValid:c.timeValid!==false};
     });
   }
   async function loadPga(){
@@ -8555,6 +9335,8 @@ document.addEventListener('click',e=>{
   const lastName=s=>{const p=norm(s).split(/\s+/);return p[p.length-1]||'';};
   const isFavR=n=>(favs.racing||[]).includes(n);
   const starR=n=>'<button type="button" class="rd-star'+(isFavR(n)?' on':'')+'" data-fav="'+esc(n)+'" aria-pressed="'+isFavR(n)+'" aria-label="Favorite '+esc(n)+'">'+(isFavR(n)?'★':'☆')+'</button>';
+  const starM=n=>n?'<button type="button" class="rd-star mini'+(isFavR(n)?' on':'')+'" data-fav="'+esc(n)+'" aria-pressed="'+isFavR(n)+'" aria-label="Favorite '+esc(n)+'">'+(isFavR(n)?'★':'☆')+'</button>':'';
+  const jolName=x=>((x?.Driver?.givenName||'')+' '+(x?.Driver?.familyName||'')).trim();
   const ymdUTC=d=>d.toISOString().slice(0,10);
   function countdown(d){ const ms=d.getTime()-Date.now(); if(!(ms>0)) return ''; const days=Math.floor(ms/864e5); if(days>=1) return 'in '+days+'d'; const h=Math.floor(ms/36e5); if(h>=1) return 'in '+h+'h'; return 'in '+Math.max(1,Math.round(ms/6e4))+'m'; }
   // Jolpica season results (paged, limit max 100) -> rounds with full results
@@ -8668,16 +9450,16 @@ document.addEventListener('click',e=>{
         const ns=RD.nstand;
         if(!ns) body='<div class="rd-stand-body">'+tabs+'<div class="rp-note">'+(RD.nstandErr?'NASCAR standings unavailable right now.':'Loading NASCAR Cup standings…')+'</div></div>';
         else body='<div class="rd-stand-body">'+tabs
-          +'<div class="rd-st-row hd"><span>#</span><span>DRIVER</span><span class="pts">PTS</span><span class="w">WINS</span></div>'
-          +ns.rows.slice(0,10).map(r=>'<div class="rd-st-row'+(isFavR(r.name)?' rd-fav':'')+'"><span class="p">'+esc(r.pos)+'</span><span class="n"><i class="rd-bar" style="--tc:#facc15"></i>'+driverLink(r.name,'nascar')+'</span><span class="pts">'+esc(r.points)+'</span><span class="w">'+esc(r.wins??'')+'</span></div>').join('')
+          +'<div class="rd-st-row hd drv"><span>#</span><span></span><span>DRIVER</span><span class="pts">PTS</span><span class="w">WINS</span></div>'
+          +ns.rows.slice(0,10).map(r=>'<div class="rd-st-row drv'+(isFavR(r.name)?' rd-fav':'')+'">'+starM(r.name)+'<span class="p">'+esc(r.pos)+'</span><span class="n"><i class="rd-bar" style="--tc:#facc15"></i>'+driverLink(r.name,'nascar')+'</span><span class="pts">'+esc(r.points)+'</span><span class="w">'+esc(r.wins??'')+'</span></div>').join('')
           +'<div class="rd-src">'+(ns.season?esc(ns.season)+' · ':'')+'NASCAR Cup Series · Source: ESPN</div></div>';
       }
       else if(!s) body='<div class="rd-stand-body">'+tabs+'<div class="rp-note">'+(RD.standErr?'Standings unavailable right now.':'Loading championship standings…')+'</div></div>';
       else{
         const rows=RD.tab==='drivers'?s.drivers.slice(0,10):s.constructors.slice(0,10);
         body='<div class="rd-stand-body">'+tabs
-          +'<div class="rd-st-row hd"><span>#</span><span>'+(RD.tab==='drivers'?'DRIVER':'CONSTRUCTOR')+'</span><span class="pts">PTS</span><span class="w">WINS</span></div>'
-          +rows.map(r=>'<div class="rd-st-row'+(RD.tab==='drivers'&&isFavR(r.name)?' rd-fav':'')+'"><span class="p">'+esc(r.pos)+'</span><span class="n"><i class="rd-bar" style="--tc:'+teamColor(RD.tab==='drivers'?r.team:r.name)+'"></i>'+(RD.tab==='drivers'?driverLink(r.name,'f1'):esc(r.name))+(r.team?'<small>'+esc(r.team)+'</small>':'')+'</span><span class="pts">'+esc(r.points)+'</span><span class="w">'+esc(r.wins??'')+'</span></div>').join('')
+          +'<div class="rd-st-row hd'+(RD.tab==='drivers'?' drv':'')+'"><span>#</span>'+(RD.tab==='drivers'?'<span></span>':'')+'<span>'+(RD.tab==='drivers'?'DRIVER':'CONSTRUCTOR')+'</span><span class="pts">PTS</span><span class="w">WINS</span></div>'
+          +rows.map(r=>'<div class="rd-st-row'+(RD.tab==='drivers'?' drv':'')+(RD.tab==='drivers'&&isFavR(r.name)?' rd-fav':'')+'">'+(RD.tab==='drivers'?starM(r.name):'')+'<span class="p">'+esc(r.pos)+'</span><span class="n"><i class="rd-bar" style="--tc:'+teamColor(RD.tab==='drivers'?r.team:r.name)+'"></i>'+(RD.tab==='drivers'?driverLink(r.name,'f1'):esc(r.name))+(r.team?'<small>'+esc(r.team)+'</small>':'')+'</span><span class="pts">'+esc(r.points)+'</span><span class="w">'+esc(r.wins??'')+'</span></div>').join('')
           +'<div class="rd-src">'+esc(s.season||'')+(s.round?' · after round '+esc(s.round):'')+' · Source: '+esc(s.src)+'</div></div>';
       }
     }
@@ -8756,7 +9538,7 @@ document.addEventListener('click',e=>{
       +'<span class="st">START</span><div class="lane"></div>'
       +'<div class="prog" style="width:calc((100% - 54px) * '+frac.toFixed(4)+');background:linear-gradient(90deg,color-mix(in srgb,'+col+' 45%,transparent),'+col+');box-shadow:0 0 8px '+col+'"></div>'
       +'<span class="fin"></span>'
-      +'<div class="car" style="left:calc(28px + (100% - 54px) * '+frac.toFixed(4)+')"><span class="cartag" style="border-color:'+col+';box-shadow:0 0 8px color-mix(in srgb,'+col+' 65%,transparent);'+tagShift+'">'+esc(tagTxt)+'</span>'+carSVG+'</div>'
+      +'<div class="car" style="left:calc(28px + (100% - 54px) * '+frac.toFixed(4)+')"><span class="cartag" style="border-color:'+col+';box-shadow:0 0 8px color-mix(in srgb,'+col+' 65%,transparent);'+tagShift+'">'+(shortName&&p1.name?starM(p1.name):'')+esc(tagTxt)+'</span>'+carSVG+'</div>'
       +'</div><span class="laplab">Lap '+cur+' / '+tot+'</span></div></div>';
   }
   function rallyMetaHTML(e){
@@ -8832,13 +9614,13 @@ document.addEventListener('click',e=>{
     return '<div class="rp-sec">Season schedule · '+esc(title)+' · '+evs.length+' events</div><div class="rp-cal">'+evs.map((e,i)=>{
       const w=winnerOf(e);
       const dt=e.raceDate||e.date;
-      const right=e.state==='post'?(w?'🏆 '+esc(w):'Final')+(e.series==='nhra'&&w?'<small>Top Fuel</small>':'<small>Winner</small>')
+      const right=e.state==='post'?(w?starM(w)+'🏆 '+esc(w):'Final')+(e.series==='nhra'&&w?'<small>Top Fuel</small>':'<small>Winner</small>')
         :e.state==='in'?'● LIVE':e.cancelled?'Cancelled':esc(countdown(dt)||fmtD(dt))+'<small>'+esc(fmtD(dt))+'</small>';
       const sub=[e.series==='f1'&&e.jolRound?'Round '+e.jolRound:'',e.series==='wrc'&&e.round?'Round '+e.round:'',e.series==='wrc'&&e.surface?e.surface:'',e.venue||e.circuit||''].filter(Boolean).join(' · ');
-      return '<button type="button" class="rp-cal-row s-'+e.series+(next===e?' next':'')+'" data-rd-open="'+esc(e.id)+'" data-rp-id="'+esc(e.id)+'">'
+      return '<div role="button" tabindex="0" class="rp-cal-row s-'+e.series+(next===e?' next':'')+'" data-rd-open="'+esc(e.id)+'" data-rp-id="'+esc(e.id)+'">'
         +'<span class="d">'+(e.round&&e.series!=='f1'&&e.series!=='wrc'?'R'+esc(e.round):'')+'<b>'+esc(e.series==='wrc'?mdShort(dt):fmtD(dt))+'</b></span>'
         +'<span class="n"><b>'+(racingSeries==='all'?'<span class="sb">'+SERIES[e.series]+'</span>':'')+esc(e.name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'
-        +'<span class="r">'+right+'</span></button>';
+        +'<span class="r">'+right+'</span></div>';
     }).join('')+'</div>';
   }
   function driverSeries(name){
@@ -8897,6 +9679,11 @@ document.addEventListener('click',e=>{
       +'<div class="flag" style="left:'+(frac*100).toFixed(1)+'%"><span class="cartag pga" style="'+tagShift+'">'+esc(tag)+'</span>'+flag+'</div>'
       +'</div></div>';
   }
+  function pgaHighlights(e){
+    if(!e||e.state!=='post') return null;
+    const q=(e.name||'PGA Tour')+' '+hlYear(e.end||e.date)+' PGA Tour final round highlights';
+    return {href:hlYT(q),src:'youtube',q};
+  }
   function golfCard(e){
     const live=e.state==='in', fin=e.state==='post';
     const open=expanded.has(e.id);
@@ -8915,7 +9702,7 @@ document.addEventListener('click',e=>{
     }
     return '<article class="rp-card s-pga'+(live?' live':'')+(tight?' rp-tight':'')+'" data-rp-id="'+esc(e.id)+'">'+((live)?'<i class="la-laser" aria-hidden="true"><i></i></i>':'')
       +'<div class="rp-top"><span class="rp-badge">PGA</span>'+st+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'</div>'
-      +'<div class="rp-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rp-venue">'+esc(e.venue)+'</div>':'')+body+pgaHudHTML(e)+'</article>';
+      +'<div class="rp-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rp-venue">'+esc(e.venue)+'</div>':'')+body+pgaHudHTML(e)+(fin?'<div class="hl-pga">'+hlPillHTML(pgaHighlights(e))+'</div>'+hlStripHTML(Object.assign({},pgaHighlights(e),{id:'pga:'+e.id}),'pga','pga'):'')+'</article>';
   }
   function parNum(s){ s=String(s||'').trim(); if(!s||s==='E') return 0; const n=parseInt(s,10); return isNaN(n)?0:n; }
   function posLabel(rows,r){ const same=rows.filter(x=>x.score===r.score&&x.score!==''); const idx=rows.indexOf(r); const first=rows.findIndex(x=>x.score===r.score); return (same.length>1&&r.score!==''?'T':'')+(first>=0?first+1:idx+1); }
@@ -9009,14 +9796,21 @@ document.addEventListener('click',e=>{
     } else if(SERIES_SITE[e.series]){
       const ss=SERIES_SITE[e.series];
       out.push({href:ss.href,label:ss.label,title:'Official '+SERIES[e.series]+' series site (no per-race link in the feed)'});
-      if(e.video) out.push({href:e.video,label:'Highlights ↗',title:'Race highlights video (TheSportsDB)'});
+      // SD-68: TheSportsDB highlight video is surfaced through the unified ▶ Highlights pill below
     }
     // NASCAR: ESPN only returns a ticket-seller link, so no race link is shown.
     return out;
   }
+  function raceHighlights(e){
+    if(!e||e.state!=='post') return null;
+    const q=(HL_SERIES[e.series]||'')+' '+(e.name||'')+' '+hlYear(e.raceDate||e.date)+' race highlights';
+    return {href:hlYT(q),src:'youtube',q};
+  }
+  function raceHlPill(e){ return e.state==='post'?hlPillHTML(raceHighlights(e),'rl-hl'):''; }
   function raceLinksHTML(e,cls){
-    const L=raceLinks(e); if(!L.length) return '';
-    return '<span class="rl-wrap '+(cls||'')+'">'+L.map(l=>'<a class="rl-pill" href="'+esc(l.href)+'" target="_blank" rel="noopener noreferrer" data-race-link title="'+esc(l.title)+'" aria-label="'+esc(l.title)+'">'+esc(l.label)+'</a>').join('')+'</span>';
+    const L=raceLinks(e), hp=raceHlPill(e); if(!L.length&&!hp) return '';
+    if(!L.length) return '<span class="rl-wrap '+(cls||'')+'">'+hp+'</span>';
+    return '<span class="rl-wrap '+(cls||'')+'">'+L.map(l=>'<a class="rl-pill" href="'+esc(l.href)+'" target="_blank" rel="noopener noreferrer" data-race-link title="'+esc(l.title)+'" aria-label="'+esc(l.title)+'">'+esc(l.label)+'</a>').join('')+hp+'</span>';
   }
   const DS={open:null};
   function driverInfo(name,seriesHint){
@@ -9067,7 +9861,7 @@ document.addEventListener('click',e=>{
     const d=driverInfo(name,series);
     const fav=isFavR(name);
     return '<div class="ds-back" data-ds-close></div><div class="ds-sheet s-'+(d.ser||'f1')+'" role="dialog" aria-label="'+esc(name)+' quick sheet">'
-      +'<div class="ds-top">'+(d.ser?'<span class="rp-badge'+(d.ser==='nascar'?' b-nascar':'')+'">'+SERIES[d.ser]+'</span>':'')+'<b>'+esc(name)+'</b>'+(d.team?'<small>'+esc(d.team)+'</small>':'')+'<button type="button" class="rd-x" data-ds-close aria-label="Close driver sheet"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div>'
+      +'<div class="ds-top">'+(d.ser?'<span class="rp-badge'+(d.ser==='nascar'?' b-nascar':'')+'">'+SERIES[d.ser]+'</span>':'')+starM(name)+'<b>'+esc(name)+'</b>'+(d.team?'<small>'+esc(d.team)+'</small>':'')+'<button type="button" class="rd-x" data-ds-close aria-label="Close driver sheet"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div>'
       +'<div class="ds-grid"><div><small>Championship</small><span>'+(d.pos?'P'+esc(d.pos):'—')+'</span></div><div><small>Points</small><span>'+(d.points!==''&&d.points!=null?esc(d.points):'—')+'</span></div><div><small>Wins</small><span>'+(d.wins!==''&&d.wins!=null?esc(d.wins):'—')+'</span></div></div>'
       +'<div class="ds-sec">Season results'+(d.results.length?' · '+d.results.length:'')+'</div>'
       +(d.results.length?'<div class="ds-res">'+d.results.slice(0,8).map(r=>'<div class="ds-r"'+(r.id?' data-ds-ev="'+esc(r.id)+'"':'')+'><span>'+esc(r.ev)+'</span><b>'+esc(r.res)+'</b></div>').join('')+(d.results.length>8?'<div class="rd-note">Showing latest 8 of '+d.results.length+'</div>':'')+'</div>':'<div class="rd-note">No results loaded for this driver yet.</div>')
@@ -9082,7 +9876,7 @@ document.addEventListener('click',e=>{
   function rdHeader(e){
     const lc={f1:'#e10600',nascar:'#facc15',motogp:'#38bdf8',nhra:'#f59e0b',wrc:'#22c55e'}[e.series];
     return '<div class="rd-head" style="--lc:'+lc+'"><div class="rp-top"><span class="rp-badge b-'+e.series+'">'+SERIES[e.series]+'</span>'+rdStatus(e)+(e.tv?'<span class="rp-tv">'+esc(e.tv)+'</span>':'')+'<button type="button" class="rd-x" data-dp-close aria-label="Close"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div>'
-      +'<div class="rd-h-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rd-h-venue">📍 '+esc(e.venue)+'</div>':'')+heroMetaHTML(e)+specsHTML(e)+raceLinksHTML(e,'modal')+'</div>';
+      +'<div class="rd-h-title">'+esc(e.name)+'</div>'+(e.venue?'<div class="rd-h-venue">📍 '+esc(e.venue)+'</div>':'')+heroMetaHTML(e)+specsHTML(e)+raceLinksHTML(e,'modal')+(e.state==='post'?hlStripHTML(Object.assign({},raceHighlights(e),{id:e.id}),'racing','race'):'')+'</div>';
   }
   // ---- Racing upgrades helpers ----
   async function jolPits(round){
@@ -9108,7 +9902,7 @@ document.addEventListener('click',e=>{
       const r=f1RoundFor(e);
       if(r&&e.state==='post'){ const w=r.rows.find(x=>String(x.position)==='1'); if(w&&w.laps&&+w.laps>0) bits.push('<span class="rd-spec">🏁 <b>'+esc(w.laps)+'</b> laps</span>'); }
       const fl=r&&e.state==='post'?r.rows.find(x=>String(x.FastestLap?.rank)==='1'):null;
-      if(fl&&fl.FastestLap?.Time?.time) bits.push('<span class="rd-spec">🟣 FL <b>'+esc(fl.FastestLap.Time.time)+'</b> · '+esc(fl.Driver?.familyName||'')+'</span>');
+      if(fl&&fl.FastestLap?.Time?.time) bits.push('<span class="rd-spec">🟣 FL <b>'+esc(fl.FastestLap.Time.time)+'</b> · '+starM(jolName(fl))+esc(fl.Driver?.familyName||'')+'</span>');
     }
     let when=null;
     if(e.series==='f1'){ const r=f1RoundFor(e); if(r&&r.time) when=new Date(r.date+'T'+r.time); }
@@ -9224,7 +10018,7 @@ document.addEventListener('click',e=>{
   function pitsSummaryHTML(cur){
     const p=cur.pits; if(!p||!p.total) return '';
     let h='<div class="rd-pits"><span class="rd-pit">🔧 '+p.total+' pit stops</span>';
-    if(p.fastest){ const row=cur.rows.find(x=>x.driverId===p.fastest.driverId); h+='<span class="rd-pit fl">⚡ Fastest pit stop '+esc(p.fastest.duration)+'s'+(row?' · '+esc(row.name):'')+(p.fastest.lap?' · lap '+esc(p.fastest.lap):'')+'</span>'; }
+    if(p.fastest){ const row=cur.rows.find(x=>x.driverId===p.fastest.driverId); h+='<span class="rd-pit fl">⚡ Fastest pit stop '+esc(p.fastest.duration)+'s'+(row?' · '+starM(row.name)+esc(row.name):'')+(p.fastest.lap?' · lap '+esc(p.fastest.lap):'')+'</span>'; }
     return h+'</div>';
   }
   function motoTable(e){
@@ -9241,7 +10035,7 @@ document.addEventListener('click',e=>{
   }
   function nascarChampContext(){
     const ns=RD.nstand; if(!ns||!ns.rows.length) return '';
-    return '<div class="rd-sec">NASCAR Cup · Top 5</div><div class="rd-tbl">'+ns.rows.slice(0,5).map(r=>'<div class="rd-champ"><span class="pos" style="font-weight:900;color:#fbbf24">'+esc(r.pos)+'</span><span>'+esc(r.name)+'</span><span style="font-weight:850">'+esc(r.points)+' pts</span></div>').join('')+'</div>';
+    return '<div class="rd-sec">NASCAR Cup · Top 5</div><div class="rd-tbl">'+ns.rows.slice(0,5).map(r=>'<div class="rd-champ drv'+(isFavR(r.name)?' rd-fav':'')+'">'+starM(r.name)+'<span class="pos" style="font-weight:900;color:#fbbf24">'+esc(r.pos)+'</span><span>'+esc(r.name)+'</span><span style="font-weight:850">'+esc(r.points)+' pts</span></div>').join('')+'</div>';
   }
   function nascarSeasonHTML(e){
     const season=(RP.racing?.events||[]).filter(x=>x.series==='nascar').sort((a,b)=>a.date-b.date);
@@ -9261,7 +10055,7 @@ document.addEventListener('click',e=>{
   }
   function champContext(){
     const s=RD.stand; if(!s||!s.drivers.length) return '';
-    return '<div class="rd-sec">Championship · Top 5 drivers</div><div class="rd-tbl">'+s.drivers.slice(0,5).map(r=>'<div class="rd-champ"><span class="pos" style="font-weight:900;color:#fbbf24">'+esc(r.pos)+'</span><span><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i>'+esc(r.name)+(r.team?' <small style="color:#94a3b8">'+esc(r.team)+'</small>':'')+'</span><span style="font-weight:850">'+esc(r.points)+' pts</span></div>').join('')+'</div>';
+    return '<div class="rd-sec">Championship · Top 5 drivers</div><div class="rd-tbl">'+s.drivers.slice(0,5).map(r=>'<div class="rd-champ drv'+(isFavR(r.name)?' rd-fav':'')+'">'+starM(r.name)+'<span class="pos" style="font-weight:900;color:#fbbf24">'+esc(r.pos)+'</span><span><i class="rd-bar" style="--tc:'+teamColor(r.team)+'"></i>'+esc(r.name)+(r.team?' <small style="color:#94a3b8">'+esc(r.team)+'</small>':'')+'</span><span style="font-weight:850">'+esc(r.points)+' pts</span></div>').join('')+'</div>';
   }
   function descHTML(e){
     if(!e.desc) return '';
@@ -9337,7 +10131,7 @@ document.addEventListener('click',e=>{
       chips.push(chip('Dates',esc(rallyRange(e))));
       chips.push(chip('Status',e.cancelled?'Cancelled':e.state==='post'?'Final':e.state==='in'?'In progress':'Upcoming'));
       const w=e.focus&&e.focus.order&&e.focus.order[0];
-      if(e.state==='post'&&w) chips.push(chip('Winner','🏆 '+esc(w.name)+(w.team?' <i>· '+esc(w.team)+'</i>':''),'win'));
+      if(e.state==='post'&&w) chips.push(chip('Winner',starM(w.name)+'🏆 '+esc(w.name)+(w.team?' <i>· '+esc(w.team)+'</i>':''),'win'));
       return chips.length?'<div class="rd-quick" aria-label="Rally info">'+chips.join('')+'</div>':'';
     }
     if(loc) chips.push(chip(e.series==='nascar'?'Track':'Circuit',esc(loc)));
@@ -9349,17 +10143,17 @@ document.addEventListener('click',e=>{
       if(live){ const lap=lapText({name:live.name,period:live.period,totalLaps:live.totalLaps},true); chips.push(chip('Session','● '+esc(sesLabel(sesShort(live.name)==='RACE'?'Race':live.name))+(lap?' · '+esc(lap):''),'live')); }
       else chips.push(chip('Status',e.cancelled?'Cancelled':e.state==='post'?'Final':'Upcoming'));
       const fl=r&&e.state==='post'?r.rows.find(x=>String(x.FastestLap?.rank)==='1'):null;
-      if(fl&&fl.FastestLap?.Time?.time) chips.push(chip('Fastest lap','🟣 '+esc(fl.FastestLap.Time.time)+' · '+esc(fl.Driver?.familyName||'')));
+      if(fl&&fl.FastestLap?.Time?.time) chips.push(chip('Fastest lap','🟣 '+esc(fl.FastestLap.Time.time)+' · '+starM(jolName(fl))+esc(fl.Driver?.familyName||'')));
       const rr=r&&e.state==='post'?r.rows.find(x=>String(x.position)==='1'):null;
-      if(rr) chips.push(chip('Winner','🏆 '+esc(((rr.Driver?.givenName||'')+' '+(rr.Driver?.familyName||'')).trim()),'win'));
-      else if(live&&live.order&&live.order[0]) chips.push(chip('Leader',esc(live.order[0].name),'win'));
+      if(rr) chips.push(chip('Winner',starM(jolName(rr))+'🏆 '+esc(((rr.Driver?.givenName||'')+' '+(rr.Driver?.familyName||'')).trim()),'win'));
+      else if(live&&live.order&&live.order[0]) chips.push(chip('Leader',starM(live.order[0].name)+esc(live.order[0].name),'win'));
     } else {
       const f=e.focus;
       if(e.series==='nascar'&&f&&+f.totalLaps>0) chips.push(chip('Laps',esc(e.state==='in'&&+f.period>0?f.period+' / '+f.totalLaps:f.totalLaps)));
       if(e.state==='in'){ const lap=lapText(f,true); chips.push(chip('Status','● Live'+(lap&&e.series!=='nascar'?' · '+esc(lap):''),'live')); }
       else chips.push(chip('Status',e.cancelled?'Cancelled':e.state==='post'?'Final':'Upcoming'));
       const w=winnerOf(e);
-      if(w) chips.push(chip(e.state==='in'?'Leader':'Winner',(e.state==='in'?'':'🏆 ')+esc(w),'win'));
+      if(w) chips.push(chip(e.state==='in'?'Leader':'Winner',starM(w)+(e.state==='in'?'':'🏆 ')+esc(w),'win'));
     }
     if(e.tv) chips.push(chip('Broadcast','📺 '+esc(e.tv)));
     return chips.length?'<div class="rd-quick" aria-label="Race info">'+chips.join('')+'</div>':'';
@@ -9368,7 +10162,7 @@ document.addEventListener('click',e=>{
     const rows=e.classified||[];
     if(!rows.length){
       const w=e.winner;
-      if(e.state==='post'&&w&&w.name) return '<div class="rd-sec">Winner</div><div class="rd-tbl"><div class="rd-tr moto pod1"><span></span><span class="pos medal m1">1</span><span class="drv"><i class="rd-bar" style="--tc:'+rallyTeamColor(w.team)+'"></i><span class="tx"><b>'+driverLink(w.name,'wrc')+'</b><small>'+esc([w.codriver?'Co-driver '+w.codriver:'',w.team].filter(Boolean).join(' · '))+'</small></span></span><span class="gap">'+esc(w.time||'')+'</span><span></span></div></div><div class="rd-note">Full classification not published yet · Source: Wikipedia season summary</div>';
+      if(e.state==='post'&&w&&w.name) return '<div class="rd-sec">Winner</div><div class="rd-tbl"><div class="rd-tr moto pod1"><span></span><span class="pos medal m1">1</span>'+starM(w.name)+'<span class="drv"><i class="rd-bar" style="--tc:'+rallyTeamColor(w.team)+'"></i><span class="tx"><b>'+driverLink(w.name,'wrc')+'</b><small>'+esc([w.codriver?'Co-driver '+w.codriver:'',w.team].filter(Boolean).join(' · '))+'</small></span></span><span class="gap">'+esc(w.time||'')+'</span><span></span></div></div><div class="rd-note">Full classification not published yet · Source: Wikipedia season summary</div>';
       return '';
     }
     let rank=0;
@@ -9391,7 +10185,7 @@ document.addEventListener('click',e=>{
       +'</div>';
     if(e.state==='in') h+='<div class="rp-note">Rally in progress. Live stage times aren\'t available from this feed; the final classification appears once results are published.</div>';
     if(e.cancelled) h+='<div class="rp-note">This rally was removed from the calendar.</div>';
-    if(season.length) h+='<div class="rd-sec">'+esc(String(e.year))+' WRC calendar · '+season.filter(x=>!x.cancelled).length+' rounds</div><div class="rd-sched rd-rcal">'+season.map(x=>'<b>'+esc(x.round?'R'+x.round:'–')+'</b><span>'+esc(x.name)+(x.id===e.id?' ◂':'')+'<small>'+esc(rallyRange(x))+(x.surface?' · '+x.surface:'')+'</small></span><span>'+esc(x.cancelled?'Cancelled':x.state==='post'?(x.winner&&x.winner.name?'🏆 '+lastNameW(x.winner.name):'Final'):x.state==='in'?'In progress':'')+'</span>').join('')+'</div>';
+    if(season.length) h+='<div class="rd-sec">'+esc(String(e.year))+' WRC calendar · '+season.filter(x=>!x.cancelled).length+' rounds</div><div class="rd-sched rd-rcal">'+season.map(x=>'<b>'+esc(x.round?'R'+x.round:'–')+'</b><span>'+esc(x.name)+(x.id===e.id?' ◂':'')+'<small>'+esc(rallyRange(x))+(x.surface?' · '+x.surface:'')+'</small></span><span>'+(x.cancelled?'Cancelled':x.state==='post'?(x.winner&&x.winner.name?starM(x.winner.name)+'🏆 '+esc(lastNameW(x.winner.name)):'Final'):x.state==='in'?'In progress':'')+'</span>').join('')+'</div>';
     return h;
   }
   const lastNameW=n=>String(n||'').trim().split(/\s+/).slice(-1)[0]||'';
