@@ -2946,11 +2946,11 @@ html[data-effects="off"] #list .uf-evcard,html[data-effects="off"] #list .rp-car
 /* ===== SD-83: conveyor-belt side-scroll transitions ===== */
 html.cv-lock,html.cv-lock body{overflow-x:clip}
 .cv-exit{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
-.cv-exit .cv-out{animation:cvOut 135ms cubic-bezier(.4,0,.2,1) var(--cv-delay,0ms) both;will-change:transform,opacity}
-@keyframes cvOut{0%{transform:translate3d(0,0,0);opacity:1}70%{opacity:.85}100%{transform:translate3d(var(--cv-to,-108vw),0,0);opacity:0}}
+.cv-exit .cv-out{animation:cvOut 90ms cubic-bezier(.3,0,.2,1) var(--cv-delay,0ms) both;will-change:transform,opacity}
+@keyframes cvOut{0%{transform:translate3d(0,0,0);opacity:1}60%{opacity:.7}100%{transform:translate3d(var(--cv-to,-50vw),0,0);opacity:0}}
 #list.cv-stage{overflow-x:clip}
-#list>.cv-in{animation:cvIn 175ms cubic-bezier(.16,1,.3,1) var(--cv-delay,0ms) both;will-change:transform,opacity}
-@keyframes cvIn{0%{transform:translate3d(var(--cv-from,108vw),0,0) scale(.985);opacity:.25}100%{transform:translate3d(0,0,0) scale(1);opacity:1}}
+#list>.cv-in{animation:cvIn 110ms cubic-bezier(.16,1,.3,1) var(--cv-delay,0ms) both;will-change:transform,opacity}
+@keyframes cvIn{0%{transform:translate3d(var(--cv-from,42vw),0,0);opacity:.15}100%{transform:translate3d(0,0,0);opacity:1}}
 @media (prefers-reduced-motion:reduce){.cv-exit{display:none}#list>.cv-in{animation:none}}
 html[data-rm="1"] .cv-exit{display:none}
 html[data-rm="1"] #list>.cv-in{animation:none!important}
@@ -12563,7 +12563,7 @@ document.addEventListener('click',e=>{
     if(start){
       if(cvPend!==p) return;
       cvPend=null;
-      cvActive=p; p.until=performance.now()+300; p.t0=performance.now(); p.base=null;
+      cvActive=p; p.until=performance.now()+170; p.t0=performance.now(); p.base=null;
     } else {
       if(cvActive!==p) return;
       // async content (skeleton -> real cards / refresh) replaced the list mid-transition: keep the conveyor going
@@ -12591,9 +12591,9 @@ document.addEventListener('click',e=>{
         c.style.left=s.r.left+'px'; c.style.top=(s.r.top-dy)+'px';
         c.style.width=s.r.width+'px'; c.style.height=s.r.height+'px';
         c.style.margin='0';
-        c.style.setProperty('--cv-delay',Math.min(30,i*10)+'ms');
+        c.style.setProperty('--cv-delay',Math.min(15,i*5)+'ms');
         c.classList.add('cv-lite');
-        c.style.setProperty('--cv-to',dir>0?'-108vw':'108vw');
+        c.style.setProperty('--cv-to',dir>0?'-50vw':'50vw');
         ov.appendChild(c);
       });
       document.body.appendChild(ov);
@@ -12601,7 +12601,7 @@ document.addEventListener('click',e=>{
     }
     // incoming cards roll in from the opposite side
     const kids=cvApplyIn(p);
-    const total=175+Math.min(48,(Math.max(1,kids)-1)*12)+15;
+    const total=110+Math.min(18,(Math.max(1,kids)-1)*6)+4;
     cvTimers.push(setTimeout(()=>{ if(gen===cvGen) cvClear(); },total));
     cvTimers.push(setTimeout(()=>{ if(gen===cvGen) cvClear(); },1400)); // safety fallback
   };
@@ -12614,8 +12614,8 @@ document.addEventListener('click',e=>{
     const elapsed=Math.max(0,performance.now()-(p.t0||performance.now()));
     kids.forEach((el,i)=>{
       el.classList.remove('cv-in');
-      el.style.setProperty('--cv-from',dir>0?'108vw':'-108vw');
-      el.style.setProperty('--cv-delay',Math.max(-elapsed,Math.min(48,i*12)-elapsed)+'ms');
+      el.style.setProperty('--cv-from',dir>0?'42vw':'-42vw');
+      el.style.setProperty('--cv-delay',Math.max(-elapsed,Math.min(18,i*6)-elapsed)+'ms');
       void el.offsetWidth;
       el.classList.add('cv-in');
     });
@@ -12827,8 +12827,8 @@ document.addEventListener('click',e=>{
     const t=e.changedTouches[0];
     const dx=t?t.clientX-d.x:0, dy=t?t.clientY-d.y:0;
     const dt=Math.max(1,performance.now()-d.t0);
-    const flick=Math.abs(dx)>32 && Math.abs(dx)/dt>0.45;
-    const pass=(Math.abs(dx)>58||flick) && Math.abs(dx)>Math.abs(dy)*1.45;
+    const flick=Math.abs(dx)>28 && Math.abs(dx)/dt>0.4;
+    const pass=(Math.abs(dx)>52||flick) && Math.abs(dx)>Math.abs(dy)*1.45;
     // prevent the older touchend swipe handlers from double-switching
     try{ touchStartX=0; }catch{}
     e.stopImmediatePropagation();
@@ -12841,7 +12841,8 @@ document.addEventListener('click',e=>{
     let i=o.indexOf(sport); if(i<0) i=0;
     const stp=dx<0?1:-1;
     const next=o[(i+stp+o.length)%o.length];
-    for(const it of items){ it.tx=0; it.kx=0; }
+    // committed swipe: drop the drag offset instantly so the conveyor starts from rest (no spring-back lag)
+    for(const it of items){ it.tx=0; it.kx=0; it.x=0; it.vx=0; it.wx=it.wy=''; if(!it.y) clearT(it.el); else writeT(it); }
     if(!next||next===sport){ wake(); return; }
     try{ triggerHaptic('tab'); }catch{}
     if(typeof window.__cvArm==='function') window.__cvArm(stp);
