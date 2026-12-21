@@ -2943,17 +2943,9 @@ html[data-effects="off"] #list .uf-evcard,html[data-effects="off"] #list .rp-car
 .ft-ab{font-weight:900;color:#fff}
 .ft-sc{font-weight:900}
 
-/* ===== SD-83: conveyor-belt side-scroll transitions ===== */
+/* ===== SD-83/84: single-layer side-scroll slide (one GPU layer on #list, no cloned overlays) ===== */
 html.cv-lock,html.cv-lock body{overflow-x:clip}
-.cv-exit{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
-.cv-exit .cv-out{animation:cvOut 90ms cubic-bezier(.3,0,.2,1) var(--cv-delay,0ms) both;will-change:transform,opacity}
-@keyframes cvOut{0%{transform:translate3d(0,0,0);opacity:1}60%{opacity:.7}100%{transform:translate3d(var(--cv-to,-50vw),0,0);opacity:0}}
-#list.cv-stage{overflow-x:clip}
-#list>.cv-in{animation:cvIn 110ms cubic-bezier(.16,1,.3,1) var(--cv-delay,0ms) both;will-change:transform,opacity}
-@keyframes cvIn{0%{transform:translate3d(var(--cv-from,42vw),0,0);opacity:.15}100%{transform:translate3d(0,0,0);opacity:1}}
-@media (prefers-reduced-motion:reduce){.cv-exit{display:none}#list>.cv-in{animation:none}}
-html[data-rm="1"] .cv-exit{display:none}
-html[data-rm="1"] #list>.cv-in{animation:none!important}
+#list.cv-slide{will-change:transform,opacity}
 
 /* ===== SD-74: obvious record pills ===== */
 #list .game.rt .rt-name small{display:inline-flex;align-items:center;font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.25;color:rgba(255,255,255,.88);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:1px 7px;margin-left:2px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -3047,8 +3039,6 @@ html[data-effects="off"] #list .game.rt,html[data-effects="off"] #list .game.rt.
 #list .game.rt,#list .rp-card,#list .uf-evcard{transition:box-shadow .22s ease,opacity .22s ease}
 #list .game.rt,#list .rp-card,#list .uf-evcard,#list .al-sec{translate:none}
 #finals-ticker .ft-track{will-change:transform;contain:layout style}
-.cv-exit .cv-out.cv-lite{box-shadow:0 8px 18px -8px rgba(0,0,0,.6)!important}
-.cv-exit .cv-out.cv-lite::before{animation:none!important}
 
 /* ===== Speed pass 2: no backdrop blur on fixed/scrolling surfaces, cheaper logo shadows, isolated background ===== */
 header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(180deg,rgba(24,35,56,.95),rgba(11,18,32,.97))!important}
@@ -3246,6 +3236,150 @@ function ttlSet(k,data,ttlMs){
   if(!(ttlMs>0)) return;
   save(ttlKey(k),{at:Date.now(),exp:Date.now()+ttlMs,data});
 }
+
+// ===== SD-84: hot in-memory per-sport cache + async IndexedDB cache =====
+const SPORT_MEM=Object.create(null); // sp -> {games, updatedAt, hasLive, slateReady, upcomingAt}
+window.SPORT_MEM=SPORT_MEM;
+const IDB_NAME='grok-scoreboard-cache-v1';
+const IDB_HEAVY_RE=/^(games-|scoreboardDays-v1-|rp-cache-|st-v2-|pm-v1-)/;
+const idbMirror=new Map(); // heavy key -> parsed value (sync reads without localStorage)
+let idbOK=null, idbDbP=null;
+const idbPending=new Map(); let idbFlushT=0;
+function idbOpen(){
+  if(idbDbP) return idbDbP;
+  idbDbP=new Promise(res=>{
+    try{
+      if(typeof indexedDB==='undefined'||!indexedDB){ idbOK=false; return res(null); }
+      const req=indexedDB.open(IDB_NAME,1);
+      req.onupgradeneeded=()=>{ const db=req.result; if(!db.objectStoreNames.contains('kv')) db.createObjectStore('kv',{keyPath:'k'}); };
+      req.onsuccess=()=>{ idbOK=true; res(req.result); };
+      req.onerror=()=>{ idbOK=false; res(null); };
+      req.onblocked=()=>{ idbOK=false; res(null); };
+    }catch{ idbOK=false; res(null); }
+  });
+  return idbDbP;
+}
+function idbReq(mode,fn){
+  return idbOpen().then(db=>{
+    if(!db) return undefined;
+    return new Promise(res=>{
+      try{
+        const tx=db.transaction('kv',mode); const st=tx.objectStore('kv');
+        const r=fn(st);
+        tx.oncomplete=()=>res(r&&'result' in r?r.result:true);
+        tx.onerror=()=>res(undefined); tx.onabort=()=>res(undefined);
+      }catch{ res(undefined); }
+    });
+  }).catch(()=>undefined);
+}
+function idbGet(k){ return idbReq('readonly',st=>st.get(k)).then(r=>r&&typeof r==='object'&&'v' in r?r.v:undefined); }
+function idbGetAll(){ return idbReq('readonly',st=>st.getAll()).then(r=>Array.isArray(r)?r:[]); }
+function idbFlush(){
+  idbFlushT=0;
+  if(!idbPending.size) return Promise.resolve();
+  const batch=[...idbPending.entries()]; idbPending.clear();
+  return idbOpen().then(db=>{
+    if(!db){ for(const [k,v] of batch){ if(v!==undefined) _lsSave(k,v); } return false; }
+    return new Promise(res=>{
+      try{
+        const tx=db.transaction('kv','readwrite'); const st=tx.objectStore('kv');
+        for(const [k,v] of batch){ if(v===undefined) st.delete(k); else st.put({k,v,at:Date.now()}); }
+        tx.oncomplete=()=>{ // IDB holds the heavy blob: drop the duplicate localStorage copy
+          for(const [k] of batch){ try{ localStorage.removeItem(k); savedRaw.delete(k); }catch{} }
+          res(true);
+        };
+        tx.onerror=()=>{ for(const [k,v] of batch){ if(v!==undefined) _lsSave(k,v); } res(false); };
+        tx.onabort=tx.onerror;
+      }catch{ for(const [k,v] of batch){ if(v!==undefined) _lsSave(k,v); } res(false); }
+    });
+  });
+}
+function idbSet(k,v){
+  if(v===undefined) idbMirror.delete(k); else idbMirror.set(k,v);
+  idbPending.set(k,v);
+  if(!idbFlushT) idbFlushT=setTimeout(idbFlush,250);
+}
+function idbDel(k){ idbSet(k,undefined); }
+function idbPrune(maxAgeMs){
+  const cut=Date.now()-(maxAgeMs||14*864e5);
+  return idbGetAll().then(rows=>{ for(const r of rows){ if(r&&r.at&&r.at<cut) idbDel(r.k); } });
+}
+// route heavy cache blobs through the mirror + IndexedDB; everything else stays in localStorage
+const _lsSave=save;
+save=function(k,v){
+  if(IDB_HEAVY_RE.test(k)){ idbSet(k,v); return; }
+  return _lsSave(k,v);
+};
+const _lsLoad=load;
+load=function(k,d){
+  if(IDB_HEAVY_RE.test(k)&&idbMirror.has(k)){ const v=idbMirror.get(k); return v===undefined?d:v; }
+  return _lsLoad(k,d);
+};
+function memHasLive(list){ return (list||[]).some(g=>g&&g.state==='in'); }
+function memPutSport(sp,list,extra){
+  const prev=SPORT_MEM[sp]||{};
+  SPORT_MEM[sp]={
+    games:list,
+    updatedAt:(extra&&extra.updatedAt)||Date.now(),
+    hasLive:memHasLive(list),
+    slateReady:extra&&'slateReady' in extra?!!extra.slateReady:(prev.slateReady!==false),
+    upcomingAt:extra&&extra.upcomingAt!=null?extra.upcomingAt:(prev.upcomingAt||Date.now()),
+  };
+  return SPORT_MEM[sp];
+}
+function memFresh(mem){
+  if(!mem||!mem.updatedAt) return false;
+  return Date.now()-mem.updatedAt < (mem.hasLive?20_000:90_000);
+}
+function memHydrateRaw(sp,raw,at,slateReady,upcomingAt){
+  if(!Array.isArray(raw)||!raw.length) return;
+  if(SPORT_MEM[sp]&&SPORT_MEM[sp].updatedAt>=at) return;
+  const list=raw.map(g=>({...g,date:new Date(g.date)})).filter(g=>!Number.isNaN(g.date.getTime()));
+  try{ markIndoor(list,sp); }catch{}
+  SPORT_MEM[sp]={games:list,updatedAt:at||0,hasLive:memHasLive(list),slateReady:!!slateReady,upcomingAt:upcomingAt||0,fromCache:true};
+}
+// boot: synchronous localStorage seed (legacy caches), then async IndexedDB hydration for everything
+function memSeedFromLocalStorage(){
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i); if(!k) continue;
+      if(k.startsWith('games-')){
+        const sp=k.slice(6); if(!SPORTS[sp]) continue;
+        const raw=_lsLoad(k,null); if(!Array.isArray(raw)) continue;
+        const dc=_lsLoad('scoreboardDays-v1-'+sp,null);
+        memHydrateRaw(sp,raw,0,!!(dc&&dc.days),dc?.upcomingAt||0);
+      }
+    }
+  }catch{}
+}
+let idbBootDone=false;
+const idbBootP=idbGetAll().then(rows=>{
+  for(const r of rows||[]){ if(r&&r.k&&!idbMirror.has(r.k)) idbMirror.set(r.k,r.v); }
+  for(const r of rows||[]){
+    if(!r||!r.k||!r.k.startsWith('games-')) continue;
+    const sp=r.k.slice(6); if(!SPORTS[sp]||sp==='racing'||sp==='pga') continue;
+    const dc=idbMirror.get('scoreboardDays-v1-'+sp);
+    memHydrateRaw(sp,r.v,r.at||0,!!(dc&&dc.days)||true,dc?.upcomingAt||0);
+  }
+  // standings -> stMem
+  try{ for(const [k,v] of idbMirror){ if(k.startsWith('st-v2-')&&v&&v.data&&v.at){ const sp=k.slice(6); if(!stMem.has(sp)) stMem.set(sp,v); } } }catch{}
+  // racing / PGA caches -> RP (module loads later; it reads via load() which sees the mirror)
+  idbBootDone=true;
+  try{ window.dispatchEvent(new CustomEvent('idb-hydrated')); }catch{}
+  // legacy localStorage heavy keys: migrate into IDB once, then drop the localStorage copy
+  if(idbOK){
+    try{
+      const mig=[];
+      for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&IDB_HEAVY_RE.test(k)) mig.push(k); }
+      for(const k of mig){ if(!idbMirror.has(k)){ const v=_lsLoad(k,undefined); if(v!==undefined){ idbMirror.set(k,v); idbPending.set(k,v); } } else { try{ localStorage.removeItem(k); }catch{} } }
+      if(idbPending.size&&!idbFlushT) idbFlushT=setTimeout(idbFlush,250);
+    }catch{}
+  }
+  try{ idbPrune(); }catch{}
+  return true;
+}).catch(()=>{ idbBootDone=true; return false; });
+idbOpen();
+
 function longTtlForUrl(url){
   const u=String(url||'');
   if(u.includes('en.wikipedia.org/')) return 24*3600e3;
@@ -3475,6 +3609,10 @@ function parseCfp(d){
   if(!p) return {seeds:[],headline:'',kind:'none',ap};
   const ranks=(p.ranks||[]).slice(0,kind==='seeds'?12:12);
   return {kind,headline:p.shortHeadline||p.headline||p.name||'',seeds:ranks.map(mp),ap};
+}
+function standingsReady(sp){ // true when render() can already use cached standings (or the sport has none)
+  if(!ST_PATH[sp]&&sp!=='cfb') return true;
+  return !!stRec(sp);
 }
 function ensureStandings(sp){
   if(!ST_PATH[sp]&&sp!=='cfb') return Promise.resolve(null);
@@ -4453,11 +4591,17 @@ function flattenDays(days,bounds){
   return found;
 }
 
-async function refresh(){
+function gamesSig(list){
+  try{ return (list||[]).map(g=>[g.id,g.state,g.detail||'',(g.teams||[]).map(t=>t.score).join('-'),g.clock||'',g.period||''].join(':')).join('|'); }catch{ return String(Math.random()); }
+}
+async function refresh(opts){
+  const silent=!!(opts&&opts.silent===true);
   clearTimeout(timer);
   const manual=refreshManual; refreshManual=false;
-  loadBegin();
+  if(!silent) loadBegin();
   const mine=++request,key=sport;
+  const _sportInflight=(sportFetchInflight.get(key));
+  if(_sportInflight){ try{ await _sportInflight; }catch{} if(mine!==request||key!==sport){ if(!silent) loadCount=Math.max(0,loadCount-1); return; } }
   const cfg=SPORTS[key];
   try{
     const bounds=slateWindow(cfg);
@@ -4507,21 +4651,25 @@ async function refresh(){
       try{laSitDetect(prev,found,updated,key);}catch(e){}
     }
     for(const g of found){const o=prev.get(g.id);if(o&&o.state===g.state){g.weather=o.weather;g.weatherLong=o.weatherLong;if(o.poly)g.poly=o.poly;if(o.pmMkts)g.pmMkts=o.pmMkts;}}
+    const _changed=gamesSig(found)!==gamesSig(games);
     games=found; if(key==='ufc') buildUfcEventMap(found); updated=new Date();
+    try{ memPutSport(key,found,{updatedAt:Date.now(),slateReady,upcomingAt}); }catch{}
     if(!/^\d+ (games?|fights?)/.test($('note').textContent)) $('note-txt').textContent=updatedNoteText();
     recordOdds(found,key);
     save('games-'+key,found.map(g=>({...g,date:g.date.toISOString()})));
     saveLiveCount(key,found);
     saveDayCache(key,days,upcomingAt);
-    render();
+    if(!silent||_changed||sportLoading) render();
     const extrasBefore=extrasKey(found);
     addExtras(found,cfg,key).then(()=>{if(mine===request&&key===sport){if(extrasKey(found)!==extrasBefore)render(true);refreshOpenDetail();}});
   }catch(err){
     if(mine!==request){loadCount=Math.max(0,loadCount-1);return;}
     $('note-txt').textContent=games.length?'Showing saved scores. Check connection.':'Couldn’t load scores. Check connection. ('+err.message+')';
   }
-  loadEnd(mine===request, manual);
+  if(!silent) loadEnd(mine===request, manual);
+  else if(mine===request) sportLoading=false;
   if(!document.hidden)timer=setTimeout(refresh,games.some(g=>g.state==='in')?25000:120000);
+  try{ prewarmKick(); }catch{}
 }
 
 const memo=new Map();
@@ -6315,6 +6463,30 @@ loadCustomTicket();
 })();
 
 function show(){
+  const sp0=sport;
+  const mem=SPORT_MEM[sp0];
+  if(mem&&Array.isArray(mem.games)&&mem.games.length){
+    // SD-84: instant switch from hot memory — no localStorage parse, no skeleton, no "cached scores" flicker
+    sportLoading=false;
+    games=mem.games;
+    slateReady=!!mem.slateReady;
+    upcomingAt=mem.upcomingAt||0;
+    updated=mem.updatedAt?new Date(mem.updatedAt):null;
+    markIndoor(games);
+    $('note-txt').textContent=updated?updatedNoteText():(games.length+' games');
+    render();
+    ppOpen=false; ppRender();
+    {const sp=sport; const hadSt=standingsReady(sp); ensureStandings(sp).then(()=>{if(sport===sp){ if(!hadSt) render(true); if(ppOpen) ppRender(); }});} 
+    if(memFresh(mem)){
+      // fresh enough: no network fetch now; the regular poll timer picks it up
+      clearTimeout(timer);
+      if(!document.hidden) timer=setTimeout(refresh,mem.hasLive?Math.max(1000,25000-(Date.now()-mem.updatedAt)):Math.max(1000,120000-(Date.now()-mem.updatedAt)));
+    } else {
+      refresh({silent:true}); // stale: silent background refresh, re-render only if changed
+    }
+    try{ prewarmKick(); }catch{}
+    return;
+  }
   sportLoading=true;
   slateReady=false;
   upcomingAt=0;
@@ -6325,8 +6497,14 @@ function show(){
   $('note-txt').textContent=games.length?'Showing cached scores…':'Loading…';
   render();
   ppOpen=false; ppRender();
-  {const sp=sport; ensureStandings(sp).then(()=>{if(sport===sp){render(true); if(ppOpen) ppRender();}});}
-  refresh();
+  {const sp=sport; const hadSt=standingsReady(sp); ensureStandings(sp).then(()=>{if(sport===sp){ if(!hadSt) render(true); if(ppOpen) ppRender(); }});} 
+  // if a background pre-warm for this sport is in flight, let it land first instead of duplicating the request
+  const inflight=sportFetchInflight.get(sp0);
+  if(inflight){
+    inflight.then(()=>{ if(sport!==sp0) return; const m=SPORT_MEM[sp0]; if(m&&m.games&&m.games.length){ show(); } else refresh(); }).catch(()=>{ if(sport===sp0) refresh(); });
+  } else if(!cachedGames.length && !idbBootDone){
+    idbBootP.then(()=>{ if(sport!==sp0) return; const m=SPORT_MEM[sp0]; if(m&&m.games&&m.games.length&&!games.length){ show(); } else refresh(); });
+  } else refresh();
 }
 
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('[data-ufs-bout]')){ e.preventDefault(); e.target.click(); } });
@@ -9027,8 +9205,117 @@ $('detail').addEventListener('keydown',e=>{
   },{passive:true});
   d.addEventListener('touchcancel',()=>{track=false},{passive:true});
 })();
+
+// ===== SD-84: isolated per-sport background fetch + gentle adjacent-first pre-warm queue =====
+const sportFetchInflight=new Map();
+function bgDayCache(sp){
+  const raw=load('scoreboardDays-v1-'+sp,null);
+  const days={};
+  if(raw&&raw.days) for(const [k,list] of Object.entries(raw.days)) days[k]=(list||[]).map(g=>({...g,date:new Date(g.date),slate:g.slate||k}));
+  return {days, upcomingAt:raw?.upcomingAt||0};
+}
+// Fetches sport sp WITHOUT touching global games/sport/slateReady/DOM. Stores into SPORT_MEM + IndexedDB.
+function fetchSportIsolated(sp){
+  if(sportFetchInflight.has(sp)) return sportFetchInflight.get(sp);
+  const p=(async()=>{
+    const cfg=SPORTS[sp]; if(!cfg||sp==='racing'||sp==='pga') return null;
+    const mem=SPORT_MEM[sp];
+    const bounds=slateWindow(cfg);
+    const dc=bgDayCache(sp);
+    let days, slateReady, upcomingAt;
+    if(mem&&mem.slateReady&&Array.isArray(mem.games)){ days=gamesByDay(mem.games); slateReady=true; upcomingAt=mem.upcomingAt||dc.upcomingAt||0; }
+    else { days={...dc.days}; slateReady=false; upcomingAt=dc.upcomingAt||0; }
+    const full=!slateReady;
+    const want=new Set();
+    const today=etShift(0), yesterday=etShift(-1);
+    if(full){
+      for(const ds of bounds.days){
+        const past=ds<yesterday;
+        if(sp==='cfb'&&past&&Object.prototype.hasOwnProperty.call(days,ds)&&settledDay(days[ds])) continue;
+        want.add(ds);
+      }
+    }else{
+      const live=new Set([today,yesterday]);
+      for(const g of mem.games) if(g.state==='in') live.add(g.slate||slateDay(g));
+      for(const ds of live) if(bounds.daySet.has(ds)) want.add(ds);
+      if(Date.now()-upcomingAt>=UPCOMING_MS) for(const ds of bounds.days) if(ds>today) want.add(ds);
+    }
+    const fetched=want.size?await loadSlate(sp,cfg,want,full):{};
+    let replaced=0;
+    for(const ds of want){ if(!Object.prototype.hasOwnProperty.call(fetched,ds)) continue; days[ds]=fetched[ds]; replaced++; }
+    for(const ds of Object.keys(days)) if(!bounds.daySet.has(ds)) delete days[ds];
+    const found=flattenDays(days,bounds);
+    if(full&&!replaced&&!found.length) return null;
+    if(replaced) slateReady=true;
+    if(full||Date.now()-upcomingAt>=UPCOMING_MS) upcomingAt=Date.now();
+    const prevList=(SPORT_MEM[sp]&&SPORT_MEM[sp].games)||[];
+    const prev=new Map(prevList.map(x=>[x.id,x]));
+    for(const g of found){ const o=prev.get(g.id); if(o&&o.state===g.state){ g.weather=o.weather; g.weatherLong=o.weatherLong; if(o.poly) g.poly=o.poly; if(o.pmMkts) g.pmMkts=o.pmMkts; } }
+    markIndoor(found,sp);
+    memPutSport(sp,found,{updatedAt:Date.now(),slateReady,upcomingAt});
+    save('games-'+sp,found.map(g=>({...g,date:g.date.toISOString()})));
+    saveDayCache(sp,days,upcomingAt);
+    try{ saveLiveCount(sp,found); paintSportBadges(); }catch{}
+    try{ ensureStandings(sp); }catch{}
+    return SPORT_MEM[sp];
+  })().finally(()=>{ sportFetchInflight.delete(sp); });
+  sportFetchInflight.set(sp,p);
+  return p;
+}
+const PW={queue:[],running:false,started:false,timer:0,done:[]};
+function pwIdle(fn,delay){
+  PW.timer=setTimeout(()=>{
+    PW.timer=0;
+    if(typeof requestIdleCallback==='function') requestIdleCallback(()=>fn(),{timeout:600});
+    else fn();
+  },delay);
+}
+function pwOrder(){
+  let o=[];
+  try{ o=typeof window.__cvSportOrder==='function'?window.__cvSportOrder():Object.keys(SPORTS); }catch{ o=Object.keys(SPORTS); }
+  return o.filter(s=>SPORTS[s]);
+}
+function pwBuildQueue(){
+  const o=pwOrder(); if(!o.length) return [];
+  let i=o.indexOf(sport); if(i<0) i=0;
+  const seen=new Set([sport]), out=[];
+  // adjacent first: right, left, then expanding outward
+  for(let d=1; d<o.length; d++){
+    for(const j of [i+d, i-d]){
+      const idx=((j%o.length)+o.length)%o.length;
+      const sp=o[idx];
+      if(seen.has(sp)) continue;
+      seen.add(sp); out.push(sp);
+    }
+  }
+  return out;
+}
+function pwStep(){
+  PW.running=false;
+  if(document.hidden||navigator.onLine===false) return; // paused; resumes on visibilitychange
+  const sp=PW.queue.shift();
+  if(!sp){ PW.started=true; return; }
+  const next=()=>{ pwIdle(pwStep, 350+Math.floor(Math.random()*100)); };
+  if(sp===sport){ next(); return; }
+  if(sp==='racing'||sp==='pga'){
+    try{ if(typeof window.__rpPrewarm==='function') Promise.resolve(window.__rpPrewarm(sp)).catch(()=>{}).then(next); else next(); }catch{ next(); }
+    return;
+  }
+  if(memFresh(SPORT_MEM[sp]) || sportFetchInflight.has(sp)){ next(); return; }
+  fetchSportIsolated(sp).then(()=>{ PW.done.push(sp); }).catch(()=>{}).then(next);
+}
+function prewarmKick(){
+  if(PW.started||PW.running||PW.timer) return;
+  if(document.hidden||navigator.onLine===false) return;
+  PW.running=true;
+  pwIdle(()=>{ PW.queue=pwBuildQueue(); PW.running=true; pwStep(); }, 900);
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && PW.queue.length && !PW.running && !PW.timer){ PW.running=true; pwIdle(pwStep,400); } });
+window.__prewarmState=()=>({queue:PW.queue.slice(),done:PW.done.slice(),started:PW.started,mem:Object.fromEntries(Object.entries(SPORT_MEM).map(([k,v])=>[k,{n:v.games.length,updatedAt:v.updatedAt,hasLive:v.hasLive,slateReady:v.slateReady,fromCache:!!v.fromCache}]))});
+
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost' || location.hostname==='127.0.0.1')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }); }
 smartInterval(tickCountdowns,30000);
+try{ memSeedFromLocalStorage(); }catch{}
 if(sport!=='racing'&&sport!=='pga') show(); // Racing/PGA load from their own module at the end
 // ---- Hide top header when scrolling down, reveal on scroll up ----
 (function(){
@@ -10698,6 +10985,7 @@ document.addEventListener('click',e=>{
     })();
     return RP.loading[sp];
   }
+  window.__rpPrewarm=function(sp){ try{ rpCached(sp); }catch{} const c=RP[sp]; if(c&&Date.now()-c.at<TTL) return Promise.resolve(); return rpLoad(sp,false); };
   function rpCached(sp){ if(RP[sp]) return; const c=load('rp-cache-'+sp,null); if(c){ for(const e of c.events||[]){ for(const k of ['date','end','raceDate','finishDate']) if(e[k]&&!(e[k] instanceof Date)) e[k]=new Date(e[k]); for(const s of e.sessions||[]) if(s.date&&!(s.date instanceof Date)) s.date=new Date(s.date); } RP[sp]=c; } }
 
   // ---- Racing details upgrade helpers ----
@@ -12496,21 +12784,46 @@ document.addEventListener('click',e=>{
 })();
 
 
-// ===== SD-83: Directional conveyor-belt tile transitions + horizontal swipe between visible sports =====
+// ===== SD-83/84: single-layer side-scroll slide on #list + horizontal swipe between visible sports =====
 (function(){
-  let cvPend=null, cvOverlay=null, cvTimers=[], cvGen=0;
+  let cvPend=null, cvActiveAnim=null, cvDragX=0, cvBackAnim=null;
+  const CV_MS=135, CV_EASE='cubic-bezier(0.22, 1, 0.36, 1)', CV_FROM=32;
   const cvRM=()=>{ try{ return reduceMotion(); }catch{ return false; } };
-  function cvClear(){
-    cvTimers.forEach(t=>clearTimeout(t)); cvTimers=[];
-    if(cvOverlay){ cvOverlay.remove(); cvOverlay=null; }
-    cvActive=null;
-    const list=document.getElementById('list');
-    if(list){
-      list.classList.remove('cv-stage');
-      for(const el of list.querySelectorAll('.cv-in')){ el.classList.remove('cv-in'); el.style.removeProperty('--cv-delay'); el.style.removeProperty('--cv-from'); }
-    }
+  const L=()=>document.getElementById('list');
+  function cvStopAnim(){
+    if(cvActiveAnim){ try{ cvActiveAnim.cancel(); }catch{} cvActiveAnim=null; }
+    if(cvBackAnim){ try{ cvBackAnim.cancel(); }catch{} cvBackAnim=null; }
+  }
+  function cvReset(){
+    cvStopAnim();
+    const list=L();
+    if(list){ list.style.transform=''; list.style.opacity=''; list.classList.remove('cv-slide'); }
+    cvDragX=0;
     document.documentElement.classList.remove('cv-lock');
   }
+  // live finger drag-follow: the whole list glides with the finger (one composited layer)
+  window.__cvDrag=function(dx){
+    const list=L(); if(!list||cvRM()) return;
+    cvStopAnim();
+    cvDragX=dx;
+    list.classList.add('cv-slide');
+    document.documentElement.classList.add('cv-lock');
+    list.style.opacity='';
+    list.style.transform='translate3d('+dx.toFixed(1)+'px,0,0)';
+  };
+  window.__cvDragEnd=function(commit){
+    const list=L(); if(!list) return;
+    if(commit){ // committed: clear the drag offset instantly; the incoming slide starts right after
+      if(!cvActiveAnim){ list.style.transform=''; }
+      cvDragX=0; return;
+    }
+    const from=cvDragX; cvDragX=0;
+    if(!from||cvRM()){ cvReset(); return; }
+    cvStopAnim();
+    const a=list.animate([{transform:'translate3d('+from.toFixed(1)+'px,0,0)'},{transform:'translate3d(0,0,0)'}],{duration:140,easing:CV_EASE});
+    cvBackAnim=a;
+    a.onfinish=a.oncancel=()=>{ if(cvBackAnim===a){ cvBackAnim=null; if(!cvActiveAnim&&!cvDragX) cvReset(); } };
+  };
   window.__cvSportOrder=function cvSportOrder(){
     let o=[];
     try{ o=typeof window.__dockOrder==='function'?window.__dockOrder():[...document.querySelectorAll('#sports [data-sports]')].map(b=>b.dataset.sports); }catch{}
@@ -12519,25 +12832,12 @@ document.addEventListener('click',e=>{
     const hs=new Set(Array.isArray(hid)?hid:[]);
     return o.filter(s=>SPORTS[s]&&(!hs.has(s)||s===sport));
   }
-  function cvVisibleKids(list){
-    const vh=innerHeight, out=[];
-    for(const el of list.children){
-      const r=el.getBoundingClientRect();
-      if(r.bottom<0||r.top>vh||r.height===0) continue;
-      out.push(el);
-      if(out.length>=4) break;
-    }
-    return out;
-  }
-  // dir: +1 = moved to a tab on the right (outgoing pulled left, incoming from right); -1 = opposite
+  // dir: +1 = moved to a tab on the right (incoming glides in from the right); -1 = opposite
   window.__cvArm=function(dir){
     cvPend=null;
-    if(!dir||cvRM()) { cvClear(); return; }
-    cvClear();
-    const list=document.getElementById('list'); if(!list) return;
-    const kids=cvVisibleKids(list);
-    const snap=kids.map(el=>{ const r=el.getBoundingClientRect(); const c=el.cloneNode(true); return {c,r}; });
-    cvPend={dir, snap, sy:scrollY};
+    cvStopAnim();
+    if(!dir||cvRM()) { cvPend=null; cvReset(); return; }
+    cvPend={dir};
   };
   window.__cvSportDir=function(from,to){
     const o=window.__cvSportOrder(), a=o.indexOf(from), b=o.indexOf(to);
@@ -12550,115 +12850,34 @@ document.addEventListener('click',e=>{
     return b>a?1:-1;
   };
   // Called by paintList right BEFORE it swaps DOM
-  let cvActive=null;
   window.__cvBeforePaint=function(){
-    if(cvPend) return {p:cvPend,start:true};
-    if(cvActive&&performance.now()<cvActive.until) return {p:cvActive,start:false};
-    return null;
+    return cvPend?{p:cvPend,start:true}:null;
   };
   // Called by paintList right AFTER it swaps DOM
-  window.__cvAfterPaint=function(p){
-    if(!p) return;
-    const start=p.start; p=p.p;
-    if(start){
-      if(cvPend!==p) return;
-      cvPend=null;
-      cvActive=p; p.until=performance.now()+170; p.t0=performance.now(); p.base=null;
-    } else {
-      if(cvActive!==p) return;
-      // async content (skeleton -> real cards / refresh) replaced the list mid-transition: keep the conveyor going
-      const list0=document.getElementById('list');
-      const sig=[...(list0?list0.children:[])].map(e=>e.tagName+'.'+e.className.replace(/\bcv-in\b/,'')).join('|');
-      if(sig===p.base) return;
-    }
-    if(cvRM()) return;
-    const list=document.getElementById('list'); if(!list) return;
-    const gen=start?++cvGen:cvGen;
+  window.__cvAfterPaint=function(h){
+    if(!h||!h.start) return;
+    const p=h.p;
+    if(cvPend!==p) return;
+    cvPend=null;
+    const list=L(); if(!list||cvRM()){ cvReset(); return; }
+    cvStopAnim();
+    cvDragX=0;
     const dir=p.dir;
     document.documentElement.classList.add('cv-lock');
-    if(!start){ cvApplyIn(p); return; }
-    // exit overlay with cloned outgoing cards, fixed over their old viewport positions
-    if(p.snap.length){
-      const ov=document.createElement('div');
-      ov.className='cv-exit'; ov.setAttribute('aria-hidden','true');
-      const dy=scrollY-p.sy;
-      p.snap.forEach((s,i)=>{
-        const c=s.c;
-        c.removeAttribute('id');
-        c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
-        c.classList.add('cv-out');
-        c.style.position='absolute';
-        c.style.left=s.r.left+'px'; c.style.top=(s.r.top-dy)+'px';
-        c.style.width=s.r.width+'px'; c.style.height=s.r.height+'px';
-        c.style.margin='0';
-        c.style.setProperty('--cv-delay',Math.min(15,i*5)+'ms');
-        c.classList.add('cv-lite');
-        c.style.setProperty('--cv-to',dir>0?'-50vw':'50vw');
-        ov.appendChild(c);
-      });
-      document.body.appendChild(ov);
-      cvOverlay=ov;
-    }
-    // incoming cards roll in from the opposite side
-    const kids=cvApplyIn(p);
-    const total=110+Math.min(18,(Math.max(1,kids)-1)*6)+4;
-    cvTimers.push(setTimeout(()=>{ if(gen===cvGen) cvClear(); },total));
-    cvTimers.push(setTimeout(()=>{ if(gen===cvGen) cvClear(); },1400)); // safety fallback
+    list.classList.add('cv-slide');
+    list.style.transform=''; list.style.opacity='';
+    const a=list.animate([
+      {transform:'translate3d('+(dir*CV_FROM)+'px,0,0)',opacity:0.15},
+      {transform:'translate3d(0,0,0)',opacity:1}
+    ],{duration:CV_MS,easing:CV_EASE,fill:'both'});
+    cvActiveAnim=a;
+    const done=()=>{ if(cvActiveAnim!==a) return; cvActiveAnim=null; try{ a.cancel(); }catch{} list.style.transform=''; list.style.opacity=''; list.classList.remove('cv-slide'); if(!cvDragX) document.documentElement.classList.remove('cv-lock'); };
+    a.onfinish=done;
+    a.oncancel=()=>{ if(cvActiveAnim===a){ cvActiveAnim=null; } };
   };
+  window.__cvSlideState=()=>{ const list=L(); return {anim:!!cvActiveAnim, tf:list?list.style.transform:null, op:list?list.style.opacity:null, exits:document.querySelectorAll('.cv-exit').length, ins:document.querySelectorAll('.cv-in,.cv-out').length}; };
 
-  function cvApplyIn(p){
-    const list=document.getElementById('list'); if(!list) return 0;
-    const dir=p.dir;
-    list.classList.add('cv-stage');
-    const kids=cvVisibleKids(list);
-    const elapsed=Math.max(0,performance.now()-(p.t0||performance.now()));
-    kids.forEach((el,i)=>{
-      el.classList.remove('cv-in');
-      el.style.setProperty('--cv-from',dir>0?'42vw':'-42vw');
-      el.style.setProperty('--cv-delay',Math.max(-elapsed,Math.min(18,i*6)-elapsed)+'ms');
-      void el.offsetWidth;
-      el.classList.add('cv-in');
-    });
-    p.base=[...list.children].map(e=>e.tagName+'.'+e.className.replace(/\bcv-in\b/,'')).join('|');
-    return kids.length;
-  }
-
-  // Horizontal swipe between visible sports (wraps around), capture phase so older swipe handlers don't double-switch
-  let sw=null;
-  const IGNORE='#finals-ticker,header,#sport-drawer,#a2hs,dialog,#pp-panel,#cal-ov,input,textarea,select,.dp-hscroll,.hscroll,.overflow-x,.uf-rk-scroll,.uf-viewbar,.sm-seg,.pp-body';
-  document.addEventListener('touchstart',e=>{
-    sw=null;
-    if(e.touches.length!==1) return;
-    const t=e.target;
-    if(t.closest&&t.closest(IGNORE)) return;
-    if(document.querySelector('dialog[open],.sd-dragging,.rail-dragging,.al-dragging')) return;
-    if(!(t.closest&&t.closest('main#list,#util-row')) && t!==document.body) return;
-    try{ if(typeof inHScroll==='function' && inHScroll(t,null)) return; }catch{}
-    sw={x:e.touches[0].clientX,y:e.touches[0].clientY};
-  },{passive:true,capture:true});
-  document.addEventListener('touchend',e=>{
-    if(!sw) return; const s=sw; sw=null;
-    const t=e.changedTouches[0]; if(!t) return;
-    const dx=t.clientX-s.x, dy=t.clientY-s.y;
-    return; // SD-83 rope: horizontal swipe release handled by the elastic drag-follow handler
-    if(Math.abs(dx)<=58||Math.abs(dx)<=Math.abs(dy)*1.45) return;
-    if(document.querySelector('dialog[open],.sd-dragging,.rail-dragging,.al-dragging')) return;
-    touchStartX=0;
-    e.stopImmediatePropagation();
-    if(sport==='racing'&&dx<0&&window.__rpSwipeSeries&&window.__rpSwipeSeries(1)) return;
-    if(sport==='racing'&&dx>0&&window.__rpSwipeSeries&&window.__rpSwipeSeries(-1)) return;
-    const o=window.__cvSportOrder(); if(o.length<2) return;
-    let i=o.indexOf(sport); if(i<0) i=0;
-    const step=dx<0?1:-1;
-    const next=o[(i+step+o.length)%o.length];
-    if(!next||next===sport) return;
-    try{ triggerHaptic('tab'); }catch{}
-    window.__cvArm(step);
-    recentExpanded=false;upcomingExpanded=false;resultsExpanded=false;pinnedExpanded=false;
-    sport=next; save('sport',sport); show();
-    try{ if(typeof paintGlow==='function') paintGlow(); }catch{}
-  },{passive:true,capture:true});
-  document.addEventListener('touchcancel',()=>{ sw=null; },{passive:true,capture:true});
+  document.addEventListener('touchcancel',()=>{},{passive:true,capture:true});
 })();
 
 
@@ -12807,16 +13026,14 @@ document.addEventListener('click',e=>{
       } else return;
     }
     const pull=rubber(dx);
-    items.forEach((it,i)=>{
-      const dist=Math.abs(i-drag.lead);
-      if(dist===0){ it.tx=pull; it.kx=0.42; }
-      else { it.tx=pull*Math.max(0.35,1-dist*0.14); it.kx=Math.max(0.08,0.24-dist*0.035); }
-    });
-    wake();
+    if(typeof window.__cvDrag==='function') window.__cvDrag(pull); // whole list follows the finger
+    else wake();
   },{passive:true,capture:true});
   function releaseDrag(){
     if(!drag) return;
+    const wasH=drag.horiz;
     drag=null;
+    if(wasH&&typeof window.__cvDragEnd==='function') window.__cvDragEnd(false);
     for(const it of items){ it.tx=0; it.kx=0; }
     wake();
   }
@@ -12833,17 +13050,18 @@ document.addEventListener('click',e=>{
     try{ touchStartX=0; }catch{}
     e.stopImmediatePropagation();
     drag=null;
-    if(!pass){ for(const it of items){ it.tx=0; it.kx=0; } wake(); return; }
-    if(sport==='racing'&&window.__rpSwipeSeries&&window.__rpSwipeSeries(dx<0?1:-1)){ for(const it of items){ it.tx=0; it.kx=0; } wake(); return; }
+    if(!pass){ if(typeof window.__cvDragEnd==='function') window.__cvDragEnd(false); return; }
+    if(sport==='racing'&&window.__rpSwipeSeries&&window.__rpSwipeSeries(dx<0?1:-1)){ if(typeof window.__cvDragEnd==='function') window.__cvDragEnd(false); return; }
     let o=[]; try{ o=window.__cvSportOrder?window.__cvSportOrder():[]; }catch{}
     if(!o.length){ try{ o=typeof window.__dockOrder==='function'?window.__dockOrder():Object.keys(SPORTS); }catch{ o=Object.keys(SPORTS);} }
-    if(o.length<2){ for(const it of items){ it.tx=0; it.kx=0; } wake(); return; }
+    if(o.length<2){ if(typeof window.__cvDragEnd==='function') window.__cvDragEnd(false); return; }
     let i=o.indexOf(sport); if(i<0) i=0;
     const stp=dx<0?1:-1;
     const next=o[(i+stp+o.length)%o.length];
-    // committed swipe: drop the drag offset instantly so the conveyor starts from rest (no spring-back lag)
+    // committed swipe: drop the drag offset instantly so the incoming slide starts clean (no spring-back)
+    if(typeof window.__cvDragEnd==='function') window.__cvDragEnd(true);
     for(const it of items){ it.tx=0; it.kx=0; it.x=0; it.vx=0; it.wx=it.wy=''; if(!it.y) clearT(it.el); else writeT(it); }
-    if(!next||next===sport){ wake(); return; }
+    if(!next||next===sport){ if(typeof window.__cvDragEnd==='function') window.__cvDragEnd(false); return; }
     try{ triggerHaptic('tab'); }catch{}
     if(typeof window.__cvArm==='function') window.__cvArm(stp);
     recentExpanded=false;upcomingExpanded=false;resultsExpanded=false;pinnedExpanded=false;
