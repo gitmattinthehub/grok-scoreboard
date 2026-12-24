@@ -5902,6 +5902,30 @@ html[data-theme="daylight"] #list .time-window::before{background:linear-gradien
 html[data-theme="daylight"] #list .time-window::after{background:linear-gradient(90deg,rgba(3,105,161,.55),rgba(3,105,161,0))}
 body.compact #list .time-window{justify-content:center;text-align:center;margin:5px 0 2px;font-size:.74rem;font-weight:900;letter-spacing:.09em}
 body.compact #list h2.sec-h + .time-window{margin-top:1px}
+
+
+/* SD-103: high-contrast Market Odds / Vegas ML bar (pregame + live cards). Compact hides .mp-wrap entirely. */
+#list .game.rt .mp-bar-hdr { font-size: .74rem; font-weight: 900; letter-spacing: .01em; color: #f8fafc; align-items: baseline; margin-bottom: 5px; }
+#list .game.rt .mp-bar-hdr > span { text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+#list .game.rt .mp-src { color: #e2e8f0; font-weight: 900; font-size: .62rem; letter-spacing: .09em; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); }
+#list .game.rt .mp-bar { position: relative; height: 9px; margin: 0 0 8px; overflow: visible; border-radius: 999px; background: rgba(2,6,23,.55); border: 1px solid rgba(255,255,255,.38); box-shadow: inset 0 1px 2px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.18); }
+#list .game.rt .mp-bar .mp-seg { position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(0,0,0,.22); filter: saturate(1.15); }
+#list .game.rt .mp-bar .mp-seg:first-child { border-radius: 999px 0 0 999px; }
+#list .game.rt .mp-bar .mp-seg:nth-child(2) { border-radius: 0 999px 999px 0; }
+#list .game.rt .mp-bar .mp-tick { position: absolute; top: -3px; bottom: -3px; left: var(--split, 50%); width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(2,6,23,.55), 0 0 7px 1px rgba(255,255,255,.85); pointer-events: none; }
+html[data-theme="daylight"] #list .game.rt .mp-bar-hdr { color: #0f172a !important; }
+html[data-theme="daylight"] #list .game.rt .mp-bar-hdr > span { text-shadow: none; }
+html[data-theme="daylight"] #list .game.rt .mp-src { color: #1e293b; background: rgba(15,23,42,.07); border-color: rgba(15,23,42,.28); }
+html[data-theme="daylight"] #list .game.rt .mp-bar { background: rgba(15,23,42,.10); border-color: rgba(15,23,42,.42); box-shadow: inset 0 1px 2px rgba(15,23,42,.18); }
+html[data-theme="daylight"] #list .game.rt .mp-bar .mp-tick { background: #fff; box-shadow: 0 0 0 1.5px rgba(15,23,42,.75), 0 0 5px rgba(15,23,42,.35); }
+/* SD-103: the odds strip stays dark slate in Daylight, so keep its labels light (old rule forced dark navy on dark). */
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-bar-hdr { color: #f8fafc !important; }
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-src { color: #e2e8f0; background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.24); }
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-bar { background: rgba(2,6,23,.55); border-color: rgba(255,255,255,.42); }
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-bar .mp-tick { box-shadow: 0 0 0 1px rgba(2,6,23,.55), 0 0 7px 1px rgba(255,255,255,.85); }
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip { background: rgba(30,41,59,.7) !important; border-color: rgba(255,255,255,.12) !important; }
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip span { color: #f1f5f9 !important; }
+html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip small { color: #cbd5e1 !important; }
 </style>
 </head>
 <body>
@@ -11719,13 +11743,14 @@ function marketPulseHTML(g, sp) {
     if (pa0 && ph0) { const tot = pa0 + ph0; pA = Math.round((pa0 / tot) * 100); pH = 100 - pA; }
   }
 
-  const colA = a?.color || '#38bdf8', colH = h?.color || '#f97316';
+  // SD-103: richer bar colors; lifts very dark team colors and separates similar pairs.
+  const [colA, colH] = [typeof oddsBarColor === 'function' ? oddsBarColor(a?.color).hex : (a?.color || '#38bdf8'), typeof oddsBarColor === 'function' ? oddsBarColor(h?.color).hex : (h?.color || '#f97316')];
   const verdictHTML = '<span class="mp-src">' + src + '</span>'; // v2.1.1: Vegas-verdict badge (ON PAR etc.) removed
 
   let bar = '';
   if (pA != null && pH != null) {
     bar = '<div class="mp-bar-hdr"><span>' + esc(a.name) + ' ' + pA + '%</span>' + verdictHTML + '<span>' + pH + '% ' + esc(h.name) + '</span></div>'
-      + '<div class="mp-bar"><div class="mp-seg" style="width:' + pA + '%;background:' + colA + '"></div><div class="mp-seg" style="width:' + pH + '%;background:' + colH + '"></div></div>';
+      + '<div class="mp-bar" style="--split:' + pA + '%"><div class="mp-seg" style="width:' + pA + '%;background:' + colA + '"></div><div class="mp-seg" style="width:' + pH + '%;background:' + colH + '"></div><i class="mp-tick" aria-hidden="true"></i></div>';
   } else if (g.state === 'in' && rep && rep.verdict) {
     bar = '<div class="mp-bar-hdr"><span>Vegas Line Check</span>' + verdictHTML + '</div>';
   }
@@ -11791,7 +11816,9 @@ function card(g){
     if(g.state==='pre'){
       const isF=favored&&t.name===favored.name;
 
-      right='<span class="rt-ml">'+(t.ml!==''&&t.ml!=null?'<a href="'+esc(kh)+'" target="_blank" rel="noopener" class="rt-mlb '+oddsPriceCls(t.ml)+(isF?' rt-fav':'')+'" style="font-weight:800;font-size:.9rem;background:#000c;padding:2px 7px;border-radius:6px;border:1px solid currentColor;text-decoration:none">'+esc(mlFmt(t.ml))+'</a>':'')+pctMove(g,i)+'</span>';
+      // SD-103: team-row ML pills removed (duplicate of the MONEYLINE box in the odds strip below); keep line-move arrows.
+      const pm=pctMove(g,i);
+      right=pm?'<span class="rt-ml">'+pm+'</span>':'';
     }else{
       const flash=fl&&fl.ch[i]&&g.state==='in';
       right=(laLead?'<span class="la-margin">+'+Math.abs(laSA-laSH)+'</span>':'')+(laHatRow?'<b class="la-plus la-plus-hat">🎩 HAT TRICK</b>':'')+(laPop&&laIsSlam(g._laSport||sport,laEv.d,g)?'<b class="la-plus la-plus-slam">GRAND SLAM</b>':!laHatRow&&laPop&&laTagText(g._laSport||sport,laEv.d)?'<b class="la-plus'+laPlusKind(g._laSport||sport)+'">'+esc(laTagText(g._laSport||sport,laEv.d))+'</b>':'')+'<span class="score rt-score'+(flash?' score-flash score-red':'')+(laPop?' la-pop':'')+'" data-open="'+esc(g.id)+'"'+(laPop?' style="--popc:'+laPopColor(t.color)+';--v22-fd:-'+Math.max(0,Date.now()-laEv.at)+'ms'+'"':(flash?' style="animation-delay:-'+fl.el+'ms"':''))+'>'+laScoreSwapHTML(laPop,laPop?laEv.d:0,t.score)+'</span>';
