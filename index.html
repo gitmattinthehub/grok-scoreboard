@@ -150,16 +150,7 @@ a.popup-link:hover .plink-text, a.popup-link:active .plink-text, a.popup-link:fo
 .detail-body{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 dialog.animating{transition:transform .45s cubic-bezier(.22,.61,.36,1), opacity .35s ease, border-radius .45s ease}
 dialog::backdrop{transition:opacity .3s ease}
-dialog.bubble-in{will-change:transform,opacity;animation:bubbleIn .18s cubic-bezier(.2,.8,.2,1) both}
-dialog.bubble-out{will-change:transform,opacity;animation:bubbleOut .12s cubic-bezier(.4,0,.7,.3) both}
-@keyframes bubbleIn{
-0%{transform:translate3d(var(--ox,0px),var(--oy,0px),0) scale(var(--ssx,.3),var(--ssy,.3));opacity:0}
-100%{transform:translate3d(0,0,0) scale(1,1);opacity:1}
-}
-@keyframes bubbleOut{
-0%{transform:translate3d(var(--bx,0px),var(--by,0px),0) scale(var(--bsx,1),var(--bsy,1));opacity:var(--bop,1)}
-100%{transform:translate3d(var(--ox,0px),var(--oy,0px),0) scale(var(--esx,.3),var(--esy,.3));opacity:0}
-}
+dialog.bubble-in,dialog.bubble-out{will-change:transform,opacity}
 dialog.bubble-in::backdrop{animation:backdropIn .18s ease-out both}
 dialog.bubble-out::backdrop{animation:backdropOut .12s ease-in both}
 @keyframes backdropIn{from{opacity:0}to{opacity:1}}
@@ -1020,7 +1011,6 @@ body.la-demo-on #list .la-demo-lab{margin:6px 2px 3px}
 .hudt .pct{display:flex;justify-content:space-between;gap:8px;font-size:.56rem;font-weight:800;letter-spacing:.04em;margin-top:4px;font-variant-numeric:tabular-nums}
 .hudt .pct span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hudt .field{flex:1;min-width:0;position:relative;z-index:5}
-.hudt .hudfield{margin-top:5px;align-items:flex-start}
 .hudt .track{position:relative;height:6px;margin-top:3px;border-radius:999px;background:linear-gradient(90deg,rgba(148,163,184,.28),rgba(203,213,225,.38));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .hudt .track .rz-zone{position:absolute;top:0;bottom:0;right:0;width:20%;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(239,68,68,.35),rgba(220,38,38,.8))}
 .hudt .track .rz-zone.l{right:auto;left:0;border-radius:999px 0 0 999px;background:linear-gradient(270deg,rgba(239,68,68,.35),rgba(220,38,38,.8))}
@@ -1033,8 +1023,6 @@ body.la-demo-on #list .la-demo-lab{margin:6px 2px 3px}
 .hudt .yl span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .hudt .yl .ezl{left:0;transform:none}.hudt .yl .ezr{right:0;transform:none}
 body.compact .hudt{display:none!important}
-.hudt .hudfield .track{margin-top:9px}
-.hudt .hudfield .yl{margin-top:10px}
 .hudt .fmkr{--fmc:#fb923c;position:absolute;top:50%;width:19px;height:19px;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
 .hudt .fm-puck{position:absolute;inset:0;border-radius:50%;background:rgba(11,17,32,.92);border:2px solid var(--fmc);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 8px 2px color-mix(in srgb,var(--fmc) 75%,transparent),0 0 16px 4px color-mix(in srgb,var(--fmc) 35%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:fmPulse 1.8s ease-in-out infinite}
 .hudt .fm-puck img{width:14px;height:14px;object-fit:contain;display:block}
@@ -1513,7 +1501,6 @@ body.compact .rp-card:not(.s-pga) .rp-row{padding:4px 8px 4px 10px}
 }
 .hudt.hud-fb .hudtag,.hudt.hud-nba .hudtag,.hudt.hud-nhl .hudtag,.hudt.hud-mlb .hudtag{display:flex;align-items:center;gap:3px;width:40px;white-space:nowrap}
 .hudt.hud-fb .hudtag::before,.hudt.hud-nba .hudtag::before,.hudt.hud-nhl .hudtag::before,.hudt.hud-mlb .hudtag::before{content:"";flex:none;width:4px;height:4px;border-radius:50%}
-.hudt .hudrow.hudfield>.hudtag{margin-top:11px}
 .hudt.hud-fb{background:linear-gradient(180deg,rgba(13,34,25,.72),rgba(9,24,18,.66));border-color:rgba(134,239,172,.16);box-shadow:inset 0 1px 0 rgba(187,247,208,.08),inset 0 0 18px rgba(0,0,0,.25)}
 .hudt.hud-fb>.hudrow+.hudrow{position:relative}
 .hudt.hud-fb>.hudrow+.hudrow::before{content:"";position:absolute;left:47px;right:0;top:-4px;height:3px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(226,245,233,.16) 0 1px,transparent 1px 10%)}
@@ -5261,13 +5248,7 @@ dialog#detail .dp-mini .dpm-x { position: absolute; right: 10px; top: 50%; trans
   .rt-score.la-pop .la-sc-swap::before,.rt-score.la-pop .la-sc-swap::after{opacity:0;animation:none}
 }
 
-/* ===== v2.2 "Brownie" RC — Soundboard audition pad, UFC Main Event countdown, racing flag moods + fastest lap, clutch turf, Marquee Slate ===== */
-.v4-aud-wrap { margin-top: 8px; padding: 9px 10px; border-radius: 13px; background: rgba(2, 6, 23, .42); border: 1px solid rgba(255, 255, 255, .09); }
-.v4-aud-lbl { font-size: .66rem; font-weight: 850; letter-spacing: .05em; text-transform: uppercase; color: #94a3b8; margin-bottom: 7px; }
-.v4-aud-pad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-@media (max-width: 420px) { .v4-aud-pad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.v4-aud-btn { padding: 7px 4px; min-height: 36px; border-radius: 10px; font-size: .68rem; font-weight: 850; color: #e2e8f0; background: rgba(30, 41, 59, .82); border: 1px solid rgba(255, 255, 255, .12); transition: transform .12s ease, background .14s ease, border-color .14s ease; white-space: nowrap; }
-.v4-aud-btn:active { transform: scale(.93); }
+/* ===== v2.2 "Brownie" RC — UFC Main Event countdown, racing flag moods + fastest lap, clutch turf ===== */
 
 .v4-uf-me-cd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; padding: 8px 12px; border-radius: 13px; background: linear-gradient(95deg, rgba(239, 68, 68, .24), rgba(15, 23, 42, .88) 65%, rgba(251, 191, 36, .18)); border: 1px solid rgba(251, 191, 36, .48); font-size: .72rem; }
 .v4-uf-me-cd span { font-weight: 950; letter-spacing: .05em; color: #fde68a; }
@@ -5282,18 +5263,13 @@ dialog#detail .dp-mini .dpm-x { position: absolute; right: 10px; top: 50%; trans
 
 /* Clutch turf: static crisp amber ring + soft glow, no looping pulse */
 .v3-turf.is-clutch { border-color: rgba(251, 191, 36, .8); box-shadow: inset 0 1px 4px rgba(0, 0, 0, .45), 0 0 0 1px rgba(251, 191, 36, .55), 0 0 12px -3px rgba(251, 146, 60, .55); }
-@media (prefers-reduced-motion: reduce) { .v3-turf.is-clutch { transition: none; animation: none; } .v4-aud-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .v3-turf.is-clutch { transition: none; animation: none; } }
 
 
-html[data-theme="daylight"] .v4-aud-wrap { background: #f1f5f9; border-color: rgba(15, 23, 42, .12); }
-html[data-theme="daylight"] .v4-aud-lbl { color: #475569; }
-html[data-theme="daylight"] .v4-aud-btn { background: #ffffff; color: #0f172a; border-color: rgba(15, 23, 42, .14); }
 html[data-theme="daylight"] .v4-uf-me-cd { background: #fffbeb; border-color: #f59e0b; }
 html[data-theme="daylight"] .v4-uf-me-cd span { color: #92400e; }
 html[data-theme="daylight"] .v4-uf-me-cd b { color: #0f172a; }
 html[data-theme="daylight"] .rp-row.rv3-fl-row, html[data-theme="daylight"] .rv3-m-row.rv3-fl-row { background: linear-gradient(90deg, #f3e8ff, #ffffff 72%) !important; }
-.hudt .hudrow.hudfield.is-clutch .field { border-radius: 10px; outline: 1.5px solid rgba(251, 191, 36, .78); outline-offset: 2px; box-shadow: 0 0 12px -3px rgba(251, 146, 60, .6); }
-.hudt .hudrow.hudfield.is-clutch > .hudtag { color: #fcd34d; }
 
 /* ===== v2.3 "Cheesecake" — UP NEXT: next 3 upcoming games as compact-view tiles (replaces Marquee Slate) ===== */
 .v4-upnext { margin: 2px 0 6px; padding: 0; min-width: 0; }
@@ -5312,14 +5288,12 @@ html[data-theme="daylight"] .rp-row.rv3-fl-row, html[data-theme="daylight"] .rv3
 .v4-un-ab { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .5rem; font-weight: 800; color: #fff; }
 .v4-un-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; font-size: .95rem; color: #fff; }
 .v4-un-star { font-style: normal; font-size: .72rem; color: #fbbf24; margin-left: 2px; }
-.v4-un-at { flex: none; font-size: .72rem; font-weight: 800; color: #94a3b8; padding-right: 2px; }
 body.compact .v4-un-list { gap: 6px; }
 body.compact .v4-upnext { margin-bottom: 4px; }
 
 html[data-theme="daylight"] .v4-un-tile { background: linear-gradient(115deg, color-mix(in srgb, var(--a, #0284c7) 15%, #ffffff) 0%, #ffffff 48%, color-mix(in srgb, var(--b, #ea580c) 15%, #ffffff) 100%); color: #0f172a; border: 1.5px solid rgba(15, 23, 42, .12); box-shadow: 0 8px 20px -8px rgba(15, 23, 42, .16), 0 1px 3px rgba(15, 23, 42, .07); }
 html[data-theme="daylight"] .v4-un-lg { color: #334155; }
 html[data-theme="daylight"] .v4-un-name { color: #0f172a; }
-html[data-theme="daylight"] .v4-un-at { color: #64748b; }
 html[data-theme="daylight"] .v4-un-when.rt-badge.pre { color: #0c4a6e; background: rgba(2, 132, 199, .1); border-color: rgba(2, 132, 199, .35); }
 @media (prefers-reduced-motion: reduce) { .v4-un-tile { transition: none; } }
 
@@ -5529,8 +5503,8 @@ body.compact #list .v24-hc-chip {
 /* 1. Balloon-to-Fill Detail Box (centered fixed overlay, smooth 2D FLIP expand/shrink, side-scroll friendly) */
 dialog#detail {
   margin: auto !important;
-  max-height: min(82dvh, calc(100dvh - 110px));
   max-height: min(82vh, calc(100vh - 110px));
+  max-height: min(82dvh, calc(100dvh - 110px));
   width: min(94vw, 600px);
   border-radius: 22px;
 }
@@ -5944,6 +5918,449 @@ html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip small { color: #cbd
 .pp-round-bar[role="tablist"] { margin: 0 0 12px; }
 /* Standings-only header (outside the playoff window): conference toggle sits at the right */
 .pp-hdr-bar.pp-hdr-standings { display: flex; justify-content: flex-end; }
+/* ===== v2.4 "Donut" — Clean Holiday Decor (zero glow/shine/anim) + Reworked Win % Scrubber ===== */
+
+/* --- 1. Holiday & Tentpole Side-Wrap Frames (v2.4 Donut rework: wraps top corners, both sides, bottom shoulders) --- */
+#list .game.rt[data-evt] {
+  overflow: visible !important;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+#list .game.rt[data-evt].has-smart-tab {
+  margin-top: 22px;
+}
+#list .game.rt[data-evt] > canvas.la-fx {
+  border-radius: inherit;
+  overflow: hidden;
+  clip-path: inset(0 round 18px);
+}
+/* One inline SVG frame drawn in card pixels: 4px outside each side, ~10px above/below. Never covers card content. */
+.evt-deco {
+  position: absolute;
+  inset: -10px -4px;
+  pointer-events: none;
+  z-index: 7;
+  overflow: visible;
+}
+.evt-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+/* Daylight: thin dark keyline keeps every stroke/fill crisp on light cards */
+html[data-theme="daylight"] .evt-frame {
+  stroke: rgba(15, 23, 42, .38);
+  stroke-width: .6px;
+  stroke-linejoin: round;
+}
+
+.evt-pill {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .58rem;
+  font-weight: 850;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+
+/* Flat crisp 1.5px borders — ZERO outer blur/glow, ZERO shine sweep */
+#list .game.rt[data-evt="christmas"] { border: 1.5px solid #22c55e !important; }
+#list .game.rt[data-evt="christmas"] .evt-pill { background: #14532d; color: #fef9c3; border-color: #22c55e; }
+
+#list .game.rt[data-evt="thanksgiving"] { border: 1.5px solid #ea580c !important; }
+#list .game.rt[data-evt="thanksgiving"] .evt-pill { background: #7c2d12; color: #fef3c7; border-color: #f59e0b; }
+
+#list .game.rt[data-evt="blackfriday"] { border: 1.5px solid #eab308 !important; }
+#list .game.rt[data-evt="blackfriday"] .evt-pill { background: #18181b; color: #fde047; border-color: #eab308; }
+
+#list .game.rt[data-evt="newyear"] { border: 1.5px solid #facc15 !important; }
+#list .game.rt[data-evt="newyear"] .evt-pill { background: #1e293b; color: #fef08a; border-color: #facc15; }
+
+#list .game.rt[data-evt="bowl"] { border: 1.5px solid #f59e0b !important; }
+#list .game.rt[data-evt="bowl"] .evt-pill { background: #1e3a8a; color: #fef3c7; border-color: #fbbf24; }
+
+#list .game.rt[data-evt="championship"] { border: 1.5px solid #fbbf24 !important; }
+#list .game.rt[data-evt="championship"] .evt-pill { background: #92400e; color: #fef9c3; border-color: #fde047; }
+
+#list .game.rt[data-evt="halloween"] { border: 1.5px solid #f97316 !important; }
+#list .game.rt[data-evt="halloween"] .evt-pill { background: #3b0764; color: #ffedd5; border-color: #f97316; }
+
+#list .game.rt[data-evt="july4"] { border: 1.5px solid #3b82f6 !important; }
+#list .game.rt[data-evt="july4"] .evt-pill { background: #1e3a8a; color: #ffffff; border-color: #ef4444; }
+
+#list .game.rt[data-evt="openingday"] { border: 1.5px solid #ef4444 !important; }
+#list .game.rt[data-evt="openingday"] .evt-pill { background: #7f1d1d; color: #ffffff; border-color: #fca5a5; }
+
+#list .game.rt[data-evt="mlk"] { border: 1.5px solid #d97706 !important; }
+#list .game.rt[data-evt="mlk"] .evt-pill { background: #1f2937; color: #fef3c7; border-color: #f59e0b; }
+
+/* Explicit Daylight theme overrides — crisp contrast on light cards */
+html[data-theme="daylight"] #list .game.rt[data-evt="christmas"] { border: 1.5px solid #15803d !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="thanksgiving"] { border: 1.5px solid #c2410c !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="blackfriday"] { border: 1.5px solid #a16207 !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="newyear"] { border: 1.5px solid #b45309 !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="bowl"] { border: 1.5px solid #1d4ed8 !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="championship"] { border: 1.5px solid #b45309 !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="halloween"] { border: 1.5px solid #c2410c !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="july4"] { border: 1.5px solid #1d4ed8 !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="openingday"] { border: 1.5px solid #b91c1c !important; }
+html[data-theme="daylight"] #list .game.rt[data-evt="mlk"] { border: 1.5px solid #a16207 !important; }
+html[data-theme="daylight"] .evt-pill { box-shadow: 0 2px 4px rgba(15, 23, 42, .18); }
+html[data-theme="daylight"] .evt-web-stroke { stroke: rgba(71, 85, 105, .62) !important; }
+
+body.compact #list .game.rt[data-evt] { margin-top: 0; margin-bottom: 0; }
+body.compact #list .game.rt > .evt-deco { display: none !important; }
+
+/* --- 1b. Flat Holiday Strip on #finals-ticker Tiles (zero glow, zero animation) --- */
+.ft-tile[data-evt] { border-width: 1.5px; padding-top: 6px; }
+.ft-tile .ft-evt-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  z-index: 3;
+}
+.ft-tile .ft-evt-ico {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: .52rem;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 4;
+}
+.ft-tile[data-evt="christmas"] { border-color: #22c55e; }
+.ft-tile[data-evt="christmas"] .ft-evt-top { background: repeating-linear-gradient(90deg, #dc2626 0 6px, #16a34a 6px 12px, #eab308 12px 18px); }
+.ft-tile[data-evt="thanksgiving"] { border-color: #ea580c; }
+.ft-tile[data-evt="thanksgiving"] .ft-evt-top { background: repeating-linear-gradient(90deg, #9a3412 0 8px, #f59e0b 8px 16px); }
+.ft-tile[data-evt="blackfriday"] { border-color: #eab308; }
+.ft-tile[data-evt="blackfriday"] .ft-evt-top { background: repeating-linear-gradient(90deg, #18181b 0 8px, #eab308 8px 16px); }
+.ft-tile[data-evt="newyear"] { border-color: #facc15; }
+.ft-tile[data-evt="newyear"] .ft-evt-top { background: #facc15; }
+.ft-tile[data-evt="bowl"] { border-color: #f59e0b; }
+.ft-tile[data-evt="bowl"] .ft-evt-top { background: repeating-linear-gradient(90deg, #1d4ed8 0 8px, #f59e0b 8px 16px); }
+.ft-tile[data-evt="championship"] { border-color: #fbbf24; }
+.ft-tile[data-evt="championship"] .ft-evt-top { background: #fbbf24; }
+.ft-tile[data-evt="halloween"] { border-color: #f97316; }
+.ft-tile[data-evt="halloween"] .ft-evt-top { background: repeating-linear-gradient(90deg, #6b21a8 0 8px, #f97316 8px 16px); }
+.ft-tile[data-evt="july4"] { border-color: #3b82f6; }
+.ft-tile[data-evt="july4"] .ft-evt-top { background: repeating-linear-gradient(90deg, #dc2626 0 7px, #f8fafc 7px 14px, #2563eb 14px 21px); }
+.ft-tile[data-evt="openingday"] { border-color: #ef4444; }
+.ft-tile[data-evt="openingday"] .ft-evt-top { background: repeating-linear-gradient(90deg, #dc2626 0 6px, #f8fafc 6px 12px); }
+.ft-tile[data-evt="mlk"] { border-color: #d97706; }
+.ft-tile[data-evt="mlk"] .ft-evt-top { background: #d97706; }
+
+html[data-theme="daylight"] .ft-tile[data-evt="christmas"] { border-color: #15803d; }
+html[data-theme="daylight"] .ft-tile[data-evt="newyear"],
+html[data-theme="daylight"] .ft-tile[data-evt="championship"] { border-color: #b45309; }
+
+/* --- 2. Reworked Win % Chart Scrubber (crisp non-distorted dots, visible handle, edge-clamped floating callout) --- */
+.donut-wp-card .wp-ch-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  padding-top: 38px;
+}
+.donut-ch-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 112px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, .32);
+}
+.donut-ch-stage .wp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.donut-ch-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+/* Crisp unstretched markers */
+.donut-flip-mk {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #38bdf8;
+  border: 1px solid #090e1a;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 1px;
+}
+.donut-tp-mk {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #fbbf24;
+  border: 1.5px solid #090e1a !important;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Vertical needle + visible drag knob + active dot */
+.donut-needle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 1.5px;
+  background: rgba(253, 224, 71, .88);
+  transform: translateX(-50%);
+  will-change: left;
+}
+.donut-needle-knob {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 10px;
+  border-radius: 999px;
+  background: #fde047;
+  border: 1.5px solid #0f172a !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.donut-needle-knob::before,
+.donut-needle-knob::after {
+  content: '';
+  width: 1.5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #0f172a;
+}
+.donut-ch-stage.is-scrubbing .donut-needle-knob {
+  transform: translateX(-50%) scale(1.14);
+}
+.donut-needle-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+  will-change: left, top;
+}
+/* Edge-clamped floating callout pinned above the needle */
+.donut-callout {
+  position: absolute;
+  width: 184px;
+  height: 38px;
+  min-height: 38px;
+  max-height: 38px;
+  box-sizing: border-box;
+  overflow: hidden;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 128px;
+  max-width: 230px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, .94);
+  border: 1px solid rgba(148, 163, 184, .34);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .42);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+  font-variant-numeric: tabular-nums;
+  will-change: left;
+}
+.donut-callout.is-tp { border-color: rgba(251, 191, 36, .62); }
+.donut-callout.is-flip { border-color: rgba(56, 189, 248, .62); }
+.donut-co-odds {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.donut-co-tm { opacity: .72; }
+.donut-co-tm.lead { opacity: 1; font-weight: 950; }
+.donut-co-meta {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .58rem;
+  font-weight: 750;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+/* Compact single-row jump chips bar */
+.donut-km-bar {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.donut-km-bar::-webkit-scrollbar { display: none; }
+.donut-km-hint {
+  font-size: .6rem;
+  font-weight: 750;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.donut-km-chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.donut-km-btn {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: .58rem;
+  font-weight: 850;
+  color: #fde68a;
+  background: rgba(251, 191, 36, .14);
+  border: 1px solid rgba(251, 191, 36, .42);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.donut-km-btn.flip {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, .14);
+  border-color: rgba(56, 189, 248, .42);
+}
+.donut-km-btn.reset {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, .14);
+  border-color: rgba(148, 163, 184, .36);
+}
+.donut-km-btn:active { transform: scale(.94); }
+/* Compact in-place play caption below chips */
+.donut-play-bar {
+  margin-top: 6px;
+  height: 70px;
+  min-height: 70px;
+  max-height: 70px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(2, 6, 23, .45);
+  border: 1px solid rgba(148, 163, 184, .2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.donut-play-bar.is-tp { border-color: rgba(251, 191, 36, .45); }
+.donut-play-bar.is-flip { border-color: rgba(56, 189, 248, .45); }
+.donut-play-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+.donut-play-bar.is-tp .donut-play-head { color: #fde047; }
+.donut-play-idx { color: #94a3b8; font-weight: 750; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+.donut-play-txt {
+  font-size: .71rem;
+  line-height: 1.32;
+  height: 2.64em;
+  min-height: 2.64em;
+  max-height: 2.64em;
+  color: #cbd5e1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Daylight theme overrides for scrubber */
+html[data-theme="daylight"] .donut-ch-stage { background: rgba(15, 23, 42, .05); }
+html[data-theme="daylight"] .donut-needle { background: #b45309; }
+html[data-theme="daylight"] .donut-needle-knob { background: #f59e0b; border-color: #ffffff; }
+html[data-theme="daylight"] .donut-needle-dot { background: #0f172a; border-color: #ffffff; }
+html[data-theme="daylight"] .donut-callout { background: rgba(255, 255, 255, .96); border-color: rgba(15, 23, 42, .16); box-shadow: 0 4px 12px rgba(15, 23, 42, .14); }
+html[data-theme="daylight"] .donut-co-meta { color: #475569; }
+html[data-theme="daylight"] .donut-play-bar { background: rgba(15, 23, 42, .04); border-color: rgba(15, 23, 42, .12); }
+html[data-theme="daylight"] .donut-play-head { color: #0284c7; }
+html[data-theme="daylight"] .donut-play-bar.is-tp .donut-play-head { color: #b45309; }
+html[data-theme="daylight"] .donut-play-txt { color: #334155; }
+html[data-theme="daylight"] .donut-km-btn { color: #92400e; background: rgba(245, 158, 11, .14); border-color: rgba(217, 119, 6, .42); }
+html[data-theme="daylight"] .donut-km-btn.flip { color: #0369a1; background: rgba(14, 165, 233, .14); border-color: rgba(2, 132, 199, .4); }
+html[data-theme="daylight"] .donut-km-btn.reset { color: #334155; background: rgba(100, 116, 139, .12); border-color: rgba(100, 116, 139, .32); }
+
+/* --- v2.4 Donut: Stats tab cleanup — Scoring leaders on top, Line score attached over Team stats + Player Box Score --- */
+dialog.dp-mode .dp-panel[data-panel="stats"] #leaders { margin-bottom: 10px; }
+dialog.dp-mode .dn-scorebox {
+  padding: 0;
+  overflow: hidden;
+}
+dialog.dp-mode .dn-scorebox > .dn-sb-ls { padding: 9px 12px 8px; }
+dialog.dp-mode .dn-sb-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  font-size: .66rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+dialog.dp-mode .dn-scorebox .dp-ls { font-variant-numeric: tabular-nums; }
+dialog.dp-mode .dn-scorebox .dp-ls th,
+dialog.dp-mode .dn-scorebox .dp-ls td { padding: 5px 4px; }
+dialog.dp-mode .dn-scorebox .dp-ls td.tot { font-size: .9rem; }
+dialog.dp-mode .dn-scorebox > .dn-sb-part,
+dialog.dp-mode .dn-scorebox > #bx-players {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 0;
+  background: rgba(2, 6, 23, .18);
+  box-shadow: none;
+  padding: 10px 12px;
+}
+dialog.dp-mode .dn-scorebox > #bx-players { padding: 10px 0; }
+dialog.dp-mode .dn-scorebox > #bx-players .bx-hdr,
+dialog.dp-mode .dn-scorebox > #bx-players .bx-body { padding-left: 12px; padding-right: 12px; }
+dialog.dp-mode .dn-scorebox > [hidden] { display: none !important; }
+dialog.dp-mode .dp-panel[data-panel="stats"] > .dp-scoring { padding: 0; margin: 0 0 10px; }
+html[data-theme="daylight"] dialog.dp-mode .dn-scorebox > .dn-sb-part,
+html[data-theme="daylight"] dialog.dp-mode .dn-scorebox > #bx-players { border-top-color: rgba(15, 23, 42, .1); background: rgba(15, 23, 42, .025); }
+html[data-theme="daylight"] dialog.dp-mode .dn-sb-hd { color: #475569; }
 </style>
 </head>
 <body>
@@ -6074,8 +6491,8 @@ html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip small { color: #cbd
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.3';
-const APP_CODENAME = 'Cheesecake';
+const APP_VERSION = '2.4';
+const APP_CODENAME = 'Donut';
 
 const FEATURES = Object.freeze({
   marketPulse: true,
@@ -6513,6 +6930,8 @@ const DEFAULT_SETTINGS={
   finalsTicker:true,
   tickerSpeed:'normal',
   wakeLock:false,
+  holidayDecor:true,
+  adaptivePolling:true,
   highlightTeams:[],
   alerts:{crunch:true,redzone:true,upsets:true,browserNotify:false}
 };
@@ -6535,6 +6954,8 @@ function getSettings(){
     _settingsCache.finalsTicker=_settingsCache.finalsTicker!==false;
     if(!['relaxed','normal','brisk'].includes(_settingsCache.tickerSpeed)) _settingsCache.tickerSpeed='normal';
     _settingsCache.wakeLock=!!_settingsCache.wakeLock;
+    _settingsCache.holidayDecor=_settingsCache.holidayDecor!==false;
+    _settingsCache.adaptivePolling=_settingsCache.adaptivePolling!==false;
   }
   return _settingsCache;
 }
@@ -7460,7 +7881,7 @@ function trySurgicalPatch(oldEl, newEl) {
   // SD-97d: has-smart-tab toggles with the tab tray; ignore it here and sync it below instead of rebuilding the card.
   const _noTab = c => String(c || '').split(/\s+/).filter(t => t && t !== 'has-smart-tab').join(' ');
   if (_noTab(oldEl.className) !== _noTab(newEl.className)) return false;
-  const _noTray = k => k.filter(c => !(c.classList && c.classList.contains('smart-tab-row')));
+  const _noTray = k => k.filter(c => !(c.classList && (c.classList.contains('smart-tab-row') || c.classList.contains('evt-deco'))));
   const oKids = _noTray(_directContentKids(oldEl)), nKids = _noTray(_directContentKids(newEl));
   if (oKids.length !== nKids.length) return false;
   for (let i = 0; i < oKids.length; i++) {
@@ -7501,6 +7922,15 @@ function trySurgicalPatch(oldEl, newEl) {
     else if (a && !b) a.remove();
     else if (!a && b) { const top = oldEl.querySelector(':scope > .rt-top'); if (top) top.after(b.cloneNode(true)); else oldEl.appendChild(b.cloneNode(true)); }
     oldEl.classList.toggle('has-smart-tab', !!b);
+  }
+  // v2.4 Donut: sync data-evt attribute & .evt-deco atomically on surgical patches
+  {
+    const nEvt = newEl.getAttribute('data-evt');
+    if (nEvt) oldEl.setAttribute('data-evt', nEvt); else oldEl.removeAttribute('data-evt');
+    const a = oldEl.querySelector(':scope > .evt-deco'), b = newEl.querySelector(':scope > .evt-deco');
+    if (a && b) { if (a.outerHTML !== b.outerHTML) a.replaceWith(b.cloneNode(true)); }
+    else if (a && !b) a.remove();
+    else if (!a && b) oldEl.prepend(b.cloneNode(true));
   }
   if (!syncSel('.v3-moment-strip')) return false;
   if (!syncSel('.rt-badge') || !syncSel('.v3-turf') || !syncSel('.v3-court') || !syncSel('.live-line') || !syncSel('.rt-wp')) return false;
@@ -8704,17 +9134,28 @@ async function _coreRefresh(opts){
 function nextPollDelay(list,sp){
   const live=(list||[]).filter(g=>g&&g.state==='in');
   if(!live.length) return 120000;
-  if(!FEATURES.adaptivePolling) return 25000;
-  const turbo=live.some(g=>{
+  if(!FEATURES.adaptivePolling || (typeof getSettings==='function' && getSettings().adaptivePolling===false)) return 25000;
+  const fast=live.some(g=>{
     try{
       if(isRedZoneGame(g)||isCrunchGame(g)||fbImpactState(g)) return true;
+      if(typeof isClosingMinutes==='function' && isClosingMinutes(g,sp||sport)) return true;
       if(computeSweatIndex(g,sp)>=72) return true;
       if(watchedGames&&watchedGames[(sp||sport)+':'+g.id]) return true;
       if(g.teams&&g.teams.some(t=>isFav(t.name))) return true;
     }catch{}
     return false;
   });
-  return turbo?15000:22000;
+  if(fast) return 15000;
+  const activePlay=live.some(g=>{
+    try{
+      if(typeof isGameBreak==='function' && isGameBreak(g)) return false;
+      const a=parseFloat(g.teams?.[0]?.score), h=parseFloat(g.teams?.[1]?.score);
+      const blow=Number.isFinite(a)&&Number.isFinite(h)&&Math.abs(a-h)>=(sp==='nba'?24:(sp==='nfl'||sp==='cfb'?21:(sp==='nhl'||sp==='mlb'?5:20)))&&(+g.period||0)>=3;
+      return !blow;
+    }catch{}
+    return true;
+  });
+  return activePlay?20000:30000;
 }
 
 const memo=new Map();
@@ -9553,11 +9994,12 @@ function compareLiveGames(a, b, sp, bestId) {
   return remB - remA;
 }
 function _coreRender(skipTimer){
-  queueMicrotask(()=>{try{paintSportBadges();moveSegIndicator();paintMini();}catch{}});
   for(const [id,items,current] of [['filters',Object.entries(FILTERS),filter]]){
     const html=items.map(([k,v])=>`<button data-${id}="${k}" class="${k===current?'on':''}" aria-pressed="${k===current}">${v}</button>`).join('');
     if($(id).dataset.html!==html){$(id).innerHTML=html;$(id).dataset.html=html;}
   }
+  queueMicrotask(()=>{try{paintSportBadges();moveSegIndicator();paintMini();}catch{}});
+  if(typeof requestAnimationFrame==='function') requestAnimationFrame(()=>{try{moveSegIndicator();}catch{}});
   for(const b of $('sports').children){const on=b.dataset.sports===sport;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
   const q=($('search').value||'').toLowerCase().trim();
   // Recent completed games for the All tab: last ~36h, or the most recent completed day if none
@@ -9571,10 +10013,15 @@ function _coreRender(skipTimer){
       for(const g of done) if(ymd(g.date)===ymd(last.date)) recentFinals.add(g);
     }
   }
+  const isUpcomingFresh=g=>{
+    if(!g||g.state!=='pre'||!(g.date instanceof Date)||isNaN(g.date)) return false;
+    if(/postpon|delay|suspend|cancel/i.test(String(g.detail||''))) return false;
+    return g.date.getTime()>=Date.now()-4*36e5;
+  };
   const tests={
-    all:g=>g.state!=='post'||recentFinals.has(g),
+    all:g=>g.state==='post'?recentFinals.has(g):(g.state!=='pre'||isUpcomingFresh(g)),
     live:g=>laIsLive(g),
-    upcoming:g=>g.state==='pre' && g.date<=new Date(Date.now()+(sport==='ufc'?90:21)*864e5),
+    upcoming:g=>isUpcomingFresh(g) && g.date<=new Date(Date.now()+(sport==='ufc'?90:21)*864e5),
     final:g=>g.state==='post',
     favs:g=>g.teams.some(t=>isFav(t.name)),
   };
@@ -10348,7 +10795,7 @@ function _coreShow(){
     if(memFresh(mem)){
       // fresh enough: no network fetch now; the regular poll timer picks it up
       clearTimeout(timer);
-      if(!document.hidden) timer=setTimeout(()=>refresh({silent:true}),mem.hasLive?Math.max(1000,25000-(Date.now()-mem.updatedAt)):Math.max(1000,120000-(Date.now()-mem.updatedAt)));
+      if(!document.hidden){ const _pd=(typeof nextPollDelay==='function')?nextPollDelay(games,sport):(mem.hasLive?25000:120000); timer=setTimeout(()=>refresh({silent:true}),Math.max(1000,_pd-(Date.now()-mem.updatedAt))); }
     } else {
       refresh({silent:true}); // stale: silent background refresh, re-render only if changed
     }
@@ -10481,11 +10928,6 @@ function setBubbleOrigin(d, card, fromRect){
   st.setProperty('--oy', dy+'px');
   st.setProperty('--osx', sx);
   st.setProperty('--osy', sy);
-  // start/end scale factors (old .7/.5 and .55/.4 multipliers) baked in here instead of calc() in the keyframes
-  st.setProperty('--ssx', (sx*.7).toFixed(4));
-  st.setProperty('--ssy', (sy*.5).toFixed(4));
-  st.setProperty('--esx', (sx*.55).toFixed(4));
-  st.setProperty('--esy', (sy*.4).toFixed(4));
 }
 // If closed mid-open, start the close from whatever is on screen now instead of snapping to full size first.
 function bubbleSnapshot(d){
@@ -10566,9 +11008,9 @@ function closeToCard(){
     d.style.transform='';
     d.style.transition='';
   };
-  const onEnd=e=>{ if(e.target===d && e.animationName==='bubbleOut') finish(); };
+  const onEnd=e=>{ if(e.target===d && (e.animationName==='cheesecakeBalloonOut' || e.animationName==='bubbleOut')) finish(); };
   d.addEventListener('animationend', onEnd);
-  closeTimer=setTimeout(finish, 160); // fallback if animationend is missed (close anim is 120ms)
+  closeTimer=setTimeout(finish, 260); // fallback if animationend is missed (close anim is 200ms)
 }
 $('detail').addEventListener('cancel', e=>{
   e.preventDefault();
@@ -10697,8 +11139,10 @@ function gameClockBarHTML(g,sp){
 }
 // Win probability for TILES ONLY (never in the popup): live = ESPN play probability, upcoming = Polymarket %.
 function oddsBarColor(c){
-  let h=String(c||'').trim(); if(/^[0-9a-f]{6}$/i.test(h)) h='#'+h;
-  if(!/^#[0-9a-f]{6}$/i.test(h)) return '#cbd5e1';
+  let h=String(c||'').trim();
+  if(/^#?[0-9a-f]{3}$/i.test(h)){ const raw=h.replace('#',''); h='#'+raw[0]+raw[0]+raw[1]+raw[1]+raw[2]+raw[2]; }
+  else if(/^[0-9a-f]{6}$/i.test(h)) h='#'+h;
+  if(!/^#[0-9a-f]{6}$/i.test(h)) return {hex:'#cbd5e1',H:215,S:0.06,L:0.8,rgb:[203,213,225]};
   let r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
   const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn; let L=(mx+mn)/2, S=d===0?0:d/(1-Math.abs(2*L-1)), H=0;
   if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H=(H*60+360)%360;}
@@ -11915,7 +12359,7 @@ function marketPulseHTML(g, sp) {
   }
 
   // SD-103: richer bar colors; lifts very dark team colors and separates similar pairs.
-  const [colA, colH] = [typeof oddsBarColor === 'function' ? oddsBarColor(a?.color).hex : (a?.color || '#38bdf8'), typeof oddsBarColor === 'function' ? oddsBarColor(h?.color).hex : (h?.color || '#f97316')];
+  const [colA, colH] = typeof wpBarColors === 'function' ? wpBarColors(a || {}, h || {}) : [oddsBarColor(a?.color).hex, oddsBarColor(h?.color).hex];
   const verdictHTML = '<span class="mp-src">' + src + '</span>'; // v2.1.1: Vegas-verdict badge (ON PAR etc.) removed
 
   let bar = '';
@@ -12032,13 +12476,255 @@ function card(g){
   // Keep top-right header crisp & uncluttered: Sweat + TV channel + Bell + Live Clock (big moments live in the dedicated colorful Moment Strip!)
   const topRight=(momentBanner?'':(hot?'<span class="hot-pill">'+hot+'</span>':'')+(upset&&laTheme(g)!=='upset'?'<span class="upset-pill">'+upset+'</span>':'')+laD.pills)+tvPill(g)+wBtn+rtBadge(g);
   const cls=g.state==='in'?' live':g.state==='post'?' final':' pre';
-  return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+(sw>=75?' v3-sweat-hot':'')+(swPill?' has-smart-tab':'')+(jumboHTML?' v3-has-jumbo':'')+(fbImp?' '+fbImp.cls:'')+laD.cls+(laD.fxk&&laSlamCard?' la-slam':'')+'" data-gid="'+esc(cardSp+':'+g.id)+'" data-open="'+esc(g.id)+'" data-card-sport="'+esc(cardSp)+'"'+leadAttr+' data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="'+(laD.hat?'hat':'goal')+'"':'')+(laD.fxk&&laD.p6?' data-burst="pick6"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="'+(laSlamCard?'slam':'hr')+'"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
-    +laD.layers+jumboHTML+'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[cardSp]?.label||SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+wxTop+'</span><span class="rt-tr">'+topRight+'</span></div>'+swPill
+  const evt=classifyEventTheme(g,cardSp);
+  const evtHTML=evt?eventDecoHTML(evt):'';
+  return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+(sw>=75?' v3-sweat-hot':'')+(swPill?' has-smart-tab':'')+(jumboHTML?' v3-has-jumbo':'')+(fbImp?' '+fbImp.cls:'')+laD.cls+(laD.fxk&&laSlamCard?' la-slam':'')+'" data-gid="'+esc(cardSp+':'+g.id)+'" data-open="'+esc(g.id)+'" data-card-sport="'+esc(cardSp)+'"'+(evt?' data-evt="'+esc(evt)+'"':'')+leadAttr+' data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="'+(laD.hat?'hat':'goal')+'"':'')+(laD.fxk&&laD.p6?' data-burst="pick6"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="'+(laSlamCard?'slam':'hr')+'"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
+    +evtHTML+laD.layers+jumboHTML+'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[cardSp]?.label||SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+wxTop+'</span><span class="rt-tr">'+topRight+'</span></div>'+swPill
     +momentBanner+impBanner+rows+turfHTML+courtHTML+(turfHTML?'':wpHTML)
     +(sitLine&&!momentBanner?'<div class="live-line'+hudDupCls(g)+'" title="'+esc(sitLine)+'">'+(laPing(laD.cls)?'<i class="la-ping" aria-hidden="true"></i>':hot==='RED ZONE'?'<span class="ll-ico">🏈</span>':'')+'<span class="ll-txt">'+esc(sitLine)+'</span></div>':'')
     +(turfHTML?'':sparkHTML) /* v2.2: middle quarter-progress clock bar removed (top-right LIVE pill is the only clock) */
     +enrichmentTagsHTML(g,cardSp)+mpHTML+finalSummaryStyleAHTML(g,cardSp)+storyLineHTML(g)+hudTrayHTML(g,wp)+hlFootHTML(g,g._laSport||sport)+(fl?'<i class="flash-glow" aria-hidden="true" style="animation-delay:-'+fl.el+'ms"></i>':'')+'</article>';
 }
+
+// ===== v2.4 "Donut" — Clean Holiday & Tentpole Exterior Wraps (flat borders, crisp vectors, zero glow/shine/anim) =====
+function donutNthDow(y, m, dow, n) {
+  const first = new Date(y, m - 1, 1).getDay();
+  return 1 + ((dow - first + 7) % 7) + (n - 1) * 7;
+}
+function classifyEventTheme(g, sp) {
+  try {
+    if (typeof window.__donutPreviewEvent === 'string' && window.__donutPreviewEvent) {
+      return window.__donutPreviewEvent === 'none' ? '' : window.__donutPreviewEvent;
+    }
+    if (typeof getSettings === 'function' && getSettings().holidayDecor === false) return '';
+    if (!g) return '';
+    const notes = (Array.isArray(g.notes) ? g.notes : []).map(n => (n && (n.headline || n.text)) || (typeof n === 'string' ? n : '')).join(' ') + ' ' + (g.event || '');
+    if (/super bowl|world series|stanley cup final|nba finals|national championship|\bchampionship game\b/i.test(notes)) return 'championship';
+    if (/opening day/i.test(notes)) return 'openingday';
+    const d = g.date instanceof Date && !isNaN(g.date) ? g.date : null;
+    if (!d) return '';
+    const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    if (m === 12 && (day === 24 || day === 25)) return 'christmas';
+    if (m === 11) {
+      const thx = donutNthDow(y, 11, 4, 4);
+      if (day === thx) return 'thanksgiving';
+      if (day === thx + 1) return 'blackfriday';
+    }
+    if ((m === 12 && day === 31) || (m === 1 && (day === 1 || day === 2))) return 'newyear';
+    if (sp === 'cfb' && /\bbowl\b/i.test(notes)) return 'bowl';
+    if (m === 1 && sp === 'nba' && day === donutNthDow(y, 1, 1, 3)) return 'mlk';
+    if (m === 10 && day === 31) return 'halloween';
+    if (m === 7 && day === 4) return 'july4';
+    if (sp === 'mlb' && m === 3 && day >= 26 && day <= 29) return 'openingday';
+    return '';
+  } catch { return ''; }
+}
+const EVT_LABELS = {
+  christmas: 'Christmas',
+  thanksgiving: 'Thanksgiving',
+  blackfriday: 'Black Friday',
+  newyear: 'New Year',
+  bowl: 'Bowl Game',
+  championship: 'Championship',
+  halloween: 'Halloween',
+  july4: 'July 4th',
+  openingday: 'Opening Day',
+  mlk: 'MLK Day',
+};
+const EVT_ICONS = {
+  christmas: '🎄',
+  thanksgiving: '🍁',
+  blackfriday: '🏷️',
+  newyear: '✦',
+  bowl: '🏈',
+  championship: '🏆',
+  halloween: '🎃',
+  july4: '★',
+  openingday: '⚾',
+  mlk: '✦',
+};
+// v2.4 Donut side-wrap frame: drawn in card pixel space (ResizeObserver refits on size change) so shapes stay undistorted.
+// Flat fills + crisp strokes only: zero glow, zero shine, zero animation.
+const EVT_WRAP = {
+  christmas:    { kind: 'pine',     c: ['#166534', '#22c55e', '#15803d'], acc: ['#ef4444', '#facc15', '#38bdf8', '#f8fafc'] },
+  thanksgiving: { kind: 'vine',     c: ['#92400e', '#ea580c', '#d97706'], acc: ['#dc2626', '#f59e0b', '#b45309'] },
+  halloween:    { kind: 'web',      c: ['#a855f7', '#f97316', '#7e22ce'], acc: ['#f97316', '#c084fc'] },
+  newyear:      { kind: 'confetti', c: ['#eab308', '#fde68a', '#94a3b8'], acc: ['#facc15', '#f8fafc', '#f59e0b', '#cbd5e1'] },
+  bowl:         { kind: 'laurel',   c: ['#ca8a04', '#fbbf24', '#3b82f6'], acc: ['#fbbf24', '#60a5fa'] },
+  championship: { kind: 'laurel',   c: ['#b45309', '#fbbf24', '#fde047'], acc: ['#fde047', '#f59e0b'] },
+  july4:        { kind: 'bunting',  c: ['#1e40af', '#dc2626', '#f8fafc'], acc: ['#dc2626', '#f8fafc', '#3b82f6'] },
+  openingday:   { kind: 'stitch',   c: ['#dc2626', '#f8fafc', '#2563eb'], acc: ['#dc2626', '#f8fafc'] },
+  mlk:          { kind: 'laurel',   c: ['#a16207', '#fde68a', '#d97706'], acc: ['#fde68a', '#f59e0b'] },
+  blackfriday:  { kind: 'ribbon',   c: ['#eab308', '#18181b', '#fde047'], acc: ['#fde047', '#27272a'] },
+};
+const EVT_VB = { W: 358, H: 236 };
+const ewN = v => String(Math.round(v * 10) / 10);
+function ewStar(cx, cy, r, fill) {
+  let p = '';
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+    p += (i ? 'L' : 'M') + ewN(cx + rr * Math.cos(a)) + ' ' + ewN(cy + rr * Math.sin(a));
+  }
+  return '<path d="' + p + 'Z" fill="' + fill + '"/>';
+}
+function ewLeaf(x, y, ang, len, fill) {
+  const w = len * 0.46;
+  return '<g transform="translate(' + ewN(x) + ' ' + ewN(y) + ') rotate(' + ewN(ang) + ')">'
+    + '<path d="M0 0Q' + ewN(len * .5) + ' ' + ewN(-w) + ' ' + ewN(len) + ' 0Q' + ewN(len * .5) + ' ' + ewN(w) + ' 0 0Z" fill="' + fill + '"/>'
+    + '<path d="M.5 0H' + ewN(len * .85) + '" stroke="rgba(69,26,3,.5)" stroke-width=".6" vector-effect="non-scaling-stroke"/></g>';
+}
+function ewTuft(x, y, ang, len, col) {
+  let d = '';
+  for (const da of [-34, 0, 34]) {
+    const a = (ang + da) * Math.PI / 180;
+    d += 'M' + ewN(x) + ' ' + ewN(y) + 'L' + ewN(x + len * Math.cos(a)) + ' ' + ewN(y + len * Math.sin(a));
+  }
+  return '<path d="' + d + '" stroke="' + col + '" stroke-width="1.4" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke"/>';
+}
+// Frame: bottom shoulders -> up both sides -> around top corners -> short inward runs; top-center stays clear for smart tabs.
+function ewFramePath(W, H) {
+  const x0 = 4.5, x1 = W - 4.5, yt = 10.5, yb = H - 9.5, r = 21, k = 56;
+  // top edge intentionally left clear (smart tabs live there); the wrap starts at the outer top corners
+  return 'M' + ewN(x0 + k) + ' ' + ewN(yb) + 'H' + ewN(x0 + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + ewN(x0) + ' ' + ewN(yb - r)
+    + 'V' + ewN(yt + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + ewN(x0 + r * 0.3) + ' ' + ewN(yt + r * 0.05)
+    + 'M' + ewN(x1 - r * 0.3) + ' ' + ewN(yt + r * 0.05) + 'A' + r + ' ' + r + ' 0 0 1 ' + ewN(x1) + ' ' + ewN(yt + r)
+    + 'V' + ewN(yb - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + ewN(x1 - r) + ' ' + ewN(yb) + 'H' + ewN(x1 - k);
+}
+function ewSamples(W, H) {
+  const x0 = 4.5, x1 = W - 4.5, yt = 10.5, yb = H - 9.5, r = 21, k = 56;
+  const o = [];
+  const ln = (ax, ay, bx, by, nx, ny) => o.push({ ax, ay, bx, by, nx, ny, len: Math.hypot(bx - ax, by - ay) });
+  const ar = (cx, cy, a0, a1) => o.push({ cx, cy, a0, a1, len: Math.abs(a1 - a0) * Math.PI / 180 * r });
+  ln(x0 + k, yb, x0 + r, yb, 0, 1);
+  ar(x0 + r, yb - r, 90, 180);
+  ln(x0, yb - r, x0, yt + r, -1, 0);
+  ar(x0 + r, yt + r, 180, 250);
+  ar(x1 - r, yt + r, 290, 360);
+  ln(x1, yt + r, x1, yb - r, 1, 0);
+  ar(x1 - r, yb - r, 0, 90);
+  ln(x1 - r, yb, x1 - k, yb, 0, 1);
+  return o;
+}
+function ewAt(segs, t) {
+  for (const s of segs) {
+    if (t <= s.len || s === segs[segs.length - 1]) {
+      const f = s.len ? Math.min(1, Math.max(0, t / s.len)) : 0;
+      if (s.cx != null) {
+        const a = (s.a0 + (s.a1 - s.a0) * f) * Math.PI / 180;
+        return { x: s.cx + 21 * Math.cos(a), y: s.cy + 21 * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a), tx: -Math.sin(a), ty: Math.cos(a) };
+      }
+      const L = s.len || 1;
+      return { x: s.ax + (s.bx - s.ax) * f, y: s.ay + (s.by - s.ay) * f, nx: s.nx, ny: s.ny, tx: (s.bx - s.ax) / L, ty: (s.by - s.ay) / L };
+    }
+    t -= s.len;
+  }
+  return { x: 0, y: 0, nx: 0, ny: -1, tx: 1, ty: 0 };
+}
+function evtWrapInner(evt, W, H) {
+  const T = EVT_WRAP[evt];
+  if (!T || W < 120 || H < 80) return '';
+  const [c0, c1, c2] = T.c;
+  const d = ewFramePath(W, H);
+  const segs = ewSamples(W, H);
+  const total = segs.reduce((n, s) => n + s.len, 0);
+  const stroke = (col, w, extra) => '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"' + (extra || '') + '/>';
+  const step = (sp, fn) => { let i = 0; for (let t = sp / 2; t < total - sp / 4; t += sp, i++) fn(ewAt(segs, t), i); };
+  const blx = 4.5 + 6, bly = H - 9.5 - 6, brx = W - 4.5 - 6, bry = H - 9.5 - 6;
+  let h = '';
+  if (T.kind === 'pine') {
+    h += stroke(c0, 3.6);
+    step(10, (p, i) => {
+      const base = Math.atan2(p.ty, p.tx) * 180 / Math.PI, side = i % 2 ? 1 : -1;
+      h += ewTuft(p.x, p.y, base + side * 64, 4.4, i % 3 ? c1 : c2);
+    });
+    step(27, (p, i) => { h += '<circle cx="' + ewN(p.x) + '" cy="' + ewN(p.y) + '" r="2.6" fill="' + T.acc[i % 4] + '"/>'; });
+    // flat holly wreath with red bow, bottom-left corner; gold star, bottom-right corner
+    h += '<circle cx="' + ewN(blx) + '" cy="' + ewN(bly - 1) + '" r="5.6" fill="none" stroke="#14532d" stroke-width="3.2" vector-effect="non-scaling-stroke"/>'
+      + '<circle cx="' + ewN(blx) + '" cy="' + ewN(bly - 1) + '" r="5.6" fill="none" stroke="#22c55e" stroke-width="1.4" stroke-dasharray="2 2.4" vector-effect="non-scaling-stroke"/>'
+      + '<path d="M' + ewN(blx) + ' ' + ewN(bly + 4.4) + 'l-4.4 3.2l1 -3.8Z M' + ewN(blx) + ' ' + ewN(bly + 4.4) + 'l4.4 3.2l-1 -3.8Z" fill="#dc2626"/>'
+      + '<circle cx="' + ewN(blx) + '" cy="' + ewN(bly + 4.4) + '" r="1.4" fill="#ef4444"/>';
+    h += ewStar(brx, bry, 6.2, '#facc15');
+  } else if (T.kind === 'vine') {
+    h += stroke(c0, 2);
+    step(14, (p, i) => {
+      const base = Math.atan2(p.ny, p.nx) * 180 / Math.PI;
+      h += ewLeaf(p.x, p.y, base + (i % 2 ? 36 : -36), 7, T.acc[i % 3]);
+      if (i % 3 === 0) h += '<circle cx="' + ewN(p.x - p.nx) + '" cy="' + ewN(p.y - p.ny) + '" r="1.3" fill="#fde68a"/>';
+    });
+  } else if (T.kind === 'web') {
+    h += stroke(c0, 1.3, ' stroke-dasharray="5 4"');
+    const corners = [[4.5, 10.5, 1, 1], [W - 4.5, 10.5, -1, 1], [4.5, H - 9.5, 1, -1], [W - 4.5, H - 9.5, -1, -1]];
+    for (const [cx, cy, sx, sy] of corners) {
+      let wd = '';
+      for (let i = 0; i <= 4; i++) { const a = (i / 4) * Math.PI / 2; wd += 'M' + ewN(cx) + ' ' + ewN(cy) + 'L' + ewN(cx + sx * 24 * Math.cos(a)) + ' ' + ewN(cy + sy * 24 * Math.sin(a)); }
+      for (const rr of [9, 16, 23]) wd += 'M' + ewN(cx + sx * rr) + ' ' + ewN(cy) + 'A' + rr + ' ' + rr + ' 0 0 ' + (sx * sy > 0 ? 1 : 0) + ' ' + ewN(cx) + ' ' + ewN(cy + sy * rr);
+      h += '<path class="evt-web-stroke" d="' + wd + '" fill="none" stroke="#e2e8f0" stroke-width=".9" vector-effect="non-scaling-stroke" opacity=".85"/>';
+    }
+    step(34, (p, i) => { h += '<circle cx="' + ewN(p.x) + '" cy="' + ewN(p.y) + '" r="2.1" fill="' + T.acc[i % 2] + '"/>'; });
+    h += '<ellipse cx="' + ewN(blx) + '" cy="' + ewN(bly) + '" rx="5.8" ry="4.6" fill="#f97316"/><rect x="' + ewN(blx - .9) + '" y="' + ewN(bly - 7) + '" width="1.8" height="3" rx=".6" fill="#15803d"/>'
+      + '<path d="M' + ewN(blx - 2.6) + ' ' + ewN(bly - .8) + 'l1.6 1.4h-3.2Z M' + ewN(blx + 2.6) + ' ' + ewN(bly - .8) + 'l1.6 1.4h-3.2Z" fill="#2e1065"/>';
+    h += '<path d="M' + ewN(brx - 8) + ' ' + ewN(bry) + 'q3 -4 5.5 -1q1.5 -3 2.5 -3q1 0 2.5 3q2.5 -3 5.5 1q-3 -1 -4.5 2q-1.5 -1.5 -3.5 -1.5t-3.5 1.5q-1.5 -3 -4.5 -2Z" fill="#1e1b4b" stroke="#c084fc" stroke-width=".7" vector-effect="non-scaling-stroke"/>';
+  } else if (T.kind === 'confetti') {
+    h += stroke(c0, 1.5);
+    step(15, (p, i) => {
+      const base = Math.atan2(p.ty, p.tx) * 180 / Math.PI + (i % 2 ? 25 : -25);
+      const x = p.x + p.nx * (i % 2 ? 1.2 : 0), y = p.y + p.ny * (i % 2 ? 1.2 : 0);
+      if (i % 3 === 2) h += ewStar(x, y, 3.2, T.acc[1]);
+      else h += '<polygon points="0,-3.4 3.2,2.6 -3.2,2.6" fill="' + T.acc[i % 4] + '" transform="translate(' + ewN(x) + ' ' + ewN(y) + ') rotate(' + ewN(base) + ')"/>';
+    });
+  } else if (T.kind === 'laurel' || T.kind === 'stitch') {
+    h += stroke(c0, 1.7);
+    step(12, (p, i) => {
+      const base = Math.atan2(p.ty, p.tx) * 180 / Math.PI;
+      h += ewLeaf(p.x, p.y, base + (i % 2 ? 52 : 128), 6.2, i % 2 ? c1 : c2);
+    });
+    if (T.kind === 'stitch') step(24, p => { h += '<circle cx="' + ewN(p.x) + '" cy="' + ewN(p.y) + '" r="1.4" fill="#f8fafc"/>'; });
+    h += ewStar(blx, bly, 5.4, T.acc[0]) + ewStar(brx, bry, 5.4, T.acc[1] || T.acc[0]);
+  } else if (T.kind === 'bunting' || T.kind === 'ribbon') {
+    h += stroke(c0, 1.5);
+    step(14, (p, i) => {
+      const base = Math.atan2(p.ty, p.tx) * 180 / Math.PI;
+      const x = p.x - p.nx * 0.8, y = p.y - p.ny * 0.8;
+      h += '<polygon points="-4.2,0 4.2,0 0,7.2" fill="' + T.acc[i % T.acc.length] + '" stroke="rgba(15,23,42,.35)" stroke-width=".5" vector-effect="non-scaling-stroke" transform="translate(' + ewN(x) + ' ' + ewN(y) + ') rotate(' + ewN(base) + ')"/>';
+    });
+    if (T.kind === 'bunting') h += ewStar(blx, bly, 5.4, '#f8fafc') + ewStar(brx, bry, 5.4, '#ef4444');
+  }
+  return h;
+}
+function evtWrapSVG(evt, w, h) {
+  const W = Math.round(w) + 8, H = Math.round(h) + 20;
+  return '<svg class="evt-frame" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + evtWrapInner(evt, W, H) + '</svg>';
+}
+let _evtWrapRO = null;
+function evtWrapFit(card) {
+  const deco = card.querySelector(':scope > .evt-deco');
+  if (!deco) return;
+  const w = card.offsetWidth, h = card.offsetHeight;
+  if (!w || !h) return;
+  const key = card.getAttribute('data-evt') + '|' + w + 'x' + h;
+  if (deco.dataset.fit === key) return;
+  deco.dataset.fit = key;
+  const old = deco.querySelector('.evt-frame');
+  const svg = evtWrapSVG(card.getAttribute('data-evt'), w, h);
+  if (old) old.outerHTML = svg; else deco.insertAdjacentHTML('afterbegin', svg);
+}
+function evtWrapSync() {
+  const cards = document.querySelectorAll('#list .game.rt[data-evt]');
+  if (!cards.length) return;
+  if (!_evtWrapRO && typeof ResizeObserver === 'function') _evtWrapRO = new ResizeObserver(es => { for (const en of es) evtWrapFit(en.target); });
+  for (const c of cards) {
+    if (_evtWrapRO && !c.__evtRO) { c.__evtRO = true; _evtWrapRO.observe(c); }
+    evtWrapFit(c);
+  }
+}
+if (typeof registerPostRenderHook === 'function') registerPostRenderHook(() => { try { evtWrapSync(); } catch {} });
+
+function eventDecoHTML(evt) {
+  if (!evt || !EVT_LABELS[evt]) return '';
+  const parts = '<svg class="evt-frame" viewBox="0 0 ' + EVT_VB.W + ' ' + EVT_VB.H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + evtWrapInner(evt, EVT_VB.W, EVT_VB.H) + '</svg>';
+  return '<div class="evt-deco" aria-hidden="true">' + parts + '<span class="evt-pill">' + EVT_ICONS[evt] + ' ' + EVT_LABELS[evt] + '</span></div>';
+}
+
 // SD-97: readable game-state smart pills replace the raw numeric Sweat Index pill (🔥 69).
 // SD-97d: 1-4 complementary pills (max 4, Matt approved) in a centered top-edge tab tray.
 // Categories: Period (OVERTIME) · Drama (UPSET) · Situation (RED ZONE / BASES LOADED / POWER PLAY) · Closeness (at most 1).
@@ -12583,7 +13269,7 @@ function dpLineScore(g){
   const lbl=i=>{const r=RT_REG[sport];if(r&&i>=r[0]) return sport==='nhl'?(i===r[0]?'OT':'SO'):(i===r[0]?'OT':(i-r[0]+1)+'OT');return String(i+1)};
   const head='<tr><th></th>'+Array.from({length:maxP},(_,i)=>'<th>'+lbl(i)+'</th>').join('')+'<th>T</th></tr>';
   const rows=g.teams.map((t,i)=>'<tr><td class="tm">'+(t.logo?'<img src="'+esc(espnImg(t.logo,36))+'" alt="">':'')+esc(t.name)+'</td>'+Array.from({length:maxP},(_,k)=>'<td>'+esc(t.periods[k]??'–')+'</td>').join('')+'<td class="tot'+(dpLost(g,i)?' lose':'')+'">'+esc(t.score)+'</td></tr>').join('');
-  return '<section class="dp-sec"><h4>Line score</h4><div class="dp-hscroll"><table class="dp-ls">'+head+rows+'</table></div></section>';
+  return '<div class="dn-sb-ls"><div class="dn-sb-hd"><span>Line score</span></div><div class="dp-hscroll"><table class="dp-ls">'+head+rows+'</table></div></div>';
 }
 
 function dpInfoHTML(g){
@@ -12642,7 +13328,7 @@ function details(g, cardEl){
   const fin=g.state==='post', liveOrDone=g.state==='in'||fin;
   const panels={
     overview:fin?(hlStripHTML(g,dSp,'game')+'<div id="dp-post-recap"><div class="dp-loading">Loading postgame recap…</div></div><div id="dp-wp-chart" hidden></div>'):'<div id="dp-wp" class="dp-wp rt-wp" hidden></div><div id="dp-wp-chart" hidden></div><div id="dp-ov-load" class="dp-loading">Loading game story…</div><div id="popup-news">'+popupNewsHTML(g)+'</div><div id="story" class="story" hidden></div><div id="injuries" hidden></div>',
-    stats:dpLineScore(g)+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section><section class="dp-sec" id="dp-tstats" hidden></section><div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':''),
+    stats:(liveOrDone?'<div id="leaders"><div class="dp-loading">Loading scoring leaders…</div></div>':'')+(dpLineScore(g)||liveOrDone?'<section class="dp-sec dn-scorebox" id="dn-scorebox">'+dpLineScore(g)+(liveOrDone?'<section class="dn-sb-part" id="dp-tstats" hidden></section>':'')+'</section>':'')+(liveOrDone?'<section class="dp-sec" id="dp-plays" hidden></section>':''),
     bets:(()=>{
       if(typeof window.__v3OddsTabHTML==='function') return window.__v3OddsTabHTML(g,dSp);
       const [tA,tH]=g.teams||[];
@@ -12732,6 +13418,7 @@ async function dpLoadTeamStats(g){
       return '<div class="dp-cmp"><span class="v'+(bBetter?' lo':'')+'">'+esc(a.displayValue)+'</span><span class="bl"><i style="width:'+wa.toFixed(1)+'%;background:'+barA+'"></i></span><span class="k">'+lab+'</span><span class="br"><i style="width:'+wb.toFixed(1)+'%;background:'+barH+'"></i></span><span class="v r'+(aBetter?' lo':'')+'">'+esc(b.displayValue)+'</span></div>';
     }).filter(Boolean);
     if(!rows.length){el.remove();return;}
+    el.classList.add('dn-sb-part');
     el.innerHTML='<h4>Team stats <span class="dp-key"><span style="color:'+barA+'">● '+esc(g.teams[0].name)+'</span><span style="color:'+barH+'">● '+esc(g.teams[1].name)+'</span></span></h4>'+rows.join('');
     el.hidden=false; document.body.classList.remove('no-ticker');
   }catch{el.remove();}
@@ -13043,6 +13730,23 @@ function analyzeWinProb(g, data) {
   return { pts, swing };
 }
 
+function indexPlaysById(data) {
+  const map = new Map();
+  if (!data) return map;
+  const add = p => {
+    if (!p || p.id == null) return;
+    const pid = String(p.id);
+    if (!map.has(pid)) map.set(pid, p);
+  };
+  for (const p of data.scoringPlays || []) add(p);
+  for (const p of data.plays || []) add(p);
+  const drives = [...(data.drives?.previous || []), ...(data.drives?.current ? [data.drives.current] : [])];
+  for (const dr of drives) for (const p of dr.plays || []) add(p);
+  return map;
+}
+
+let _donutScrubSeq = 0;
+
 function winProbChartHTML(g, data) {
   const wp = analyzeWinProb(g, data);
   if (!wp) return '';
@@ -13050,7 +13754,7 @@ function winProbChartHTML(g, data) {
   const A = g.teams[0], H = g.teams[1];
   const colA = readableTeamColor(A.color) || '#f97316';
   const colH = readableTeamColor(H.color) || '#22d3ee';
-  const W = 320, Ht = 96, padX = 6, padY = 8;
+  const W = 320, Ht = 96, padX = 8, padY = 8;
   const innerW = W - padX * 2, innerH = Ht - padY * 2;
   const xy = (i, h) => [padX + (i / (pts.length - 1)) * innerW, padY + (1 - h) * innerH];
   const coords = pts.map((p, i) => xy(i, p.h));
@@ -13061,26 +13765,97 @@ function winProbChartHTML(g, data) {
   const endH = Math.round(last.h * 100);
   const endLabel = endH >= 50 ? (H.name + ' ' + endH + '%') : (A.name + ' ' + (100 - endH) + '%');
   const endCol = endH >= 50 ? colH : colA;
-  const swDot = swing ? (() => {
-    const [sx, sy] = coords[swing.idx];
-    return '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="3.8" fill="#fbbf24" stroke="#090e1a" stroke-width="1.5"/>';
-  })() : '';
-  const swingLine = swing
-    ? '<div class="wp-swing"><span class="wp-sw-tag">⚡ BIGGEST SWING</span><span class="wp-sw-txt"><b>' + esc(swing.team.name) + ' +' + swing.pct + '%</b>' + (swing.text ? ' — ' + esc(swing.text.slice(0, 110)) : '') + '</span></div>'
+
+  // Lead-change indices & crisp HTML overlay diamonds (never stretched by SVG aspect ratio)
+  const flipIdxs = [];
+  let flipMarksHTML = '';
+  for (let i = 1; i < pts.length; i++) {
+    const prevSide = pts[i - 1].h >= 0.5 ? 1 : -1;
+    const curSide = pts[i].h >= 0.5 ? 1 : -1;
+    if (prevSide !== curSide) {
+      flipIdxs.push(i);
+      const lxPct = (coords[i][0] / W) * 100;
+      const lyPct = (midY / Ht) * 100;
+      flipMarksHTML += '<i class="donut-flip-mk" style="left:' + lxPct.toFixed(2) + '%;top:' + lyPct.toFixed(2) + '%"></i>';
+    }
+  }
+  const tpMarkHTML = swing
+    ? '<i class="donut-tp-mk" style="left:' + ((coords[swing.idx][0] / W) * 100).toFixed(2) + '%;top:' + ((coords[swing.idx][1] / Ht) * 100).toFixed(2) + '%"></i>'
     : '';
-  return '<section class="dp-sec wp-chart-card">'
-    + '<div class="wp-ch-hdr"><span class="wp-ch-t">Win Probability</span><span class="wp-ch-end" style="color:' + endCol + '">' + esc(endLabel) + '</span></div>'
+
+  const playIndex = indexPlaysById(data);
+  const scrubPts = pts.map((p, i) => {
+    const po = p.playId ? playIndex.get(String(p.playId)) : null;
+    const when = po ? [spPeriodLabel(po.period?.number), po.clock?.displayValue || ''].filter(Boolean).join(' ') : '';
+    const score = (po && po.awayScore != null && po.homeScore != null)
+      ? (A.name + ' ' + po.awayScore + '–' + po.homeScore + ' ' + H.name)
+      : '';
+    const rawTxt = (i === swing?.idx && swing.text) ? swing.text : (po ? (playCleanText(po.text || po.type?.text || '', true) || '') : '');
+    return {
+      h: p.h,
+      t: rawTxt.slice(0, 200),
+      when,
+      score,
+      tp: !!(swing && i === swing.idx),
+      flip: flipIdxs.includes(i),
+    };
+  });
+
+  const defaultIdx = swing ? swing.idx : (pts.length - 1);
+  const uid = String(g.id) + ':' + (++_donutScrubSeq);
+  if (typeof window.__donutRegisterScrub === 'function') {
+    window.__donutRegisterScrub(uid, {
+      gid: String(g.id),
+      home: H.name, away: A.name, colH, colA,
+      W, Ht, padX, padY, innerW, innerH,
+      defaultIdx,
+      pts: scrubPts,
+    });
+  }
+
+  const dp = scrubPts[defaultIdx] || { h: last.h, t: '', when: '', score: '', tp: false, flip: false };
+  const dpHP = Math.round(dp.h * 100), dpAP = 100 - dpHP;
+  const defXPct = ((coords[defaultIdx][0] / W) * 100).toFixed(3);
+  const defYPct = ((coords[defaultIdx][1] / Ht) * 100).toFixed(3);
+  const dpTag = dp.tp ? '⚡ Turning Point' : dp.flip ? '◆ Lead Flip' : 'Momentum';
+  const dpTxt = dp.t || (dp.when ? (dp.when + (dp.score ? ' · ' + dp.score : '')) : (A.name + ' ' + dpAP + '% vs ' + H.name + ' ' + dpHP + '%'));
+  const kmBtns = (swing ? '<button type="button" class="donut-km-btn" data-donut-jump="' + swing.idx + '">⚡ Turning Pt</button>' : '')
+    + flipIdxs.slice(0, 2).map((fi, n) => '<button type="button" class="donut-km-btn flip" data-donut-jump="' + fi + '">◆ Flip ' + (n + 1) + '</button>').join('')
+    + '<button type="button" class="donut-km-btn reset" data-donut-scrub-reset hidden>↺ Reset</button>';
+
+  return '<section class="dp-sec wp-chart-card donut-wp-card" data-donut-uid="' + esc(uid) + '" data-donut-cur="' + defaultIdx + '">'
+    + '<div class="wp-ch-hdr"><span class="wp-ch-t">Win Probability' + (flipIdxs.length ? ' · ' + flipIdxs.length + ' flip' + (flipIdxs.length === 1 ? '' : 's') : '') + '</span><span class="wp-ch-end" style="color:' + endCol + '">' + esc(endLabel) + '</span></div>'
     + '<div class="wp-ch-wrap">'
     +   '<div class="wp-ch-axis"><span style="color:' + colH + '">' + esc(H.name) + '</span><span>50%</span><span style="color:' + colA + '">' + esc(A.name) + '</span></div>'
-    +   '<svg class="wp-svg" viewBox="0 0 ' + W + ' ' + Ht + '" preserveAspectRatio="none" aria-label="Win probability swing chart">'
-    +     '<defs><linearGradient id="wpG-' + esc(g.id) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + colH + '" stop-opacity=".35"/><stop offset="50%" stop-color="' + colH + '" stop-opacity=".04"/><stop offset="50%" stop-color="' + colA + '" stop-opacity=".04"/><stop offset="100%" stop-color="' + colA + '" stop-opacity=".35"/></linearGradient></defs>'
-    +     '<line x1="' + padX + '" y1="' + midY.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + midY.toFixed(1) + '" stroke="rgba(148,163,184,.35)" stroke-dasharray="3 3" stroke-width="1"/>'
-    +     '<path d="' + areaD + '" fill="url(#wpG-' + esc(g.id) + ')"/>'
-    +     '<path d="' + pathD + '" fill="none" stroke="' + endCol + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
-    +     swDot
-    +   '</svg>'
+    +   '<div class="donut-ch-stage" role="slider" aria-label="Scrub win probability timeline" aria-valuemin="1" aria-valuemax="' + pts.length + '" aria-valuenow="' + (defaultIdx + 1) + '">'
+    +     '<svg class="wp-svg" viewBox="0 0 ' + W + ' ' + Ht + '" preserveAspectRatio="none" aria-hidden="true">'
+    +       '<defs><linearGradient id="wpG-' + esc(g.id) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + colH + '" stop-opacity=".35"/><stop offset="50%" stop-color="' + colH + '" stop-opacity=".04"/><stop offset="50%" stop-color="' + colA + '" stop-opacity=".04"/><stop offset="100%" stop-color="' + colA + '" stop-opacity=".35"/></linearGradient></defs>'
+    +       '<line x1="' + padX + '" y1="' + midY.toFixed(1) + '" x2="' + (W - padX) + '" y2="' + midY.toFixed(1) + '" stroke="rgba(148,163,184,.35)" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/>'
+    +       '<path d="' + areaD + '" fill="url(#wpG-' + esc(g.id) + ')"/>'
+    +       '<path d="' + pathD + '" fill="none" stroke="' + endCol + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'
+    +     '</svg>'
+    +     '<div class="donut-ch-overlay">'
+    +       flipMarksHTML + tpMarkHTML
+    +       '<div class="donut-needle" style="left:' + defXPct + '%"><span class="donut-needle-knob"></span></div>'
+    +       '<span class="donut-needle-dot" style="left:' + defXPct + '%;top:' + defYPct + '%"></span>'
+    +       '<div class="donut-callout' + (dp.tp ? ' is-tp' : dp.flip ? ' is-flip' : '') + '" style="left:' + Math.max(22, Math.min(78, +defXPct)).toFixed(2) + '%">'
+    +         '<div class="donut-co-odds">'
+    +           '<span class="donut-co-tm' + (dpAP >= dpHP ? ' lead' : '') + '" data-co-a style="color:' + colA + '">' + esc(A.name) + ' ' + dpAP + '%</span>'
+    +           '<span class="donut-co-tm' + (dpHP >= dpAP ? ' lead' : '') + '" data-co-h style="color:' + colH + '">' + esc(H.name) + ' ' + dpHP + '%</span>'
+    +         '</div>'
+    +         '<div class="donut-co-meta">'
+    +           '<span data-co-when>' + esc(dp.when || ('Play ' + (defaultIdx + 1) + '/' + pts.length)) + '</span>'
+    +           '<span data-co-score>' + esc(dp.score || (dp.tp ? '⚡ Turning Pt' : dp.flip ? '◆ Lead Flip' : '')) + '</span>'
+    +         '</div>'
+    +       '</div>'
+    +     '</div>'
+    +   '</div>'
     + '</div>'
-    + swingLine
+    + '<div class="donut-km-bar"><span class="donut-km-hint">↔ Drag needle</span><span class="donut-km-chips">' + kmBtns + '</span></div>'
+    + '<div class="donut-play-bar' + (dp.tp ? ' is-tp' : dp.flip ? ' is-flip' : '') + '" aria-live="polite">'
+    +   '<div class="donut-play-head"><span data-play-tag>' + dpTag + '</span><span class="donut-play-idx" data-play-idx>Play ' + (defaultIdx + 1) + '/' + pts.length + '</span></div>'
+    +   '<div class="donut-play-txt" data-play-txt>' + esc(dpTxt) + '</div>'
+    + '</div>'
     + '</section>';
 }
 
@@ -13152,6 +13927,7 @@ async function dpLoadBrownieOverview(g) {
       const ch = winProbChartHTML(g, data);
       chartEl.innerHTML = ch;
       chartEl.hidden = !ch;
+      if (ch && typeof window.__donutInitScrubCard === 'function') window.__donutInitScrubCard(chartEl);
     }
     if (recapEl && $('dp-post-recap') === recapEl) {
       const rc = postgameRecapHTML(g, data, g._laSport || sport);
@@ -13231,7 +14007,7 @@ function renderDpPlaysList(el){
     const meta=(per?'<span class="pl-chip pl-per">'+esc(per)+'</span>':'')+(clk?'<span class="pl-chip pl-clk">'+esc(clk)+'</span>':'')+(score?'<span class="pl-badge pl-b-sc">SCORE</span>':'')+playBadgesHTML(k);
     return '<div class="dp-play'+playKindCls(k)+(score?' pl-sc':'')+'">'+(meta?'<div class="dp-play-meta">'+meta+'</div>':'')+'<div class="dp-play-txt">'+esc(playCleanText(p.text,!!clk))+'</div></div>';
   }).join(''):'<div class="dp-play"><div class="dp-play-txt" style="color:#94a3b8">No scoring plays yet.</div></div>';
-  el.innerHTML='<div class="dp-plays-hd"><h4>Recent plays</h4><button type="button" id="dp-plays-scoring-toggle" class="dp-sc-toggle'+(dpScoringOnly?' on':'')+'" aria-pressed="'+dpScoringOnly+'">Scoring Only ('+scoring.length+')</button></div><div class="dp-play-list">'+rows+'</div>'+(hiddenN>0?'<button type="button" class="dp-plays-more" data-dp-plays-more aria-expanded="'+dpPlaysExpanded+'">'+(dpPlaysExpanded?'Show less':(dpScoringOnly?'Show more ('+hiddenN+' more scoring)':'Show more ('+hiddenN+' more)'))+'</button>':'');
+  el.innerHTML='<div class="dp-plays-hd"><h4>Recent plays</h4></div><div class="dp-play-list">'+rows+'</div>'+(hiddenN>0?'<button type="button" class="dp-plays-more" data-dp-plays-more aria-expanded="'+dpPlaysExpanded+'">'+(dpPlaysExpanded?'Show less':(dpScoringOnly?'Show more ('+hiddenN+' more scoring)':'Show more ('+hiddenN+' more)'))+'</button>':'');
   el.hidden=false; document.body.classList.remove('no-ticker');
   dpSync();
 }
@@ -15426,9 +16202,12 @@ document.addEventListener('click',e=>{
     const close=!tie&&Number.isFinite(margin)&&margin<=closeLim;
     const otPill=ot?'<i class="ft-ot" aria-hidden="true">'+ot+'</i>':'';
     const row=(t,win,lose)=>'<span class="ft-row '+(tie?'ft-tie':win?'ft-win':'ft-lose')+'"><span class="ft-ab">'+esc(String(t.name||'').toUpperCase())+'</span>'+(win&&ot?otPill:'')+'<span class="ft-sc">'+esc(String(t.score))+'</span></span>';
+    const ftEvt=(typeof classifyEventTheme==='function')?classifyEventTheme(g,ent.sp):'';
+    const ftEvtIco=ftEvt&&typeof EVT_ICONS==='object'&&EVT_ICONS[ftEvt]?EVT_ICONS[ftEvt]:'';
+    const ftEvtHTML=ftEvt?'<i class="ft-evt-top" aria-hidden="true"></i>'+(ftEvtIco?'<i class="ft-evt-ico" aria-hidden="true">'+ftEvtIco+'</i>':''):'';
     const label=String(A.name)+' '+A.score+', '+String(H.name)+' '+H.score+' final'+(ot?' ('+ot+')':'')+'. Open game details';
-    return '<div class="ft-tile'+(close?' ft-close':'')+'" data-ft-key="'+esc(key)+'" data-ft-sport="'+esc(ent.sp)+'"'+(dup?' aria-hidden="true"':' role="button" tabindex="0" aria-label="'+esc(label)+'"')
-      +' style="--ang:'+ang+'deg;--ca:'+(wH?boost(ch.tint,wH):boost(ca.tint,wA))+';--ch:'+(wH?boost(ca.tint,wA):boost(ch.tint,wH))+';--caf:'+(wH?ch.bar:ca.bar)+';--chf:'+(wH?ca.bar:ch.bar)+'">'+(wH?row(H,wH,wA)+row(A,wA,wH):row(A,wA,wH)+row(H,wH,wA))+'</div>';
+    return '<div class="ft-tile'+(close?' ft-close':'')+'" data-ft-key="'+esc(key)+'" data-ft-sport="'+esc(ent.sp)+'"'+(ftEvt?' data-evt="'+esc(ftEvt)+'"':'')+(dup?' aria-hidden="true"':' role="button" tabindex="0" aria-label="'+esc(label)+'"')
+      +' style="--ang:'+ang+'deg;--ca:'+(wH?boost(ch.tint,wH):boost(ca.tint,wA))+';--ch:'+(wH?boost(ca.tint,wA):boost(ch.tint,wH))+';--caf:'+(wH?ch.bar:ca.bar)+';--chf:'+(wH?ca.bar:ch.bar)+'">'+ftEvtHTML+(wH?row(H,wH,wA)+row(A,wA,wH):row(A,wA,wH)+row(H,wH,wA))+'</div>';
   }
   window.__renderFinalsTicker=function(){
     try{
@@ -15442,7 +16221,8 @@ document.addEventListener('click',e=>{
       if(!items.length){ if(!el.hidden){ el.hidden=true; document.body.classList.add('no-ticker'); track.innerHTML=''; ftSig=''; } return; }
       const rm=reduceMotion();
       const spd=getSettings().tickerSpeed||'normal';
-      const sig=(rm?'rm|':'mv|')+spd+'|'+items.map(e=>e.sp+':'+e.g.id+':'+e.g.teams[0].score+'-'+e.g.teams[1].score+':'+(e.g.teams[0].winner?1:0)+(e.g.teams[1].winner?1:0)+':'+(e.g.detail||'')).join(',');
+      const _hd=getSettings().holidayDecor!==false?(window.__donutPreviewEvent||'1'):'0';
+      const sig=(rm?'rm|':'mv|')+spd+'|hd:'+_hd+'|'+items.map(e=>e.sp+':'+e.g.id+':'+e.g.teams[0].score+'-'+e.g.teams[1].score+':'+(e.g.teams[0].winner?1:0)+(e.g.teams[1].winner?1:0)+':'+(e.g.detail||'')).join(',');
       el.hidden=false; document.body.classList.remove('no-ticker');
       if(sig===ftSig) return;
       ftSig=sig;
@@ -15693,7 +16473,14 @@ window.__cvDragEnd=()=>{};
   };
   // when the detail popup closes/opens, reset placement so it snaps into place rather than sliding from stale edges
   document.addEventListener('toggle',e=>{ if(e.target&&e.target.id==='detail'&&!e.target.open){ const bar=e.target.querySelector('.dp-tabs'); if(bar&&bar.__pill){ bar.__pill.placed=false; if(bar.__pill.raf){ cancelAnimationFrame(bar.__pill.raf); bar.__pill.raf=0; } } } },true);
-  try{ moveSegIndicator(); }catch{}
+  const _reSyncSeg=()=>{ try{ moveSegIndicator(); }catch{} };
+  _reSyncSeg();
+  if(typeof requestAnimationFrame==='function') requestAnimationFrame(_reSyncSeg);
+  try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>requestAnimationFrame(_reSyncSeg)); }catch{}
+  try{
+    const _fEl=document.getElementById('filters');
+    if(_fEl&&typeof ResizeObserver==='function') new ResizeObserver(()=>requestAnimationFrame(_reSyncSeg)).observe(_fEl);
+  }catch{}
 })();
 
 // ===== SD-82: forever-carousel ticker engine (manual scrub, flick momentum, pause + smooth ramp back) =====
@@ -16148,7 +16935,7 @@ window.__cvDragEnd=()=>{};
     if (k === 'green') return ' flag-green';
     return '';
   }
-  // v2.2: racing soundboard cues from real live polling transitions (no new calls; diff of successive racing payloads)
+  // v2.2: racing live haptic cues from real polling transitions (no new calls; diff of successive racing payloads)
   const rcPrev = new Map(); // event id -> { state, flag, leader }
   function racingCueTransitions(events) {
     const seen = new Set();
@@ -16168,7 +16955,7 @@ window.__cvDragEnd=()=>{};
       if (leaderChanged || flagged) cue = 'pitradio';
     }
     for (const id of [...rcPrev.keys()]) if (!seen.has(id)) rcPrev.delete(id);
-    if (cue && typeof window.__v3Sound === 'function') { try { window.__v3Sound(cue); } catch {} }
+    if (cue && typeof window.__liveHaptic === 'function') { try { window.__liveHaptic(cue); } catch {} }
   }
 
   function trackMovements(events) {
@@ -16232,12 +17019,27 @@ window.__cvDragEnd=()=>{};
   function scheduleRacingPoll() {
     clearTimeout(STATE.pollTimer);
     if (document.hidden || sport !== 'racing') return;
-    const hasLive = (STATE.data?.events || []).some(e => e.state === 'in');
+    const liveEvs = (STATE.data?.events || []).filter(e => e.state === 'in');
+    const hasLive = liveEvs.length > 0;
+    const adaptOn = typeof getSettings !== 'function' || getSettings().adaptivePolling !== false;
+    let delay = TTL;
+    if (hasLive) {
+      if (!adaptOn) delay = LIVE_POLL_MS;
+      else {
+        const finalLaps = liveEvs.some(e => {
+          const f = e.focus;
+          return f && f.period > 0 && f.totalLaps > 0 && (f.totalLaps - f.period) <= 10;
+        });
+        const allStopped = liveEvs.every(e => e.focus?.flag?.kind === 'red');
+        delay = finalLaps ? 12000 : allStopped ? 30000 : 20000;
+      }
+    }
+    window.__pollCadenceMs = delay;
     STATE.pollTimer = setTimeout(() => {
       if (document.hidden || sport !== 'racing') return;
       if (hasLive) pollLiveOnly().finally(scheduleRacingPoll);
       else loadRacing(true);
-    }, hasLive ? LIVE_POLL_MS : TTL);
+    }, delay);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && sport === 'racing') scheduleRacingPoll(); else clearTimeout(STATE.pollTimer); });
 
@@ -17269,7 +18071,7 @@ window.__cvDragEnd=()=>{};
 (function notificationsAndSentientModule() {
   const NOTIF_KEY = 'sb-notif-prefs-v2';
   const PROMPT_KEY = 'sb-notif-prompted-v2';
-  const DEFAULT_PREFS = { gametime: true, crunch: true, finals: true, chime: false };
+  const DEFAULT_PREFS = { gametime: true, crunch: true, finals: true };
 
   function getNotifPrefs() {
     const p = load(NOTIF_KEY, null);
@@ -17283,8 +18085,6 @@ window.__cvDragEnd=()=>{};
   window.getNotifPrefs = getNotifPrefs;
   window.saveNotifPrefs = saveNotifPrefs;
 
-  // v2.3: Web Audio chimes/soundboard removed (haptics only)
-  function playChime() {}
 
   const queue = [];
   const perGameCount = new Map();
@@ -17327,11 +18127,10 @@ window.__cvDragEnd=()=>{};
     if (existing >= 0) queue[existing] = item;
     else queue.push(item);
     renderTicker();
-    playChime(item.kind === 'final' ? 'buzzer' : item.kind === 'crunch' ? 'bigplay' : 'chime');
 
     const st = getSettings();
     if (st.alerts?.browserNotify && 'Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(item.title, { body: item.sub || '', tag: item.tag || gKey, silent: !getNotifPrefs().chime }); } catch {}
+      try { new Notification(item.title, { body: item.sub || '', tag: item.tag || gKey, silent: true }); } catch {}
     }
   }
   window.pushScoreboardAlert = pushAlert;
@@ -17413,7 +18212,6 @@ window.__cvDragEnd=()=>{};
       + '<div class="sm-row"><div class="sm-lbl">Gametime (15m before)</div>' + sw('gametime', p.gametime) + '</div>'
       + '<div class="sm-row"><div class="sm-lbl">Crunch Time &amp; Final Laps</div>' + sw('crunch', p.crunch) + '</div>'
       + '<div class="sm-row"><div class="sm-lbl">Final Results</div>' + sw('finals', p.finals) + '</div>'
-      + '<div class="sm-row"><div class="sm-lbl">Chime Sound<small>Off by default</small></div>' + sw('chime', p.chime) + '</div>'
       + '<div class="np-actions"><button type="button" class="np-ghost" data-np-dismiss>Not now</button><button type="button" class="np-primary" data-np-save>Enable Alerts</button></div>'
       + '</div>';
     dlg.showModal();
@@ -17518,7 +18316,7 @@ window.__cvDragEnd=()=>{};
   function renderSettingsModal() {
     if (!sm) return;
     const st = getSettings();
-    const np = typeof window.getNotifPrefs === 'function' ? window.getNotifPrefs() : { gametime: true, crunch: true, finals: true, chime: false };
+    const np = typeof window.getNotifPrefs === 'function' ? window.getNotifPrefs() : { gametime: true, crunch: true, finals: true };
     const hid = hiddenList();
     const leagueOpts = Object.entries(SPORTS).map(([k, v]) => '<option value="' + k + '"' + (st.defaultLeague === k ? ' selected' : '') + '>' + esc(v.label) + '</option>').join('');
     const seg = (key, cur, opts) => '<div class="sm-seg">' + opts.map(([v, l]) => '<button type="button" data-sm-set="' + key + '" data-sm-val="' + v + '" class="' + (String(cur) === String(v) ? 'on' : '') + '">' + l + '</button>').join('') + '</div>';
@@ -17553,7 +18351,9 @@ window.__cvDragEnd=()=>{};
       + '</div>'
       + '<div class="sm-sec"><div class="sm-sec-t">Broadcast &amp; Live Studio</div>'
       + (hasSim ? '<div class="v3-tool-row single"><button type="button" class="sm-btn v3-acc-btn" data-v3-launch="sim">⚡ Test Live Moments</button></div>' : '')
-      + (('wakeLock' in navigator) ? '<div class="sm-row" style="margin-top:8px"><div class="sm-lbl">Keep Screen Awake<small>Prevents display sleep while watching live games</small></div>' + sw('data-sm-bool', 'wakeLock', st.wakeLock) + '</div>' : '')
+      + '<div class="sm-row" style="margin-top:8px"><div class="sm-lbl">Holiday &amp; Event Decor<small>Clean seasonal borders &amp; garlands on holiday games</small></div>' + sw('data-sm-bool', 'holidayDecor', st.holidayDecor !== false) + '</div>'
+      + '<div class="sm-row"><div class="sm-lbl">Adaptive Polling<small>15s crunch &amp; favorites · 20s live · 30s breaks &amp; blowouts</small></div>' + sw('data-sm-bool', 'adaptivePolling', st.adaptivePolling !== false) + '</div>'
+      + (('wakeLock' in navigator) ? '<div class="sm-row"><div class="sm-lbl">Keep Screen Awake<small>Prevents display sleep while watching live games</small></div>' + sw('data-sm-bool', 'wakeLock', st.wakeLock) + '</div>' : '')
       + '</div>'
       + '<div class="sm-sec"><div class="sm-sec-t">Favorites &amp; Notifications</div>'
       + '<div class="sm-row"><div class="sm-lbl">Gametime (15m before)<small>Heads-up for starred teams</small></div>' + sw('data-sm-np', 'gametime', np.gametime) + '</div>'
@@ -17607,6 +18407,8 @@ window.__cvDragEnd=()=>{};
     if (t.dataset.smBool) {
       saveSettings({ [t.dataset.smBool]: t.checked });
       if (t.dataset.smBool === 'wakeLock' && typeof window.__v24SyncWakeLock === 'function') window.__v24SyncWakeLock();
+      if (t.dataset.smBool === 'holidayDecor') { try { render(true); if (typeof window.__renderFinalsTicker === 'function') window.__renderFinalsTicker(); } catch {} }
+      if (t.dataset.smBool === 'adaptivePolling') { try { clearTimeout(timer); if (!document.hidden && !window.__v3SimActive) { const _pd = typeof nextPollDelay === 'function' ? nextPollDelay(games, sport) : 25000; timer = setTimeout(() => refresh({ silent: true }), _pd); } } catch {} }
       return;
     }
     if (t.dataset.smNp && typeof window.saveNotifPrefs === 'function') {
@@ -17626,19 +18428,17 @@ window.__cvDragEnd=()=>{};
     { id: 'oled', name: 'OLED Pitch', sub: 'True black neon', bg: '#000000', acc: '#f43f5e' },
   ];
 
-  // ---------- 1. Synced Score Haptics (v2.3: Web Audio soundboard removed; clean post-paint Android haptics kept) ----------
-  const SOUND_HAPTICS = {
+  // ---------- 1. Live Haptics (Android vibration pulses; audio removed) ----------
+  const HAPTIC_PATTERNS = {
     score: [16], bigplay: [24, 40, 28, 40, 40], horn: [35, 30, 35], buzzer: [40, 35, 40], lead: [18, 32, 26],
     pitradio: [16, 28, 22], f1start: [14, 40, 14, 40, 14, 40, 40], ufc_bell: [22, 30, 22, 30, 32],
     ufc_ko: [32, 40, 40], ufc_clapper: [14, 24, 14, 24, 14], whistle: [22, 36, 30], swish: [14, 24, 20],
   };
-  function soundHaptic(kind) {
-    try { if (typeof triggerHaptic === 'function') triggerHaptic(SOUND_HAPTICS[kind] || [16]); } catch {}
+  function liveHaptic(kind, force) {
+    if (force) return;
+    try { if (typeof triggerHaptic === 'function') triggerHaptic(HAPTIC_PATTERNS[kind] || [16]); } catch {}
   }
-  function v3Sound(kind, force) {
-    if (!force) soundHaptic(kind);
-  }
-  window.__v3Sound = v3Sound;
+  window.__liveHaptic = liveHaptic;
 
   // ---------- 2. Big-Moment Jumbotron Engine + Ambient Stadium Flash ----------
   const jumboMap = new Map(); // sp:id -> { kicker, title, sub, color, at }
@@ -18423,7 +19223,7 @@ window.__cvDragEnd=()=>{};
   };
   window.__v3VegasDetailHTML = window.__v3OddsTabHTML;
 
-  // ---------- 5. Live Delta Handler (Triggers Jumbotron + Auto-Focus Spotlight + Soundboard!) ----------
+  // ---------- 5. Live Delta Handler (Triggers Jumbotron + Auto-Focus Spotlight + Live Haptics) ----------
   window.__v3DigestCount = () => 0;
   function isCardVisible(id) {
     try {
@@ -18438,7 +19238,7 @@ window.__cvDragEnd=()=>{};
     const isCurrentTab = sp === sport;
     const spFavs = new Set((typeof favs !== 'undefined' && Array.isArray(favs[sp])) ? favs[sp] : []);
     const spIcon = SPORTS[sp]?.icon || '🔔';
-    let bestCue = null; // max 1 sound/haptic cue per poll so multi-game slates never spam overlapping audio
+    let bestCue = null; // max 1 haptic cue per poll so multi-game slates never spam overlapping buzzes
     const considerCue = (prio, kind, opts) => {
       if (!bestCue || prio > bestCue.prio) bestCue = { prio, kind, opts };
     };
@@ -18505,7 +19305,7 @@ window.__cvDragEnd=()=>{};
             else if (sp === 'nhl') { title = (isOT ? 'OT GOAL! ' : 'CLUTCH GOAL! ') + team.name; }
             triggerJumbo(sp, g.id, { kicker, title, sub: play || (g.teams[0].name + ' ' + a1 + ' – ' + h1 + ' ' + g.teams[1].name), color: i === 0 ? colA : colH });
           }
-          // Only fire score sound/buzz for starred favorites OR games actually visible on screen (never off-screen mystery chimes)
+          // Only fire score buzz for starred favorites OR games actually visible on screen (never off-screen mystery buzzes)
           if (isFavG || vis) {
             const cue = sp === 'nhl' ? 'horn' : isPick6 ? 'whistle' : (sp === 'nba' || sp === 'wnba') ? 'swish' : leadFlip ? 'lead' : (isBig || sp === 'nfl' || sp === 'cfb') ? 'bigplay' : 'score';
             const prio = (isFavG ? 80 : 20) + (isBig ? 15 : 0) + (vis ? 5 : 0);
@@ -18518,9 +19318,9 @@ window.__cvDragEnd=()=>{};
       }
     }
     if (bestCue) {
-      // SD-92: play after the updated cards paint, so AudioContext setup/cue synthesis never stalls the score frame
+      // SD-92: fire after the updated cards paint, so the haptic cue never stalls the score frame
       const cue = bestCue;
-      const play = () => { try { v3Sound(cue.kind, false, cue.opts); } catch {} };
+      const play = () => { try { liveHaptic(cue.kind, false); } catch {} };
       if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(play)); else setTimeout(play, 32);
     }
   };
@@ -18743,7 +19543,7 @@ window.__cvDragEnd=()=>{};
 
   window.__v3Core = {
     triggerJumbo,
-    v3Sound,
+    liveHaptic,
     renderPulseBar: window.__v3RenderPulseBar,
     resetSparkHistory: () => sparkHist.clear(),
   };
@@ -19612,8 +20412,8 @@ document.addEventListener('click', e => {
     try {
       if (statsP && liveOrDone && !statsP.querySelector('#bx-players') && !none.has('bx:' + gid)) {
         bx = document.createElement('section'); bx.className = 'dp-sec bx-card'; bx.id = 'bx-players'; bx.hidden = true;
-        const lead = statsP.querySelector('#leaders'), tst = statsP.querySelector('#dp-tstats');
-        if (lead) lead.after(bx); else if (tst) tst.after(bx); else statsP.appendChild(bx);
+        const box = statsP.querySelector('#dn-scorebox'), tst = statsP.querySelector('#dp-tstats'), lead = statsP.querySelector('#leaders');
+        if (box) box.appendChild(bx); else if (tst) tst.after(bx); else if (lead) lead.after(bx); else statsP.appendChild(bx);
       }
       if (betsP && !betsP.querySelector('#ats-card') && !none.has('ats:' + gid)) {
         ats = document.createElement('section'); ats.className = 'dp-sec ats-card'; ats.id = 'ats-card'; ats.hidden = true;
@@ -19703,7 +20503,8 @@ document.addEventListener('click', e => {
   function marqueeHTML(list, sp) {
     if (!Array.isArray(list) || !list.length || SKIP.has(sp)) return '';
     if (list.some(g => g.state === 'in')) return '';
-    const pre = list.filter(g => g.state === 'pre' && g.teams && g.teams.length >= 2 && g.date instanceof Date);
+    const nowMs = Date.now();
+    const pre = list.filter(g => g.state === 'pre' && g.teams && g.teams.length >= 2 && g.date instanceof Date && !isNaN(g.date) && g.date.getTime() >= nowMs - 4 * 36e5 && !/postpon|delay|suspend|cancel/i.test(String(g.detail || '')));
     if (pre.length < 1) return '';
     const next = pre.sort((a, b) => a.date - b.date).slice(0, 3);
     const label = (SPORTS[sp]?.label || sp).toUpperCase();
@@ -19853,6 +20654,8 @@ document.addEventListener('click', e => {
         const fb = document.querySelector('#filters [data-filters="' + _urlLaunch.filter + '"]');
         if (fb) {
           document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b === fb));
+          try { moveSegIndicator(); } catch {}
+          if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { try { moveSegIndicator(); } catch {} });
         }
         if (_urlLaunch.filter === 'live') {
           liveSub = 'allSports';
@@ -19872,6 +20675,231 @@ document.addEventListener('click', e => {
       try { if (pipWin && !pipWin.closed) window.__v24SyncPiP(); } catch {}
     });
   }
+})();
+// ===== v2.4 "Donut" — Scoped Win % Chart Scrubber (zero globals, zero innerHTML rebuilds) =====
+(function donutScrubberModule() {
+  const REG = new Map();
+  const MAX_REG = 8;
+  const DRAG_THRESH = 8;
+
+  window.__donutRegisterScrub = function (uid, payload) {
+    if (!uid || !payload) return;
+    REG.set(uid, payload);
+    if (REG.size > MAX_REG) {
+      const oldest = REG.keys().next().value;
+      if (oldest && oldest !== uid) REG.delete(oldest);
+    }
+  };
+
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  function renderAt(card, idx, isReset) {
+    if (!card || !card.isConnected) return;
+    const uid = card.dataset.donutUid;
+    const d = uid ? REG.get(uid) : null;
+    if (!d || !d.pts.length) return;
+    const clamped = clamp(Math.round(idx), 0, d.pts.length - 1);
+    const p = d.pts[clamped];
+    const stage = card.querySelector('.donut-ch-stage');
+    if (!stage) return;
+
+    const fx = d.pts.length > 1 ? (clamped / (d.pts.length - 1)) : 0;
+    const xPct = ((d.padX + fx * d.innerW) / d.W) * 100;
+    const yPct = ((d.padY + (1 - p.h) * d.innerH) / d.Ht) * 100;
+
+    const needle = stage.querySelector('.donut-needle');
+    const dot = stage.querySelector('.donut-needle-dot');
+    const callout = stage.querySelector('.donut-callout');
+    if (needle) needle.style.left = xPct.toFixed(3) + '%';
+    if (dot) {
+      dot.style.left = xPct.toFixed(3) + '%';
+      dot.style.top = yPct.toFixed(3) + '%';
+    }
+
+    const hPct = Math.round(p.h * 100);
+    const aPct = 100 - hPct;
+    const isDefault = !!isReset || clamped === d.defaultIdx;
+
+    if (callout) {
+      callout.classList.toggle('is-tp', !!p.tp);
+      callout.classList.toggle('is-flip', !p.tp && !!p.flip);
+      const tmA = callout.querySelector('[data-co-a]');
+      const tmH = callout.querySelector('[data-co-h]');
+      const metaL = callout.querySelector('[data-co-when]');
+      const metaR = callout.querySelector('[data-co-score]');
+      if (tmA) {
+        tmA.textContent = d.away + ' ' + aPct + '%';
+        tmA.classList.toggle('lead', aPct >= hPct);
+      }
+      if (tmH) {
+        tmH.textContent = d.home + ' ' + hPct + '%';
+        tmH.classList.toggle('lead', hPct >= aPct);
+      }
+      if (metaL) metaL.textContent = p.when || ('Play ' + (clamped + 1) + '/' + d.pts.length);
+      if (metaR) metaR.textContent = p.score || (p.tp ? '⚡ Turning Pt' : p.flip ? '◆ Lead Flip' : '');
+
+      // Edge-clamp callout horizontally inside stage bounds
+      const sw = stage.clientWidth;
+      const cw = callout.offsetWidth;
+      if (sw > 0 && cw > 0) {
+        const px = (xPct / 100) * sw;
+        const half = cw / 2;
+        const clampedPx = clamp(px, half + 4, Math.max(half + 4, sw - half - 4));
+        callout.style.left = clampedPx.toFixed(1) + 'px';
+      } else {
+        callout.style.left = clamp(xPct, 22, 78).toFixed(2) + '%';
+      }
+    }
+
+    // Update play caption in place (no innerHTML rebuild)
+    const bar = card.querySelector('.donut-play-bar');
+    if (bar) {
+      bar.classList.toggle('is-tp', !!p.tp);
+      bar.classList.toggle('is-flip', !p.tp && !!p.flip);
+      const tagEl = bar.querySelector('[data-play-tag]');
+      const idxEl = bar.querySelector('[data-play-idx]');
+      const txtEl = bar.querySelector('[data-play-txt]');
+      if (tagEl) tagEl.textContent = p.tp ? '⚡ Turning Point' : p.flip ? '◆ Lead Flip' : (isDefault ? 'Momentum' : 'Play Readout');
+      if (idxEl) idxEl.textContent = 'Play ' + (clamped + 1) + '/' + d.pts.length;
+      if (txtEl) txtEl.textContent = p.t || (p.when ? (p.when + (p.score ? ' · ' + p.score : '')) : (d.away + ' ' + aPct + '% vs ' + d.home + ' ' + hPct + '%'));
+    }
+
+    const resetBtn = card.querySelector('[data-donut-scrub-reset]');
+    if (resetBtn) resetBtn.hidden = isDefault;
+    card.dataset.donutCur = String(clamped);
+  }
+
+  function idxFromClientX(stage, card, clientX) {
+    const uid = card.dataset.donutUid;
+    const d = uid ? REG.get(uid) : null;
+    if (!d || d.pts.length < 2) return 0;
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width) return 0;
+    // Account for SVG horizontal padding edge-to-edge
+    const padFrac = d.padX / d.W;
+    const usableLeft = rect.left + rect.width * padFrac;
+    const usableW = rect.width * (1 - 2 * padFrac);
+    if (usableW <= 0) return 0;
+    const fx = clamp((clientX - usableLeft) / usableW, 0, 1);
+    return Math.round(fx * (d.pts.length - 1));
+  }
+
+  let drag = null;
+
+  function endDrag(e, isTap) {
+    if (!drag) return;
+    if (e && drag.pid != null && e.pointerId != null && e.pointerId !== drag.pid) return;
+    const cur = drag;
+    drag = null;
+    cur.stage.classList.remove('is-scrubbing');
+    try {
+      if (cur.captured && cur.stage.hasPointerCapture && cur.stage.hasPointerCapture(cur.pid)) {
+        cur.stage.releasePointerCapture(cur.pid);
+      }
+    } catch {}
+    if (isTap && !cur.intent && cur.card.isConnected) {
+      renderAt(cur.card, idxFromClientX(cur.stage, cur.card, cur.startX), false);
+    }
+  }
+
+  // Only capture on .donut-ch-stage (excludes .wp-ch-axis labels!)
+  document.addEventListener('pointerdown', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const stage = t.closest('.donut-ch-stage');
+    if (!stage) return;
+    const card = stage.closest('[data-donut-uid]');
+    if (!card) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const isMouse = e.pointerType === 'mouse';
+    drag = {
+      stage,
+      card,
+      pid: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      intent: isMouse ? 'h' : null,
+      captured: false,
+    };
+    if (isMouse) {
+      e.preventDefault();
+      e.stopPropagation();
+      stage.classList.add('is-scrubbing');
+      try { stage.setPointerCapture(e.pointerId); drag.captured = true; } catch {}
+      renderAt(card, idxFromClientX(stage, card, e.clientX), false);
+    }
+  }, true);
+
+  // Prevent sheet/tab swipe handlers on dialog#detail from stealing horizontal chart drags
+  document.addEventListener('touchstart', e => {
+    if (e.target && e.target.closest && e.target.closest('.donut-ch-stage')) e.stopPropagation();
+  }, { passive: true, capture: true });
+
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.stage.isConnected || !drag.card.isConnected) { drag = null; return; }
+    if (drag.pid != null && e.pointerId !== drag.pid) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(e, false); return; }
+
+    if (!drag.intent) {
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      if (Math.hypot(dx, dy) < DRAG_THRESH) return;
+      if (Math.abs(dx) >= Math.abs(dy)) {
+        drag.intent = 'h';
+        drag.stage.classList.add('is-scrubbing');
+        try { drag.stage.setPointerCapture(drag.pid); drag.captured = true; } catch {}
+      } else {
+        // Vertical scroll intent: release immediately so sheet scrolls natively
+        drag = null;
+        return;
+      }
+    }
+    if (drag.intent === 'h') {
+      if (e.cancelable) e.preventDefault();
+      renderAt(drag.card, idxFromClientX(drag.stage, drag.card, e.clientX), false);
+    }
+  }, true);
+
+  document.addEventListener('pointerup', e => endDrag(e, true), true);
+  document.addEventListener('pointercancel', e => endDrag(e, false), true);
+  document.addEventListener('lostpointercapture', e => endDrag(e, false), true);
+
+  document.addEventListener('click', e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const jump = t.closest('[data-donut-jump]');
+    if (jump) {
+      e.preventDefault(); e.stopPropagation();
+      const card = jump.closest('[data-donut-uid]');
+      renderAt(card, +jump.dataset.donutJump || 0, false);
+      return;
+    }
+    const rst = t.closest('[data-donut-scrub-reset]');
+    if (rst) {
+      e.preventDefault(); e.stopPropagation();
+      const card = rst.closest('[data-donut-uid]');
+      const d = card && REG.get(card.dataset.donutUid);
+      renderAt(card, d ? d.defaultIdx : 0, true);
+    }
+  }, true);
+
+  document.addEventListener('dblclick', e => {
+    const stage = e.target && e.target.closest && e.target.closest('.donut-ch-stage');
+    if (!stage) return;
+    const card = stage.closest('[data-donut-uid]');
+    const d = card && REG.get(card.dataset.donutUid);
+    renderAt(card, d ? d.defaultIdx : 0, true);
+  });
+
+  // Expose initializer so newly inserted charts clamp their callout after layout
+  window.__donutInitScrubCard = function (root) {
+    const card = root && (root.matches?.('[data-donut-uid]') ? root : root.querySelector?.('[data-donut-uid]'));
+    if (!card) return;
+    const d = REG.get(card.dataset.donutUid);
+    if (!d) return;
+    requestAnimationFrame(() => renderAt(card, d.defaultIdx, true));
+  };
 })();
 </script>
 </body>
