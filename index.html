@@ -18256,7 +18256,7 @@ addEventListener('resize', () => ebDrawConnectors(), { passive: true });
   const ui = { gid: null, team: 0, cat: null };
   const sumCache = new Map(); // sp:id -> summary data (resolved)
 
-  const E = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&amp;quot;' }[c])));
+  const E = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
   function curGame() {
     if (typeof detailGameId === 'undefined' || detailGameId == null) return null;
     const id = String(detailGameId);
