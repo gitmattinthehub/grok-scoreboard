@@ -5926,6 +5926,24 @@ html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-bar .mp-tick { box-shado
 html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip { background: rgba(30,41,59,.7) !important; border-color: rgba(255,255,255,.12) !important; }
 html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip span { color: #f1f5f9 !important; }
 html[data-theme="daylight"] #list .game.rt .mp-wrap .mp-chip small { color: #cbd5e1 !important; }
+
+/* ===== Playoff bracket round tabs (CFB CFP rounds) — SD-104 ===== */
+.pp-round-bar[role="tablist"] { flex-wrap: nowrap; gap: 6px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; touch-action: pan-x pan-y; padding: 2px 1px 4px; scroll-snap-type: x proximity; }
+.pp-round-bar[role="tablist"]::-webkit-scrollbar { display: none; }
+.pp-round-bar button.pp-r-pill { flex: none; min-height: 38px; padding: 7px 8px; font: inherit; font-size: .7rem; font-weight: 850; white-space: nowrap; cursor: pointer; touch-action: manipulation; scroll-snap-align: center; -webkit-tap-highlight-color: transparent; }
+.pp-round-bar[role="tablist"] .pp-r-arr { display: none; } /* tabs read as one row; keeps all 4 CFP rounds on a 390px screen */
+.pp-round-bar[role="tablist"] button.pp-r-pill { flex: 1 0 auto; }
+.pp-round-bar button.pp-r-pill:active { transform: scale(.97); }
+.pp-mu-card.pp-mu-tbd { cursor: default; opacity: .86; }
+.pp-mu-card.pp-mu-tbd .mu-mono { display: grid; }
+[data-theme="daylight"] .pp-round-bar .pp-r-pill { color: #475569; background: #f1f5f9; border-color: rgba(15,23,42,.14); }
+[data-theme="daylight"] .pp-round-bar .pp-r-pill.active { color: #9f1239; background: rgba(244,63,94,.12); border-color: rgba(225,29,72,.45); }
+[data-theme="daylight"] .pp-round-bar .pp-r-arr { color: #94a3b8; }
+.eb-round-list { display: flex; flex-direction: column; gap: 10px; }
+.eb-round-list .pp-mu-card, .eb-round-list .pp-bye-card { margin-bottom: 0; }
+.pp-round-bar[role="tablist"] { margin: 0 0 12px; }
+/* Standings-only header (outside the playoff window): conference toggle sits at the right */
+.pp-hdr-bar.pp-hdr-standings { display: flex; justify-content: flex-end; }
 </style>
 </head>
 <body>
@@ -7670,7 +7688,9 @@ function standingsHTML(sp){
   const nhl=sp==='nhl';
   const byPts=(a,b)=>nhl?((b.pts||0)-(a.pts||0))||((b.w||0)-(a.w||0)):((b.w-b.l)-(a.w-a.l))||((b.w||0)-(a.w||0));
   const cards=[];
+  const onlyConf = (!isInPlayoffWindow(sp) && st.confs.length > 1) ? st.confs[Math.min(ppStConfIdx, st.confs.length - 1)] : null;
   for(const c of st.confs){
+    if(onlyConf && c !== onlyConf) continue;
     const cs=confShort(c);
     let h='<div class="pp-card '+confTone(sp,c)+'"><h4>'+esc(cs==='East'||cs==='West'?cs+'ern Conference':cs)+'</h4>'+stHead(nhl);
     if(nhl&&c.divs.length){
@@ -7769,10 +7789,13 @@ function muLogoHTML(t, col, cls) {
     + '</span>';
 }
 
-function muRoundBarHTML(steps) {
-  return '<div class="pp-round-bar" aria-label="Playoff rounds">'
+function muRoundBarHTML(steps, active, attr) {
+  const a = active || 0;
+  return '<div class="pp-round-bar"' + (attr ? ' role="tablist"' : '') + ' aria-label="Playoff rounds">'
     + steps.map((s, i) => (i ? '<span class="pp-r-arr" aria-hidden="true">→</span>' : '')
-      + '<span class="pp-r-pill' + (i === 0 ? ' active' : '') + '">' + esc(s) + '</span>').join('')
+      + (attr
+        ? '<button type="button" role="tab" class="pp-r-pill' + (i === a ? ' active' : '') + '" ' + attr + '="' + i + '" aria-selected="' + (i === a) + '">' + esc(s) + '</button>'
+        : '<span class="pp-r-pill' + (i === a ? ' active' : '') + '">' + esc(s) + '</span>')).join('')
     + '</div>';
 }
 
@@ -7838,12 +7861,12 @@ function muCardHTML(cfg) {
     + '<div class="pp-mu-main">'
     +   '<div class="pp-mu-side left">'
     +     muLogoHTML(hi, cA, 'mu-badge')
-    +     '<div class="pp-mu-txt"><div class="pp-mu-nm"><span class="mu-sd">#' + (hi.seed || '') + '</span><strong>' + esc(hi.abbr) + '</strong>' + (favA ? '<span class="mu-star">★</span>' : '') + '</div>'
+    +     '<div class="pp-mu-txt"><div class="pp-mu-nm"><span class="mu-sd">' + (hi.seed ? '#' + hi.seed : '') + '</span><strong>' + esc(hi.abbr) + '</strong>' + (favA ? '<span class="mu-star">★</span>' : '') + '</div>'
     +     (hi.rec ? '<div class="pp-mu-rec">(' + esc(hi.rec) + ')</div>' : '') + skBadge(hi) + '</div>'
     +   '</div>'
     +   '<div class="pp-mu-mid">' + centerTop + centerPill + '</div>'
     +   '<div class="pp-mu-side right">'
-    +     '<div class="pp-mu-txt r"><div class="pp-mu-nm">' + (favB ? '<span class="mu-star">★</span>' : '') + '<strong>' + esc(lo.abbr) + '</strong><span class="mu-sd">#' + (lo.seed || '') + '</span></div>'
+    +     '<div class="pp-mu-txt r"><div class="pp-mu-nm">' + (favB ? '<span class="mu-star">★</span>' : '') + '<strong>' + esc(lo.abbr) + '</strong><span class="mu-sd">' + (lo.seed ? '#' + lo.seed : '') + '</span></div>'
     +     (lo.rec ? '<div class="pp-mu-rec">(' + esc(lo.rec) + ')</div>' : '') + skBadge(lo) + '</div>'
     +     muLogoHTML(lo, cB, 'mu-badge')
     +   '</div>'
@@ -7852,33 +7875,122 @@ function muCardHTML(cfg) {
     + '</button>';
 }
 
+// CFP round tabs (First Round · Quarterfinals · Semifinals · Natty). Uses only games already in the
+// loaded CFB slate (notes say "College Football Playoff <Round>") — zero new API calls.
+const CFB_ROUNDS = [
+  { label: 'First Round', short: 'FIRST ROUND', re: /playoff first round/i },
+  { label: 'Quarterfinals', short: 'QUARTERFINALS', re: /playoff quarterfinal/i },
+  { label: 'Semifinals', short: 'SEMIFINALS', re: /playoff semifinal/i },
+  { label: 'Natty', short: 'NATIONAL CHAMPIONSHIP', re: /playoff national championship/i },
+];
+let cfbRoundIdx = null; // null = auto-pick the current round until the user taps a tab
+function cfbNoteText(g) {
+  return (Array.isArray(g?.notes) ? g.notes : []).map(n => (n && (n.headline || n.text)) || (typeof n === 'string' ? n : '')).join(' ');
+}
+function cfbRoundGames(i) {
+  return (games || []).filter(g => sport === 'cfb' && CFB_ROUNDS[i].re.test(cfbNoteText(g))).sort((a, b) => a.date - b.date);
+}
+function cfbAutoRound() {
+  let last = 0;
+  for (let i = 0; i < CFB_ROUNDS.length; i++) {
+    const gs = cfbRoundGames(i);
+    if (!gs.length) continue;
+    last = i;
+    if (gs.some(g => g.state !== 'post')) return i;
+  }
+  return last;
+}
+function cfbTeamFromGame(x, seeds) {
+  const tid = String(x?.tid || '');
+  const seed = (seeds || []).find(s => (tid && String(s.id) === tid) || s.abbr === x?.name);
+  if (seed) return seed;
+  const abbr = x?.name || 'TBD';
+  return { abbr, name: x?.nick || abbr, logo: /^TBD$/i.test(abbr) ? '' : (x?.logo || ''), rec: x?.record || '', seed: x?.rank && x.rank <= 25 ? x.rank : '', id: tid };
+}
+function cfbBowlLabel(g) {
+  const m = /playoff (?:quarterfinal|semifinal) at the (.+)$/i.exec(cfbNoteText(g));
+  return m ? m[1].replace(/ Classic$/i, '') : '';
+}
+function cfbTbdCardHTML(label, sub) {
+  return '<div class="pp-mu-card pp-mu-tbd"><div class="pp-mu-main">'
+    + '<div class="pp-mu-side left"><span class="mu-badge"><span class="mu-mono">TBD</span></span><div class="pp-mu-txt"><div class="pp-mu-nm"><strong>TBD</strong></div></div></div>'
+    + '<div class="pp-mu-mid"><span class="mu-vs">VS</span>' + (sub ? '<span class="mu-pill sched">' + esc(sub) + '</span>' : '') + '</div>'
+    + '<div class="pp-mu-side right"><div class="pp-mu-txt r"><div class="pp-mu-nm"><strong>TBD</strong></div></div><span class="mu-badge"><span class="mu-mono">TBD</span></span></div>'
+    + '</div>' + (label ? '<div class="pp-mu-foot"><span class="mu-ft-lbl">' + esc(label) + '</span></div>' : '') + '</div>';
+}
+function cfbIsTbd(t) { return !t || !t.abbr || /^TBD$/i.test(t.abbr); }
+function cfbGameCardHTML(g, st, roundIdx) {
+  const seeds = st.seeds || [];
+  const [a, b] = g.teams || [];
+  if (!a || !b) return '';
+  const bowl = cfbBowlLabel(g);
+  let hi = cfbTeamFromGame(a, seeds), lo = cfbTeamFromGame(b, seeds);
+  if (cfbIsTbd(hi) && cfbIsTbd(lo)) {
+    const when = g.date ? g.date.toLocaleDateString([], { weekday: 'short' }) + ' ' + g.date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    return cfbTbdCardHTML((bowl || CFB_ROUNDS[roundIdx].short).toUpperCase() + ' · TEAMS TBD', when);
+  }
+  const sv = t => (+t.seed > 0 && +t.seed <= 25 ? +t.seed : 99);
+  if (sv(lo) < sv(hi)) { const t = hi; hi = lo; lo = t; }
+  const next = roundIdx === 1 ? 'Semifinal · Bracket advances' : roundIdx === 2 ? 'National Championship' : 'CFP National Champion';
+  return muCardHTML({
+    key: 'cfb:g' + (g.id || g.eventId || (hi.abbr + lo.abbr)),
+    sp: 'cfb', hi, lo,
+    roundLabel: 'CFP ' + CFB_ROUNDS[roundIdx].short + (bowl ? ' · ' + bowl.toUpperCase() : ''),
+    nextRoundText: next,
+    showStreak: false,
+  });
+}
 function ppCfbMatchupsHTML(st) {
   if (!st.seeds || st.seeds.length < 2) return '<div class="pp-note">Matchups load with standings.</div>';
   muRegistry.clear();
   const S = n => st.seeds.find(s => +s.seed === n);
-  let h = '<div class="pp-conf pp-mu-conf"><div class="pp-mu-chdr"><h4><i class="pp-cbar"></i>CFP · FIRST ROUND</h4><span class="pp-proj-pill">' + (st.kind === 'seeds' ? 'BRACKET' : 'PROJECTED') + '</span></div>'
-    + muRoundBarHTML(['First Round', 'Quarterfinals', 'Semifinals', 'Natty']);
-  for (const n of [1, 2, 3, 4]) {
-    const t = S(n);
-    if (t) h += muByeCardHTML(t, 'cfb', 'Quarterfinal: awaits First Round winner', 'FIRST-ROUND BYE');
+  const r = cfbRoundIdx == null ? cfbAutoRound() : Math.max(0, Math.min(CFB_ROUNDS.length - 1, cfbRoundIdx));
+  let h = '<div class="pp-conf pp-mu-conf"><div class="pp-mu-chdr"><h4><i class="pp-cbar"></i>CFP · ' + esc(CFB_ROUNDS[r].short) + '</h4><span class="pp-proj-pill">' + (st.kind === 'seeds' ? 'BRACKET' : 'PROJECTED') + '</span></div>'
+    + muRoundBarHTML(CFB_ROUNDS.map(x => x.label), r, 'data-cfb-round');
+  if (r === 0) {
+    for (const n of [1, 2, 3, 4]) {
+      const t = S(n);
+      if (t) h += muByeCardHTML(t, 'cfb', 'Quarterfinal: awaits First Round winner', 'FIRST-ROUND BYE');
+    }
+    for (const [hiN, loN] of [[5, 12], [6, 11], [7, 10], [8, 9]]) {
+      const hi = S(hiN), lo = S(loN);
+      if (!hi || !lo) continue;
+      const top = S(9 - hiN);
+      const nextTxt = top ? ('Quarterfinal · Winner faces #' + top.seed + ' ' + top.abbr) : 'Quarterfinal · Fixed CFP bracket';
+      h += muCardHTML({
+        key: 'cfb:' + hiN + 'v' + loN,
+        sp: 'cfb', hi, lo,
+        roundLabel: 'CFP FIRST ROUND · PROJECTED',
+        nextRoundText: nextTxt,
+        showStreak: false,
+      });
+    }
+    return h + '</div>';
   }
-  for (const [hiN, loN] of [[5, 12], [6, 11], [7, 10], [8, 9]]) {
-    const hi = S(hiN), lo = S(loN);
-    if (!hi || !lo) continue;
-    const top = S(9 - hiN);
-    const nextTxt = top ? ('Quarterfinal · Winner faces #' + top.seed + ' ' + top.abbr) : 'Quarterfinal · Fixed CFP bracket';
-    h += muCardHTML({
-      key: 'cfb:' + hiN + 'v' + loN,
-      sp: 'cfb',
-      hi, lo,
-      roundLabel: 'CFP FIRST ROUND · PROJECTED',
-      nextRoundText: nextTxt,
-      showStreak: false,
-    });
+  // Later rounds: real scheduled/played CFP games from the slate; TBD slots for games not yet posted.
+  const gs = cfbRoundGames(r);
+  const slots = r === 3 ? 1 : r === 2 ? 2 : 4;
+  for (const g of gs.slice(0, slots)) h += cfbGameCardHTML(g, st, r);
+  for (let i = gs.length; i < slots; i++) {
+    const when = '';
+    h += cfbTbdCardHTML(r === 3 ? 'NATIONAL CHAMPIONSHIP' : CFB_ROUNDS[r].short + ' · TEAMS TBD', when);
   }
   return h + '</div>';
 }
-
+// CFP round tab taps
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('[data-cfb-round]');
+  if (!b) return;
+  e.preventDefault();
+  const i = +b.dataset.cfbRound || 0;
+  if (cfbRoundIdx === i) return;
+  cfbRoundIdx = i;
+  ppRender();
+  requestAnimationFrame(() => {
+    const on = document.querySelector('#pp-panel [data-cfb-round].active');
+    try { on?.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch {}
+  });
+});
 function ppMatchupsHTML(sp) {
   if (typeof ebMatchupsHTML === 'function') return ebMatchupsHTML(sp);
   return ppMatchupsLegacyHTML(sp);
@@ -8191,9 +8303,9 @@ function openMatchupSheet(key) {
     +   '<div class="mu-hero" style="--ca:' + cA + ';--cb:' + cB + '">'
     +     '<div class="mu-round-pill">' + esc(roundLabel) + '</div>'
     +     '<div class="mu-hero-teams">'
-    +       '<div class="mu-ht">' + muLogoHTML(hi, cA, 'mu-badge lg') + '<div class="mu-ht-nm"><span class="mu-sd">#' + (hi.seed || '') + '</span><strong>' + esc(hi.abbr) + '</strong>' + (favA ? '<span class="mu-star">★</span>' : '') + '</div>' + (hi.rec ? '<div class="mu-ht-rec">(' + esc(hi.rec) + ')</div>' : '') + '</div>'
+    +       '<div class="mu-ht">' + muLogoHTML(hi, cA, 'mu-badge lg') + '<div class="mu-ht-nm"><span class="mu-sd">' + (hi.seed ? '#' + hi.seed : '') + '</span><strong>' + esc(hi.abbr) + '</strong>' + (favA ? '<span class="mu-star">★</span>' : '') + '</div>' + (hi.rec ? '<div class="mu-ht-rec">(' + esc(hi.rec) + ')</div>' : '') + '</div>'
     +       '<span class="mu-hero-vs">VS</span>'
-    +       '<div class="mu-ht">' + muLogoHTML(lo, cB, 'mu-badge lg') + '<div class="mu-ht-nm">' + (favB ? '<span class="mu-star">★</span>' : '') + '<strong>' + esc(lo.abbr) + '</strong><span class="mu-sd">#' + (lo.seed || '') + '</span></div>' + (lo.rec ? '<div class="mu-ht-rec">(' + esc(lo.rec) + ')</div>' : '') + '</div>'
+    +       '<div class="mu-ht">' + muLogoHTML(lo, cB, 'mu-badge lg') + '<div class="mu-ht-nm">' + (favB ? '<span class="mu-star">★</span>' : '') + '<strong>' + esc(lo.abbr) + '</strong><span class="mu-sd">' + (lo.seed ? '#' + lo.seed : '') + '</span></div>' + (lo.rec ? '<div class="mu-ht-rec">(' + esc(lo.rec) + ')</div>' : '') + '</div>'
     +     '</div>'
     +     '<div class="mu-status-pill' + (g?.state === 'in' ? ' live' : '') + '">' + esc(statusPill) + '</div>'
     +   '</div>'
@@ -8246,22 +8358,70 @@ function ppFavStripHTML(sp) {
   }
   return hits.length ? '<div class="pp-fav-strip">' + hits.join(' · ') + '</div>' : '';
 }
+// Playoff window: bracket/Matchups only from ~2 months before a sport's playoffs start through the
+// end of its playoffs, or whenever postseason games for that sport are already loaded. Otherwise the
+// Playoff Picture sheet shows Standings only. Zero new API calls.
+const PP_WINDOW = { // [startMonth, startDay, endMonth, endDay] (windows may wrap the new year)
+  nfl: [11, 10, 2, 20],
+  cfb: [10, 15, 1, 31],
+  nba: [2, 15, 6, 30],
+  nhl: [2, 15, 6, 30],
+  mlb: [8, 1, 11, 10],
+};
+const PP_POST_RE = {
+  nfl: /nfl playoffs?|wild card|divisional (round|playoff)|afc championship|nfc championship|super bowl/i,
+  cfb: /college football playoff/i,
+  nba: /nba playoffs?|play-in tournament|eastern conference (first round|semifinals|finals)|western conference (first round|semifinals|finals)|nba finals/i,
+  nhl: /nhl playoffs?|stanley cup playoffs?|stanley cup final/i,
+  mlb: /wild card series|division series|league championship|world series/i,
+};
+function ppInDateWindow(w, d) {
+  if (!w) return false;
+  const cur = (d.getMonth() + 1) * 100 + d.getDate();
+  const a = w[0] * 100 + w[1], b = w[2] * 100 + w[3];
+  return a <= b ? (cur >= a && cur <= b) : (cur >= a || cur <= b);
+}
+function ppHasPostseasonGames(sp) {
+  const re = PP_POST_RE[sp];
+  if (!re || typeof sport === 'undefined' || sport !== sp) return false; // `games` holds the current sport's slate
+  return (games || []).some(g => re.test((Array.isArray(g.notes) ? g.notes : []).map(n => (n && (n.headline || n.text)) || (typeof n === 'string' ? n : '')).join(' ') + ' ' + (g.event || '')));
+}
+function isInPlayoffWindow(sp, now) {
+  if (!PP_WINDOW[sp]) return false;
+  return ppInDateWindow(PP_WINDOW[sp], now || new Date()) || ppHasPostseasonGames(sp);
+}
+function ppBracketAvailable(sp) {
+  return !!FEATURES.playoffOverhaul && isInPlayoffWindow(sp);
+}
+// Standings-only conference filter (outside the playoff window)
+let ppStConfIdx = 0;
+let ppStConfSport = '';
+function ppStandingsConfSegHTML(sp) {
+  const st = stNow(sp);
+  const confs = st?.confs || [];
+  if (confs.length < 2) return '';
+  if (ppStConfSport !== sp) { ppStConfSport = sp; ppStConfIdx = 0; }
+  if (ppStConfIdx >= confs.length) ppStConfIdx = 0;
+  return '<div class="eb-conf-seg" role="tablist" aria-label="Conference">' + confs.map((x, i) => '<button type="button" role="tab" data-pp-st-conf="' + i + '" class="' + (i === ppStConfIdx ? 'on' : '') + '" aria-selected="' + (i === ppStConfIdx) + '">' + esc(confShort(x)) + '</button>').join('') + '</div>';
+}
 function ppRender(){
   const el=$('playoff'); if(!el) return;
   const panel=$('pp-panel');
   if(!ST_PATH[sport]&&sport!=='cfb'){el.hidden=true;el.innerHTML='';if(panel){panel.hidden=true;panel.innerHTML='';}ScrollLock.syncDialogs();return;}
   el.hidden=false; document.body.classList.remove('no-ticker');
-  const mode=ppMode(sport);
+  const mode=isInPlayoffWindow(sport)?ppMode(sport):'standings';
+  const bracketOK=ppBracketAvailable(sport);
+  if(!bracketOK && ppViewMode!=='seeds') ppViewMode='seeds';
   const lbl=mode==='playoff'?'🏆 Playoff Picture':'📊 Standings';
   el.dataset.mode=mode;
   el.classList.toggle('pp-standings',mode==='standings');
   el.innerHTML='<button class="pp-bar" data-pp-toggle aria-expanded="'+ppOpen+'" aria-controls="pp-panel"><span class="pp-lbl">'+lbl+'</span><span class="pp-car">▾</span></button>';
   if(panel){
     if(ppOpen){
-      const hdr = FEATURES.playoffOverhaul
+      const hdr = bracketOK
         ? '<div class="pp-hdr-bar"><div class="pp-mode-seg"><button type="button" data-pp-mode="seeds" class="' + (ppViewMode==='seeds'?'on':'') + '">Seeds</button><button type="button" data-pp-mode="matchups" class="' + (ppViewMode==='matchups'?'on':'') + '">Matchups</button></div></div>' + ppFavStripHTML(sport)
-        : '';
-      const content = (FEATURES.playoffOverhaul && ppViewMode === 'matchups') ? ppMatchupsHTML(sport) : ppHTML(sport);
+        : (!bracketOK && ppStandingsConfSegHTML(sport) ? '<div class="pp-hdr-bar pp-hdr-standings">' + ppStandingsConfSegHTML(sport) + '</div>' : '');
+      const content = (bracketOK && ppViewMode === 'matchups') ? ppMatchupsHTML(sport) : (!isInPlayoffWindow(sport) ? standingsHTML(sport) : ppHTML(sport));
       panel.innerHTML='<div class="pp-body">'+hdr+(mode==='standings'?'<div class="pp-note pp-early">Playoffs not close yet</div>':'')+content+'</div>';
       panel.hidden=false; document.body.classList.remove('no-ticker');
     } else { panel.innerHTML=''; panel.hidden=true; }
@@ -8275,6 +8435,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   e.preventDefault();
   const m = b.dataset.ppMode === 'matchups' ? 'matchups' : 'seeds';
+  if (m === 'matchups' && !ppBracketAvailable(sport)) return;
   if (m === ppViewMode) return;
   ppViewMode = m;
   ppRender();
@@ -8376,6 +8537,16 @@ function saveDayCache(sp,days,at){
   for(const [k,list] of Object.entries(days)) out[k]=(list||[]).map(g=>({...g,date:g.date.toISOString(),slate:g.slate||k}));
   save('scoreboardDays-v1-'+sp,{upcomingAt:at,days:out});
 }
+
+// Standings-only conference toggle (outside the playoff window)
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('[data-pp-st-conf]');
+  if (!b) return;
+  e.preventDefault();
+  ppStConfSport = sport;
+  ppStConfIdx = +b.dataset.ppStConf || 0;
+  ppRender();
+});
 function gamesByDay(list){
   const days={};
   for(const g of list||[]){
@@ -13631,7 +13802,7 @@ setTimeout(splashHide,1500);
     const open=ppOpen && !panel.hidden;
     panel.classList.toggle('pp-modal',open);
     if(open && !panel.querySelector('.pp-sheet')){
-      const mode=ppMode(sport);
+      const mode=isInPlayoffWindow(sport)?ppMode(sport):'standings';
       const body=panel.querySelector('.pp-body');
       const sheet=document.createElement('div'); sheet.className='pp-sheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-modal','true');
       const top=document.createElement('div'); top.className='pp-sheet-top'+(mode==='standings'?' standings':'');
@@ -18946,6 +19117,91 @@ function ebConfBracketHTML(sp, c) {
   };
 }
 
+
+// Round tabs for the pro playoff bracket (NFL/NBA/NHL/MLB). Tab 0 keeps the connected bracket;
+// later rounds list that round's real games when they are already in the loaded slate, otherwise
+// projected TBD slots. Zero new API calls.
+let ebRoundIdx = 0;
+let ebRoundSport = '';
+function ebRoundDefs(sp, cs) {
+  if (sp === 'nfl') return [
+    { label: 'Wild Card', re: /wild card/i },
+    { label: 'Divisional', re: /divisional/i },
+    { label: 'Conf. Champ', re: /conference championship|afc championship|nfc championship/i },
+    { label: 'Super Bowl', re: /super bowl/i }];
+  if (sp === 'nba') return [
+    { label: 'First Round', re: /first round/i },
+    { label: 'Conf. Semis', re: /conf(erence)?\.? semi/i },
+    { label: 'Conf. Finals', re: /conf(erence)?\.? finals?/i },
+    { label: 'NBA Finals', re: /nba finals/i }];
+  if (sp === 'nhl') return [
+    { label: 'First Round', re: /first round/i },
+    { label: 'Round 2', re: /second round|round 2/i },
+    { label: 'Conf. Finals', re: /conf(erence)?\.? finals?/i },
+    { label: 'Stanley Cup', re: /stanley cup/i }];
+  if (sp === 'mlb') return [
+    { label: 'Wild Card', re: /wild card/i },
+    { label: 'Div. Series', re: /division series/i },
+    { label: (cs || '') + 'CS', re: /league championship|alcs|nlcs/i },
+    { label: 'World Series', re: /world series/i }];
+  return null;
+}
+function ebNoteText(g) {
+  return (Array.isArray(g?.notes) ? g.notes : []).map(n => (n && (n.headline || n.text)) || (typeof n === 'string' ? n : '')).join(' ') + ' ' + (g?.event || '');
+}
+function ebGameTeam(x) {
+  const abbr = x?.name || 'TBD';
+  return { abbr, name: x?.nick || abbr, logo: /^TBD$/i.test(abbr) ? '' : (x?.logo || ''), rec: x?.record || '', seed: '', id: String(x?.tid || '') };
+}
+function ebLaterRoundHTML(sp, c, ri) {
+  const cs = ebShort(c, sp);
+  const defs = ebRoundDefs(sp, cs);
+  const d = defs[ri];
+  const neutral = ri === defs.length - 1;
+  const ids = new Set((c.teams || []).map(t => String(t.id || '')));
+  const abbrs = new Set((c.teams || []).map(t => t.abbr));
+  const inConf = x => ids.has(String(x?.tid || '')) || abbrs.has(x?.name);
+  const gs = (games || []).filter(g => d.re.test(ebNoteText(g)) && (neutral || (g.teams || []).some(inConf)))
+    .sort((a, b) => a.date - b.date);
+  let body = '';
+  let shown = 0;
+  for (const g of gs) {
+    const [a, b] = g.teams || [];
+    if (!a || !b) continue;
+    const hi = ebGameTeam(a), lo = ebGameTeam(b);
+    const seedOf = t => { const s = (c.teams || []).find(x => (t.id && String(x.id) === t.id) || x.abbr === t.abbr); return s || t; };
+    const H = seedOf(hi), L = seedOf(lo);
+    if (/^TBD$/i.test(H.abbr) && /^TBD$/i.test(L.abbr)) {
+      const when = g.date ? g.date.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }) : '';
+      body += '<div class="pp-mu-card pp-mu-tbd"><div class="pp-mu-main">'
+        + '<div class="pp-mu-side left"><span class="mu-badge"><span class="mu-mono">TBD</span></span><div class="pp-mu-txt"><div class="pp-mu-nm"><strong>TBD</strong></div></div></div>'
+        + '<div class="pp-mu-mid"><span class="mu-vs">VS</span>' + (when ? '<span class="mu-pill sched">' + esc(when) + '</span>' : '') + '</div>'
+        + '<div class="pp-mu-side right"><div class="pp-mu-txt r"><div class="pp-mu-nm"><strong>TBD</strong></div></div><span class="mu-badge"><span class="mu-mono">TBD</span></span></div>'
+        + '</div></div>';
+    } else {
+      body += muCardHTML({ key: sp + ':r' + ri + ':' + (g.id || g.eventId || shown), sp, hi: H, lo: L,
+        roundLabel: (neutral ? '' : cs + ' ') + d.label.toUpperCase(), nextRoundText: ri + 1 < defs.length ? defs[ri + 1].label + ' · Bracket advances' : 'Champion', showStreak: false });
+    }
+    shown++;
+  }
+  if (!shown) {
+    // Projected slots from current seeds where the format fixes them; otherwise TBD.
+    const t = c.teams || [];
+    if (sp === 'nfl' && ri === 1 && t.length >= 7) {
+      const byeCfg = { key: sp + ':' + cs + ':bye1', sp, hi: t[0], lo: null, bye: true, roundLabel: cs + ' DIVISIONAL · #1 BYE', nextRoundText: 'Divisional · hosts lowest remaining seed' };
+      muRegistry.set(byeCfg.key, byeCfg);
+      body += muByeCardHTML(t[0], sp, 'Divisional: hosts lowest remaining seed', '#1 BYE')
+        + ebSlotPod('Highest remaining seed', 'Next highest seed', 'Divisional');
+    } else {
+      const n = ri === 1 ? 2 : 1;
+      for (let i = 0; i < n; i++) body += ebSlotPod('TBD', 'TBD', d.label);
+    }
+  }
+  const title = (neutral ? '' : cs + ' ') + d.label;
+  return '<section class="eb-sec eb-brk-sec">' + ebSecHdr(title, '#ef4444', shown ? 'Schedule' : 'Projected')
+    + '<div class="eb-wrap eb-round-list">' + body + '</div></section>';
+}
+
 function ebMatchupsHTML(sp) {
   const st = stNow(sp);
   if (sp === 'cfb') return st ? ppCfbMatchupsHTML(st) : '<div class="pp-note">Matchups load with standings.</div>';
@@ -18970,8 +19226,13 @@ function ebMatchupsHTML(sp) {
     const bar = document.querySelector('#pp-panel .pp-hdr-bar');
     if (seg && bar && ppViewMode === 'matchups') { bar.appendChild(seg); ebDrawConnectors(); }
   });
-  return '<div class="eb-root" data-eb-sp="' + esc(sp) + '"><div class="eb-ctrl">' + sw + '</div>'
-    + b.html + ebLastMeetingsHTML(sp, b.pairs) + ebHuntHTML(sp, c, ebShort(c, sp)) + ebLeadersHTML(sp, c, ebShort(c, sp)) + '</div>';
+  if (ebRoundSport !== sp) { ebRoundSport = sp; ebRoundIdx = 0; }
+  const rdefs = ebRoundDefs(sp, ebShort(c, sp));
+  if (rdefs && ebRoundIdx >= rdefs.length) ebRoundIdx = 0;
+  const rbar = rdefs ? muRoundBarHTML(rdefs.map(x => x.label), ebRoundIdx, 'data-eb-round') : '';
+  const main = rdefs && ebRoundIdx > 0 ? ebLaterRoundHTML(sp, c, ebRoundIdx) : b.html;
+  return '<div class="eb-root" data-eb-sp="' + esc(sp) + '"><div class="eb-ctrl">' + sw + '</div>' + rbar
+    + main + (ebRoundIdx > 0 ? '' : ebLastMeetingsHTML(sp, b.pairs)) + ebHuntHTML(sp, c, ebShort(c, sp)) + ebLeadersHTML(sp, c, ebShort(c, sp)) + '</div>';
 }
 
 document.addEventListener('click', e => {
@@ -19024,6 +19285,17 @@ addEventListener('resize', () => ebDrawConnectors(), { passive: true });
   new MutationObserver(() => { const st = d.querySelector('.dp-stick'); if (st !== lastStick) { lastStick = st; reset(); } }).observe(d, { childList: true, subtree: true });
   d.addEventListener('close', reset);
 })();
+
+// Pro bracket round tab taps
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('[data-eb-round]');
+  if (!b) return;
+  e.preventDefault();
+  const i = +b.dataset.ebRound || 0;
+  if (ebRoundIdx === i) return;
+  ebRoundIdx = i;
+  ppRender();
+});
 // ===== v2.2 "Brownie" — Player Box Score (Stats tab) + ATS & Betting Trends (Odds tab) =====
 // Bolt-on module: watches #detail with a MutationObserver and injects its own sections.
 // Data comes only from the ESPN summary already fetched/cached by getSummary() when a detail opens (zero new recurring calls).
