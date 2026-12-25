@@ -6539,6 +6539,17 @@ html[data-theme="daylight"] .bxk-hero-uf.is-no-photos .bxk-cm-vs{color:#0f172a;b
   .bxk-hero-uf.is-no-photos .bxk-hero-names{gap:8px;padding-left:10px;padding-right:10px}
   .bxk-hero-uf.is-no-photos .bxk-hn .bxk-fnm{font-size:.98rem}
 }
+/* Desktop playoff picture layout: modal backdrop fills the viewport; full-width rows span the 2-col grid */
+@media (min-width:640px){
+  #pp-panel.pp-modal{max-width:none}
+  #pp-panel .pp-body>.pp-hdr-bar,
+  #pp-panel .pp-body>.pp-fav-strip,
+  #pp-panel .pp-body>.eb-root,
+  #pp-panel .pp-body>.pp-mu-conf,
+  #pp-panel .pp-body>.pp-conf,
+  #pp-panel .pp-body>.pp-note,
+  #pp-panel .pp-body:not(:has(> .pp-card ~ .pp-card)) > .pp-card{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
