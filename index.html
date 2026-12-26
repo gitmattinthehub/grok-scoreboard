@@ -6963,7 +6963,7 @@ html[data-rm="1"] .jb-stage,html[data-rm="1"] .jb-bar{transition:none!important}
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.6';
+const APP_VERSION = '2.6.1';
 const APP_CODENAME = 'Fudge';
 
 const FEATURES = Object.freeze({
@@ -22622,6 +22622,7 @@ document.addEventListener('click', e => {
   // Internal change/pulse tracking (visual only — zero audio)
   const scoreMemo = new Map(); // key -> { a, h, rz, imp, scorePulseUntil, rzPulseUntil, impPulseUntil }
   let root = null, idleTimer = 0, uiTimer = 0, shiftTimer = 0;
+  let lastShownKeys = new Set();
 
   function persist() {
     save(PREF_KEY, {
@@ -23422,6 +23423,7 @@ document.addEventListener('click', e => {
       }
     }
 
+    lastShownKeys = new Set(shownKeys);
     const [dx, dy] = SHIFT_STEPS[S.shiftIdx % SHIFT_STEPS.length];
     root.innerHTML = '<div class="jb-wake" aria-hidden="true"></div>' + bar
       + '<div class="jb-stage" style="transform:translate3d(' + dx + 'px,' + dy + 'px,0)">' + stageHTML + '</div>'
@@ -23537,6 +23539,151 @@ document.addEventListener('click', e => {
     } catch {}
   }
 
+
+  // v2.6.1 Smart on-screen Jumbotron polling. Reuses fetchSportIsolated(sp). No new endpoints.
+  const lastJbFetchAt = Object.create(null);
+  const jbPollStats = { calls: [], skippedActive: 0, ticks: 0, running: false };
+  let jbPollTimer = 0;
+  let jbPollBusy = false;
+  let jbLastSlotAt = 0;
+  const JB_SLOT_MS = 1500;
+  const JB_SKIP = new Set(['racing', 'pga', 'boxing']);
+
+  function jbGameTime(g) {
+    if (!g) return NaN;
+    if (g.date instanceof Date) return g.date.getTime();
+    return Date.parse(g.date);
+  }
+
+  function jbSportGames(sp) {
+    if (typeof SPORT_MEM !== 'undefined' && SPORT_MEM[sp] && Array.isArray(SPORT_MEM[sp].games)) return SPORT_MEM[sp].games;
+    return [];
+  }
+
+  function jbHasLive(sp) {
+    return jbSportGames(sp).some(g => g && g.state === 'in');
+  }
+
+  function jbStartingSoon(sp) {
+    const now = Date.now();
+    return jbSportGames(sp).some(g => {
+      if (!g || g.state !== 'pre') return false;
+      const ts = jbGameTime(g);
+      return Number.isFinite(ts) && ts - now <= 15 * 60 * 1000 && ts > now - 4 * 3600 * 1000;
+    });
+  }
+
+  function syncAllLivePoolFromMem(sp) {
+    const pool = window.__allLivePool;
+    if (!pool || typeof pool.keys !== 'function') return;
+    const list = jbSportGames(sp);
+    for (const k of [...pool.keys()]) {
+      const g = pool.get(k);
+      const owner = (g && g._laSport) || String(k).split(':')[0];
+      if (owner === sp) pool.delete(k);
+    }
+    for (const g of list) {
+      if (!g || g.state !== 'in' || !Array.isArray(g.teams) || g.teams.length < 2) continue;
+      const tagged = g._laSport === sp ? g : Object.assign({}, g, { _laSport: sp });
+      pool.set(sp + ':' + String(g.id), tagged);
+    }
+  }
+
+  function jbOnScreenSports() {
+    const set = new Set();
+    for (const key of lastShownKeys) {
+      const sp = String(key).split(':')[0];
+      if (sp) set.add(sp);
+    }
+    return set;
+  }
+
+  function jbSportHot(sp) {
+    const onScreen = [...lastShownKeys].filter(k => String(k).split(':')[0] === sp);
+    const gamesById = new Map(jbSportGames(sp).map(g => [String(g.id), g]));
+    for (const key of onScreen) {
+      const id = String(key).split(':').slice(1).join(':');
+      const g = gamesById.get(id);
+      if (!g || g.state !== 'in') continue;
+      try { if (safeRedZone(g, sp) || safeCrunch(g, sp)) return true; } catch {}
+    }
+    return false;
+  }
+
+  function jbCandidates() {
+    const now = Date.now();
+    const active = typeof sport === 'string' ? sport : '';
+    const onScreen = jbOnScreenSports();
+    const out = [];
+    const sports = typeof SPORTS === 'object' && SPORTS ? Object.keys(SPORTS) : [];
+    for (const sp of sports) {
+      if (JB_SKIP.has(sp) || !TEAM_SPORTS.has(sp)) continue;
+      if (sp === active) { jbPollStats.skippedActive++; continue; }
+      const live = jbHasLive(sp);
+      const soon = jbStartingSoon(sp);
+      let tier = 0;
+      let interval = 0;
+      if (onScreen.has(sp) && live) {
+        tier = 1;
+        interval = jbSportHot(sp) ? 15000 : 25000;
+      } else if (S.mode === 'redzone' && S.rzScope === 'football' && FB_SPORTS.has(sp)) {
+        if (live) { tier = 2; interval = 30000; }
+        else if (soon) { tier = 2; interval = 90000; }
+      } else if ((S.mode === 'redzone' && S.rzScope === 'all') || S.showTicker) {
+        if (live || soon) { tier = 2; interval = 60000; }
+      }
+      if (!tier) continue;
+      const last = lastJbFetchAt[sp] || 0;
+      const overdue = now - last - interval;
+      if (overdue < 0) continue;
+      if (typeof sportFetchInflight !== 'undefined' && sportFetchInflight.has(sp)) continue;
+      out.push({ sp, tier, overdue });
+    }
+    out.sort((a, b) => (a.tier - b.tier) || (b.overdue - a.overdue));
+    return out;
+  }
+
+  async function jbPollSlot() {
+    if (!S.open || document.hidden || jbPollBusy) return;
+    const now = Date.now();
+    if (jbLastSlotAt && now - jbLastSlotAt < JB_SLOT_MS) return;
+    jbPollStats.ticks++;
+    const due = jbCandidates();
+    if (!due.length) return;
+    const pick = due[0];
+    if (typeof fetchSportIsolated !== 'function') return;
+    jbPollBusy = true;
+    jbLastSlotAt = Date.now();
+    lastJbFetchAt[pick.sp] = jbLastSlotAt;
+    jbPollStats.calls.push({ sp: pick.sp, tier: pick.tier, at: jbLastSlotAt });
+    try {
+      await fetchSportIsolated(pick.sp);
+      syncAllLivePoolFromMem(pick.sp);
+      if (S.open) renderJumbotron();
+    } catch {}
+    finally { jbPollBusy = false; }
+  }
+
+  function stopJbPoller() {
+    if (jbPollTimer) clearInterval(jbPollTimer);
+    jbPollTimer = 0;
+    jbPollStats.running = false;
+  }
+
+  function startJbPoller() {
+    stopJbPoller();
+    if (!S.open || document.hidden) return;
+    jbPollStats.running = true;
+    jbPollTimer = setInterval(() => { jbPollSlot(); }, JB_SLOT_MS);
+    jbPollSlot();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!S.open) return;
+    if (document.hidden) stopJbPoller();
+    else startJbPoller();
+  });
+
   function openJumbotron() {
     ensureRoot();
     S.open = true;
@@ -23557,6 +23704,8 @@ document.addEventListener('click', e => {
       // Re-render every 1s on off-hours countdown, or every 4s when live to clear expired pulses/dwell cleanly
       if (!live.length || (Math.floor(Date.now() / 1000) % 4 === 0)) renderJumbotron();
     }, 1000);
+
+    startJbPoller();
 
     clearInterval(shiftTimer);
     shiftTimer = setInterval(() => {
@@ -23580,6 +23729,7 @@ document.addEventListener('click', e => {
     clearTimeout(idleTimer); idleTimer = 0;
     clearInterval(uiTimer); uiTimer = 0;
     clearInterval(shiftTimer); shiftTimer = 0;
+    stopJbPoller();
     if (root) { root.classList.remove('open', 'jb-idle', 'is-idle'); root.hidden = true; }
     window.__jbWakeActive = false;
     if (typeof window.__v24SyncWakeLock === 'function') window.__v24SyncWakeLock();
@@ -23674,6 +23824,8 @@ document.addEventListener('click', e => {
     _selectRedZone: selectRedZoneOrder,
     _computeHeat: computeHeat,
     _collectLive: collectLiveGames,
+    _pollStats: () => ({ running: jbPollStats.running, calls: jbPollStats.calls.slice(), last: Object.assign({}, lastJbFetchAt), shown: [...lastShownKeys], busy: jbPollBusy }),
+    _smartPollTick: () => jbPollSlot(),
     _setState: patch => { Object.assign(S, patch || {}); if (S.open) renderJumbotron(); },
   };
 })();
