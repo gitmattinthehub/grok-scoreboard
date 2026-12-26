@@ -6539,17 +6539,299 @@ html[data-theme="daylight"] .bxk-hero-uf.is-no-photos .bxk-cm-vs{color:#0f172a;b
   .bxk-hero-uf.is-no-photos .bxk-hero-names{gap:8px;padding-left:10px;padding-right:10px}
   .bxk-hero-uf.is-no-photos .bxk-hn .bxk-fnm{font-size:.98rem}
 }
-/* Desktop playoff picture layout: modal backdrop fills the viewport; full-width rows span the 2-col grid */
-@media (min-width:640px){
-  #pp-panel.pp-modal{max-width:none}
-  #pp-panel .pp-body>.pp-hdr-bar,
-  #pp-panel .pp-body>.pp-fav-strip,
-  #pp-panel .pp-body>.eb-root,
-  #pp-panel .pp-body>.pp-mu-conf,
-  #pp-panel .pp-body>.pp-conf,
-  #pp-panel .pp-body>.pp-note,
-  #pp-panel .pp-body:not(:has(> .pp-card ~ .pp-card)) > .pp-card{grid-column:1/-1}
+/* Playoff picture modal layout (all widths incl. 508px–639px): backdrop fills viewport; full-width rows span grid */
+#pp-panel.pp-modal{max-width:none}
+#pp-panel .pp-body>.pp-hdr-bar,
+#pp-panel .pp-body>.pp-fav-strip,
+#pp-panel .pp-body>.eb-root,
+#pp-panel .pp-body>.pp-mu-conf,
+#pp-panel .pp-body>.pp-conf,
+#pp-panel .pp-body>.pp-note,
+#pp-panel .pp-body:not(:has(> .pp-card ~ .pp-card)) > .pp-card{grid-column:1/-1}
+
+/* ===== v2.6 "Fudge" — Jumbotron Mode (Always-On Any-Screen & RedZone Scoreboard) ===== */
+/* Surface dock button ONLY on tablet/desktop (>=768px); mobile 390px header remains 100% untouched */
+.hdr-tools #jb-dock-btn{display:none}
+.hdr-tools #jb-dock-btn.jb-no-live{display:none!important}
+@media (min-width:768px){
+  .hdr-tools #jb-dock-btn{display:inline-flex;align-items:center;gap:5px;padding:0 9px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.05);color:#f8fafc;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s ease,transform .12s ease,border-color .15s ease}
+  .hdr-tools #jb-dock-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#fff}
+  .hdr-tools #jb-dock-btn:active{transform:scale(.94)}
+  .hdr-tools #jb-dock-btn svg{width:14px;height:14px;flex:none}
+  html[data-theme="daylight"] .hdr-tools #jb-dock-btn{background:rgba(15,23,42,.06);color:#0f172a;border-color:rgba(15,23,42,.12)}
 }
+.jb-settings-note{display:block;margin:-2px 0 8px;font-size:11px;line-height:1.35;color:#94a3b8;font-weight:600}
+
+#jb-root{position:fixed;inset:0;width:100vw;height:100dvh;z-index:9800;overflow:hidden;display:flex;flex-direction:column;background:#04070f;color:#f8fafc;user-select:none;-webkit-user-select:none;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#jb-root[hidden]{display:none!important}
+
+/* Auto-hiding top control bar (lightweight opacity + transform only; no animated blur) */
+.jb-bar{position:relative;z-index:40;flex:0 0 auto;align-self:stretch;margin:0;height:46px;max-height:46px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;flex-wrap:nowrap;padding:0 14px;border-radius:0;border:0;border-bottom:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(7,11,22,.96));box-shadow:none;opacity:1;overflow:hidden;transition:max-height .32s ease,height .32s ease,padding .32s ease,opacity .24s ease,border-width .32s ease}
+#jb-root.is-idle .jb-bar,#jb-root.jb-idle .jb-bar{height:0;max-height:0;margin:0;padding-top:0;padding-bottom:0;border-bottom-width:0;opacity:0;overflow:hidden;pointer-events:none;box-shadow:none}
+.jb-wake{position:absolute;top:0;left:0;right:0;height:16px;z-index:46;pointer-events:none}
+.jb-bar-g{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+.jb-bar-l{justify-self:start}
+.jb-bar-c{justify-self:center}
+.jb-bar-r{justify-self:end}
+.jb-brand{font-size:11px;font-weight:800;letter-spacing:.14em;color:#cbd5e1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-transform:uppercase}
+.jb-brand svg{width:15px;height:15px;flex:none;color:#94a3b8}
+
+.jb-seg{display:inline-flex;padding:2px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);gap:1px}
+.jb-seg button,.jb-btn{border:1px solid transparent;border-radius:7px;background:transparent;color:#94a3b8;padding:4px 9px;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap;transition:background .14s ease,color .14s ease,transform .1s ease}
+.jb-seg button.on,.jb-seg button.on.rz{background:rgba(255,255,255,.12);color:#f8fafc;border-color:transparent}
+.jb-btn{background:transparent;border-color:transparent;color:#cbd5e1}
+.jb-btn:hover,.jb-seg button:hover{background:rgba(255,255,255,.08);color:#f8fafc}
+.jb-btn:active,.jb-seg button:active{transform:scale(.95)}
+.jb-btn.on{background:rgba(255,255,255,.1);border-color:transparent;color:#f8fafc}
+.jb-btn.warn{background:transparent;border-color:transparent;color:#cbd5e1}
+.jb-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.08);color:#cbd5e1;border-radius:8px;padding:4px 9px}
+.jb-btn.ghost.on{background:rgba(255,255,255,.1);color:#f8fafc}
+.jb-rz-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,.85);margin-right:5px;vertical-align:middle}
+.jb-auto-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.7);margin-right:5px;vertical-align:middle}
+.jb-ico{position:relative;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:#cbd5e1}
+.jb-ico svg{width:16px;height:16px}
+.jb-ico.on{color:#f8fafc;background:transparent}
+.jb-ico.on::after{content:"";position:absolute;left:7px;right:7px;bottom:3px;height:2px;border-radius:2px;background:rgba(248,250,252,.85)}
+.jb-exit-split{width:1px;height:18px;background:rgba(255,255,255,.1);margin:0 2px;flex:none}
+.jb-btn.exit{background:transparent;border-color:transparent;color:#cbd5e1}
+
+@media (max-width:1100px){
+  .jb-bar{padding:0 10px;gap:6px}
+  .jb-bar-g{gap:6px}
+  .jb-brand{letter-spacing:.08em;font-size:10px}
+  .jb-seg button,.jb-btn{padding:4px 7px;font-size:11px}
+  
+}
+
+/* Main stage with subtle anti-burn-in pixel shift transform */
+.jb-stage{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column;padding:10px;gap:10px;overflow:hidden;will-change:transform;transition:transform 1.2s ease-in-out}
+.jb-grid{flex:1 1 auto;min-height:0;min-width:0;display:grid;gap:10px;overflow:hidden}
+.jb-grid.iso-1{grid-template-columns:1fr;grid-template-rows:1fr}
+.jb-grid.iso-2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
+.jb-grid.iso-4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.jb-grid.rz-hero{grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);grid-template-rows:1fr}
+.jb-grid.rz-dual{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
+@media (max-aspect-ratio:1/1){
+  .jb-grid.iso-2,.jb-grid.rz-dual{grid-template-columns:1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .jb-grid.rz-hero{grid-template-columns:1fr;grid-template-rows:minmax(0,1.55fr) minmax(0,1fr)}
+}
+.jb-rail{display:grid;gap:8px;min-height:0;min-width:0;overflow:hidden}
+.jb-rail.r-1{grid-template-rows:1fr}
+.jb-rail.r-2{grid-template-rows:repeat(2,minmax(0,1fr))}
+.jb-rail.r-3{grid-template-rows:repeat(3,minmax(0,1fr))}
+
+/* Game Tile (container-query scaled for 1024x768 Chromebook -> 75" 4K TV) */
+.jb-tile{container-type:size;container-name:jbtile;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden;border-radius:18px;border:1.5px solid rgba(148,163,184,.22);background:linear-gradient(108deg,var(--ca-bg,rgba(30,41,59,.9)) 0%,#080d1a 40%,#080d1a 60%,var(--ch-bg,rgba(30,41,59,.9)) 100%);padding:clamp(8px,2.2cqh,24px) clamp(10px,2.4cqi,32px);gap:clamp(4px,1.4cqh,16px)}
+.jb-tile.is-rz{border-color:rgba(239,68,68,.78);box-shadow:inset 0 0 0 1px rgba(248,113,113,.38),inset 0 0 42px rgba(220,38,38,.2)}
+.jb-tile.is-crunch{border-color:rgba(251,191,36,.68);box-shadow:inset 0 0 0 1px rgba(253,224,71,.3),inset 0 0 36px rgba(245,158,11,.14)}
+.jb-tile.is-rail{cursor:pointer;border-radius:14px}
+.jb-tile.is-rail:hover{border-color:rgba(56,189,248,.65)}
+.jb-tile.jb-pulse-score{border-color:#fde047!important;animation:jbPulse 1.1s ease-in-out 4}
+.jb-tile.jb-pulse-rz{border-color:#ef4444!important;animation:jbPulse 1.2s ease-in-out 4}
+@keyframes jbPulse{0%,100%{opacity:1}50%{opacity:.86}}
+@media (prefers-reduced-motion:reduce){.jb-tile.jb-pulse-score,.jb-tile.jb-pulse-rz{animation:none!important}.jb-stage,.jb-bar{transition:none!important}}
+html[data-rm="1"] .jb-tile.jb-pulse-score,html[data-rm="1"] .jb-tile.jb-pulse-rz{animation:none!important}
+html[data-rm="1"] .jb-stage,html[data-rm="1"] .jb-bar{transition:none!important}
+
+/* Tile Header */
+.jb-thdr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex:none}
+.jb-thdr-l,.jb-thdr-r{display:inline-flex;align-items:center;gap:clamp(4px,.8cqi,10px);min-width:0;flex-wrap:wrap}
+.jb-lg{padding:clamp(2px,.4cqh,5px) clamp(6px,1cqi,12px);border-radius:999px;font-size:clamp(10px,min(2.1cqi,3.8cqh),20px);font-weight:950;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.11);color:#f1f5f9;border:1px solid rgba(255,255,255,.16);white-space:nowrap}
+.jb-clk{font-size:clamp(12px,min(2.7cqi,4.8cqh),32px);font-weight:900;letter-spacing:.02em;color:#f8fafc;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jb-clk.live-dot::before{content:"";display:inline-block;width:clamp(6px,.9cqi,11px);height:clamp(6px,.9cqi,11px);border-radius:50%;background:#ef4444;margin-right:6px;vertical-align:middle}
+.jb-tv{padding:clamp(2px,.35cqh,4px) clamp(6px,.9cqi,11px);border-radius:7px;font-size:clamp(10px,min(1.9cqi,3.4cqh),18px);font-weight:900;background:rgba(14,165,233,.2);border:1px solid rgba(56,189,248,.42);color:#bae6fd;white-space:nowrap}
+.jb-alert{padding:clamp(2px,.4cqh,5px) clamp(7px,1.2cqi,14px);border-radius:999px;font-size:clamp(10px,min(2.1cqi,3.8cqh),20px);font-weight:950;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.jb-alert.rz{background:#dc2626;color:#fff;border:1px solid rgba(254,202,202,.65)}
+.jb-alert.score{background:#eab308;color:#090e1a;border:1px solid #fef08a}
+.jb-alert.imp{background:#9333ea;color:#fff;border:1px solid #e9d5ff}
+.jb-alert.crunch{background:#f59e0b;color:#090e1a;border:1px solid #fde68a}
+.jb-alert.pp{background:#0284c7;color:#fff;border:1px solid #7dd3fc}
+.jb-pin-tag{padding:clamp(2px,.4cqh,5px) clamp(7px,1cqi,12px);border-radius:999px;font-size:clamp(10px,min(1.9cqi,3.4cqh),17px);font-weight:900;background:rgba(250,204,21,.2);border:1px solid rgba(250,204,21,.6);color:#fef08a;cursor:pointer;white-space:nowrap}
+
+/* Tile Center Matchup (Massive legible scores & crisp logos) */
+.jb-match{flex:1 1 auto;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(6px,2cqi,28px)}
+.jb-team{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;gap:clamp(2px,1cqh,12px)}
+.jb-team.dim{opacity:.66}
+.jb-logo{width:clamp(34px,min(14cqi,24cqh),160px);height:clamp(34px,min(14cqi,24cqh),160px);object-fit:contain;display:block;flex:none}
+.jb-mono{width:clamp(34px,min(14cqi,24cqh),160px);height:clamp(34px,min(14cqi,24cqh),160px);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:clamp(14px,min(5cqi,8cqh),56px);font-weight:950;color:#fff;border:2px solid rgba(255,255,255,.32);flex:none}
+.jb-tnm{font-size:clamp(12px,min(3.5cqi,6.4cqh),44px);font-weight:900;line-height:1.1;color:#f8fafc;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:5px}
+.jb-trec{font-size:clamp(10px,min(1.8cqi,3.3cqh),20px);font-weight:750;color:#94a3b8;font-variant-numeric:tabular-nums}
+.jb-poss-dot{display:inline-block;width:clamp(7px,min(1.4cqi,2.4cqh),15px);height:clamp(7px,min(1.4cqi,2.4cqh),15px);border-radius:50%;background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.85);flex:none}
+.jb-tos{display:inline-flex;gap:clamp(3px,.5cqi,7px);margin-top:2px}
+.jb-tos i{width:clamp(10px,min(2.2cqi,3.6cqh),22px);height:clamp(3px,.6cqh,6px);border-radius:999px;background:rgba(148,163,184,.24);display:block}
+.jb-tos i.on{background:#fbbf24}
+
+.jb-scores{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2.4cqi,32px);font-variant-numeric:tabular-nums;line-height:.95}
+.jb-sc{font-size:clamp(32px,min(14.5cqi,30cqh),184px);font-weight:950;letter-spacing:-.03em;color:#f8fafc}
+.jb-sc.lead{color:#ffffff;text-shadow:0 2px 18px rgba(255,255,255,.18)}
+.jb-sc.trail{color:#94a3b8}
+.jb-dash{font-size:clamp(18px,min(5cqi,10cqh),64px);font-weight:800;color:#475569}
+
+/* Compact Right-Rail Variant */
+.jb-tile.is-rail .jb-match{grid-template-columns:1fr;gap:clamp(3px,1.2cqh,8px)}
+.jb-rail-rows{display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1.4cqh,10px);flex:1 1 auto;min-height:0}
+.jb-rail-row{display:flex;align-items:center;gap:clamp(6px,1.6cqi,12px);min-width:0}
+.jb-rail-row .jb-logo,.jb-rail-row .jb-mono{width:clamp(22px,min(7cqi,18cqh),46px);height:clamp(22px,min(7cqi,18cqh),46px);font-size:clamp(10px,min(2.6cqi,6cqh),16px)}
+.jb-rail-row .jb-tnm{flex:1 1 auto;justify-content:flex-start;font-size:clamp(12px,min(4.2cqi,11cqh),26px)}
+.jb-rail-row .jb-sc{font-size:clamp(20px,min(7.5cqi,19cqh),48px)}
+
+/* Tile Bottom Situation HUD */
+.jb-hud{flex:none;display:flex;flex-direction:column;gap:clamp(3px,.9cqh,8px);padding:clamp(6px,1.3cqh,14px) clamp(8px,1.5cqi,18px);border-radius:12px;background:rgba(2,6,23,.62);border:1px solid rgba(148,163,184,.18);min-width:0}
+.jb-hud-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
+.jb-dd{font-size:clamp(11px,min(2.6cqi,4.8cqh),30px);font-weight:950;color:#f8fafc;letter-spacing:.01em;white-space:nowrap}
+.jb-dd.rz{color:#fca5a5}
+.jb-spot{font-size:clamp(10px,min(2.1cqi,3.9cqh),24px);font-weight:850;color:#cbd5e1;white-space:nowrap}
+.jb-play{font-size:clamp(10px,min(1.9cqi,3.6cqh),22px);font-weight:650;color:#cbd5e1;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb-field{position:relative;height:clamp(5px,1cqh,10px);width:100%;border-radius:999px;background:rgba(34,197,94,.22);border:1px solid rgba(74,222,128,.28);overflow:hidden}
+.jb-field-rz{position:absolute;top:0;bottom:0;right:0;width:20%;background:rgba(239,68,68,.42)}
+.jb-field-ball{position:absolute;top:50%;width:clamp(8px,1.2cqi,14px);height:clamp(8px,1.2cqi,14px);border-radius:50%;background:#fde047;border:1.5px solid #090e1a;transform:translate(-50%,-50%)}
+.jb-mlb-hud{display:inline-flex;align-items:center;gap:clamp(8px,1.6cqi,16px);flex-wrap:wrap}
+.jb-outs{display:inline-flex;align-items:center;gap:4px}
+.jb-outs i{width:clamp(7px,1cqi,12px);height:clamp(7px,1cqi,12px);border-radius:50%;border:1.5px solid rgba(248,113,113,.65);display:inline-block}
+.jb-outs i.on{background:#ef4444}
+.jb-bases{width:clamp(22px,min(4.2cqi,7cqh),38px);height:clamp(18px,min(3.5cqi,5.8cqh),32px);display:block;flex:none}
+.jb-empty-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:18px;border:1.5px dashed rgba(148,163,184,.28);background:rgba(15,23,42,.35);color:#94a3b8;font-size:clamp(13px,1.4vw,18px);font-weight:800;cursor:pointer}
+.jb-empty-slot:hover{border-color:#38bdf8;color:#e0f2fe}
+
+/* Slim Bottom Live-Score Ticker */
+.jb-ticker{flex:none;display:flex;align-items:center;gap:10px;padding:7px 14px;border-top:1px solid rgba(148,163,184,.2);background:#070c18;overflow:hidden;min-height:38px}
+.jb-ticker[hidden]{display:none!important}
+.jb-tk-lbl{flex:none;font-size:11px;font-weight:950;letter-spacing:.1em;text-transform:uppercase;color:#38bdf8;padding:2px 8px;border-radius:6px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.35)}
+.jb-tk-items{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none}
+.jb-tk-items::-webkit-scrollbar{display:none}
+.jb-tk-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#f1f5f9;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.jb-tk-chip.rz{border-color:rgba(239,68,68,.65);background:rgba(220,38,38,.18)}
+.jb-tk-chip small{color:#94a3b8;font-weight:750;font-size:11px}
+
+/* Isolate Game Picker Popover */
+.jb-picker{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:50;width:min(94vw,680px);max-height:76dvh;display:flex;flex-direction:column;border-radius:18px;background:#0b1222;border:1px solid rgba(148,163,184,.3);box-shadow:0 24px 64px rgba(0,0,0,.78);overflow:hidden}
+.jb-picker[hidden]{display:none!important}
+.jb-pk-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.jb-pk-hd h4{margin:0;font-size:14px;font-weight:900;color:#f8fafc}
+.jb-pk-list{overflow-y:auto;padding:10px 12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.jb-pk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f1f5f9;font-size:12px;font-weight:800;cursor:pointer;text-align:left}
+.jb-pk-item.on{background:rgba(14,165,233,.22);border-color:#38bdf8}
+.jb-pk-item small{display:block;color:#94a3b8;font-size:11px;font-weight:700}
+
+/* Off-Hours Up Next Countdown Jumbotron */
+.jb-upnext{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(10px,2vh,22px);padding:clamp(18px,3vh,42px) clamp(18px,3vw,48px);border-radius:20px;background:radial-gradient(circle at 20% 15%,rgba(14,165,233,.16),transparent 48%),radial-gradient(circle at 82% 85%,rgba(239,68,68,.12),transparent 48%),#070c18;border:1px solid rgba(148,163,184,.2);overflow:hidden}
+.jb-un-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.jb-un-clock{font-size:clamp(24px,4.2vw,68px);font-weight:950;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#f8fafc}
+.jb-un-date{font-size:clamp(13px,1.4vw,24px);font-weight:800;color:#94a3b8}
+.jb-un-feat{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,2vh,22px)}
+.jb-un-k{font-size:clamp(11px,1.2vw,18px);font-weight:950;letter-spacing:.14em;text-transform:uppercase;color:#38bdf8}
+.jb-un-match{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.2vw,54px);flex-wrap:wrap}
+.jb-un-side{display:flex;align-items:center;gap:clamp(8px,1.2vw,20px);font-size:clamp(20px,3.4vw,60px);font-weight:950}
+.jb-un-side img{width:clamp(42px,6vw,112px);height:clamp(42px,6vw,112px);object-fit:contain}
+.jb-un-cd{font-size:clamp(28px,5.5vw,92px);font-weight:950;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:#fde047}
+.jb-un-meta{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:clamp(12px,1.3vw,22px);font-weight:800;color:#cbd5e1}
+.jb-un-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;flex:none}
+.jb-un-card{padding:clamp(8px,1.3vh,14px) clamp(10px,1.3vw,18px);border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:4px}
+.jb-un-card b{font-size:clamp(13px,1.3vw,20px);color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb-un-card span{font-size:clamp(11px,1.05vw,16px);color:#94a3b8;font-weight:750;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* r2: richer tile info + density tiers */
+.jb-team{overflow:hidden;max-width:100%}
+@container jbtile (max-width: 760px){
+  .jb-tile:not(.is-rail) .jb-tnm{white-space:normal;overflow:visible;text-overflow:clip;justify-content:center;flex-wrap:wrap;line-height:1.05}
+}
+.jb-tnm{max-width:100%}
+.jb-match{overflow:hidden}
+.jb-lead{white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+.jb-odds,.jb-venue{padding:clamp(2px,.35cqh,4px) clamp(6px,.9cqi,11px);border-radius:7px;font-size:clamp(10px,min(1.8cqi,3.2cqh),17px);font-weight:900;white-space:nowrap}
+.jb-odds{background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.42);color:#fde68a}
+.jb-venue{display:none;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.28);color:#cbd5e1;max-width:28cqi;overflow:hidden;text-overflow:ellipsis}
+@container jbtile (min-width: 980px){ .jb-venue{display:inline-flex} }
+.jb-rank{display:inline-flex;align-items:center;justify-content:center;min-width:1.4em;padding:0 4px;border-radius:6px;font-size:.72em;font-weight:950;color:#fde68a;background:rgba(250,204,21,.16);border:1px solid rgba(250,204,21,.4)}
+.jb-tile:not(.is-rail) .jb-logo,.jb-tile:not(.is-rail) .jb-mono{width:clamp(42px,min(18cqi,30cqh),230px);height:clamp(42px,min(18cqi,30cqh),230px)}
+.jb-tile:not(.is-rail) .jb-tnm{font-size:clamp(14px,min(4.2cqi,7.2cqh),52px);font-weight:950}
+.jb-tile:not(.is-rail) .jb-sc{font-size:clamp(36px,min(16cqi,28cqh),210px)}
+.jb-ls{flex:none;align-self:center;width:min(100%,920px);overflow:hidden;border-radius:12px;background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.18)}
+.jb-ls table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.jb-ls th,.jb-ls td{padding:clamp(3px,.7cqh,8px) clamp(4px,.8cqi,12px);text-align:center;font-size:clamp(10px,min(1.8cqi,3.2cqh),20px);font-weight:800;color:#cbd5e1}
+.jb-ls th{color:#94a3b8;font-weight:900;letter-spacing:.04em}
+.jb-ls td.tm,.jb-ls th:first-child{text-align:left;color:#f8fafc;font-weight:900}
+.jb-ls td.on,.jb-ls th.on{color:#fde047;background:rgba(250,204,21,.12)}
+.jb-ls td.tot{font-weight:950;color:#fff}
+.jb-wp{flex:none;display:flex;align-items:center;gap:clamp(6px,1.2cqi,14px);width:min(100%,920px);align-self:center}
+.jb-wp-l,.jb-wp-r{flex:none;font-size:clamp(10px,min(1.8cqi,3.2cqh),18px);font-weight:900;color:#e2e8f0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jb-wp-track{flex:1 1 auto;display:flex;height:clamp(7px,1.3cqh,14px);border-radius:999px;overflow:hidden;background:rgba(148,163,184,.18)}
+.jb-wp-track i{display:block;height:100%}
+.jb-leads{flex:none;display:flex;align-items:stretch;justify-content:center;gap:clamp(6px,1cqi,10px);min-width:0}
+.jb-lead{flex:1 1 0;min-width:0;padding:clamp(4px,.8cqh,8px) clamp(6px,1cqi,12px);border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.18);color:#e2e8f0;font-size:clamp(10px,min(1.7cqi,3cqh),17px);font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jb-lead b{color:#7dd3fc;font-weight:950;margin-right:4px}
+.jb-field{height:clamp(7px,1.4cqh,14px)}
+.jb-field-ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),rgba(255,255,255,.28) calc(10% - 1px),rgba(255,255,255,.28) 10%);pointer-events:none}
+.jb-spot.rz{color:#fca5a5;font-weight:950}
+.jb-rail-extra{flex:none;min-width:0}
+.jb-rail-extra .jb-lead,.jb-rail-extra .jb-odds{display:block;max-width:100%}
+.jb-tile.is-rail{justify-content:flex-start;gap:clamp(4px,1.2cqh,10px)}
+.jb-tile.is-rail .jb-rail-rows{flex:1 1 auto}
+
+@container jbtile (max-height: 439px){
+  .jb-tile:not(.is-rail) .jb-logo,.jb-tile:not(.is-rail) .jb-mono{width:clamp(32px,min(14cqi,22cqh),120px);height:clamp(32px,min(14cqi,22cqh),120px)}
+  .jb-tile:not(.is-rail) .jb-sc{font-size:clamp(28px,min(13cqi,24cqh),120px)}
+  .jb-venue{display:none!important}
+}
+@container jbtile (max-height: 359px){
+  .jb-wp,.jb-leads{display:none!important}
+  .jb-ls th,.jb-ls td{padding-top:2px;padding-bottom:2px}
+}
+
+/* r3 Compact 8-up wall */
+@container jbtile (max-width: 230px){
+  .jb-tile.is-compact .jb-tv{display:none}
+  .jb-tile.is-compact .jb-alert{font-size:9px;padding:2px 5px;letter-spacing:0}
+  .jb-tile.is-compact .jb-clk{font-size:10px}
+}
+
+.jb-tile.is-compact .jb-thdr{flex-wrap:nowrap;gap:6px}
+.jb-tile.is-compact .jb-thdr-l,.jb-tile.is-compact .jb-thdr-r{flex-wrap:nowrap;min-width:0}
+.jb-tile.is-compact .jb-thdr-r{flex:none}
+.jb-tile.is-compact .jb-alert{flex:none}
+@container jbtile (max-width: 420px){
+  .jb-tile.is-compact .jb-odds{display:none}
+}
+
+.jb-grid.compact{gap:8px}
+.jb-grid.compact.c1{grid-template-columns:1fr;grid-template-rows:1fr}
+.jb-grid.compact.c2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
+.jb-grid.compact.c4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.jb-grid.compact.c6{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.jb-grid.compact.c8{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+@media (max-width:959px){
+  .jb-grid.compact.c8,.jb-grid.compact.c6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+}
+.jb-tile.is-compact{cursor:pointer;justify-content:flex-start;gap:clamp(3px,1.2cqh,8px);padding:clamp(6px,1.6cqh,12px) clamp(7px,1.6cqi,14px)}
+.jb-crows{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(3px,1.4cqh,10px)}
+.jb-crow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.jb-crow-l{display:flex;align-items:center;gap:clamp(5px,1.2cqi,10px);min-width:0;flex:1 1 auto}
+.jb-crow .jb-logo,.jb-crow .jb-mono{width:clamp(18px,min(9cqi,22cqh),46px);height:clamp(18px,min(9cqi,22cqh),46px);flex:none}
+.jb-crow .jb-tnm{justify-content:flex-start;font-size:clamp(11px,min(4.6cqi,12cqh),28px);min-width:0}
+.jb-crec{color:#94a3b8;font-weight:750;font-size:.78em}
+.jb-crow .jb-sc{font-size:clamp(20px,min(9cqi,28cqh),64px);flex:none;line-height:.9}
+.jb-crow.trail .jb-sc,.jb-crow.trail .jb-tnm{color:#94a3b8}
+.jb-tile.is-compact .jb-ls{width:100%;align-self:stretch}
+.jb-tile.is-compact .jb-ls th,.jb-tile.is-compact .jb-ls td{padding:1px 3px;font-size:clamp(8px,min(2.4cqi,7cqh),13px)}
+.jb-tile.is-compact .jb-hud{padding:clamp(3px,.8cqh,7px) clamp(5px,1cqi,8px)}
+.jb-clead{flex:none;min-width:0}
+.jb-clead .jb-lead{display:block;width:100%}
+@container jbtile (max-height: 250px){
+  .jb-tile.is-compact .jb-ls{display:none}
+}
+@container jbtile (max-height: 190px){
+  .jb-tile.is-compact .jb-clead,.jb-tile.is-compact .jb-play{display:none}
+}
+@container jbtile (max-width: 280px){
+  .jb-tile.is-compact .jb-odds,.jb-tile.is-compact .jb-crec,.jb-tile.is-compact .jb-tos{display:none}
+}
+
+/* r3 polish: keep ranked names inside the team column, and keep leader stats readable */
+.jb-team{min-width:0}
+.jb-tile:not(.is-rail) .jb-match{grid-template-columns:minmax(0,1.05fr) auto minmax(0,1.05fr)}
+.jb-tile:not(.is-rail):not(.is-compact) .jb-tnm{font-size:clamp(12px,min(3.3cqi,6cqh),46px)}
+.jb-lead{font-size:clamp(9px,min(1.45cqi,2.6cqh),15px);padding:clamp(3px,.55cqh,6px) clamp(5px,.7cqi,8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -6681,8 +6963,8 @@ html[data-theme="daylight"] .bxk-hero-uf.is-no-photos .bxk-cm-vs{color:#0f172a;b
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.5';
-const APP_CODENAME = 'Eclair';
+const APP_VERSION = '2.6';
+const APP_CODENAME = 'Fudge';
 
 const FEATURES = Object.freeze({
   marketPulse: true,
@@ -6698,6 +6980,7 @@ const FEATURES = Object.freeze({
   themePresets: true,
   tvCommandCenter: false,
   watchSlip: true,
+  jumbotron: true,
   liveSimulator: IS_PREVIEW_BUILD,
 });
 
@@ -18579,6 +18862,7 @@ window.__cvDragEnd=()=>{};
       + '<div class="sm-row"><div class="sm-lbl">Ticker speed</div>' + seg('tickerSpeed', st.tickerSpeed || 'normal', [['relaxed', 'Relaxed'], ['normal', 'Normal'], ['brisk', 'Brisk']]) + '</div>'
       + '</div>'
       + '<div class="sm-sec"><div class="sm-sec-t">Broadcast &amp; Live Studio</div>'
+      + (FEATURES.jumbotron ? '<div class="v3-tool-row single" style="margin-bottom:2px"><button type="button" class="sm-btn v3-acc-btn" data-jb-launch>🏟️ Jumbotron Mode (TV &amp; RedZone)</button></div><small class="jb-settings-note">Available anytime · header button auto-shows during live games</small>' : '')
       + (hasSim ? '<div class="v3-tool-row single"><button type="button" class="sm-btn v3-acc-btn" data-v3-launch="sim">⚡ Test Live Moments</button></div>' : '')
       + '<div class="sm-row" style="margin-top:8px"><div class="sm-lbl">Holiday &amp; Event Decor<small>Clean seasonal borders &amp; garlands on holiday games</small></div>' + sw('data-sm-bool', 'holidayDecor', st.holidayDecor !== false) + '</div>'
       + '<div class="sm-row"><div class="sm-lbl">Adaptive Polling<small>15s crunch &amp; favorites · 20s live · 30s breaks &amp; blowouts</small></div>' + sw('data-sm-bool', 'adaptivePolling', st.adaptivePolling !== false) + '</div>'
@@ -20836,8 +21120,9 @@ document.addEventListener('click', e => {
     btn.title = active ? 'Screen Wake Lock ON — display stays awake (tap to turn off)' : 'Keep Screen Awake';
   }
   async function syncWakeLock() {
-    const want = !!getSettings().wakeLock;
-    updateWakeDockBtn(want);
+    const pref = !!getSettings().wakeLock;
+    const want = pref || !!window.__jbWakeActive;
+    updateWakeDockBtn(pref);
     if (!want) {
       if (wakeSentinel) { try { await wakeSentinel.release(); } catch {} wakeSentinel = null; }
       return;
@@ -20850,7 +21135,7 @@ document.addEventListener('click', e => {
     } catch {}
   }
   window.__v24SyncWakeLock = syncWakeLock;
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && getSettings().wakeLock) syncWakeLock(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (getSettings().wakeLock || window.__jbWakeActive)) syncWakeLock(); });
 
   function mountWakeDockBtn() {
     if (!('wakeLock' in navigator)) return;
@@ -22300,6 +22585,1097 @@ document.addEventListener('click', e => {
       loadBoxing(false);
     },
   });
+})();
+
+// ===== v2.6 "Fudge" — Jumbotron Mode (Always-On Any-Screen & RedZone Scoreboard) =====
+// Cohesive standalone module guarded by FEATURES.jumbotron. ZERO monkey-patching, ZERO new API endpoints, ZERO audio.
+(function jumbotronModule() {
+  if (typeof FEATURES === 'undefined' || !FEATURES.jumbotron) return;
+
+  const PREF_KEY = 'jb-prefs-v1';
+  const IDLE_MS = 4000;
+  const DWELL_MS = 20000;
+  const HYSTERESIS = 22;
+  const PULSE_MS = 12000;
+  const SHIFT_MS = 240000; // 4-minute subtle anti-burn-in pixel shift
+  const SHIFT_STEPS = [[0,0],[2,1],[3,-1],[1,-2],[-2,-2],[-3,1],[-1,2],[2,2]];
+  const FB_SPORTS = new Set(['nfl', 'cfb']);
+  const TEAM_SPORTS = new Set(['nfl', 'cfb', 'nba', 'nhl', 'mlb']);
+
+  const saved = load(PREF_KEY, null) || {};
+  const S = {
+    open: false,
+    mode: saved.mode === 'isolate' ? 'isolate' : 'redzone', // 'isolate' | 'redzone'
+    isoLayout: [1, 2, 4, 8].includes(saved.isoLayout) ? saved.isoLayout : 2,
+    isoKeys: Array.isArray(saved.isoKeys) ? saved.isoKeys.slice(0, 8) : [],
+    rzScope: saved.rzScope === 'all' ? 'all' : 'football',  // 'football' | 'all'
+    autoSwitch: saved.autoSwitch !== false,
+    showTicker: saved.showTicker !== false,
+    pinnedKey: null,
+    heroKey: null,
+    heroSince: 0,
+    pickerOpen: false,
+    simActive: false,
+    shiftIdx: 0,
+  };
+
+  // Internal change/pulse tracking (visual only — zero audio)
+  const scoreMemo = new Map(); // key -> { a, h, rz, imp, scorePulseUntil, rzPulseUntil, impPulseUntil }
+  let root = null, idleTimer = 0, uiTimer = 0, shiftTimer = 0;
+
+  function persist() {
+    save(PREF_KEY, {
+      mode: S.mode,
+      isoLayout: S.isoLayout,
+      isoKeys: S.isoKeys,
+      rzScope: S.rzScope,
+      autoSwitch: S.autoSwitch,
+      showTicker: S.showTicker,
+    });
+  }
+
+  
+
+  // Collect live games strictly from existing pools (ZERO new API calls)
+  function collectLiveGames() {
+    const map = new Map();
+    const add = (g, sp) => {
+      if (!g || g.state !== 'in' || !Array.isArray(g.teams) || g.teams.length < 2) return;
+      const s = sp || g._laSport || (typeof sport === 'string' ? sport : '');
+      if (!TEAM_SPORTS.has(s)) return;
+      const key = s + ':' + String(g.id);
+      if (!map.has(key)) map.set(key, { key, sp: s, g });
+    };
+    
+    if (window.__allLivePool && typeof window.__allLivePool.entries === 'function') {
+      for (const [k, g] of window.__allLivePool.entries()) {
+        const sp = g?._laSport || String(k).split(':')[0];
+        add(g, sp);
+      }
+    }
+    if (Array.isArray(games)) {
+      for (const g of games) add(g, g._laSport || sport);
+    }
+    if (typeof SPORT_MEM !== 'undefined' && SPORT_MEM) {
+      for (const [sp, mem] of Object.entries(SPORT_MEM)) {
+        if (!TEAM_SPORTS.has(sp) || !mem || !Array.isArray(mem.games)) continue;
+        for (const g of mem.games) add(g, sp);
+      }
+    }
+    return [...map.values()];
+  }
+
+  // Collect upcoming marquee games strictly from existing caches for Off-Hours Jumbotron (ZERO new API calls)
+  function collectUpcomingGames() {
+    const map = new Map();
+    const now = Date.now();
+    const add = (g, sp) => {
+      if (!g || g.state !== 'pre' || !Array.isArray(g.teams) || g.teams.length < 2) return;
+      const s = sp || g._laSport || sport;
+      if (!TEAM_SPORTS.has(s)) return;
+      const ts = g.date instanceof Date ? g.date.getTime() : Date.parse(g.date);
+      if (!Number.isFinite(ts) || ts < now - 15 * 60000) return;
+      const key = s + ':' + String(g.id);
+      if (!map.has(key)) map.set(key, { key, sp: s, g, ts });
+    };
+    if (Array.isArray(games)) for (const g of games) add(g, g._laSport || sport);
+    if (typeof SPORT_MEM !== 'undefined' && SPORT_MEM) {
+      for (const [sp, mem] of Object.entries(SPORT_MEM)) {
+        if (!TEAM_SPORTS.has(sp) || !mem || !Array.isArray(mem.games)) continue;
+        for (const g of mem.games) add(g, sp);
+      }
+    }
+    const list = [...map.values()];
+    list.sort((a, b) => {
+      // Earliest upcoming first, prioritizing Football & favorites within the same 3-hour window
+      const bucketA = Math.floor((a.ts - now) / (3 * 3600000));
+      const bucketB = Math.floor((b.ts - now) / (3 * 3600000));
+      if (bucketA !== bucketB) return bucketA - bucketB;
+      const favA = a.g.teams.some(t => isFavSafe(t.name)) ? 1 : 0;
+      const favB = b.g.teams.some(t => isFavSafe(t.name)) ? 1 : 0;
+      if (favA !== favB) return favB - favA;
+      const fbA = FB_SPORTS.has(a.sp) ? 1 : 0, fbB = FB_SPORTS.has(b.sp) ? 1 : 0;
+      if (fbA !== fbB) return fbB - fbA;
+      return a.ts - b.ts;
+    });
+    return list;
+  }
+
+  function isFavSafe(nm) {
+    try { return typeof isFav === 'function' ? !!isFav(nm) : false; } catch { return false; }
+  }
+
+  function safeRedZone(g, sp) {
+    if (!FB_SPORTS.has(sp)) return false;
+    try {
+      const tagged = g._laSport === sp ? g : Object.assign({}, g, { _laSport: sp });
+      if (typeof isRedZoneGame === 'function' && isRedZoneGame(tagged)) return true;
+    } catch {}
+    return false;
+  }
+
+  function safeImpact(g, sp) {
+    if (!FB_SPORTS.has(sp)) return null;
+    try {
+      const tagged = g._laSport === sp ? g : Object.assign({}, g, { _laSport: sp });
+      return typeof fbImpactState === 'function' ? fbImpactState(tagged) : null;
+    } catch { return null; }
+  }
+
+  // Reuses existing isCrunchGame(g) directly, plus cross-sport NBA/NHL/MLB check when g's sport differs from active tab
+  function safeCrunch(g, sp) {
+    try {
+      if (sp === sport && typeof isCrunchGame === 'function' && isCrunchGame(g)) return true;
+    } catch {}
+    if (g.state !== 'in') return false;
+    try { if (typeof isGameBreak === 'function' && isGameBreak(g)) return false; } catch {}
+    const a = parseFloat(g.teams?.[0]?.score), h = parseFloat(g.teams?.[1]?.score);
+    if (!Number.isFinite(a) || !Number.isFinite(h)) return false;
+    const margin = Math.abs(a - h);
+    const p = +g.period || 0;
+    const secs = typeof clockSecs === 'function' ? clockSecs(g.clock) : null;
+    if (sp === 'nba') return secs != null && secs > 0 && ((p === 4 && secs <= 120) || p > 4) && margin <= 8;
+    if (sp === 'nhl') return secs != null && secs > 0 && ((p === 3 && secs <= 120) || p > 3) && margin <= 2;
+    if (sp === 'mlb') return p >= 8 && margin <= 2;
+    if (FB_SPORTS.has(sp)) return secs != null && secs > 0 && ((p === 4 && secs <= 240) || p > 4) && margin <= 8;
+    return false;
+  }
+
+  function updatePulses(items) {
+    const now = Date.now();
+    for (const it of items) {
+      const a = parseFloat(it.g.teams?.[0]?.score) || 0;
+      const h = parseFloat(it.g.teams?.[1]?.score) || 0;
+      const rz = safeRedZone(it.g, it.sp);
+      const imp = safeImpact(it.g, it.sp);
+      const impKey = imp ? (imp.kind + ':' + imp.detail) : '';
+      const prev = scoreMemo.get(it.key);
+      if (!prev) {
+        scoreMemo.set(it.key, { a, h, rz, impKey, scorePulseUntil: 0, rzPulseUntil: 0, impPulseUntil: imp ? now + PULSE_MS : 0 });
+      } else {
+        if (a !== prev.a || h !== prev.h) prev.scorePulseUntil = now + PULSE_MS;
+        if (rz && !prev.rz) prev.rzPulseUntil = now + PULSE_MS;
+        if (impKey && impKey !== prev.impKey) prev.impPulseUntil = now + PULSE_MS;
+        prev.a = a; prev.h = h; prev.rz = rz; prev.impKey = impKey;
+      }
+    }
+  }
+
+  function computeHeat(it) {
+    const now = Date.now();
+    const { g, sp, key } = it;
+    const rz = safeRedZone(g, sp);
+    const crunch = safeCrunch(g, sp);
+    const imp = safeImpact(g, sp);
+    const memo = scoreMemo.get(key) || {};
+    const scoreHot = memo.scorePulseUntil > now;
+    const rzFresh = memo.rzPulseUntil > now;
+    const impHot = !!imp || memo.impPulseUntil > now;
+
+    let heat = 10;
+    if (scoreHot) heat += 140;
+    if (rz) {
+      const yl = Number(g.sit?.yl);
+      heat += 120 + (Number.isFinite(yl) && yl > 0 && yl <= 20 ? (21 - yl) * 2.4 : 18);
+      if (Number(g.sit?.down) >= 3) heat += 24;
+    }
+    if (rzFresh) heat += 30;
+    if (impHot) heat += 95;
+    if (crunch) heat += 105;
+    if (sp === 'nhl' && g.sit?.pp) heat += 42;
+    if (sp === 'mlb' && g.sit?.on1 && g.sit?.on2 && g.sit?.on3) heat += 65;
+
+    const a = parseFloat(g.teams?.[0]?.score), h = parseFloat(g.teams?.[1]?.score);
+    if (Number.isFinite(a) && Number.isFinite(h)) {
+      const margin = Math.abs(a - h);
+      if (FB_SPORTS.has(sp)) heat += Math.max(0, 28 - margin * 2);
+      else if (sp === 'nba') heat += Math.max(0, 22 - margin);
+      else heat += Math.max(0, 24 - margin * 6);
+    }
+    if ((+g.period || 0) >= 4) heat += 14;
+    if (g.teams.some(t => isFavSafe(t.name))) heat += 12;
+    return { heat, rz, crunch, imp, scoreHot, rzFresh, impHot };
+  }
+
+  function selectRedZoneOrder(items) {
+    const now = Date.now();
+    const scored = items.map(it => Object.assign({}, it, computeHeat(it)));
+    scored.sort((a, b) => b.heat - a.heat);
+    if (!scored.length) {
+      S.heroKey = null; S.pinnedKey = null;
+      return { layout: 'empty', hero: null, dual: null, rail: [], all: [] };
+    }
+
+    // Validate pinned key
+    if (S.pinnedKey && !scored.some(x => x.key === S.pinnedKey)) {
+      S.pinnedKey = null;
+      S.autoSwitch = true;
+    }
+
+    // Automatic Dual RedZone 2-Up split when auto-switch is active & >=2 games are simultaneously inside the 20
+    const rzActive = scored.filter(x => x.rz);
+    if (S.autoSwitch && !S.pinnedKey && rzActive.length >= 2) {
+      const dual = rzActive.slice(0, 2);
+      const dualIds = new Set(dual.map(x => x.key));
+      const rail = scored.filter(x => !dualIds.has(x.key));
+      S.heroKey = dual[0].key;
+      if (!S.heroSince) S.heroSince = now;
+      return { layout: 'rz-dual', hero: null, dual, rail, all: scored };
+    }
+
+    // Determine Hero Spotlight with 20s minimum dwell lock + hysteresis
+    let hero = scored.find(x => x.key === S.pinnedKey) || null;
+    if (!hero) {
+      const cur = scored.find(x => x.key === S.heroKey) || null;
+      const top = scored[0];
+      if (!cur) {
+        hero = top;
+        S.heroKey = hero.key;
+        S.heroSince = now;
+      } else if (!S.autoSwitch) {
+        hero = cur;
+      } else {
+        const elapsed = now - (S.heroSince || 0);
+        const curHot = cur.rz || cur.crunch || cur.scoreHot || cur.impHot;
+        const topHot = top.rz || top.crunch || top.scoreHot || top.impHot;
+        const canSwitch = elapsed >= DWELL_MS && (
+          top.heat >= cur.heat + HYSTERESIS || (!curHot && topHot)
+        );
+        if (top.key !== cur.key && canSwitch) {
+          hero = top;
+          S.heroKey = hero.key;
+          S.heroSince = now;
+        } else {
+          hero = cur;
+        }
+      }
+    }
+
+    const rail = scored.filter(x => x.key !== hero.key);
+    return { layout: rail.length ? 'rz-hero' : 'iso-1', hero, dual: null, rail, all: scored };
+  }
+
+  function hexRgba(col, alpha) {
+    const hx = typeof rtHex === 'function' ? rtHex(col) : (/#[0-9a-f]{6}/i.test(col || '') ? col : '#334155');
+    const n = parseInt(hx.slice(1), 16);
+    const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function teamLogoHTML(t, size) {
+    const src = t?.logo ? (typeof espnImg === 'function' ? espnImg(t.logo, size || 160) : t.logo) : '';
+    const ini = String(t?.name || '?').slice(0, 3).toUpperCase();
+    const bg = typeof rtHex === 'function' ? rtHex(t?.color) : '#334155';
+    if (src) {
+      return '<img class="jb-logo" src="' + esc(src) + '" alt="' + esc(t.name) + '" loading="eager" onerror="this.style.display=\'none\'">';
+    }
+    return '<span class="jb-mono" style="background:' + esc(bg) + '">' + esc(ini) + '</span>';
+  }
+
+  function tvBadge(g) {
+    const tv = Array.isArray(g.tv) ? (g.tv[0] || '') : String(g.tv || g.net || '').split(',')[0].trim();
+    return tv ? '<span class="jb-tv">' + esc(tv) + '</span>' : '';
+  }
+
+  function timeoutsHTML(g, sp, idx) {
+    if (!FB_SPORTS.has(sp) || !g.sit) return '';
+    const n = idx === 0 ? g.sit.awayTO : g.sit.homeTO;
+    if (n == null || !Number.isFinite(n) || n < 0 || n > 3) return '';
+    let dots = '';
+    for (let k = 0; k < 3; k++) dots += '<i class="' + (k < n ? 'on' : '') + '"></i>';
+    return '<span class="jb-tos" aria-label="' + n + ' timeouts remaining">' + dots + '</span>';
+  }
+
+  function mlbBasesSVG(s) {
+    const b1 = s?.on1 ? '#fde047' : 'rgba(148,163,184,.28)';
+    const b2 = s?.on2 ? '#fde047' : 'rgba(148,163,184,.28)';
+    const b3 = s?.on3 ? '#fde047' : 'rgba(148,163,184,.28)';
+    return '<svg class="jb-bases" viewBox="0 0 36 28" aria-hidden="true">'
+      + '<rect x="14" y="2" width="8" height="8" transform="rotate(45 18 6)" fill="' + b2 + '"/>'
+      + '<rect x="23" y="11" width="8" height="8" transform="rotate(45 27 15)" fill="' + b1 + '"/>'
+      + '<rect x="5" y="11" width="8" height="8" transform="rotate(45 9 15)" fill="' + b3 + '"/>'
+      + '</svg>';
+  }
+
+  function hudHTML(it, compact) {
+    const { g, sp, rz, imp } = it;
+    const s = g.sit || {};
+    const playTxt = s.play ? String(s.play).replace(/\s+/g, ' ').trim() : '';
+
+    if (FB_SPORTS.has(sp)) {
+      const dd = s.dd || s.ddLong || '';
+      const spot = s.posTxt || '';
+      const yl = Number(s.yl);
+      const pct = Number.isFinite(yl) && yl > 0 && yl <= 100 ? Math.max(3, Math.min(97, 100 - yl)) : null;
+      const possTm = g.teams.find(t => s.possId && String(t.tid) === String(s.possId));
+      const headL = dd ? '<span class="jb-dd' + (rz ? ' rz' : '') + '">' + (possTm ? esc(possTm.name) + ' · ' : '') + esc(dd) + '</span>'
+        : (possTm ? '<span class="jb-dd">' + esc(possTm.name) + ' ball</span>' : '<span class="jb-dd">' + esc(g.detail || 'Live') + '</span>');
+      const headR = spot ? '<span class="jb-spot' + (rz ? ' rz' : '') + '">' + (rz ? '🔴 ' : '') + esc(spot) + '</span>' : '';
+      const ticks = compact ? '' : '<span class="jb-field-ticks" aria-hidden="true"></span>';
+      const bar = (pct != null)
+        ? '<div class="jb-field" aria-hidden="true"><span class="jb-field-rz"></span>' + ticks + '<span class="jb-field-ball" style="left:' + pct.toFixed(1) + '%"></span></div>'
+        : '';
+      const line = playTxt ? '<div class="jb-play">' + esc(playTxt) + '</div>' : '';
+      if (!dd && !spot && !playTxt) return '';
+      return '<div class="jb-hud"><div class="jb-hud-top">' + headL + headR + '</div>' + bar + line + '</div>';
+    }
+
+    if (sp === 'mlb') {
+      const cnt = (s.balls != null && s.strikes != null) ? (s.balls + '-' + s.strikes) : '';
+      const outs = Number(s.outs);
+      let outDots = '';
+      if (Number.isFinite(outs) && outs >= 0) {
+        outDots = '<span class="jb-outs" aria-label="' + outs + ' outs">' + [0,1,2].map(k => '<i class="' + (k < outs ? 'on' : '') + '"></i>').join('') + '</span>';
+      }
+      const line = playTxt ? '<div class="jb-play">' + esc(playTxt) + '</div>' : '';
+      return '<div class="jb-hud"><div class="jb-hud-top"><div class="jb-mlb-hud">' + mlbBasesSVG(s)
+        + (cnt ? '<span class="jb-dd">' + esc(cnt) + '</span>' : '')
+        + outDots + '</div><span class="jb-spot">' + esc(g.detail || g.clock || '') + '</span></div>' + line + '</div>';
+    }
+
+    if (sp === 'nhl') {
+      const ppTm = s.ppId ? g.teams.find(t => String(t.tid) === String(s.ppId)) : null;
+      const ppPill = s.pp ? '<span class="jb-alert pp">⚡ ' + (ppTm ? esc(ppTm.name) + ' ' : '') + 'PP' + (s.ppClock ? ' ' + esc(s.ppClock) : '') + '</span>' : '';
+      const line = playTxt ? '<div class="jb-play">' + esc(playTxt) + '</div>' : '';
+      if (!ppPill && !line) return '';
+      return '<div class="jb-hud">' + (ppPill ? '<div class="jb-hud-top">' + ppPill + '</div>' : '') + line + '</div>';
+    }
+
+    if (!playTxt && !imp) return '';
+    return '<div class="jb-hud">' + (playTxt ? '<div class="jb-play">' + esc(playTxt) + '</div>' : '') + '</div>';
+  }
+
+  function alertPillHTML(it) {
+    const { sp, rz, crunch, imp, scoreHot, g } = it;
+    if (scoreHot) return '<span class="jb-alert score">🔥 SCORE!</span>';
+    if (imp) return '<span class="jb-alert imp">' + esc(imp.label) + '</span>';
+    if (rz) return '<span class="jb-alert rz">🔴 RED ZONE</span>';
+    if (crunch) return '<span class="jb-alert crunch">⚡ CRUNCH TIME</span>';
+    if (sp === 'nhl' && g.sit?.pp) return '<span class="jb-alert pp">⚡ POWER PLAY</span>';
+    if (sp === 'mlb' && g.sit?.on1 && g.sit?.on2 && g.sit?.on3) return '<span class="jb-alert rz">⚾ BASES LOADED</span>';
+    return '';
+  }
+
+  function oddsPillHTML(g) {
+    const bits = [];
+    const spread = String(g.spread || '').trim();
+    if (spread) bits.push(spread);
+    if (g.total !== '' && g.total != null && String(g.total).trim() !== '') bits.push('O/U ' + String(g.total).trim());
+    if (!bits.length) return '';
+    return '<span class="jb-odds">' + esc(bits.join(' · ')) + '</span>';
+  }
+
+  function venueHTML(g) {
+    const v = String(g.venue || '').trim();
+    if (!v) return '';
+    return '<span class="jb-venue">' + esc(v) + '</span>';
+  }
+
+  function rankHTML(t) {
+    const r = +t?.rank || 0;
+    if (!(r >= 1 && r <= 25)) return '';
+    return '<span class="jb-rank">#' + r + '</span>';
+  }
+
+  function periodLabel(sp, i, regCount) {
+    if (i >= regCount) {
+      if (sp === 'nhl') return i === regCount ? 'OT' : 'SO';
+      return i === regCount ? 'OT' : ((i - regCount + 1) + 'OT');
+    }
+    if (sp === 'nhl') return 'P' + (i + 1);
+    if (sp === 'mlb') return String(i + 1);
+    return 'Q' + (i + 1);
+  }
+
+  function linescoreHTML(g, sp) {
+    const teams = g.teams || [];
+    const maxP = Math.max(0, ...teams.map(t => (t.periods || []).length));
+    if (!maxP || g.state === 'pre') return '';
+    const reg = sp === 'nhl' ? 3 : (sp === 'mlb' ? 9 : 4);
+    const cur = +g.period || 0;
+    const showHits = sp === 'mlb' && teams.some(t => t.hits != null && Number.isFinite(+t.hits));
+    let head = '<tr><th>TEAM</th>';
+    for (let i = 0; i < maxP; i++) {
+      const on = cur === i + 1 || (sp === 'mlb' && cur === i + 1);
+      head += '<th class="' + (on ? 'on' : '') + '">' + periodLabel(sp, i, reg) + '</th>';
+    }
+    if (showHits) head += '<th>H</th>';
+    head += '<th>T</th></tr>';
+    const rows = teams.map(t => {
+      let row = '<tr><td class="tm">' + esc(t.name || '') + '</td>';
+      for (let i = 0; i < maxP; i++) {
+        const on = cur === i + 1;
+        const val = (t.periods || [])[i];
+        row += '<td class="' + (on ? 'on' : '') + '">' + esc(val == null || val === '' ? '–' : val) + '</td>';
+      }
+      if (showHits) row += '<td>' + esc(t.hits == null ? '–' : t.hits) + '</td>';
+      row += '<td class="tot">' + esc(t.score ?? '') + '</td></tr>';
+      return row;
+    }).join('');
+    return '<div class="jb-ls"><table>' + head + rows + '</table></div>';
+  }
+
+  function wpPairLocal(g) {
+    const src = g.winProb && typeof g.winProb === 'object' ? g.winProb : null;
+    let a = g.sit?.wpA, h = g.sit?.wpH;
+    if ((a == null || h == null) && src) { a = src.away ?? src.a; h = src.home ?? src.h; }
+    a = a == null || a === '' ? null : +a;
+    h = h == null || h === '' ? null : +h;
+    if (!Number.isFinite(a) || !Number.isFinite(h)) return null;
+    if (a > 1 || h > 1) { a /= 100; h /= 100; }
+    if (a < 0 || h < 0 || a + h <= 0) return null;
+    const sum = a + h;
+    return [Math.round(a / sum * 100), Math.round(h / sum * 100)];
+  }
+
+  function winProbHTML(it) {
+    const pair = wpPairLocal(it.g);
+    if (!pair) return '';
+    const [A, H] = it.g.teams;
+    const ca = typeof rtHex === 'function' ? rtHex(A.color) : '#38bdf8';
+    const ch = typeof rtHex === 'function' ? rtHex(H.color) : '#f87171';
+    return '<div class="jb-wp" aria-label="Win probability">'
+      + '<span class="jb-wp-l">' + esc(A.name) + ' ' + pair[0] + '%</span>'
+      + '<span class="jb-wp-track"><i style="width:' + pair[0] + '%;background:' + esc(ca) + '"></i><i style="width:' + pair[1] + '%;background:' + esc(ch) + '"></i></span>'
+      + '<span class="jb-wp-r">' + esc(H.name) + ' ' + pair[1] + '%</span>'
+      + '</div>';
+  }
+
+  function shortLeaderVal(v) {
+    return String(v || '')
+      .split('YDS').join('y')
+      .split('CAR').join('car')
+      .split('REC').join('rec')
+      .split(',').join(' ')
+      .split('  ').join(' ')
+      .trim();
+  }
+
+  function leaderPills(g, limit) {
+    const groups = Array.isArray(g.leaders) ? g.leaders : [];
+    const pills = [];
+    const seen = new Set();
+    for (let pass = 0; pass < 3 && pills.length < limit; pass++) {
+      for (let i = 0; i < groups.length && pills.length < limit; i++) {
+        const L = (groups[i] || [])[pass];
+        if (!L || !L.who || !L.val) continue;
+        const key = i + ':' + (L.cat || '') + ':' + L.who;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const cat = String(L.cat || '').toUpperCase();
+        pills.push('<span class="jb-lead"><b>' + esc(cat || 'STAT') + '</b> ' + esc(L.who) + ' ' + esc(shortLeaderVal(L.val)) + '</span>');
+      }
+    }
+    return pills;
+  }
+
+  function leadersHTML(g) {
+    const pills = leaderPills(g, 3);
+    if (!pills.length) return '';
+    return '<div class="jb-leads">' + pills.join('') + '</div>';
+  }
+
+  function railExtraHTML(g) {
+    const pills = leaderPills(g, 1);
+    if (pills.length) return '<div class="jb-rail-extra">' + pills[0] + '</div>';
+    const odds = oddsPillHTML(g);
+    return odds ? '<div class="jb-rail-extra">' + odds + '</div>' : '';
+  }
+
+  function tileHTML(it, opts) {
+    opts = opts || {};
+    const { g, sp, key, rz, crunch, scoreHot, rzFresh } = it;
+    const [A, H] = g.teams;
+    const sA = parseFloat(A.score), sH = parseFloat(H.score);
+    const aLead = Number.isFinite(sA) && Number.isFinite(sH) && sA > sH;
+    const hLead = Number.isFinite(sA) && Number.isFinite(sH) && sH > sA;
+    const possA = FB_SPORTS.has(sp) && g.sit?.possId && String(g.sit.possId) === String(A.tid);
+    const possH = FB_SPORTS.has(sp) && g.sit?.possId && String(g.sit.possId) === String(H.tid);
+    const caBg = hexRgba(A.color, opts.isRail ? 0.24 : 0.34);
+    const chBg = hexRgba(H.color, opts.isRail ? 0.24 : 0.34);
+    const clk = g.detail || (g.period ? ('P' + g.period + (g.clock ? ' · ' + g.clock : '')) : (g.clock || 'LIVE'));
+    const cls = [
+      'jb-tile',
+      opts.isRail ? 'is-rail' : '',
+      rz ? 'is-rz' : (crunch ? 'is-crunch' : ''),
+      scoreHot ? 'jb-pulse-score' : (rzFresh ? 'jb-pulse-rz' : ''),
+    ].filter(Boolean).join(' ');
+
+    const pinChip = opts.isPinned
+      ? '<button type="button" class="jb-pin-tag" data-jb-unpin>📌 Pinned · Resume Auto</button>'
+      : (opts.isDual ? '<span class="jb-alert rz">DOUBLE RED ZONE</span>' : '');
+
+    if (opts.isRail) {
+      return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-pin="' + esc(key) + '" role="button" tabindex="0" aria-label="Pin ' + esc(A.name + ' vs ' + H.name) + ' to Hero">'
+        + '<div class="jb-thdr"><div class="jb-thdr-l"><span class="jb-lg">' + esc(sp.toUpperCase()) + '</span><span class="jb-clk live-dot">' + esc(clk) + '</span>' + tvBadge(g) + '</div><div class="jb-thdr-r">' + alertPillHTML(it) + '</div></div>'
+        + '<div class="jb-rail-rows">'
+        +   '<div class="jb-rail-row">' + teamLogoHTML(A, 72) + '<span class="jb-tnm">' + rankHTML(A) + (possA ? '<i class="jb-poss-dot"></i>' : '') + esc(A.full || A.name) + '</span><span class="jb-sc ' + (aLead ? 'lead' : hLead ? 'trail' : '') + '">' + esc(A.score ?? '0') + '</span></div>'
+        +   '<div class="jb-rail-row">' + teamLogoHTML(H, 72) + '<span class="jb-tnm">' + rankHTML(H) + (possH ? '<i class="jb-poss-dot"></i>' : '') + esc(H.full || H.name) + '</span><span class="jb-sc ' + (hLead ? 'lead' : aLead ? 'trail' : '') + '">' + esc(H.score ?? '0') + '</span></div>'
+        + '</div>'
+        + hudHTML(it, true)
+        + railExtraHTML(g)
+        + '</article>';
+    }
+
+    return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '">'
+      + '<div class="jb-thdr">'
+      +   '<div class="jb-thdr-l"><span class="jb-lg">' + esc(sp.toUpperCase()) + '</span><span class="jb-clk live-dot">' + esc(clk) + '</span>' + tvBadge(g) + oddsPillHTML(g) + venueHTML(g) + '</div>'
+      +   '<div class="jb-thdr-r">' + pinChip + alertPillHTML(it) + '</div>'
+      + '</div>'
+      + '<div class="jb-match">'
+      +   '<div class="jb-team' + (hLead ? ' dim' : '') + '">'
+      +     teamLogoHTML(A, 220)
+      +     '<div class="jb-tnm">' + rankHTML(A) + (possA ? '<i class="jb-poss-dot" title="Possession"></i>' : '') + esc(A.full || A.name) + '</div>'
+      +     (A.record ? '<div class="jb-trec">' + esc(A.record) + '</div>' : '')
+      +     timeoutsHTML(g, sp, 0)
+      +   '</div>'
+      +   '<div class="jb-scores">'
+      +     '<span class="jb-sc ' + (aLead ? 'lead' : hLead ? 'trail' : '') + '">' + esc(A.score ?? '0') + '</span>'
+      +     '<span class="jb-dash">–</span>'
+      +     '<span class="jb-sc ' + (hLead ? 'lead' : aLead ? 'trail' : '') + '">' + esc(H.score ?? '0') + '</span>'
+      +   '</div>'
+      +   '<div class="jb-team' + (aLead ? ' dim' : '') + '">'
+      +     teamLogoHTML(H, 220)
+      +     '<div class="jb-tnm">' + rankHTML(H) + (possH ? '<i class="jb-poss-dot" title="Possession"></i>' : '') + esc(H.full || H.name) + '</div>'
+      +     (H.record ? '<div class="jb-trec">' + esc(H.record) + '</div>' : '')
+      +     timeoutsHTML(g, sp, 1)
+      +   '</div>'
+      + '</div>'
+      + linescoreHTML(g, sp)
+      + winProbHTML(it)
+      + leadersHTML(g)
+      + hudHTML(it, false)
+      + '</article>';
+  }
+
+  function fmtCountdown(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const pad = n => String(n).padStart(2, '0');
+    return (d > 0 ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(r);
+  }
+
+  function upNextHTML(scopeLabel) {
+    const now = new Date();
+    const wall = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    const dayStr = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+    const upcoming = collectUpcomingGames();
+    const feat = upcoming[0] || null;
+    const rest = upcoming.slice(1, 5);
+    const simCta = '';
+
+    let center = '';
+    if (feat) {
+      const [A, H] = feat.g.teams;
+      const diff = feat.ts - now.getTime();
+      const when = new Date(feat.ts).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      center = '<div class="jb-un-feat">'
+        + '<div class="jb-un-k">UP NEXT · ' + esc(feat.sp.toUpperCase()) + ' MARQUEE</div>'
+        + '<div class="jb-un-match">'
+        +   '<span class="jb-un-side">' + teamLogoHTML(A, 120) + esc(A.full || A.name) + '</span>'
+        +   '<span style="color:#64748b;font-weight:900;font-size:clamp(16px,2vw,30px)">@</span>'
+        +   '<span class="jb-un-side">' + teamLogoHTML(H, 120) + esc(H.full || H.name) + '</span>'
+        + '</div>'
+        + '<div class="jb-un-cd">' + (diff > 0 ? fmtCountdown(diff) : 'STARTING SOON') + '</div>'
+        + '<div class="jb-un-meta"><span>' + esc(when) + '</span>' + tvBadge(feat.g) + '</div>'
+        + simCta
+        + '</div>';
+    } else {
+      center = '<div class="jb-un-feat">'
+        + '<div class="jb-un-k">JUMBOTRON STANDBY</div>'
+        + '<div style="font-size:clamp(22px,3.2vw,48px);font-weight:950">No Live ' + esc(scopeLabel) + ' Games Right Now</div>'
+        + '<div class="jb-un-meta"><span>Upcoming games appear automatically as your slates load — zero extra API polling.</span></div>'
+        + simCta
+        + '</div>';
+    }
+
+    const row = rest.length
+      ? '<div class="jb-un-row">' + rest.map(u => {
+          const [A, H] = u.g.teams;
+          return '<div class="jb-un-card"><b>' + esc(u.sp.toUpperCase() + ' · ' + (A.name || '') + ' @ ' + (H.name || '')) + '</b>'
+            + '<span><span>' + esc(fmtCountdown(u.ts - now.getTime())) + '</span>' + tvBadge(u.g) + '</span></div>';
+        }).join('') + '</div>'
+      : '';
+
+    return '<section class="jb-upnext" aria-label="Up Next Countdown Jumbotron">'
+      + '<div class="jb-un-top"><span class="jb-un-clock">' + esc(wall) + '</span><span class="jb-un-date">' + esc(dayStr) + '</span></div>'
+      + center + row + '</section>';
+  }
+
+  function tickerHTML(allLive, shownKeys) {
+    if (!S.showTicker) return '<div class="jb-ticker" hidden></div>';
+    const others = allLive.filter(it => !shownKeys.has(it.key));
+    if (!others.length) return '<div class="jb-ticker" hidden></div>';
+    const chips = others.map(it => {
+      const [A, H] = it.g.teams;
+      const rz = safeRedZone(it.g, it.sp);
+      const act = S.mode === 'redzone' ? ('data-jb-pin="' + esc(it.key) + '"') : ('data-jb-pick-toggle="' + esc(it.key) + '"');
+      return '<button type="button" class="jb-tk-chip' + (rz ? ' rz' : '') + '" ' + act + '>'
+        + '<small>' + esc(it.sp.toUpperCase()) + '</small>'
+        + '<span>' + esc(A.name) + ' ' + esc(A.score ?? '0') + '–' + esc(H.score ?? '0') + ' ' + esc(H.name) + '</span>'
+        + '<small>' + (rz ? '🔴 RZ · ' : '') + esc(it.g.detail || it.g.clock || '') + '</small>'
+        + '</button>';
+    }).join('');
+    return '<div class="jb-ticker" aria-label="Other live games"><span class="jb-tk-lbl">AROUND THE LEAGUE</span><div class="jb-tk-items">' + chips + '</div></div>';
+  }
+
+  function pickerHTML(allLive) {
+    if (!S.pickerOpen) return '<div class="jb-picker" hidden></div>';
+    const picked = new Set(S.isoKeys);
+    const items = allLive.length
+      ? allLive.map(it => {
+          const [A, H] = it.g.teams;
+          const on = picked.has(it.key);
+          const rz = safeRedZone(it.g, it.sp);
+          return '<button type="button" class="jb-pk-item' + (on ? ' on' : '') + '" data-jb-pick-toggle="' + esc(it.key) + '">'
+            + '<div><div>' + esc(A.name + ' ' + (A.score ?? '0') + ' – ' + (H.score ?? '0') + ' ' + H.name) + '</div>'
+            + '<small>' + esc(it.sp.toUpperCase()) + ' · ' + esc(it.g.detail || 'Live') + (rz ? ' · 🔴 RED ZONE' : '') + '</small></div>'
+            + '<span>' + (on ? '✓' : '+') + '</span></button>';
+        }).join('')
+      : '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:18px;font-size:13px">No live games available to pick right now.</div>';
+    const cap = S.isoLayout === 8 ? 8 : 4;
+    return '<div class="jb-picker" role="dialog" aria-label="Pick live games">'
+      + '<div class="jb-pk-hd"><h4>Pick Live Games (' + Math.min(S.isoKeys.length, cap) + '/' + cap + ' selected)</h4><button type="button" class="jb-btn" data-jb-picker-close>Done</button></div>'
+      + '<div class="jb-pk-list">' + items + '</div></div>';
+  }
+
+  function compactRank(it) {
+    const live = it.g && it.g.state === 'in';
+    if (it.rz) return 0;
+    if (it.crunch) return 1;
+    if (live) return 2;
+    return 3;
+  }
+
+  function compactPool() {
+    const live = collectLiveGames().map(it => Object.assign({}, it, computeHeat(it)));
+    const seen = new Set(live.map(it => it.key));
+    const up = collectUpcomingGames().filter(it => !seen.has(it.key)).map(it => Object.assign({}, it, { rz: false, crunch: false, heat: 0 }));
+    const all = live.concat(up);
+    all.sort((a, b) => {
+      const ra = compactRank(a), rb = compactRank(b);
+      if (ra !== rb) return ra - rb;
+      if (b.heat !== a.heat) return (b.heat || 0) - (a.heat || 0);
+      return (a.ts || 0) - (b.ts || 0);
+    });
+    return all;
+  }
+
+  function fillCompactKeys() {
+    const pool = compactPool();
+    const valid = new Set(pool.map(it => it.key));
+    S.isoKeys = S.isoKeys.filter(k => valid.has(k)).slice(0, 8);
+    for (const it of pool) {
+      if (S.isoKeys.length >= 8) break;
+      if (!S.isoKeys.includes(it.key)) S.isoKeys.push(it.key);
+    }
+  }
+
+  function compactGridClass(n) {
+    if (n >= 7) return 'compact c8';
+    if (n >= 5) return 'compact c6';
+    if (n >= 3) return 'compact c4';
+    if (n === 2) return 'compact c2';
+    return 'compact c1';
+  }
+
+  function compactRowHTML(t, sp, g, lead, trail, poss, idx) {
+    const rec = t.record ? ' <small class="jb-crec">(' + esc(t.record) + ')</small>' : '';
+    return '<div class="jb-crow' + (trail ? ' trail' : '') + (lead ? ' lead' : '') + '">'
+      + '<div class="jb-crow-l">' + teamLogoHTML(t, 72)
+      + '<span class="jb-tnm">' + rankHTML(t) + (poss ? '<i class="jb-poss-dot"></i>' : '') + esc(t.full || t.name) + rec + '</span>'
+      + timeoutsHTML(g, sp, idx)
+      + '</div>'
+      + '<span class="jb-sc ' + (lead ? 'lead' : trail ? 'trail' : '') + '">' + esc(t.score ?? (g.state === 'pre' ? '' : '0')) + '</span>'
+      + '</div>';
+  }
+
+  function compactTileHTML(it) {
+    const { g, sp, key } = it;
+    const [A, H] = g.teams;
+    const sA = parseFloat(A.score), sH = parseFloat(H.score);
+    const aLead = Number.isFinite(sA) && Number.isFinite(sH) && sA > sH;
+    const hLead = Number.isFinite(sA) && Number.isFinite(sH) && sH > sA;
+    const possA = FB_SPORTS.has(sp) && g.sit?.possId && String(g.sit.possId) === String(A.tid);
+    const possH = FB_SPORTS.has(sp) && g.sit?.possId && String(g.sit.possId) === String(H.tid);
+    const caBg = hexRgba(A.color, 0.30);
+    const chBg = hexRgba(H.color, 0.30);
+    const clk = g.state === 'pre'
+      ? (g.date instanceof Date ? g.date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : (g.detail || 'Upcoming'))
+      : (g.detail || g.clock || 'LIVE');
+    const rz = !!it.rz;
+    const crunch = !!it.crunch;
+    const cls = ['jb-tile', 'is-compact', rz ? 'is-rz' : (crunch ? 'is-crunch' : '')].filter(Boolean).join(' ');
+    const leaders = leaderPills(g, 1);
+    const miniLs = g.state === 'in' ? linescoreHTML(g, sp) : '';
+    return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-focus="' + esc(key) + '" role="button" tabindex="0" aria-label="Open ' + esc((A.full || A.name) + ' vs ' + (H.full || H.name)) + '">'
+      + '<div class="jb-thdr"><div class="jb-thdr-l"><span class="jb-lg">' + esc(sp.toUpperCase()) + '</span><span class="jb-clk live-dot">' + esc(clk) + '</span>' + tvBadge(g) + oddsPillHTML(g) + '</div>'
+      + '<div class="jb-thdr-r">' + alertPillHTML(it) + '</div></div>'
+      + '<div class="jb-crows">'
+      + compactRowHTML(A, sp, g, aLead, hLead, possA, 0)
+      + compactRowHTML(H, sp, g, hLead, aLead, possH, 1)
+      + '</div>'
+      + miniLs
+      + hudHTML(it, true)
+      + (leaders.length ? '<div class="jb-clead">' + leaders[0] + '</div>' : '')
+      + '</article>';
+  }
+
+  function renderJumbotron() {
+    if (!S.open || !root) return;
+    const allLive = collectLiveGames();
+    updatePulses(allLive);
+
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const modeControls = S.mode === 'isolate'
+      ? '<div class="jb-seg" role="group" aria-label="Isolate grid layout">'
+        + [1, 2, 4].map(n => '<button type="button" class="' + (S.isoLayout === n ? 'on' : '') + '" data-jb-iso-n="' + n + '" aria-label="' + n + '-Up">' + n + '</button>').join('')
+        + '<button type="button" class="' + (S.isoLayout === 8 ? 'on' : '') + '" data-jb-iso-n="8">8 · Compact</button>'
+        + '</div>'
+        + '<button type="button" class="jb-btn ghost' + (S.pickerOpen ? ' on' : '') + '" data-jb-picker-toggle>Games (' + Math.min(S.isoKeys.length, S.isoLayout) + '/' + S.isoLayout + ')</button>'
+      : '<div class="jb-seg" role="group" aria-label="RedZone sport scope">'
+        + '<button type="button" class="' + (S.rzScope === 'football' ? 'on' : '') + '" data-jb-scope="football">Football</button>'
+        + '<button type="button" class="' + (S.rzScope === 'all' ? 'on' : '') + '" data-jb-scope="all">All Sports</button>'
+        + '</div>'
+        + '<button type="button" class="jb-btn ghost' + (S.autoSwitch && !S.pinnedKey ? ' on' : '') + '" data-jb-autoswitch>'
+        + (S.pinnedKey ? 'Resume Auto' : ((S.autoSwitch ? '<span class="jb-auto-dot" aria-hidden="true"></span>' : '') + 'Auto'))
+        + '</button>';
+
+    const simBtn = '';
+    const prevPill = '';
+    const tvIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const tickerIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    const fsIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const exitIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+    const canFs = !!(document.documentElement && (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen));
+    const bar = '<div class="jb-bar" role="toolbar" aria-label="Jumbotron controls">'
+      + '<div class="jb-bar-g jb-bar-l">'
+      +   '<span class="jb-brand">' + tvIco + 'Jumbotron' + prevPill + '</span>'
+      +   '<div class="jb-seg" role="group" aria-label="Jumbotron mode">'
+      +     '<button type="button" class="' + (S.mode === 'redzone' ? 'on' : '') + '" data-jb-mode="redzone"><span class="jb-rz-dot" aria-hidden="true"></span>RedZone</button>'
+      +     '<button type="button" class="' + (S.mode === 'isolate' ? 'on' : '') + '" data-jb-mode="isolate">Isolate</button>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="jb-bar-g jb-bar-c">' + modeControls + '</div>'
+      + '<div class="jb-bar-g jb-bar-r">'
+      +   simBtn
+      +   '<button type="button" class="jb-btn jb-ico' + (S.showTicker ? ' on' : '') + '" data-jb-ticker aria-label="Ticker" title="Ticker">' + tickerIco + '</button>'
+      +   (canFs ? '<button type="button" class="jb-btn jb-ico" data-jb-fs aria-label="' + (isFs ? 'Exit fullscreen' : 'Fullscreen') + '" title="' + (isFs ? 'Exit fullscreen' : 'Fullscreen') + '">' + fsIco + '</button>' : '')
+      +   '<span class="jb-exit-split" aria-hidden="true"></span>'
+      +   '<button type="button" class="jb-btn jb-ico exit" data-jb-exit aria-label="Exit" title="Exit">' + exitIco + '</button>'
+      + '</div>'
+      + '</div>';
+
+    let stageHTML = '';
+    const shownKeys = new Set();
+
+    if (S.mode === 'isolate') {
+      const compact = S.isoLayout === 8;
+      const poolItems = compact ? compactPool() : allLive.map(it => Object.assign({}, it, computeHeat(it)));
+      const byKey = new Map(poolItems.map(it => [it.key, it]));
+      S.isoKeys = S.isoKeys.filter(k => byKey.has(k));
+      if (compact) {
+        if (!S.isoKeys.length) fillCompactKeys();
+      } else if (!S.isoKeys.length && allLive.length) {
+        const ranked = [...byKey.values()].sort((a, b) => b.heat - a.heat);
+        S.isoKeys = ranked.slice(0, S.isoLayout).map(x => x.key);
+      }
+      const chosen = S.isoKeys.slice(0, S.isoLayout).map(k => byKey.get(k)).filter(Boolean);
+      if (!chosen.length) {
+        stageHTML = upNextHTML('Live');
+      } else if (compact) {
+        chosen.forEach(x => shownKeys.add(x.key));
+        stageHTML = '<div class="jb-grid ' + compactGridClass(chosen.length) + '">' + chosen.map(x => compactTileHTML(x)).join('') + '</div>';
+      } else {
+        chosen.forEach(x => shownKeys.add(x.key));
+        const gridCls = chosen.length === 1 && S.isoLayout === 1 ? 'iso-1' : (S.isoLayout === 2 ? 'iso-2' : (S.isoLayout === 4 ? 'iso-4' : 'iso-1'));
+        let slots = chosen.map(x => tileHTML(x, {})).join('');
+        for (let k = chosen.length; k < S.isoLayout; k++) {
+          slots += '<button type="button" class="jb-empty-slot" data-jb-picker-toggle><span>+ Pick Game</span><small style="font-size:12px;opacity:.75">' + allLive.length + ' live available</small></button>';
+        }
+        stageHTML = '<div class="jb-grid ' + gridCls + '">' + slots + '</div>';
+      }
+    } else {
+      // RedZone Whip-Around Mode
+      const scoped = S.rzScope === 'football' ? allLive.filter(it => FB_SPORTS.has(it.sp)) : allLive;
+      const plan = selectRedZoneOrder(scoped);
+      if (plan.layout === 'empty') {
+        stageHTML = upNextHTML(S.rzScope === 'football' ? 'Football' : 'Live');
+      } else if (plan.layout === 'rz-dual') {
+        plan.dual.forEach(x => shownKeys.add(x.key));
+        stageHTML = '<div class="jb-grid rz-dual">' + plan.dual.map(x => tileHTML(x, { isDual: true })).join('') + '</div>';
+      } else if (plan.layout === 'iso-1') {
+        shownKeys.add(plan.hero.key);
+        stageHTML = '<div class="jb-grid iso-1">' + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key }) + '</div>';
+      } else {
+        const railSlice = plan.rail.slice(0, 3);
+        shownKeys.add(plan.hero.key);
+        railSlice.forEach(x => shownKeys.add(x.key));
+        stageHTML = '<div class="jb-grid rz-hero">'
+          + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key })
+          + '<div class="jb-rail r-' + railSlice.length + '">' + railSlice.map(x => tileHTML(x, { isRail: true })).join('') + '</div>'
+          + '</div>';
+      }
+    }
+
+    const [dx, dy] = SHIFT_STEPS[S.shiftIdx % SHIFT_STEPS.length];
+    root.innerHTML = '<div class="jb-wake" aria-hidden="true"></div>' + bar
+      + '<div class="jb-stage" style="transform:translate3d(' + dx + 'px,' + dy + 'px,0)">' + stageHTML + '</div>'
+      + tickerHTML(allLive, shownKeys)
+      + pickerHTML(allLive);
+  }
+
+  function wakeControls() {
+    if (!root || !S.open) return;
+    root.classList.remove('jb-idle', 'is-idle');
+    clearTimeout(idleTimer);
+    if (S.pickerOpen) return;
+    idleTimer = setTimeout(() => {
+      if (S.open && !S.pickerOpen && root) root.classList.add('jb-idle', 'is-idle');
+    }, IDLE_MS);
+  }
+
+  function ensureRoot() {
+    if (root) return root;
+    root = document.createElement('div');
+    root.id = 'jb-root';
+    root.className = 'jb-overlay';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'Jumbotron Mode');
+    root.hidden = true;
+    document.body.appendChild(root);
+
+    ['pointermove', 'pointerdown', 'touchstart'].forEach(ev => {
+      root.addEventListener(ev, wakeControls, { passive: true });
+    });
+
+    root.addEventListener('click', e => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      wakeControls();
+
+      if (t.closest('[data-jb-exit]')) { closeJumbotron(); return; }
+      if (t.closest('[data-jb-fs]')) { toggleFullscreen(); return; }
+      if (t.closest('[data-jb-ticker]')) { S.showTicker = !S.showTicker; persist(); renderJumbotron(); return; }
+      if (t.closest('[data-jb-picker-toggle]')) { S.pickerOpen = !S.pickerOpen; renderJumbotron(); wakeControls(); return; }
+      if (t.closest('[data-jb-picker-close]')) { S.pickerOpen = false; renderJumbotron(); wakeControls(); return; }
+
+      const md = t.closest('[data-jb-mode]');
+      if (md) { S.mode = md.dataset.jbMode; S.pickerOpen = false; persist(); renderJumbotron(); return; }
+
+      const isoN = t.closest('[data-jb-iso-n]');
+      if (isoN) {
+        S.isoLayout = +isoN.dataset.jbIsoN || 2;
+        if (S.isoLayout === 8) fillCompactKeys();
+        else if (S.isoKeys.length < S.isoLayout) {
+          const pool = collectLiveGames().map(it => Object.assign({}, it, computeHeat(it))).sort((a, b) => b.heat - a.heat);
+          for (const it of pool) if (S.isoKeys.length < S.isoLayout && !S.isoKeys.includes(it.key)) S.isoKeys.push(it.key);
+        }
+        persist(); renderJumbotron(); return;
+      }
+
+      const focus = t.closest('[data-jb-focus]');
+      if (focus && S.mode === 'isolate') {
+        const k = focus.getAttribute('data-jb-focus');
+        if (k) {
+          S.isoKeys = [k].concat(S.isoKeys.filter(x => x !== k));
+          S.isoLayout = 1;
+          S.pickerOpen = false;
+          persist(); renderJumbotron();
+        }
+        return;
+      }
+
+      const sc = t.closest('[data-jb-scope]');
+      if (sc) { S.rzScope = sc.dataset.jbScope; S.pinnedKey = null; S.heroKey = null; persist(); renderJumbotron(); return; }
+
+      if (t.closest('[data-jb-autoswitch]') || t.closest('[data-jb-unpin]')) {
+        if (S.pinnedKey) { S.pinnedKey = null; S.autoSwitch = true; S.heroSince = 0; }
+        else { S.autoSwitch = !S.autoSwitch; }
+        persist(); renderJumbotron(); return;
+      }
+
+      const pin = t.closest('[data-jb-pin]');
+      if (pin) {
+        S.pinnedKey = pin.dataset.jbPin;
+        S.heroKey = S.pinnedKey;
+        S.autoSwitch = false;
+        S.heroSince = Date.now();
+        persist(); renderJumbotron(); return;
+      }
+
+      const pk = t.closest('[data-jb-pick-toggle]');
+      if (pk) {
+        const k = pk.dataset.jbPickToggle;
+        const cap = S.isoLayout === 8 ? 8 : 4;
+        if (S.isoKeys.includes(k)) S.isoKeys = S.isoKeys.filter(x => x !== k);
+        else {
+          if (S.isoKeys.length >= cap) S.isoKeys.shift();
+          S.isoKeys.push(k);
+          if (S.isoLayout !== 8 && S.isoKeys.length > S.isoLayout) S.isoLayout = S.isoKeys.length <= 2 ? 2 : 4;
+        }
+        persist(); renderJumbotron(); return;
+      }
+
+      
+    });
+    return root;
+  }
+
+  function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      } else if (root) {
+        (root.requestFullscreen || root.webkitRequestFullscreen)?.call(root);
+      }
+    } catch {}
+  }
+
+  function openJumbotron() {
+    ensureRoot();
+    S.open = true;
+    S.pickerOpen = false;
+    root.hidden = false;
+    root.classList.add('open');
+    window.__jbWakeActive = true;
+    if (typeof window.__v24SyncWakeLock === 'function') window.__v24SyncWakeLock();
+    if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs();
+    renderJumbotron();
+    wakeControls();
+
+    clearInterval(uiTimer);
+    uiTimer = setInterval(() => {
+      if (!S.open || document.hidden) return;
+      
+      const live = collectLiveGames();
+      // Re-render every 1s on off-hours countdown, or every 4s when live to clear expired pulses/dwell cleanly
+      if (!live.length || (Math.floor(Date.now() / 1000) % 4 === 0)) renderJumbotron();
+    }, 1000);
+
+    clearInterval(shiftTimer);
+    shiftTimer = setInterval(() => {
+      if (!S.open || document.hidden) return;
+      const rm = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.dataset.rm === '1';
+      if (rm) return;
+      S.shiftIdx = (S.shiftIdx + 1) % SHIFT_STEPS.length;
+      const st = root && root.querySelector('.jb-stage');
+      if (st) {
+        const [dx, dy] = SHIFT_STEPS[S.shiftIdx];
+        st.style.transform = 'translate3d(' + dx + 'px,' + dy + 'px,0)';
+      }
+    }, SHIFT_MS);
+  }
+
+  function closeJumbotron() {
+    if (!S.open) return;
+    S.open = false;
+    S.pickerOpen = false;
+    S.simActive = false;
+    clearTimeout(idleTimer); idleTimer = 0;
+    clearInterval(uiTimer); uiTimer = 0;
+    clearInterval(shiftTimer); shiftTimer = 0;
+    if (root) { root.classList.remove('open', 'jb-idle', 'is-idle'); root.hidden = true; }
+    window.__jbWakeActive = false;
+    if (typeof window.__v24SyncWakeLock === 'function') window.__v24SyncWakeLock();
+    try {
+      if (document.fullscreenElement === root || document.webkitFullscreenElement === root) {
+        (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      }
+    } catch {}
+    if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs();
+  }
+
+  // Mount tablet/desktop (>=768px) dock button inside .hdr-tools (CSS keeps it hidden on mobile <768px)
+  function mountDockBtn() {
+    const tools = document.querySelector('.hdr-tools');
+    if (!tools || $('jb-dock-btn')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'jb-dock-btn';
+    btn.className = 'jb-no-live';
+    btn.title = 'Open Jumbotron Mode (TV & RedZone)';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="v3-dlbl">Jumbotron</span>';
+    btn.addEventListener('click', () => openJumbotron());
+    const sbtn = $('settings-btn');
+    tools.insertBefore(btn, sbtn || null);
+    syncJumbotronButtonVisibility();
+  }
+
+  function countHeaderLiveGames() {
+    const seen = new Set();
+    const consider = (g, sp) => {
+      if (!g || g.state !== 'in') return;
+      const s = sp || g._laSport || '';
+      const id = s + ':' + String(g.id || '');
+      seen.add(id);
+    };
+    if (window.__allLivePool && typeof window.__allLivePool.entries === 'function') {
+      for (const [k, g] of window.__allLivePool.entries()) consider(g, g && g._laSport || String(k).split(':')[0]);
+    }
+    if (Array.isArray(games)) {
+      for (const g of games) consider(g, g && (g._laSport || (typeof sport === 'string' ? sport : '')));
+    }
+    return seen.size;
+  }
+
+  function syncJumbotronButtonVisibility() {
+    const btn = $('jb-dock-btn');
+    if (!btn) return;
+    const liveCount = countHeaderLiveGames();
+    btn.classList.toggle('jb-no-live', liveCount === 0);
+    btn.hidden = liveCount === 0;
+    btn.setAttribute('aria-hidden', liveCount === 0 ? 'true' : 'false');
+  }
+  window.__syncJumbotronButtonVisibility = syncJumbotronButtonVisibility;
+  mountDockBtn();
+  syncJumbotronButtonVisibility();
+
+  // Global launcher click (Settings menu button) + Escape key handling
+  document.addEventListener('click', e => {
+    const ln = e.target && e.target.closest && e.target.closest('[data-jb-launch]');
+    if (!ln) return;
+    e.preventDefault();
+    const sm = $('settings-modal');
+    if (sm && sm.open) sm.close();
+    openJumbotron();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!S.open) return;
+    wakeControls();
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (S.pickerOpen) { S.pickerOpen = false; renderJumbotron(); }
+      else closeJumbotron();
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => { if (S.open) renderJumbotron(); });
+
+  // Sync Jumbotron immediately whenever existing app polling renders fresh data (ZERO extra API calls)
+  if (typeof registerPostRenderHook === 'function') {
+    registerPostRenderHook(() => {
+      syncJumbotronButtonVisibility();
+      if (S.open && !S.simActive) renderJumbotron();
+    });
+  }
+
+  // Clean public handle for QA / inspection
+  window.__jumbotron = {
+    open: openJumbotron,
+    close: closeJumbotron,
+    state: () => Object.assign({}, S, { wakeActive: !!window.__jbWakeActive }),
+    _selectRedZone: selectRedZoneOrder,
+    _computeHeat: computeHeat,
+    _collectLive: collectLiveGames,
+    _setState: patch => { Object.assign(S, patch || {}); if (S.open) renderJumbotron(); },
+  };
 })();
 </script>
 </body>
