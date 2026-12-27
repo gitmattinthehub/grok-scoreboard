@@ -6735,6 +6735,8 @@ html[data-rm="1"] .jb-stage,html[data-rm="1"] .jb-bar{transition:none!important}
 @container jbtile (max-width: 760px){
   .jb-tile:not(.is-rail) .jb-tnm{white-space:normal;overflow:visible;text-overflow:clip;justify-content:center;flex-wrap:wrap;line-height:1.05}
 }
+/* r2: wide Hero tiles (1440p) skipped the 760px wrap rule, so long names ellipsized */
+.jb-tile:not(.is-rail):not(.is-compact) .jb-tnm{white-space:normal;overflow:visible;text-overflow:clip;justify-content:center;flex-wrap:wrap;line-height:1.05;min-width:0;overflow-wrap:break-word}
 .jb-tnm{max-width:100%}
 .jb-match{overflow:hidden}
 .jb-lead{white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -6832,6 +6834,601 @@ html[data-rm="1"] .jb-stage,html[data-rm="1"] .jb-bar{transition:none!important}
 .jb-tile:not(.is-rail) .jb-match{grid-template-columns:minmax(0,1.05fr) auto minmax(0,1.05fr)}
 .jb-tile:not(.is-rail):not(.is-compact) .jb-tnm{font-size:clamp(12px,min(3.3cqi,6cqh),46px)}
 .jb-lead{font-size:clamp(9px,min(1.45cqi,2.6cqh),15px);padding:clamp(3px,.55cqh,6px) clamp(5px,.7cqi,8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== v2.7 "Gelato" — Tactile 3D Elevation & Physical Push-Button Pass (Pure CSS) ===== */
+/* 4-Level Physical Height System:
+   Level 0: Recessed Wells (tracks, score wells, HUDs, linescores, ticker tracks)
+   Level 1: Matte Anodized Chassis (static inline SVG fractalNoise micro-grain + studio vignette)
+   Level 2: Raised Information Cards & Panels (1px top specular highlight, subtle sheen, darker lip, contact+ambient drop)
+   Level 3: Tactile Push-Buttons & High-Priority Pills (2-3px machined lip; active translateY(2px) + 1px shadow collapse) */
+:root{
+  /* Level 0: Recessed Wells */
+  --elev-well-bg:rgba(2,6,16,.62);
+  --elev-well-top:rgba(0,0,0,.64);
+  --elev-well-edge:rgba(0,0,0,.44);
+  --elev-well-rim:rgba(255,255,255,.06);
+  --elev-well-shadow:inset 0 2px 6px rgba(0,0,0,.75),inset 0 1px 2px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.06);
+  --elev-score-bg:rgba(3,7,18,.48);
+  --elev-score-shadow:inset 0 2px 5px rgba(0,0,0,.72),inset 0 1px 1px rgba(0,0,0,.48),0 1px 0 rgba(255,255,255,.07);
+
+  /* Level 1: Matte Anodized Chassis */
+  --elev-grain-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  --elev-vignette:radial-gradient(125% 58% at 50% -10%,rgba(148,163,184,.09),transparent 62%),radial-gradient(120% 85% at 50% 50%,transparent 52%,rgba(0,0,0,.44) 100%);
+
+  /* Level 2: Raised Cards & Modals */
+  --elev-sheen:linear-gradient(155deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,0) 36%);
+  --elev-card-top:rgba(255,255,255,.14);
+  --elev-card-lip:rgba(0,0,0,.58);
+  --elev-card-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.46),0 2px 4px rgba(0,0,0,.54),0 11px 24px -6px rgba(0,0,0,.62);
+  --elev-tile-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.56),0 2px 5px rgba(0,0,0,.58),0 10px 24px -8px rgba(0,0,0,.66);
+  --elev-chip-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.44),0 1px 3px rgba(0,0,0,.48),0 4px 10px -3px rgba(0,0,0,.42);
+  --elev-modal-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.62),0 24px 56px -10px rgba(0,0,0,.8);
+  --elev-hdr-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.52),0 3px 8px rgba(0,0,0,.52),0 16px 38px -8px rgba(0,0,0,.66);
+
+  /* Level 3: Tactile Push-Buttons & High-Priority Pills */
+  --elev-btn-shadow:0 3px 0 rgba(0,0,0,.68),0 5px 10px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.20);
+  --elev-btn-hover:0 3px 0 rgba(0,0,0,.72),0 6px 12px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.26);
+  --elev-btn-active:0 1px 0 rgba(0,0,0,.74),0 2px 4px rgba(0,0,0,.36),inset 0 1px 2px rgba(0,0,0,.34);
+  --elev-btn-sm-shadow:0 2px 0 rgba(0,0,0,.66),0 3px 7px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.20);
+  --elev-btn-sm-active:0 1px 0 rgba(0,0,0,.72),0 1px 2px rgba(0,0,0,.32),inset 0 1px 2px rgba(0,0,0,.3);
+  --elev-pill-shadow:0 2px 0 rgba(0,0,0,.62),0 4px 8px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.26);
+  --elev-press-y:2px;
+  --elev-press-sm-y:1.5px;
+}
+
+/* OLED theme: crisper rim contrast on true black */
+html[data-theme="oled"]{
+  --elev-grain-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+  --elev-well-bg:rgba(0,0,0,.85);
+  --elev-well-rim:rgba(255,255,255,.09);
+  --elev-card-top:rgba(255,255,255,.16);
+  --elev-card-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04),0 2px 4px rgba(0,0,0,.85),0 12px 26px -6px rgba(0,0,0,.9);
+}
+
+/* Daylight (Light Mode): crisp neutral slate-blue shadows, zero muddiness */
+html[data-theme="daylight"]{
+  --elev-well-bg:rgba(15,23,42,.055);
+  --elev-well-top:rgba(15,23,42,.18);
+  --elev-well-edge:rgba(15,23,42,.11);
+  --elev-well-rim:rgba(255,255,255,.92);
+  --elev-well-shadow:inset 0 2px 5px rgba(15,23,42,.13),inset 0 1px 2px rgba(15,23,42,.08),0 1px 0 rgba(255,255,255,.92);
+  --elev-score-bg:rgba(15,23,42,.048);
+  --elev-score-shadow:inset 0 1.5px 4px rgba(15,23,42,.12),inset 0 1px 1px rgba(15,23,42,.07),0 1px 0 rgba(255,255,255,.95);
+  --elev-grain-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  --elev-vignette:radial-gradient(120% 55% at 50% -10%,rgba(255,255,255,.55),transparent 60%),radial-gradient(120% 85% at 50% 50%,transparent 58%,rgba(15,23,42,.06) 100%);
+  --elev-sheen:linear-gradient(155deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 40%);
+  --elev-card-top:rgba(255,255,255,.96);
+  --elev-card-lip:rgba(15,23,42,.16);
+  --elev-card-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(15,23,42,.09),0 2px 4px rgba(15,23,42,.08),0 10px 22px -6px rgba(15,23,42,.13);
+  --elev-chip-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.08),0 4px 10px -4px rgba(15,23,42,.10);
+  --elev-modal-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(15,23,42,.11),0 4px 10px rgba(15,23,42,.10),0 22px 48px -10px rgba(15,23,42,.22);
+  --elev-hdr-shadow:inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(15,23,42,.10),0 3px 8px rgba(15,23,42,.08),0 14px 32px -8px rgba(15,23,42,.14);
+  --elev-btn-shadow:0 3px 0 rgba(15,23,42,.20),0 5px 10px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.90);
+  --elev-btn-hover:0 3px 0 rgba(15,23,42,.24),0 6px 12px rgba(15,23,42,.13),inset 0 1px 0 rgba(255,255,255,.96);
+  --elev-btn-active:0 1px 0 rgba(15,23,42,.24),0 1px 3px rgba(15,23,42,.09),inset 0 1px 2px rgba(15,23,42,.12);
+  --elev-btn-sm-shadow:0 2px 0 rgba(15,23,42,.19),0 3px 6px rgba(15,23,42,.09),inset 0 1px 0 rgba(255,255,255,.88);
+  --elev-btn-sm-active:0 1px 0 rgba(15,23,42,.22),0 1px 2px rgba(15,23,42,.08),inset 0 1px 2px rgba(15,23,42,.12);
+  --elev-pill-shadow:0 2px 0 rgba(15,23,42,.18),0 3px 6px rgba(15,23,42,.11),inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+/* ---------- LEVEL 1: Matte Anodized Chassis (static inline SVG fractalNoise + studio vignette) ---------- */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:var(--elev-vignette),var(--elev-grain-svg);
+  background-size:100% 100%,100% 100%,160px 160px;
+  background-repeat:no-repeat,no-repeat,repeat;
+}
+#jb-root::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(120% 55% at 50% -8%,rgba(148,163,184,.10),transparent 62%),
+    radial-gradient(125% 90% at 50% 50%,transparent 52%,rgba(0,0,0,.48) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-size:100% 100%,100% 100%,160px 160px;
+  background-repeat:no-repeat,no-repeat,repeat;
+}
+#jb-root > .jb-stage,#jb-root > .jb-ticker{position:relative;z-index:1}
+html[data-effects="off"] body::after,
+html[data-effects="off"] #jb-root::before{display:none}
+
+/* ---------- LEVEL 0: Recessed Wells (sunk INTO the board) ---------- */
+#sports.sports-row,
+header .fb-row #filters,
+.hdr-tools,
+.sm-seg,
+.tk-toggle,
+.jb-seg,
+.jb-ticker,
+#finals-ticker .ft-view{
+  background-color:var(--elev-well-bg);
+  border-color:var(--elev-well-edge);
+  border-top-color:var(--elev-well-top);
+  border-bottom-color:var(--elev-well-rim);
+  box-shadow:var(--elev-well-shadow);
+}
+header .fb-row #filters{
+  background:var(--elev-well-bg)!important;
+  border-color:var(--elev-well-edge)!important;
+  border-top-color:var(--elev-well-top)!important;
+  border-bottom-color:var(--elev-well-rim)!important;
+  box-shadow:var(--elev-well-shadow)!important;
+}
+#finals-ticker{
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.68),0 1px 0 var(--elev-well-rim),0 6px 16px rgba(0,0,0,.32);
+}
+html[data-theme="daylight"] #finals-ticker{
+  box-shadow:inset 0 2px 5px rgba(15,23,42,.10),0 1px 0 rgba(255,255,255,.9),0 6px 16px rgba(15,23,42,.08)!important;
+}
+/* Drive / situation HUDs, linescore tables & pressed/inset containers */
+#list .game .hudt,
+.jb-hud,
+.jb-ls,
+.dp-ls,
+.jb-wp-track,
+.jb-field,
+.sm-disc,
+.donut-scrub-panel{
+  border-top-color:var(--elev-well-top);
+  border-bottom-color:var(--elev-well-rim);
+  box-shadow:var(--elev-well-shadow)!important;
+}
+.jb-hud,.jb-ls{
+  background:rgba(2,6,18,.68);
+  border-color:rgba(0,0,0,.52);
+  border-top-color:rgba(0,0,0,.74);
+  border-bottom-color:rgba(255,255,255,.07);
+}
+/* r3: recessed score wells removed - scores sit directly on the card gradient (crisp type + existing subtle text-shadow) */
+
+/* ---------- LEVEL 2: Raised Information Cards, Tiles, Modals & Stat-Leader Chips ---------- */
+header{
+  border-top-color:var(--elev-card-top)!important;
+  border-bottom-color:var(--elev-card-lip)!important;
+  box-shadow:var(--elev-hdr-shadow)!important;
+}
+#list .game.rt:not(.fb-impact-block):not(.fb-impact-to){
+  border-top-color:var(--elev-card-top)!important;
+  border-bottom-color:var(--elev-card-lip)!important;
+  box-shadow:var(--elev-card-shadow),0 10px 22px -6px color-mix(in srgb,var(--a,#38bdf8) var(--ug,14%),transparent),0 10px 22px -6px color-mix(in srgb,var(--b,#38bdf8) var(--ug,14%),transparent)!important;
+}
+html[data-theme="daylight"] #list .game.rt:not(.fb-impact-block):not(.fb-impact-to){
+  box-shadow:var(--elev-card-shadow)!important;
+}
+html[data-effects="off"] #list .game.rt:not(.fb-impact-block):not(.fb-impact-to){
+  box-shadow:var(--elev-card-shadow)!important;
+}
+.uf-evcard,
+.bxk-evcard,
+.rp-card,
+.pp-card,
+.dp-sec,
+.sm-sec,
+.wp-chart-card,
+.pg-recap-card,
+.jb-un-card{
+  background-image:var(--elev-sheen);
+  border-top-color:var(--elev-card-top);
+  border-bottom-color:var(--elev-card-lip);
+  box-shadow:var(--elev-card-shadow);
+}
+/* Jumbotron tiles (Level 2 lift; zero padding/border-width change so 100dvh + 8-Up Compact stay exact) */
+.jb-tile{
+  border-top-color:rgba(255,255,255,.18);
+  border-bottom-color:rgba(0,0,0,.72);
+  box-shadow:var(--elev-tile-shadow);
+}
+.jb-tile.is-rz{
+  border-top-color:rgba(252,165,165,.55);
+  box-shadow:inset 0 1px 0 rgba(254,202,202,.28),inset 0 0 36px rgba(220,38,38,.22),0 2px 5px rgba(0,0,0,.62),0 10px 24px -6px rgba(220,38,38,.32);
+}
+.jb-tile.is-crunch{
+  border-top-color:rgba(253,224,71,.48);
+  box-shadow:inset 0 1px 0 rgba(254,240,138,.24),inset 0 0 32px rgba(245,158,11,.16),0 2px 5px rgba(0,0,0,.60),0 10px 24px -6px rgba(245,158,11,.24);
+}
+.jb-tile.is-rail{
+  transition:transform 70ms ease,box-shadow 70ms ease,border-color .14s ease;
+}
+.jb-tile.is-rail:active{
+  transform:translateY(var(--elev-press-sm-y));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 2px rgba(0,0,0,.6);
+}
+/* Stat-leader chips & info cards */
+.jb-lead,
+.km-side,
+.bxk-kv,
+.mt-chip,
+.ft-tile{
+  border-top-color:var(--elev-card-top);
+  border-bottom-color:var(--elev-card-lip);
+  box-shadow:var(--elev-chip-shadow);
+}
+/* Modals & Dialogs (Settings, Detail, Playoff Picture sheet, Jumbotron Picker & Up Next) */
+dialog#detail,
+dialog#settings-modal,
+dialog.bxk-sheet,
+dialog.pga-sheet,
+#pp-panel .pp-sheet,
+.jb-picker,
+.jb-upnext{
+  border-top-color:var(--elev-card-top);
+  border-bottom-color:var(--elev-card-lip);
+  box-shadow:var(--elev-modal-shadow);
+}
+html[data-theme="daylight"] #pp-panel .pp-sheet,
+html[data-theme="daylight"] dialog#settings-modal,
+html[data-theme="daylight"] dialog#detail{
+  box-shadow:var(--elev-modal-shadow)!important;
+}
+
+/* ---------- LEVEL 3: Tactile Push-Buttons & High-Priority Pills ---------- */
+/* Compact header tools + Jumbotron bar buttons (2px machined lip -> 1px press; zero reflow/clip) */
+.hdr-tools #jb-dock-btn,
+.hdr-tools #v24-wake-btn,
+.hdr-tools #v3-theme-btn,
+.hdr-tools #compact-toggle,
+.hdr-tools #settings-btn,
+#search-toggle,
+.jb-bar .jb-seg button.on,
+.jb-bar .jb-btn,
+.jb-bar .jb-ico,
+.jb-pin-tag{
+  box-shadow:var(--elev-btn-sm-shadow);
+  transition:transform 70ms ease,box-shadow 70ms ease,background .14s ease,color .14s ease;
+}
+.hdr-tools #jb-dock-btn:active,
+.hdr-tools #v24-wake-btn:active,
+.hdr-tools #v3-theme-btn:active,
+.hdr-tools #compact-toggle:active,
+.hdr-tools #settings-btn:active,
+#search-toggle:active,
+.jb-bar .jb-seg button:active,
+.jb-bar .jb-btn:active,
+.jb-bar .jb-ico:active,
+.jb-pin-tag:active{
+  transform:translateY(var(--elev-press-sm-y))!important;
+  box-shadow:var(--elev-btn-sm-active)!important;
+}
+.jb-bar .jb-seg button:not(.on){
+  transition:transform 70ms ease,box-shadow 70ms ease,background .14s ease,color .14s ease;
+}
+
+/* Full-size tactile push-buttons (3px machined lip -> 1px press on :active; zero border-width/padding change) */
+#sports.sports-row button[data-sports].on,
+#playoff button,
+.pp-btn,
+.note-pill,
+.uf-rk-btn,
+.bxk-ref-btn,
+.sm-btn,
+.sm-chip,
+.dp-x,
+.pp-tab,
+.dp-tab.on,
+.donut-km-btn,
+.jb-pk-item,
+.jb-tk-chip,
+.jb-empty-slot{
+  box-shadow:var(--elev-btn-shadow);
+  transition:transform 70ms ease,box-shadow 70ms ease,background .14s ease,color .14s ease;
+}
+#sports.sports-row button[data-sports]:not(.on){
+  box-shadow:var(--elev-btn-sm-shadow);
+  transition:transform 70ms ease,box-shadow 70ms ease,background .14s ease,color .14s ease;
+}
+#sports.sports-row button[data-sports]:active,
+#playoff button:active,
+.pp-btn:active,
+.note-pill:active,
+.uf-rk-btn:active,
+.bxk-ref-btn:active,
+.sm-btn:active,
+.sm-chip:active,
+.dp-x:active,
+.pp-tab:active,
+.dp-tab:active,
+.donut-km-btn:active,
+.jb-pk-item:active,
+.jb-tk-chip:active,
+.jb-empty-slot:active{
+  transform:translateY(var(--elev-press-y))!important;
+  box-shadow:var(--elev-btn-active)!important;
+}
+html[data-theme="daylight"] #playoff button,
+html[data-theme="daylight"] .pp-btn,
+html[data-theme="daylight"] .note-pill{
+  box-shadow:var(--elev-btn-shadow)!important;
+}
+html[data-theme="daylight"] #playoff button:active,
+html[data-theme="daylight"] .pp-btn:active,
+html[data-theme="daylight"] .note-pill:active{
+  transform:translateY(var(--elev-press-y))!important;
+  box-shadow:var(--elev-btn-active)!important;
+}
+
+/* Filter sliding active pill & high-priority live / RED ZONE / CRUNCH TIME pills */
+#filters .seg-ind,
+.jb-alert.rz,
+.jb-alert.crunch,
+.jb-alert.score,
+.jb-alert.imp,
+.jb-alert.pp,
+.rt-chip.rz,
+.rt-badge.live,
+.uf-fin,
+.bxk-fin,
+.smart-pill{
+  box-shadow:var(--elev-pill-shadow);
+}
+/* Keep active press feeling crisp on touch without hover lift fighting it */
+@media (hover:hover) and (pointer:fine){
+  .sm-btn:hover,.uf-rk-btn:hover,.bxk-ref-btn:hover,.pp-btn:hover,.jb-pk-item:hover{
+    box-shadow:var(--elev-btn-hover);
+  }
+}
+
+/* Reduced motion: keep static depth, disable push-down transform animation */
+@media (prefers-reduced-motion:reduce){
+  .hdr-tools button,.jb-bar button,#sports.sports-row button,.sm-btn,.pp-btn,.uf-rk-btn,.bxk-ref-btn,.jb-pk-item,.jb-tile.is-rail{
+    transition:none!important;
+  }
+  .hdr-tools button:active,.jb-bar button:active,#sports.sports-row button:active,.sm-btn:active,.pp-btn:active,.uf-rk-btn:active,.bxk-ref-btn:active,.jb-pk-item:active,.jb-tile.is-rail:active{
+    transform:none!important;
+  }
+}
+html[data-rm="1"] .hdr-tools button:active,
+html[data-rm="1"] .jb-bar button:active,
+html[data-rm="1"] #sports.sports-row button:active,
+html[data-rm="1"] .sm-btn:active,
+html[data-rm="1"] .pp-btn:active,
+html[data-rm="1"] .jb-pk-item:active,
+html[data-rm="1"] .jb-tile.is-rail:active{
+  transform:none!important;
+}
+
+
+/* ===== r3: Matt's Gelato r2 catches ===== */
+/* 2. Grid alignment: smart-tab cards no longer get margin-top:14px (tab is absolutely positioned above the card);
+      row gap grows just enough for the ~24px tab so it never overlaps the row above. */
+#list .game.rt.has-smart-tab{margin-top:0}
+#list .game.rt[data-evt].has-smart-tab{margin-top:12px}
+@media (min-width:640px){
+  main#list,main#list>.pin-team{align-items:stretch!important;row-gap:28px!important}
+}
+@media (max-width:639px){
+  main#list,main#list>.pin-team{row-gap:28px!important}
+}
+#list article.game.rt{display:flex;flex-direction:column}
+#list article.game.rt>:not(.story-line):not(.hl-foot){flex-shrink:0}
+#list article.game.rt>.story-line{margin-top:auto;padding-top:6px}
+#list article.game.rt>.hl-foot{margin-top:auto}
+#list article.game.rt>.story-line ~ .hl-foot{margin-top:6px}
+
+/* 3. Team schedule popup */
+dialog .sched-sheet h3{text-align:center;margin:0 0 10px}
+dialog .sched-list{display:flex;flex-direction:column;gap:2px}
+dialog .sched-row{
+  display:grid;
+  grid-template-columns:9.6rem minmax(0,1fr) 5.4rem; /* fixed tracks: identical on every row, so the matchup column never shifts */
+  align-items:center;
+  column-gap:10px;
+  padding:9px 10px;
+  border-bottom:1px solid rgba(148,163,184,.14);
+  border-radius:10px;
+  font-size:.85rem;
+  cursor:pointer;
+}
+dialog .sched-row:last-child{border-bottom-color:transparent}
+@media (max-width:480px){
+  dialog .sched-row{grid-template-columns:7.6rem minmax(0,1fr) 3.5rem;column-gap:6px;padding:9px 4px}
+  dialog .sched-mu{font-size:.8rem}
+  dialog .sched-when{font-size:.72rem}
+  dialog .sched-st{font-size:.72rem}
+}
+dialog .sched-when{color:#cbd5e1;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:left}
+dialog .sched-mu{font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+dialog .sched-st{text-align:right;white-space:nowrap;justify-self:end}
+dialog .sched-row.is-current{
+  background:linear-gradient(180deg,rgba(51,65,85,.62),rgba(30,41,59,.72));
+  border-bottom-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(103,232,249,.5),inset 0 1px 0 rgba(255,255,255,.08),0 2px 8px rgba(0,0,0,.28);
+}
+dialog .sched-actions{display:flex;justify-content:flex-start;margin-top:14px}
+dialog .sched-close{
+  min-width:92px;
+  padding:9px 20px;
+  border-radius:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:#f1f5f9;
+  background:linear-gradient(180deg,#334155,#1e293b);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--elev-btn-shadow);
+  transition:transform 70ms ease,box-shadow 70ms ease;
+}
+dialog .sched-close:active{transform:translateY(2px);box-shadow:var(--elev-btn-active)!important}
+dialog .sched-close:focus{outline:none}
+dialog .sched-close:focus-visible{outline:2px solid rgba(226,232,240,.85);outline-offset:2px}
+/* Daylight keeps this popup's dark glass background, so keep light text (r2 inherited near-black #0f172a on it) */
+html[data-theme="daylight"] dialog .sched-sheet,html[data-theme="daylight"] dialog .sched-sheet h3,html[data-theme="daylight"] dialog .sched-mu{color:#f1f5f9}
+html[data-theme="daylight"] dialog .sched-when{color:#cbd5e1}
+html[data-theme="daylight"] dialog .sched-row.is-current,html[data-theme="daylight"] dialog .sched-row.is-current .sched-mu{color:#0f172a}
+html[data-theme="daylight"] dialog .sched-row.is-current .sched-when{color:#334155}
+html[data-theme="daylight"] dialog .sched-row{border-bottom-color:rgba(15,23,42,.10)}
+html[data-theme="daylight"] dialog .sched-row.is-current{
+  background:linear-gradient(180deg,#ffffff,#eef2f7);
+  box-shadow:inset 0 0 0 1px rgba(2,132,199,.45),inset 0 1px 0 #fff,0 2px 6px rgba(15,23,42,.08);
+}
+html[data-theme="daylight"] dialog .sched-close{
+  color:#0f172a;
+  background:linear-gradient(180deg,#ffffff,#e2e8f0);
+  border-color:rgba(15,23,42,.14);
+}
+html[data-theme="daylight"] dialog .sched-close:focus-visible{outline-color:#0369a1}
+
+/* r2: Daylight inactive filter labels were #cbd5e1 on the light recessed track */
+html[data-theme="daylight"] header .fb-row #filters button:not(.on),
+html[data-theme="daylight"] #filters button:not(.on){
+  color:#334155!important;
+}
+
+/* ===== r4: reimagined Team Schedule popup (approved mockup) ===== */
+dialog#detail.sched-mode{
+  padding:0;
+  width:min(94vw,600px);
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(180deg, #111a2c 0%, #0b1120 100%)!important;
+  box-shadow:0 26px 60px rgba(0,0,0,.72),0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);
+  color:#f1f5f9;
+}
+dialog#detail.sched-mode .sheet-grab{position:absolute;top:4px;left:0;right:0;height:14px;margin:0}
+dialog#detail.sched-mode .detail-body{padding:0}
+dialog#detail.sched-mode .sched-sheet{display:flex;flex-direction:column;color:#f1f5f9;
+  background:radial-gradient(120% 70% at 8% -10%, color-mix(in srgb, var(--sched-team,#475569) 55%, transparent) 0%, transparent 62%)}
+dialog#detail.sched-mode .sched-sheet h3{margin:0;text-align:left;font-size:1.22rem;font-weight:800;letter-spacing:-.01em;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sched-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,.09)}
+.sched-hl{display:flex;align-items:center;gap:13px;min-width:0}
+.sched-htxt{min-width:0}
+.sched-tlogo,.sched-ologo{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--tc,#475569) 82%,#fff),color-mix(in srgb,var(--tc,#475569) 78%,#000));
+  border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:900;letter-spacing:.03em}
+.sched-tlogo{width:46px;height:46px;border-radius:14px;font-size:15px;box-shadow:0 4px 12px color-mix(in srgb,var(--tc,#475569) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.sched-ologo{width:30px;height:30px;border-radius:9px;font-size:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 5px rgba(0,0,0,.35)}
+.sched-tlogo img,.sched-ologo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:rgba(255,255,255,.94)}
+.sched-ologo img{padding:3px}
+.sched-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+.sched-rec{flex:none;font-size:.74rem;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:2px 8px;border-radius:999px}
+.sched-hsub{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.74rem;color:#94a3b8;font-weight:600;flex-wrap:wrap}
+.sched-form{display:inline-flex;gap:4px;align-items:center}
+.sched-form i{font-style:normal;width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800}
+.sched-form i.w,.sched-wl.w{background:rgba(34,197,94,.22);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+.sched-form i.l,.sched-wl.l{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(248,113,113,.35)}
+.sched-form i.t,.sched-wl.t{background:rgba(148,163,184,.2);color:#cbd5e1;border:1px solid rgba(148,163,184,.35)}
+.sched-x{flex:none;width:34px;height:34px;border-radius:10px;padding:0;cursor:pointer;
+  background:linear-gradient(180deg,rgba(51,65,85,.9),rgba(30,41,59,.95));border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 2px 0 rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16);color:#cbd5e1;font-size:15px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;transition:transform 70ms ease,box-shadow 70ms ease}
+.sched-x:active{transform:translateY(1.5px);box-shadow:0 0 0 rgba(0,0,0,.5),inset 0 1px 2px rgba(0,0,0,.4)}
+.sched-x:focus-visible,.sched-row:focus-visible{outline:2px solid rgba(226,232,240,.85);outline-offset:2px}
+dialog#detail.sched-mode .sched-list{display:flex;flex-direction:column;gap:8px;padding:12px 16px 14px}
+dialog#detail.sched-mode .sched-row{
+  display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;column-gap:12px;
+  padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(30,41,59,.62),rgba(15,23,42,.72));
+  box-shadow:0 2px 6px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);
+  font-size:.85rem;cursor:pointer;color:#f1f5f9;
+  transition:transform 70ms ease,box-shadow 70ms ease,border-color 120ms ease;
+}
+@media (hover:hover){dialog#detail.sched-mode .sched-row:hover{border-color:rgba(255,255,255,.2);box-shadow:0 4px 10px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)}}
+dialog#detail.sched-mode .sched-row:active{transform:translateY(1.5px);box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 3px rgba(0,0,0,.3)}
+dialog#detail.sched-mode .sched-row.is-current{
+  background:linear-gradient(135deg,rgba(14,165,233,.16),rgba(30,41,59,.88) 55%,rgba(239,68,68,.10));
+  border-color:rgba(56,189,248,.45);
+  box-shadow:0 6px 18px rgba(14,165,233,.18),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.sched-date{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sched-day{font-size:.78rem;font-weight:700;color:#e2e8f0;white-space:nowrap}
+.sched-time{font-size:.69rem;color:#94a3b8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-row.is-live .sched-day{color:#7dd3fc}
+.sched-row.is-live .sched-time{color:#fca5a5}
+.sched-opp{display:flex;align-items:center;gap:10px;min-width:0}
+.sched-ha{flex:none;font-size:.62rem;font-weight:800;letter-spacing:.04em;padding:3px 6px;border-radius:6px;text-transform:uppercase;
+  background:rgba(255,255,255,.07);color:#94a3b8;border:1px solid rgba(255,255,255,.09);min-width:26px;text-align:center}
+.sched-ha.vs{background:rgba(56,189,248,.13);color:#7dd3fc;border-color:rgba(56,189,248,.25)}
+.sched-oinfo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sched-oname{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:.9rem;font-weight:800;color:#f8fafc}
+.sched-onick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sched-orec{flex:none;font-size:.69rem;font-weight:600;color:#94a3b8}
+.sched-ometa{display:flex;align-items:center;gap:6px;font-size:.69rem;color:#94a3b8;font-weight:600;white-space:nowrap;overflow:hidden;min-width:0}
+.sched-tv{font-size:.62rem;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.09)}
+.sched-spr{color:#cbd5e1;font-weight:700}
+.sched-right{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.sched-wl{font-size:.69rem;font-weight:900;padding:3px 8px;border-radius:7px;letter-spacing:.04em}
+.sched-wl.live{background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(248,113,113,.5);display:inline-flex;align-items:center;gap:5px}
+.sched-pulse{width:6px;height:6px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:schedPulse 1.4s ease-in-out infinite}
+@keyframes schedPulse{0%,100%{opacity:1}50%{opacity:.35}}
+html[data-rm="1"] .sched-pulse{animation:none}
+@media (prefers-reduced-motion:reduce){.sched-pulse{animation:none}}
+.sched-score{font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums;color:#f8fafc;min-width:50px;text-align:right;white-space:nowrap}
+.sched-score .dim{color:#94a3b8;font-weight:700}
+.sched-up{font-size:.72rem;font-weight:700;color:#cbd5e1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:4px 9px;border-radius:8px;white-space:nowrap}
+.sched-empty{padding:8px 4px;color:#cbd5e1}
+dialog#detail.sched-mode .sched-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:12px 18px 16px;border-top:1px solid rgba(255,255,255,.08);background:rgba(7,11,20,.45)}
+.sched-actions form{margin:0}
+.sched-hint{font-size:.72rem;color:#94a3b8;font-weight:600}
+dialog#detail.sched-mode .sched-close{min-width:88px;padding:8px 18px;border-radius:10px;font-size:.82rem}
+@media (max-width:480px){
+  dialog#detail.sched-mode{border-radius:20px}
+  .sched-hdr{padding:18px 14px 12px}
+  .sched-tlogo{width:42px;height:42px;border-radius:12px}
+  dialog#detail.sched-mode .sched-sheet h3{font-size:1.08rem}
+  dialog#detail.sched-mode .sched-list{padding:10px 10px 12px;gap:7px}
+  dialog#detail.sched-mode .sched-row{grid-template-columns:68px minmax(0,1fr) auto;column-gap:7px;padding:9px 8px}
+  .sched-ometa{white-space:normal;flex-wrap:wrap;row-gap:2px;overflow:visible}
+  .sched-day{font-size:.72rem}
+  .sched-time{font-size:.64rem}
+  .sched-opp{gap:7px}
+  .sched-ha{min-width:22px;padding:2px 4px}
+  .sched-ologo{width:26px;height:26px}
+  .sched-oname{font-size:.84rem}
+  .sched-right{gap:6px}
+  .sched-wl{padding:2px 6px}
+  .sched-score{font-size:.92rem;min-width:42px}
+  dialog#detail.sched-mode .sched-right{flex-direction:column;align-items:flex-end;gap:3px}
+  .sched-score{min-width:0}
+  .sched-up{padding:3px 7px}
+  dialog#detail.sched-mode .sched-actions{padding:10px 12px 14px}
+  .sched-hint{font-size:.66rem}
+}
+/* Daylight: crisp frosted light sheet, dark slate text */
+html[data-theme="daylight"] dialog#detail.sched-mode{
+  background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%)!important;
+  border-color:rgba(15,23,42,.12);
+  color:#0f172a;
+  box-shadow:0 24px 64px rgba(15,23,42,.22),inset 0 1px 0 #fff!important;
+}
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-sheet{background:radial-gradient(120% 70% at 8% -10%, color-mix(in srgb, var(--sched-team,#475569) 24%, transparent) 0%, transparent 62%)}
+html[data-theme="daylight"] dialog#detail.sched-mode .sheet-grab i{background:rgba(15,23,42,.28)}
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-sheet,
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-sheet h3{color:#0f172a}
+html[data-theme="daylight"] .sched-hdr{border-bottom-color:rgba(15,23,42,.09)}
+html[data-theme="daylight"] .sched-rec{color:#334155;background:#e2e8f0;border-color:rgba(15,23,42,.12)}
+html[data-theme="daylight"] .sched-hsub,html[data-theme="daylight"] .sched-time,html[data-theme="daylight"] .sched-orec,html[data-theme="daylight"] .sched-ometa,html[data-theme="daylight"] .sched-hint{color:#475569}
+html[data-theme="daylight"] .sched-x{background:linear-gradient(180deg,#ffffff,#e2e8f0);border-color:rgba(15,23,42,.14);color:#334155;box-shadow:0 2px 0 rgba(15,23,42,.18),inset 0 1px 0 #fff}
+html[data-theme="daylight"] .sched-x:focus-visible,html[data-theme="daylight"] .sched-row:focus-visible{outline-color:#0369a1}
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-row{
+  background:linear-gradient(180deg,#ffffff,#f8fafc);border-color:rgba(15,23,42,.10);
+  box-shadow:0 2px 5px rgba(15,23,42,.08),inset 0 1px 0 #fff;color:#0f172a}
+@media (hover:hover){html[data-theme="daylight"] dialog#detail.sched-mode .sched-row:hover{border-color:rgba(15,23,42,.22)}}
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-row.is-current{
+  background:linear-gradient(135deg,#e0f2fe,#ffffff 55%,#fff1f2);border-color:rgba(2,132,199,.5);
+  box-shadow:0 6px 16px rgba(2,132,199,.16),inset 0 1px 0 #fff;color:#0f172a}
+html[data-theme="daylight"] .sched-day{color:#1e293b}
+html[data-theme="daylight"] .sched-row.is-live .sched-day{color:#0369a1}
+html[data-theme="daylight"] .sched-row.is-live .sched-time{color:#b91c1c}
+html[data-theme="daylight"] .sched-ha{background:#e2e8f0;color:#334155;border-color:rgba(15,23,42,.12)}
+html[data-theme="daylight"] .sched-ha.vs{background:#e0f2fe;color:#0369a1;border-color:#7dd3fc}
+html[data-theme="daylight"] .sched-oname{color:#0f172a}
+html[data-theme="daylight"] .sched-tv{background:#e2e8f0;color:#1e293b;border-color:rgba(15,23,42,.12)}
+html[data-theme="daylight"] .sched-spr{color:#334155}
+html[data-theme="daylight"] .sched-form i.w,html[data-theme="daylight"] .sched-wl.w{background:#dcfce7;color:#15803d;border-color:#86efac}
+html[data-theme="daylight"] .sched-form i.l,html[data-theme="daylight"] .sched-wl.l{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+html[data-theme="daylight"] .sched-form i.t,html[data-theme="daylight"] .sched-wl.t{background:#e2e8f0;color:#334155;border-color:#cbd5e1}
+html[data-theme="daylight"] .sched-wl.live{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+html[data-theme="daylight"] .sched-score{color:#0f172a}
+html[data-theme="daylight"] .sched-score .dim{color:#64748b}
+html[data-theme="daylight"] .sched-up{background:#e2e8f0;color:#1e293b;border-color:rgba(15,23,42,.12)}
+html[data-theme="daylight"] .sched-empty{color:#334155}
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-actions{border-top-color:rgba(15,23,42,.08);background:rgba(226,232,240,.55)}
+html[data-theme="daylight"] dialog#detail.sched-mode .sched-close{color:#0f172a;background:linear-gradient(180deg,#ffffff,#e2e8f0);border-color:rgba(15,23,42,.14)}
 </style>
 </head>
 <body>
@@ -6963,8 +7560,8 @@ html[data-rm="1"] .jb-stage,html[data-rm="1"] .jb-bar{transition:none!important}
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.6.1';
-const APP_CODENAME = 'Fudge';
+const APP_VERSION = '2.7';
+const APP_CODENAME = 'Gelato';
 
 const FEATURES = Object.freeze({
   marketPulse: true,
@@ -10634,7 +11231,6 @@ function paintUpdatedNote(){
 function showTeamSchedule(team, card, refId){
   detailGameId=null;
   const all=games.filter(g=>g.teams.some(t=>t.name===team)).sort((a,b)=>a.date-b.date);
-  const now=Date.now();
   // reference: the game that was clicked; otherwise the live or next upcoming game
   let ref=refId!=null?all.findIndex(g=>String(g.id)===String(refId)):-1;
   if(ref<0) ref=all.findIndex(g=>g.state==='in');
@@ -10644,20 +11240,76 @@ function showTeamSchedule(team, card, refId){
   // highlight the live game, otherwise the next upcoming game
   let hi=all.find(g=>g.state==='in');
   if(!hi) hi=all.find(g=>g.state==='pre');
+  const me=all.map(g=>g.teams.find(t=>t.name===team)).find(Boolean)||{name:team};
+  const teamCol=rtHex(me.color);
+  const title=me.full||[me.loc,me.nick].filter(Boolean).join(' ')||me.nick||me.name||team;
+  const logoHTML=(t,cls)=>{
+    const col=rtHex(t&&t.color), ab=esc((t&&t.name)||'?');
+    const img=t&&t.logo?'<img src="'+esc(espnImg(t.logo,100))+'" alt="" loading="lazy" onerror="this.remove()">':'';
+    return '<span class="'+cls+'" style="--tc:'+col+'"><b>'+ab+'</b>'+img+'</span>';
+  };
+  const today=new Date();
+  const sameDay=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+  // recent form: last up to 5 completed games in the loaded range, oldest -> newest
+  const done=all.filter(g=>g.state==='post'&&g.teams.every(t=>t.score!==''&&t.score!=null&&Number.isFinite(+t.score)));
+  const form=done.slice(-5).map(g=>{
+    const i=g.teams.findIndex(t=>t.name===team), a=+g.teams[i].score, b=+g.teams[1-i].score;
+    return a>b?'w':a<b?'l':'t';
+  });
+  const formHTML=form.length
+    ? '<span>Recent form</span><span class="sched-form">'+form.map(r=>'<i class="'+r+'">'+r.toUpperCase()+'</i>').join('')+'</span><span aria-hidden="true">·</span><span>'+form.length+'-game window</span>'
+    : '<span>No completed games in the loaded range</span>';
   const rows=list.map(g=>{
-    const when=whenText(g.date);
-    const score=g.state==='pre'?'':` ${g.teams[0].score}–${g.teams[1].score}`;
+    const i=Math.max(0,g.teams.findIndex(t=>t.name===team)), opp=g.teams[1-i]||{};
+    const isHome=i===1, neutral=!!g.neutral;
+    const ha=neutral?'N':(isHome?'VS':'@');
+    const haTxt=neutral?'Neutral':(isHome?'Home':'Away');
     const isCurrent=!!hi && g.id===hi.id;
-    const res=g.state==='post'?`<span style="color:var(--dim);font-size:.75rem">${esc(g.detail||'Final')}</span>`:`<span style="color:${g.state==='in'?'var(--live)':'#67e8f9'};font-size:.75rem">${esc(g.state==='in'?(g.detail||'Live'):'')}</span>`;
-    return `<div data-sched="${esc(g.id)}" style="padding:8px 6px;border-bottom:1px solid #33415533;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;cursor:pointer;${isCurrent?'background:#1e293bcc;border-radius:10px;box-shadow:inset 0 0 0 1px #67e8f988, 0 0 14px #67e8f933':''}">
-      <span style="color:#cbd5e1;white-space:nowrap">${esc(when)}</span>
-      <span style="font-weight:650;text-align:center">${esc(g.teams[0].name)} @ ${esc(g.teams[1].name)}${score}</span>
-      ${res}
-    </div>`;
+    const live=g.state==='in', post=g.state==='post';
+    const day=sameDay(g.date,today)?'Today':dayText(g.date);
+    const sub=post?(g.detail&&!/^final/i.test(g.detail)?g.detail:'Final'):live?(g.detail||'Live'):clockText(g.date);
+    const tv=String(g.tv||'').split(', ').filter(Boolean)[0]||'';
+    const spread=(live||g.state==='pre')&&g.spread?String(g.spread).trim():'';
+    const meta=['<span>'+haTxt+'</span>'];
+    if(tv) meta.push('<span class="sched-tv">'+esc(tv)+'</span>');
+    if(spread) meta.push('<span class="sched-spr">'+esc(spread)+'</span>');
+    let right;
+    if(live||post){
+      const ms=g.teams[i].score, os=opp.score, mn=+ms, on=+os;
+      const ok=ms!==''&&os!==''&&Number.isFinite(mn)&&Number.isFinite(on);
+      const score='<span class="sched-score"><span class="'+(ok&&mn<on?'dim':'')+'">'+esc(ms)+'</span>–<span class="'+(ok&&on<mn?'dim':'')+'">'+esc(os)+'</span></span>';
+      let pill;
+      if(live) pill='<span class="sched-wl live"><i class="sched-pulse"></i>LIVE</span>';
+      else { const r=!ok?'':mn>on?'w':mn<on?'l':'t'; pill=r?'<span class="sched-wl '+r+'">'+r.toUpperCase()+'</span>':''; }
+      right=pill+score;
+    } else right='<span class="sched-up">Upcoming</span>';
+    return '<div class="sched-row'+(isCurrent?' is-current':'')+(live?' is-live':'')+'" data-sched="'+esc(g.id)+'" role="button" tabindex="0" aria-label="'+esc(day+' '+haTxt+' '+(opp.nick||opp.name||''))+'">'
+      +'<span class="sched-date"><span class="sched-day">'+esc(day)+'</span><span class="sched-time">'+esc(sub)+'</span></span>'
+      +'<span class="sched-opp">'
+        +'<span class="sched-ha'+(isHome&&!neutral?' vs':'')+'">'+ha+'</span>'
+        +logoHTML(opp,'sched-ologo')
+        +'<span class="sched-oinfo">'
+          +'<span class="sched-oname"><span class="sched-onick">'+esc(opp.nick||opp.name||'TBD')+'</span>'+(opp.record?'<span class="sched-orec">'+esc(opp.record)+'</span>':'')+'</span>'
+          +'<span class="sched-ometa">'+meta.join('<span class="sched-dot" aria-hidden="true">·</span>')+'</span>'
+        +'</span>'
+      +'</span>'
+      +'<span class="sched-right">'+right+'</span>'
+    +'</div>';
   }).join('');
-  const html=`<h3>${esc(team)} schedule</h3>
-    ${rows||`<p>No ${sport==='ufc'?'fights':'games'} in the loaded range.</p>`}
-    <form method="dialog"><button style="margin-top:10px;background:var(--accent);color:#000;font-weight:700;padding:11px 18px;border-radius:12px">Close</button></form>`;
+  const html='<div class="sched-sheet" style="--sched-team:'+teamCol+'">'
+    +'<div class="sched-hdr">'
+      +'<div class="sched-hl">'
+        +logoHTML(me,'sched-tlogo')
+        +'<div class="sched-htxt">'
+          +'<div class="sched-title"><h3>'+esc(title)+'</h3>'+(me.record?'<span class="sched-rec">'+esc(me.record)+'</span>':'')+'</div>'
+          +'<div class="sched-hsub">'+formHTML+'</div>'
+        +'</div>'
+      +'</div>'
+      +'<button type="button" class="sched-x" data-close aria-label="Close schedule">✕</button>'
+    +'</div>'
+    +'<div class="sched-list">'+(rows||'<p class="sched-empty">No '+(sport==='ufc'?'fights':'games')+' in the loaded range.</p>')+'</div>'
+    +'<div class="sched-actions"><span class="sched-hint">Tap any game to open full matchup details</span><form method="dialog"><button type="submit" class="sched-close">Close</button></form></div>'
+  +'</div>';
   openFromCard(card, html);
 }
 
@@ -11297,6 +11949,7 @@ function _coreShow(){
 }
 
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('[data-ufs-bout]')){ e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ') && e.target.matches && e.target.matches('.sched-row[data-sched]')){ e.preventDefault(); e.target.click(); } });
 document.addEventListener('click',e=>{
   const openEl=e.target.closest&&e.target.closest('[data-open]');
   const teamEl=e.target.closest&&e.target.closest('[data-team]');
@@ -11437,6 +12090,7 @@ function openFromCard(card,html){
   d.innerHTML='<div class="sheet-grab" aria-hidden="true"><i></i></div><div class="detail-body">'+html+'</div>';
   sheetReset(d);
   d.classList.toggle('dp-mode', html.includes('dp-stick'));
+  d.classList.toggle('sched-mode', html.includes('sched-sheet'));
   d.classList.toggle('rv3-modal', html.includes('rv3-m-stick'));
   if(!d.open) d.showModal(); ScrollLock.syncDialogs();
   lastCard=card;
