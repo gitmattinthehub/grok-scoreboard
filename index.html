@@ -6609,6 +6609,10 @@ html[data-theme="daylight"] .bxk-hero-uf.is-no-photos .bxk-cm-vs{color:#0f172a;b
 .jb-grid.iso-1{grid-template-columns:1fr;grid-template-rows:1fr}
 .jb-grid.iso-2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
 .jb-grid.iso-4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.jb-grid.iso-6{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .jb-grid.iso-6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+}
 .jb-grid.rz-hero{grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);grid-template-rows:1fr}
 .jb-grid.rz-dual{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr}
 @media (max-aspect-ratio:1/1){
@@ -6619,6 +6623,15 @@ html[data-theme="daylight"] .bxk-hero-uf.is-no-photos .bxk-cm-vs{color:#0f172a;b
 .jb-rail.r-1{grid-template-rows:1fr}
 .jb-rail.r-2{grid-template-rows:repeat(2,minmax(0,1fr))}
 .jb-rail.r-3{grid-template-rows:repeat(3,minmax(0,1fr))}
+.jb-rail.r-4,.jb-rail.r-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jb-rail.r-4{grid-template-rows:repeat(2,minmax(0,1fr))}
+.jb-rail.r-5{grid-template-rows:repeat(3,minmax(0,1fr))}
+.jb-rail.r-4 .jb-tile.is-rail,.jb-rail.r-5 .jb-tile.is-rail{padding:clamp(5px,1.6cqh,12px) clamp(6px,1.6cqi,14px)}
+.jb-rail.r-4 .jb-rail-row .jb-tnm,.jb-rail.r-5 .jb-rail-row .jb-tnm{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.05}
+.jb-rail.r-4 .jb-thdr,.jb-rail.r-5 .jb-thdr{flex-wrap:wrap;row-gap:3px}
+.jb-rail.r-4 .jb-thdr-l,.jb-rail.r-5 .jb-thdr-l,.jb-rail.r-4 .jb-thdr-r,.jb-rail.r-5 .jb-thdr-r{min-width:0;max-width:100%}
+.jb-rail.r-4 .jb-alert,.jb-rail.r-5 .jb-alert{font-size:clamp(8px,min(1.8cqi,3.4cqh),13px);padding:1px 6px;letter-spacing:.02em;max-width:100%;flex:0 1 auto}
+.jb-rail.r-5 > :last-child{grid-column:1 / -1}
 
 /* Game Tile (container-query scaled for 1024x768 Chromebook -> 75" 4K TV) */
 .jb-tile{container-type:size;container-name:jbtile;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden;border-radius:18px;border:1.5px solid rgba(148,163,184,.22);background:linear-gradient(108deg,var(--ca-bg,rgba(30,41,59,.9)) 0%,#080d1a 40%,#080d1a 60%,var(--ch-bg,rgba(30,41,59,.9)) 100%);padding:clamp(8px,2.2cqh,24px) clamp(10px,2.4cqi,32px);gap:clamp(4px,1.4cqh,16px)}
@@ -7429,6 +7442,440 @@ html[data-theme="daylight"] .sched-up{background:#e2e8f0;color:#1e293b;border-co
 html[data-theme="daylight"] .sched-empty{color:#334155}
 html[data-theme="daylight"] dialog#detail.sched-mode .sched-actions{border-top-color:rgba(15,23,42,.08);background:rgba(226,232,240,.55)}
 html[data-theme="daylight"] dialog#detail.sched-mode .sched-close{color:#0f172a;background:linear-gradient(180deg,#ffffff,#e2e8f0);border-color:rgba(15,23,42,.14)}
+/* ===== v2.8 "Hazelnut" — Living Motion (GPU-composited breathing, sweeps, gliding markers, mechanical score flip, poll shimmer, momentum callouts) ===== */
+:root {
+  --hz-calm-ring: rgba(56, 189, 248, .44);
+  --hz-calm-glow: rgba(56, 189, 248, .18);
+  --hz-warm-ring: rgba(251, 191, 36, .68);
+  --hz-warm-glow: rgba(245, 158, 11, .28);
+  --hz-hot-ring: rgba(248, 113, 113, .85);
+  --hz-hot-glow: rgba(239, 68, 68, .38);
+  --hz-sheen-grad: linear-gradient(115deg, transparent 16%, rgba(255, 255, 255, .13) 48%, rgba(255, 255, 255, .04) 58%, transparent 82%);
+  --hz-shimmer-grad: linear-gradient(108deg, transparent 18%, rgba(255, 255, 255, .36) 49%, rgba(125, 211, 252, .22) 56%, transparent 82%);
+  --hz-chip-bg: rgba(15, 23, 42, .82);
+  --hz-chip-fg: #f8fafc;
+  --hz-chip-bd: rgba(255, 255, 255, .18);
+}
+
+html[data-theme="oled"] {
+  --hz-calm-ring: rgba(56, 189, 248, .52);
+  --hz-calm-glow: rgba(56, 189, 248, .20);
+  --hz-warm-ring: rgba(251, 191, 36, .74);
+  --hz-warm-glow: rgba(245, 158, 11, .30);
+  --hz-hot-ring: rgba(248, 113, 113, .92);
+  --hz-hot-glow: rgba(239, 68, 68, .42);
+  --hz-sheen-grad: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, .11) 49%, transparent 80%);
+  --hz-chip-bg: rgba(5, 8, 15, .92);
+}
+
+html[data-theme="daylight"] {
+  --hz-calm-ring: rgba(2, 132, 199, .45);
+  --hz-calm-glow: rgba(14, 165, 233, .14);
+  --hz-warm-ring: rgba(217, 119, 6, .64);
+  --hz-warm-glow: rgba(245, 158, 11, .20);
+  --hz-hot-ring: rgba(220, 38, 38, .78);
+  --hz-hot-glow: rgba(239, 68, 68, .24);
+  --hz-sheen-grad: linear-gradient(115deg, transparent 16%, rgba(255, 255, 255, .58) 48%, rgba(186, 230, 253, .22) 58%, transparent 82%);
+  --hz-shimmer-grad: linear-gradient(108deg, transparent 18%, rgba(2, 132, 199, .24) 48%, rgba(255, 255, 255, .65) 56%, transparent 82%);
+  --hz-chip-bg: rgba(255, 255, 255, .92);
+  --hz-chip-fg: #0f172a;
+  --hz-chip-bd: rgba(15, 23, 42, .16);
+}
+
+/* 1. Dedicated FX overlay inside live cards & Jumbotron tiles (avoids ::before / ::after collisions) */
+#list .game.rt > .hz-fx,
+.jb-tile > .hz-fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Tension-Driven Card Breathing — animates ONLY composited opacity (zero animated box-shadow) */
+.hz-fx > .hz-breath {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+[data-hz-tension="calm"] > .hz-fx > .hz-breath {
+  box-shadow: inset 0 0 0 1.5px var(--hz-calm-ring), inset 0 0 18px var(--hz-calm-glow);
+  animation: hzBreathCalm 4.2s ease-in-out infinite;
+}
+[data-hz-tension="warm"] > .hz-fx > .hz-breath {
+  box-shadow: inset 0 0 0 1.75px var(--hz-warm-ring), inset 0 0 22px var(--hz-warm-glow);
+  animation: hzBreathWarm 2.05s ease-in-out infinite;
+}
+[data-hz-tension="hot"] > .hz-fx > .hz-breath {
+  box-shadow: inset 0 0 0 2px var(--hz-hot-ring), inset 0 0 26px var(--hz-hot-glow);
+  animation: hzBreathHot 1.42s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+@keyframes hzBreathCalm {
+  0%, 100% { opacity: .14; }
+  50%      { opacity: .44; }
+}
+@keyframes hzBreathWarm {
+  0%, 100% { opacity: .24; }
+  50%      { opacity: .72; }
+}
+@keyframes hzBreathHot {
+  0%, 100% { opacity: .28; }
+  28%      { opacity: .90; }
+  46%      { opacity: .44; }
+  66%      { opacity: .82; }
+}
+
+/* Lead-Change Team-Color Light Sweep (1-shot composited transform + opacity) */
+.hz-fx > .hz-sweep {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  left: -45%;
+  width: 56%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    color-mix(in srgb, var(--hz-sweep-col, #38bdf8) 18%, transparent) 24%,
+    color-mix(in srgb, var(--hz-sweep-col, #38bdf8) 62%, #ffffff) 50%,
+    color-mix(in srgb, var(--hz-sweep-col, #38bdf8) 18%, transparent) 76%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+}
+.hz-fx > .hz-sweep.hz-sweeping {
+  animation: hzLeadSweep 880ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes hzLeadSweep {
+  0%   { opacity: 0;   transform: translate3d(-115%, 0, 0) skewX(-18deg); }
+  18%  { opacity: .86; }
+  68%  { opacity: .55; }
+  100% { opacity: 0;   transform: translate3d(340%, 0, 0) skewX(-18deg); }
+}
+
+/* 3b. Tactile Specular Hover (desktop) & Touch-Active (mobile) Sheen — pure CSS gradient + transform */
+.hz-fx > .hz-sheen {
+  position: absolute;
+  inset: -15% -35%;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--hz-sheen-grad);
+  transform: translate3d(-58%, 0, 0) skewX(-16deg);
+  transition: transform 520ms cubic-bezier(.22, 1, .36, 1), opacity 240ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #list .game.rt:hover > .hz-fx > .hz-sheen,
+  .jb-tile[role="button"]:hover > .hz-fx > .hz-sheen {
+    opacity: 1;
+    transform: translate3d(42%, 0, 0) skewX(-16deg);
+  }
+}
+#list .game.rt:active > .hz-fx > .hz-sheen,
+.jb-tile[role="button"]:active > .hz-fx > .hz-sheen {
+  opacity: .92;
+  transform: translate3d(8%, 0, 0) skewX(-16deg);
+  transition: opacity 80ms ease, transform 140ms ease-out;
+}
+#list .game.rt:active {
+  transform: translateY(1.5px);
+  transition: transform 75ms ease;
+}
+/* Beat desktop hover lift (translate -2.5px !important) so a press still settles down. */
+@media (hover: hover) and (pointer: fine) {
+  #list .game.rt:hover:active {
+    transform: translateY(1.5px) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #list .game.rt:active,
+  #list .game.rt:hover:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* 2a. Smooth Gliding Markers — mini-field ball/puck & win-probability needle/bars */
+.hudt .fmkr,
+.hudt .tug-puck,
+.v3-turf-ball,
+.v3-turf-los,
+.v3-turf-fd,
+.jb-field-ball,
+#list .game.rt .mp-bar .mp-tick {
+  transition: left 560ms cubic-bezier(.22, 1, .36, 1), transform 560ms cubic-bezier(.22, 1, .36, 1);
+}
+.hudt .tug i,
+.rt-wpb i,
+#list .game.rt .mp-bar .mp-seg,
+.jb-wp-track i {
+  transition: width 560ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 2b. Mechanical Score Flip Upgrade — piggybacks on .rt-score.la-pop .la-sc-swap (NO recessed dark box at rest!) */
+.rt-score.la-pop {
+  perspective: 320px;
+}
+.rt-score.la-pop .la-sc-swap::before {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--popc, #38bdf8) 28%, rgba(15, 23, 42, .88)) 0%,
+    rgba(15, 23, 42, .88) 49%,
+    rgba(2, 6, 23, .95) 51%,
+    color-mix(in srgb, var(--popc, #38bdf8) 22%, rgba(15, 23, 42, .90)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .20),
+    0 0 0 1px color-mix(in srgb, var(--popc, #38bdf8) 55%, transparent),
+    0 2px 8px color-mix(in srgb, var(--popc, #38bdf8) 32%, rgba(0, 0, 0, .42));
+}
+.rt-score.la-pop .la-sc-old {
+  animation-name: hzMechOld;
+  animation-duration: .26s;
+  animation-timing-function: cubic-bezier(.45, .05, .55, .95);
+}
+.rt-score.la-pop .la-sc-new {
+  animation-name: hzMechNew, hzMechAccentFlash;
+  animation-duration: .64s, 1.35s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1), ease-out;
+}
+@keyframes hzMechOld {
+  0%   { opacity: 1;   transform: translateY(0)    rotateX(0deg); }
+  80%  { opacity: .35; transform: translateY(14%)  rotateX(-84deg); }
+  100% { opacity: 0;   transform: translateY(20%)  rotateX(-90deg); }
+}
+@keyframes hzMechNew {
+  0%, 36% { opacity: 0;  transform: translateY(-18%) rotateX(88deg); }
+  40%     { opacity: .7; transform: translateY(-10%) rotateX(78deg); }
+  74%     { opacity: 1;  transform: translateY(3%)   rotateX(-8deg); }
+  88%     { opacity: 1;  transform: translateY(-1%)  rotateX(2.5deg); }
+  100%    { opacity: 1;  transform: translateY(0)    rotateX(0deg); }
+}
+@keyframes hzMechAccentFlash {
+  0%, 48% {
+    color: color-mix(in srgb, var(--popc, #38bdf8) 72%, #ffffff);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--popc, #38bdf8) 85%, transparent), 0 1px 2px rgba(0, 0, 0, .65);
+  }
+  100% {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+  }
+}
+html[data-theme="daylight"] .rt-score.la-pop .la-sc-swap::before {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--popc, #0284c7) 14%, #f8fafc) 0%,
+    #f1f5f9 49%,
+    #e2e8f0 51%,
+    color-mix(in srgb, var(--popc, #0284c7) 12%, #f1f5f9) 100%
+  );
+  box-shadow: inset 0 1px 0 #ffffff, 0 0 0 1px color-mix(in srgb, var(--popc, #0284c7) 42%, transparent), 0 2px 6px rgba(15, 23, 42, .16);
+}
+html[data-theme="daylight"] .rt-score.la-pop .la-sc-new {
+  animation-name: hzMechNew, hzMechAccentFlashLight;
+}
+@keyframes hzMechAccentFlashLight {
+  0%, 48% {
+    color: color-mix(in srgb, var(--popc, #0284c7) 85%, #0f172a);
+    text-shadow: 0 0 8px color-mix(in srgb, var(--popc, #0284c7) 35%, transparent);
+  }
+  100% {
+    text-shadow: none;
+  }
+}
+
+/* Jumbotron mechanical score flip (1-shot on score delta) */
+.jb-sc.hz-jb-flip {
+  display: inline-grid;
+  place-items: center;
+  perspective: 360px;
+}
+.jb-sc.hz-jb-flip > .hz-jb-old,
+.jb-sc.hz-jb-flip > .hz-jb-new {
+  grid-area: 1 / 1;
+  font-style: normal;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.jb-sc.hz-jb-flip > .hz-jb-old {
+  animation: hzMechOld .28s cubic-bezier(.45, .05, .55, .95) forwards;
+}
+.jb-sc.hz-jb-flip > .hz-jb-new {
+  animation: hzMechNew .66s cubic-bezier(.22, 1, .36, 1) forwards, hzMechAccentFlash 1.3s ease-out forwards;
+}
+
+/* 3a. "Live Heartbeat" Poll Shimmer across top live status pill (#note-pill) */
+#note-pill.note-pill {
+  position: relative;
+  overflow: hidden;
+}
+#note-pill.note-pill::after {
+  content: '';
+  position: absolute;
+  inset: -4px -25%;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--hz-shimmer-grad);
+  transform: translate3d(-115%, 0, 0) skewX(-18deg);
+  will-change: transform, opacity;
+}
+#note-pill.note-pill.hz-shimmer::after {
+  animation: hzPollShimmer 860ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+#note-pill.note-pill.hz-shimmer .note-dot {
+  animation: hzDotBeat 760ms cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes hzPollShimmer {
+  0%   { opacity: 0;   transform: translate3d(-115%, 0, 0) skewX(-18deg); }
+  22%  { opacity: 1; }
+  80%  { opacity: .75; }
+  100% { opacity: 0;   transform: translate3d(215%, 0, 0) skewX(-18deg); }
+}
+@keyframes hzDotBeat {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.48); }
+  100% { transform: scale(1); }
+}
+
+/* 4. Smart Momentum Callout Chips (compact, inline, zero card-row misalignment) */
+.hz-mom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 152px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: .59rem;
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--hz-chip-fg);
+  background: var(--hz-chip-bg);
+  border: 1px solid var(--hz-chip-bd);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 1px 3px rgba(0, 0, 0, .28);
+  animation: hzChipIn 320ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.hz-mom-chip.hz-mom-run {
+  border-color: color-mix(in srgb, var(--hz-chip-accent, #38bdf8) 65%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hz-chip-accent, #38bdf8) 28%, rgba(15, 23, 42, .88)), rgba(15, 23, 42, .92));
+  color: #f8fafc;
+}
+.hz-mom-chip.hz-mom-lead {
+  border-color: rgba(251, 191, 36, .58);
+  background: linear-gradient(180deg, rgba(217, 119, 6, .34), rgba(15, 23, 42, .90));
+  color: #fef3c7;
+}
+.hz-mom-chip.hz-mom-rz {
+  border-color: rgba(248, 113, 113, .70);
+  background: linear-gradient(180deg, rgba(220, 38, 38, .44), rgba(127, 29, 29, .86));
+  color: #fff1f2;
+}
+html[data-theme="daylight"] .hz-mom-chip.hz-mom-run {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hz-chip-accent, #0284c7) 16%, #ffffff), #f1f5f9);
+  border-color: color-mix(in srgb, var(--hz-chip-accent, #0284c7) 52%, transparent);
+  color: #0f172a;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(15, 23, 42, .10);
+}
+html[data-theme="daylight"] .hz-mom-chip.hz-mom-lead {
+  background: linear-gradient(180deg, #fef3c7, #fde68a);
+  border-color: rgba(180, 83, 9, .45);
+  color: #78350f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(15, 23, 42, .08);
+}
+html[data-theme="daylight"] .hz-mom-chip.hz-mom-rz {
+  background: linear-gradient(180deg, #fee2e2, #fecaca);
+  border-color: rgba(185, 28, 28, .45);
+  color: #991b1b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 1px 2px rgba(15, 23, 42, .08);
+}
+body.compact .hz-mom-chip { display: none !important; }
+.jb-tile .hz-mom-chip {
+  font-size: clamp(9px, .95cqi, 13px);
+  padding: 2px 8px;
+  max-width: 190px;
+}
+.jb-tile.is-compact .hz-mom-chip { display: none; }
+@container (max-width: 360px) {
+  .jb-tile .hz-mom-chip { display: none; }
+}
+@keyframes hzChipIn {
+  0%   { opacity: 0; transform: translateY(-2px) scale(.94); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Reduced-Motion & Effects-Off Full Guards (disables breathing, sweeps, flips, shimmer, sheen) */
+@media (prefers-reduced-motion: reduce) {
+  .hz-fx > .hz-breath,
+  .hz-fx > .hz-sweep,
+  .hz-fx > .hz-sweep.hz-sweeping,
+  #note-pill.note-pill::after,
+  #note-pill.note-pill.hz-shimmer::after,
+  #note-pill.note-pill.hz-shimmer .note-dot,
+  .jb-sc.hz-jb-flip > .hz-jb-old,
+  .jb-sc.hz-jb-flip > .hz-jb-new,
+  .hz-mom-chip,
+  .rt-score.la-pop .la-sc-old,
+  .rt-score.la-pop .la-sc-new,
+  html[data-theme="daylight"] .rt-score.la-pop .la-sc-old,
+  html[data-theme="daylight"] .rt-score.la-pop .la-sc-new {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rt-score.la-pop .la-sc-old { opacity: 0 !important; }
+  .rt-score.la-pop .la-sc-new { opacity: 1 !important; transform: none !important; }
+  .hz-fx > .hz-breath { opacity: 0 !important; }
+  .hz-fx > .hz-sheen { display: none !important; }
+  .jb-sc.hz-jb-flip > .hz-jb-old { opacity: 0 !important; }
+  .jb-sc.hz-jb-flip > .hz-jb-new { opacity: 1 !important; transform: none !important; }
+  .hudt .fmkr, .hudt .tug-puck, .v3-turf-ball, .v3-turf-los, .v3-turf-fd,
+  .jb-field-ball, #list .game.rt .mp-bar .mp-tick,
+  .hudt .tug i, .rt-wpb i, #list .game.rt .mp-bar .mp-seg, .jb-wp-track i {
+    transition: none !important;
+  }
+}
+html[data-rm="1"] .hz-fx > .hz-breath,
+html[data-rm="1"] .hz-fx > .hz-sweep,
+html[data-rm="1"] .hz-fx > .hz-sweep.hz-sweeping,
+html[data-rm="1"] #note-pill.note-pill::after,
+html[data-rm="1"] #note-pill.note-pill.hz-shimmer::after,
+html[data-rm="1"] #note-pill.note-pill.hz-shimmer .note-dot,
+html[data-rm="1"] .jb-sc.hz-jb-flip > .hz-jb-old,
+html[data-rm="1"] .jb-sc.hz-jb-flip > .hz-jb-new,
+html[data-rm="1"] .hz-mom-chip,
+html[data-effects="off"] .hz-fx > .hz-breath,
+html[data-effects="off"] .hz-fx > .hz-sweep,
+html[data-effects="off"] .hz-fx > .hz-sweep.hz-sweeping {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-rm="1"] .hz-fx > .hz-breath,
+html[data-effects="off"] .hz-fx > .hz-breath { opacity: 0 !important; }
+html[data-rm="1"] .hz-fx > .hz-sheen { display: none !important; }
+html[data-rm="1"] .hudt .fmkr,
+html[data-rm="1"] .hudt .tug-puck,
+html[data-rm="1"] .v3-turf-ball,
+html[data-rm="1"] .v3-turf-los,
+html[data-rm="1"] .v3-turf-fd,
+html[data-rm="1"] .jb-field-ball,
+html[data-rm="1"] #list .game.rt .mp-bar .mp-tick,
+html[data-rm="1"] .hudt .tug i,
+html[data-rm="1"] .rt-wpb i,
+html[data-rm="1"] #list .game.rt .mp-bar .mp-seg,
+html[data-rm="1"] .jb-wp-track i {
+  transition: none !important;
+}
+
+
 </style>
 </head>
 <body>
@@ -7560,8 +8007,8 @@ html[data-theme="daylight"] dialog#detail.sched-mode .sched-close{color:#0f172a;
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.7';
-const APP_CODENAME = 'Gelato';
+const APP_VERSION = '2.8';
+const APP_CODENAME = 'Hazelnut';
 
 const FEATURES = Object.freeze({
   marketPulse: true,
@@ -7578,6 +8025,7 @@ const FEATURES = Object.freeze({
   tvCommandCenter: false,
   watchSlip: true,
   jumbotron: true,
+  livingMotion: true,
   liveSimulator: IS_PREVIEW_BUILD,
 });
 
@@ -8952,7 +9400,7 @@ function trySurgicalPatch(oldEl, newEl) {
   // SD-97d: has-smart-tab toggles with the tab tray; ignore it here and sync it below instead of rebuilding the card.
   const _noTab = c => String(c || '').split(/\s+/).filter(t => t && t !== 'has-smart-tab').join(' ');
   if (_noTab(oldEl.className) !== _noTab(newEl.className)) return false;
-  const _noTray = k => k.filter(c => !(c.classList && (c.classList.contains('smart-tab-row') || c.classList.contains('evt-deco'))));
+  const _noTray = k => k.filter(c => !(c.classList && (c.classList.contains('smart-tab-row') || c.classList.contains('evt-deco') || c.classList.contains('hz-fx'))));
   const oKids = _noTray(_directContentKids(oldEl)), nKids = _noTray(_directContentKids(newEl));
   if (oKids.length !== nKids.length) return false;
   for (let i = 0; i < oKids.length; i++) {
@@ -23260,7 +23708,7 @@ document.addEventListener('click', e => {
   const S = {
     open: false,
     mode: saved.mode === 'isolate' ? 'isolate' : 'redzone', // 'isolate' | 'redzone'
-    isoLayout: [1, 2, 4, 8].includes(saved.isoLayout) ? saved.isoLayout : 2,
+    isoLayout: [1, 2, 4, 6, 8].includes(saved.isoLayout) ? saved.isoLayout : 2,
     isoKeys: Array.isArray(saved.isoKeys) ? saved.isoKeys.slice(0, 8) : [],
     rzScope: saved.rzScope === 'all' ? 'all' : 'football',  // 'football' | 'all'
     autoSwitch: saved.autoSwitch !== false,
@@ -23761,7 +24209,7 @@ document.addEventListener('click', e => {
       : (opts.isDual ? '<span class="jb-alert rz">DOUBLE RED ZONE</span>' : '');
 
     if (opts.isRail) {
-      return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-pin="' + esc(key) + '" role="button" tabindex="0" aria-label="Pin ' + esc(A.name + ' vs ' + H.name) + ' to Hero">'
+      return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-key="' + esc(key) + '" data-jb-pin="' + esc(key) + '" role="button" tabindex="0" aria-label="Pin ' + esc(A.name + ' vs ' + H.name) + ' to Hero">'
         + '<div class="jb-thdr"><div class="jb-thdr-l"><span class="jb-lg">' + esc(sp.toUpperCase()) + '</span><span class="jb-clk live-dot">' + esc(clk) + '</span>' + tvBadge(g) + '</div><div class="jb-thdr-r">' + alertPillHTML(it) + '</div></div>'
         + '<div class="jb-rail-rows">'
         +   '<div class="jb-rail-row">' + teamLogoHTML(A, 72) + '<span class="jb-tnm">' + rankHTML(A) + (possA ? '<i class="jb-poss-dot"></i>' : '') + esc(A.full || A.name) + '</span><span class="jb-sc ' + (aLead ? 'lead' : hLead ? 'trail' : '') + '">' + esc(A.score ?? '0') + '</span></div>'
@@ -23772,7 +24220,7 @@ document.addEventListener('click', e => {
         + '</article>';
     }
 
-    return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '">'
+    return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-key="' + esc(key) + '">'
       + '<div class="jb-thdr">'
       +   '<div class="jb-thdr-l"><span class="jb-lg">' + esc(sp.toUpperCase()) + '</span><span class="jb-clk live-dot">' + esc(clk) + '</span>' + tvBadge(g) + oddsPillHTML(g) + venueHTML(g) + '</div>'
       +   '<div class="jb-thdr-r">' + pinChip + alertPillHTML(it) + '</div>'
@@ -23891,7 +24339,7 @@ document.addEventListener('click', e => {
             + '<span>' + (on ? '✓' : '+') + '</span></button>';
         }).join('')
       : '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:18px;font-size:13px">No live games available to pick right now.</div>';
-    const cap = S.isoLayout === 8 ? 8 : 4;
+    const cap = S.isoLayout === 8 ? 8 : 6;
     return '<div class="jb-picker" role="dialog" aria-label="Pick live games">'
       + '<div class="jb-pk-hd"><h4>Pick Live Games (' + Math.min(S.isoKeys.length, cap) + '/' + cap + ' selected)</h4><button type="button" class="jb-btn" data-jb-picker-close>Done</button></div>'
       + '<div class="jb-pk-list">' + items + '</div></div>';
@@ -23966,7 +24414,7 @@ document.addEventListener('click', e => {
     const cls = ['jb-tile', 'is-compact', rz ? 'is-rz' : (crunch ? 'is-crunch' : '')].filter(Boolean).join(' ');
     const leaders = leaderPills(g, 1);
     const miniLs = g.state === 'in' ? linescoreHTML(g, sp) : '';
-    return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-focus="' + esc(key) + '" role="button" tabindex="0" aria-label="Open ' + esc((A.full || A.name) + ' vs ' + (H.full || H.name)) + '">'
+    return '<article class="' + cls + '" style="--ca-bg:' + caBg + ';--ch-bg:' + chBg + '" data-jb-key="' + esc(key) + '" data-jb-focus="' + esc(key) + '" role="button" tabindex="0" aria-label="Open ' + esc((A.full || A.name) + ' vs ' + (H.full || H.name)) + '">'
       + '<div class="jb-thdr"><div class="jb-thdr-l"><span class="jb-lg">' + esc(sp.toUpperCase()) + '</span><span class="jb-clk live-dot">' + esc(clk) + '</span>' + tvBadge(g) + oddsPillHTML(g) + '</div>'
       + '<div class="jb-thdr-r">' + alertPillHTML(it) + '</div></div>'
       + '<div class="jb-crows">'
@@ -23987,7 +24435,7 @@ document.addEventListener('click', e => {
     const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
     const modeControls = S.mode === 'isolate'
       ? '<div class="jb-seg" role="group" aria-label="Isolate grid layout">'
-        + [1, 2, 4].map(n => '<button type="button" class="' + (S.isoLayout === n ? 'on' : '') + '" data-jb-iso-n="' + n + '" aria-label="' + n + '-Up">' + n + '</button>').join('')
+        + [1, 2, 4, 6].map(n => '<button type="button" class="' + (S.isoLayout === n ? 'on' : '') + '" data-jb-iso-n="' + n + '" aria-label="' + n + '-Up">' + n + '</button>').join('')
         + '<button type="button" class="' + (S.isoLayout === 8 ? 'on' : '') + '" data-jb-iso-n="8">8 · Compact</button>'
         + '</div>'
         + '<button type="button" class="jb-btn ghost' + (S.pickerOpen ? ' on' : '') + '" data-jb-picker-toggle>Games (' + Math.min(S.isoKeys.length, S.isoLayout) + '/' + S.isoLayout + ')</button>'
@@ -24047,7 +24495,7 @@ document.addEventListener('click', e => {
         stageHTML = '<div class="jb-grid ' + compactGridClass(chosen.length) + '">' + chosen.map(x => compactTileHTML(x)).join('') + '</div>';
       } else {
         chosen.forEach(x => shownKeys.add(x.key));
-        const gridCls = chosen.length === 1 && S.isoLayout === 1 ? 'iso-1' : (S.isoLayout === 2 ? 'iso-2' : (S.isoLayout === 4 ? 'iso-4' : 'iso-1'));
+        const gridCls = S.isoLayout === 6 ? 'iso-6' : (chosen.length === 1 && S.isoLayout === 1 ? 'iso-1' : (S.isoLayout === 2 ? 'iso-2' : (S.isoLayout === 4 ? 'iso-4' : 'iso-1')));
         let slots = chosen.map(x => tileHTML(x, {})).join('');
         for (let k = chosen.length; k < S.isoLayout; k++) {
           slots += '<button type="button" class="jb-empty-slot" data-jb-picker-toggle><span>+ Pick Game</span><small style="font-size:12px;opacity:.75">' + allLive.length + ' live available</small></button>';
@@ -24067,7 +24515,8 @@ document.addEventListener('click', e => {
         shownKeys.add(plan.hero.key);
         stageHTML = '<div class="jb-grid iso-1">' + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key }) + '</div>';
       } else {
-        const railSlice = plan.rail.slice(0, 3);
+        const wideRz = window.innerWidth >= 1360 && window.innerWidth > window.innerHeight;
+        const railSlice = plan.rail.slice(0, wideRz && plan.rail.length >= 4 ? 5 : 3);
         shownKeys.add(plan.hero.key);
         railSlice.forEach(x => shownKeys.add(x.key));
         stageHTML = '<div class="jb-grid rz-hero">'
@@ -24168,12 +24617,12 @@ document.addEventListener('click', e => {
       const pk = t.closest('[data-jb-pick-toggle]');
       if (pk) {
         const k = pk.dataset.jbPickToggle;
-        const cap = S.isoLayout === 8 ? 8 : 4;
+        const cap = S.isoLayout === 8 ? 8 : 6;
         if (S.isoKeys.includes(k)) S.isoKeys = S.isoKeys.filter(x => x !== k);
         else {
           if (S.isoKeys.length >= cap) S.isoKeys.shift();
           S.isoKeys.push(k);
-          if (S.isoLayout !== 8 && S.isoKeys.length > S.isoLayout) S.isoLayout = S.isoKeys.length <= 2 ? 2 : 4;
+          if (S.isoLayout !== 8 && S.isoKeys.length > S.isoLayout) S.isoLayout = S.isoKeys.length <= 2 ? 2 : (S.isoKeys.length <= 4 ? 4 : 6);
         }
         persist(); renderJumbotron(); return;
       }
@@ -24481,6 +24930,638 @@ document.addEventListener('click', e => {
     _pollStats: () => ({ running: jbPollStats.running, calls: jbPollStats.calls.slice(), last: Object.assign({}, lastJbFetchAt), shown: [...lastShownKeys], busy: jbPollBusy }),
     _smartPollTick: () => jbPollSlot(),
     _setState: patch => { Object.assign(S, patch || {}); if (S.open) renderJumbotron(); },
+  };
+})();
+// ===== v2.8 "Hazelnut" — Living Motion Module (ZERO new API calls, ZERO monkey-patching, ZERO audio) =====
+(function initLivingMotion() {
+  if (!FEATURES || !FEATURES.livingMotion) return;
+
+  const HIST_MAX = 140;
+  const SWEEP_MS = 950;
+  const FLIP_MS = 1350;
+  const FB_SPORTS = new Set(['nfl', 'cfb']);
+
+  // Per-game poll delta history (gid -> state)
+  const hist = new Map();
+  // Previous marker percentage positions for batched FLIP glide across innerHTML re-renders
+  const posMem = new Map();
+  // Track last poll timestamp for #note-pill Live Heartbeat shimmer
+  let lastPollTs = 0;
+  let shimmerTimer = 0;
+  let jbObserver = null;
+  let jbRaf = 0;
+
+  function isMotionReduced() {
+    try {
+      if (document.documentElement.dataset.rm === '1') return true;
+      if (document.documentElement.dataset.effects === 'off') return true;
+      if (typeof reduceMotion === 'function' && reduceMotion()) return true;
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch { return false; }
+  }
+
+  function safeHex(c, fallback) {
+    const s = String(c || '').trim().replace(/^#/, '');
+    if (/^[0-9a-f]{6}$/i.test(s)) return '#' + s;
+    if (/^[0-9a-f]{3}$/i.test(s)) return '#' + s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    return fallback || '#38bdf8';
+  }
+
+  function ordinal(n) {
+    const v = n % 100;
+    if (v >= 11 && v <= 13) return n + 'TH';
+    const r = n % 10;
+    return n + (r === 1 ? 'ST' : r === 2 ? 'ND' : r === 3 ? 'RD' : 'TH');
+  }
+
+  function runThreshold(sp) {
+    if (sp === 'nba') return 8;
+    if (sp === 'nfl' || sp === 'cfb') return 10;
+    if (sp === 'nhl' || sp === 'mlb') return 3;
+    return 99;
+  }
+
+  function safeIsRedZone(g, sp) {
+    if (!g || g.state !== 'in') return false;
+    try {
+      if (typeof isRedZoneGame === 'function' && isRedZoneGame(g)) return true;
+    } catch {}
+    if (FB_SPORTS.has(sp) && g.sit && g.sit.isRedZone) return true;
+    return false;
+  }
+
+  function safeIsCrunch(g, sp) {
+    if (!g || g.state !== 'in') return false;
+    try {
+      if (typeof isCrunchGame === 'function' && isCrunchGame(g)) return true;
+    } catch {}
+    const p = Number(g.period || 0);
+    if ((sp === 'nfl' || sp === 'cfb' || sp === 'nba') && p >= 5) return true;
+    if (sp === 'nhl' && p >= 4) return true;
+    if (sp === 'mlb' && p >= 10) return true;
+    return false;
+  }
+
+  function computeTension(g, sp) {
+    if (!g || g.state !== 'in') return '';
+    if (safeIsRedZone(g, sp)) return 'hot';
+    try {
+      if (typeof fbImpactState === 'function') {
+        const imp = fbImpactState(g);
+        if (imp && (imp.kind === 'rz' || imp.kind === 'goal' || imp.kind === 'td')) return 'hot';
+      }
+    } catch {}
+    if (safeIsCrunch(g, sp)) return 'warm';
+    // Match Jumbotron safeCrunch: NFL/CFB 4th quarter with <= 4:00 left, or OT, and margin <= 8.
+    if (FB_SPORTS.has(sp)) {
+      let broken = false;
+      try { broken = typeof isGameBreak === 'function' && isGameBreak(g); } catch {}
+      if (!broken) {
+        const a = parseFloat(g.teams?.[0]?.score), h = parseFloat(g.teams?.[1]?.score);
+        const p = +g.period || 0;
+        const secs = typeof clockSecs === 'function' ? clockSecs(g.clock) : null;
+        if (Number.isFinite(a) && Number.isFinite(h) && secs != null && secs > 0 && ((p === 4 && secs <= 240) || p > 4) && Math.abs(a - h) <= 8) return 'warm';
+      }
+    }
+    const d = String(g.detail || '').toUpperCase();
+    if (/\bOT\b|OVERTIME|SO\b|SHOOTOUT|POWER PLAY|BASES LOADED/.test(d)) return 'warm';
+    return 'calm';
+  }
+
+  // Gather live games from already-fetched pools (ZERO network requests)
+  function collectLiveMap() {
+    const out = new Map();
+    const curSp = (typeof sport === 'string' && sport) ? sport : 'nfl';
+    if (Array.isArray(typeof games !== 'undefined' ? games : null)) {
+      for (const g of games) {
+        if (!g || !g.id || !Array.isArray(g.teams) || g.teams.length < 2) continue;
+        const sp = g._laSport || curSp;
+        out.set(sp + ':' + String(g.id), { g, sp, gid: sp + ':' + String(g.id) });
+      }
+    }
+    if (window.__allLivePool && typeof window.__allLivePool.entries === 'function') {
+      for (const [k, g] of window.__allLivePool.entries()) {
+        if (!g || !g.id || !Array.isArray(g.teams) || g.teams.length < 2) continue;
+        const sp = g._laSport || String(k).split(':')[0] || curSp;
+        const gid = sp + ':' + String(g.id);
+        if (!out.has(gid)) out.set(gid, { g, sp, gid });
+      }
+    }
+    return out;
+  }
+
+  // Update per-game delta history (scoring runs, lead changes, score deltas, Red Zone)
+  function ingestPoll(liveMap, now) {
+    now = now || Date.now();
+    const activeIds = new Set();
+
+    for (const [gid, item] of liveMap.entries()) {
+      const { g, sp } = item;
+      if (g.state !== 'in') {
+        hist.delete(gid);
+        continue;
+      }
+      activeIds.add(gid);
+      const sA = parseFloat(g.teams[0]?.score);
+      const sH = parseFloat(g.teams[1]?.score);
+      const nA = Number.isFinite(sA) ? sA : 0;
+      const nH = Number.isFinite(sH) ? sH : 0;
+      const curLead = nA > nH ? 'a' : (nH > nA ? 'h' : 't');
+      const rz = safeIsRedZone(g, sp);
+      const tension = computeTension(g, sp);
+
+      let rec = hist.get(gid);
+      if (!rec) {
+        rec = {
+          gid, sp,
+          sA: nA, sH: nH,
+          prevA: nA, prevH: nH,
+          lead: curLead,
+          lastNonZeroLead: curLead === 't' ? '' : curLead,
+          leadChanges: 0,
+          leadSweepAt: 0,
+          leadColor: '',
+          scoreFlipAt: [0, 0],
+          scoreFlipFrom: [nA, nH],
+          scoreFlipColor: ['', ''],
+          runTeam: -1,
+          runPts: 0,
+          rz,
+          tension,
+          seenAt: now,
+        };
+        // Seed run from existing laRuns if already active so mid-run loads stay seamless
+        try {
+          if (typeof laRuns !== 'undefined' && laRuns && typeof laRuns.get === 'function') {
+            const lr = laRuns.get(String(g.id));
+            if (lr && lr.pts > 0 && (lr.team === 0 || lr.team === 1)) {
+              rec.runTeam = lr.team;
+              rec.runPts = lr.pts;
+            }
+          }
+        } catch {}
+        hist.set(gid, rec);
+        continue;
+      }
+
+      const dA = nA - rec.sA;
+      const dH = nH - rec.sH;
+
+      // Score flip tracking (for Jumbotron tiles & telemetry)
+      if (dA > 0) {
+        rec.scoreFlipFrom[0] = rec.sA;
+        rec.scoreFlipAt[0] = now;
+        rec.scoreFlipColor[0] = safeHex(g.teams[0]?.color, '#38bdf8');
+      }
+      if (dH > 0) {
+        rec.scoreFlipFrom[1] = rec.sH;
+        rec.scoreFlipAt[1] = now;
+        rec.scoreFlipColor[1] = safeHex(g.teams[1]?.color, '#38bdf8');
+      }
+
+      // Scoring run computation from poll deltas
+      if (dA > 0 && dH === 0) {
+        if (rec.runTeam === 0) rec.runPts += dA;
+        else { rec.runTeam = 0; rec.runPts = dA; }
+      } else if (dH > 0 && dA === 0) {
+        if (rec.runTeam === 1) rec.runPts += dH;
+        else { rec.runTeam = 1; rec.runPts = dH; }
+      } else if (dA > 0 && dH > 0) {
+        rec.runTeam = -1;
+        rec.runPts = 0;
+      }
+
+      // Lead-change detection (including flips across a tie)
+      if (curLead !== 't') {
+        if (rec.lastNonZeroLead && rec.lastNonZeroLead !== curLead) {
+          rec.leadChanges += 1;
+          rec.leadSweepAt = now;
+          const leadTeam = curLead === 'a' ? g.teams[0] : g.teams[1];
+          rec.leadColor = safeHex(leadTeam?.color, '#38bdf8');
+        }
+        rec.lastNonZeroLead = curLead;
+      }
+
+      rec.prevA = rec.sA;
+      rec.prevH = rec.sH;
+      rec.sA = nA;
+      rec.sH = nH;
+      rec.lead = curLead;
+      rec.rz = rz;
+      rec.tension = tension;
+      rec.seenAt = now;
+    }
+
+    // Keep in-memory history strictly bounded
+    if (hist.size > HIST_MAX) {
+      for (const [k, v] of hist.entries()) {
+        if (!activeIds.has(k) && (now - (v.seenAt || 0) > 120000)) hist.delete(k);
+        if (hist.size <= HIST_MAX) break;
+      }
+    }
+  }
+
+  // Compute the single highest-priority earned momentum chip for a live game
+  function computeMomentumChip(rec, g) {
+    if (!rec || !g || g.state !== 'in') return null;
+    const sp = rec.sp;
+    const need = runThreshold(sp);
+
+    if (rec.runTeam >= 0 && rec.runPts >= need) {
+      const t = g.teams[rec.runTeam];
+      const ab = (t && t.name) ? String(t.name).slice(0, 5) : '';
+      return {
+        tone: 'run',
+        text: '⚡ ' + (ab ? ab + ' ' : '') + rec.runPts + '-0 RUN',
+        color: safeHex(t && t.color, '#38bdf8'),
+        key: 'run:' + rec.runTeam + ':' + rec.runPts,
+      };
+    }
+    if (rec.leadChanges >= 2) {
+      return {
+        tone: 'lead',
+        text: '⇄ ' + ordinal(rec.leadChanges) + ' LEAD CHG',
+        color: '#f59e0b',
+        key: 'lead:' + rec.leadChanges,
+      };
+    }
+    if (rec.rz && FB_SPORTS.has(sp)) {
+      return {
+        tone: 'rz',
+        text: '🔴 RZ THREAT',
+        color: '#ef4444',
+        key: 'rz:1',
+      };
+    }
+    return null;
+  }
+
+  // Ensure the dedicated .hz-fx overlay exists inside a card or Jumbotron tile
+  function ensureFxLayer(el) {
+    let fx = el.querySelector(':scope > .hz-fx');
+    if (!fx) {
+      fx = document.createElement('span');
+      fx.className = 'hz-fx';
+      fx.setAttribute('aria-hidden', 'true');
+      fx.innerHTML = '<i class="hz-breath"></i><i class="hz-sweep"></i><i class="hz-sheen"></i>';
+      el.prepend(fx);
+    }
+    return fx;
+  }
+
+  // Fire a 1-shot lead-change team-color light sweep cleanly
+  function triggerSweep(el, color, sweepAt) {
+    if (!el || isMotionReduced()) return;
+    if (sweepAt && el.dataset.hzSweepAt === String(sweepAt)) return;
+    const fx = ensureFxLayer(el);
+    const sw = fx.querySelector('.hz-sweep');
+    if (!sw) return;
+    if (sweepAt) el.dataset.hzSweepAt = String(sweepAt);
+    sw.style.setProperty('--hz-sweep-col', safeHex(color, '#38bdf8'));
+    sw.classList.remove('hz-sweeping');
+    void sw.offsetWidth;
+    sw.classList.add('hz-sweeping');
+    clearTimeout(sw._hzT);
+    sw._hzT = setTimeout(() => { sw.classList.remove('hz-sweeping'); }, SWEEP_MS);
+  }
+
+  // Trigger 1-shot Live Heartbeat shimmer on #note-pill
+  function triggerPollShimmer() {
+    if (isMotionReduced()) return;
+    const pill = document.getElementById('note-pill');
+    if (!pill) return;
+    pill.classList.remove('hz-shimmer');
+    void pill.offsetWidth;
+    pill.classList.add('hz-shimmer');
+    clearTimeout(shimmerTimer);
+    shimmerTimer = setTimeout(() => {
+      pill.classList.remove('hz-shimmer');
+    }, 920);
+  }
+
+  // Parse a percentage CSS inline value (e.g., "64.2%")
+  function parsePct(val) {
+    if (!val || typeof val !== 'string') return null;
+    const m = /(-?\d+(?:\.\d+)?)%/.exec(val);
+    return m ? parseFloat(m[1]) : null;
+  }
+
+  // Batched FLIP glide so markers glide smoothly even when innerHTML recreates DOM nodes
+  function collectAndGlideMarkers(containers) {
+    if (isMotionReduced() || !containers || !containers.length) return;
+    const pending = [];
+
+    const trackEl = (memKey, el, prop, curPct) => {
+      if (!el || !Number.isFinite(curPct)) return;
+      const prev = posMem.get(memKey);
+      posMem.set(memKey, curPct);
+      if (prev != null && Math.abs(curPct - prev) >= 0.45 && Math.abs(curPct - prev) <= 95) {
+        pending.push({ el, prop, prev, cur: curPct });
+      }
+    };
+
+    for (const { el, keyPrefix } of containers) {
+      const fmkr = el.querySelector('.hudt .fmkr');
+      if (fmkr) trackEl(keyPrefix + ':fmkr', fmkr, 'left', parsePct(fmkr.style.left));
+
+      const puck = el.querySelector('.hudt .tug-puck');
+      if (puck) trackEl(keyPrefix + ':puck', puck, 'left', parsePct(puck.style.left));
+
+      const tugBars = el.querySelectorAll('.hudt .tug > i');
+      if (tugBars.length >= 2) {
+        trackEl(keyPrefix + ':tug0', tugBars[0], 'width', parsePct(tugBars[0].style.width));
+        trackEl(keyPrefix + ':tug1', tugBars[1], 'width', parsePct(tugBars[1].style.width));
+      }
+
+      const turfBall = el.querySelector('.v3-turf-ball');
+      if (turfBall) trackEl(keyPrefix + ':tball', turfBall, 'left', parsePct(turfBall.style.left));
+      const turfLos = el.querySelector('.v3-turf-los');
+      if (turfLos) trackEl(keyPrefix + ':tlos', turfLos, 'left', parsePct(turfLos.style.left));
+      const turfFd = el.querySelector('.v3-turf-fd');
+      if (turfFd) trackEl(keyPrefix + ':tfd', turfFd, 'left', parsePct(turfFd.style.left));
+
+      const wpBars = el.querySelectorAll('.rt-wpb > i');
+      if (wpBars.length >= 2) {
+        trackEl(keyPrefix + ':wp0', wpBars[0], 'width', parsePct(wpBars[0].style.width));
+        trackEl(keyPrefix + ':wp1', wpBars[1], 'width', parsePct(wpBars[1].style.width));
+      }
+
+      const mpSegs = el.querySelectorAll('.mp-bar .mp-seg');
+      if (mpSegs.length >= 2) {
+        trackEl(keyPrefix + ':mp0', mpSegs[0], 'width', parsePct(mpSegs[0].style.width));
+        trackEl(keyPrefix + ':mp1', mpSegs[1], 'width', parsePct(mpSegs[1].style.width));
+      }
+      const mpBar = el.querySelector('.mp-bar');
+      const mpTick = el.querySelector('.mp-bar .mp-tick');
+      if (mpBar && mpTick) {
+        const spv = parsePct(mpBar.style.getPropertyValue('--split'));
+        if (spv != null) trackEl(keyPrefix + ':mptick', mpTick, 'left', spv);
+      }
+
+      const jbBall = el.querySelector('.jb-field-ball');
+      if (jbBall) trackEl(keyPrefix + ':jball', jbBall, 'left', parsePct(jbBall.style.left));
+      const jbWp = el.querySelectorAll('.jb-wp-track > i');
+      if (jbWp.length >= 2) {
+        trackEl(keyPrefix + ':jwp0', jbWp[0], 'width', parsePct(jbWp[0].style.width));
+        trackEl(keyPrefix + ':jwp1', jbWp[1], 'width', parsePct(jbWp[1].style.width));
+      }
+    }
+
+    if (!pending.length) return;
+    // Phase 1: snap to previous positions with transitions suppressed
+    for (const p of pending) {
+      p.el.style.transition = 'none';
+      p.el.style[p.prop] = p.prev + '%';
+    }
+    // Single batched layout commit, then glide to target positions on next frame
+    requestAnimationFrame(() => {
+      for (const p of pending) {
+        p.el.style.transition = '';
+        p.el.style[p.prop] = p.cur + '%';
+      }
+    });
+  }
+
+  // Upsert or remove compact momentum chip on a main card
+  function syncCardMomentumChip(cardEl, chip) {
+    const top = cardEl.querySelector(':scope > .rt-top');
+    if (!top) return;
+    let cur = top.querySelector(':scope > .hz-mom-chip');
+
+    // Suppress duplicate labels already shown in card badges / smart tabs
+    if (chip) {
+      const existingTxt = (
+        (cardEl.querySelector(':scope > .smart-tab-row')?.textContent || '') + ' ' +
+        (top.querySelector(':scope > .rt-tr')?.textContent || '') + ' ' +
+        (cardEl.querySelector(':scope > .v3-moment-strip')?.textContent || '')
+      ).toUpperCase();
+      if (chip.tone === 'rz' && /RED ZONE/.test(existingTxt)) chip = null;
+      else if (chip.tone === 'run' && /\bRUN\b/.test(existingTxt)) chip = null;
+    }
+
+    if (!chip) {
+      if (cur) cur.remove();
+      return;
+    }
+    if (!cur) {
+      cur = document.createElement('span');
+      const lg = top.querySelector(':scope > .rt-lg');
+      if (lg) lg.after(cur);
+      else top.prepend(cur);
+    }
+    const cls = 'hz-mom-chip hz-mom-' + chip.tone;
+    if (cur.className !== cls) cur.className = cls;
+    if (cur.textContent !== chip.text) cur.textContent = chip.text;
+    cur.title = chip.text;
+    cur.style.setProperty('--hz-chip-accent', chip.color);
+  }
+
+  // Apply Living Motion to all cards in #list
+  function syncMainCards(liveMap, now) {
+    const list = document.getElementById('list');
+    if (!list) return;
+    const cards = list.querySelectorAll('article.game.rt');
+    const glideTargets = [];
+
+    for (const el of cards) {
+      // Every raised game card gets the restrained tactile hover/tap sheen layer
+      ensureFxLayer(el);
+
+      const gid = el.dataset.gid;
+      const item = gid ? liveMap.get(gid) : null;
+      const isLive = el.classList.contains('live') && item && item.g.state === 'in';
+
+      if (!isLive) {
+        if (el.hasAttribute('data-hz-tension')) el.removeAttribute('data-hz-tension');
+        syncCardMomentumChip(el, null);
+        continue;
+      }
+
+      const rec = hist.get(gid);
+      const tension = (rec && rec.tension) || computeTension(item.g, item.sp) || 'calm';
+      if (el.getAttribute('data-hz-tension') !== tension) {
+        el.setAttribute('data-hz-tension', tension);
+      }
+
+      if (rec && rec.leadSweepAt && (now - rec.leadSweepAt <= SWEEP_MS)) {
+        triggerSweep(el, rec.leadColor, rec.leadSweepAt);
+      }
+
+      const chip = computeMomentumChip(rec, item.g);
+      syncCardMomentumChip(el, chip);
+
+      glideTargets.push({ el, keyPrefix: 'c:' + gid });
+    }
+
+    collectAndGlideMarkers(glideTargets);
+  }
+
+  // Apply Living Motion to open Jumbotron tiles
+  function syncJumbotronTiles(now) {
+    now = now || Date.now();
+    const jbRoot = document.getElementById('jb-root');
+    if (!jbRoot || jbRoot.hidden) return;
+    const liveMap = collectLiveMap();
+    const tiles = jbRoot.querySelectorAll('article.jb-tile');
+    const glideTargets = [];
+
+    for (const tile of tiles) {
+      ensureFxLayer(tile);
+      const key = tile.dataset.jbKey || tile.dataset.jbPin || tile.dataset.jbFocus || '';
+      const item = key ? liveMap.get(key) : null;
+      const rec = key ? hist.get(key) : null;
+
+      // Tension breathing (live tiles only; compact upcoming tiles stay calm/off)
+      if (item && item.g.state === 'in') {
+        const tension = tile.classList.contains('is-rz')
+          ? 'hot'
+          : (tile.classList.contains('is-crunch') ? 'warm' : ((rec && rec.tension) || 'calm'));
+        if (tile.getAttribute('data-hz-tension') !== tension) {
+          tile.setAttribute('data-hz-tension', tension);
+        }
+      } else if (tile.classList.contains('is-rz')) {
+        tile.setAttribute('data-hz-tension', 'hot');
+      } else if (tile.classList.contains('is-crunch')) {
+        tile.setAttribute('data-hz-tension', 'warm');
+      } else {
+        tile.removeAttribute('data-hz-tension');
+      }
+
+      // Lead-change team-color sweep on Jumbotron tiles
+      if (rec && rec.leadSweepAt && (now - rec.leadSweepAt <= SWEEP_MS)) {
+        triggerSweep(tile, rec.leadColor, rec.leadSweepAt);
+      }
+
+      // Mechanical score flip on Jumbotron tiles when a score increased recently
+      if (rec && !isMotionReduced()) {
+        const scNodes = tile.querySelectorAll('.jb-sc');
+        if (scNodes.length >= 2) {
+          for (let i = 0; i < 2; i++) {
+            const at = rec.scoreFlipAt[i];
+            if (at && (now - at <= FLIP_MS) && scNodes[i].dataset.hzFlipAt !== String(at)) {
+              const curTxt = scNodes[i].textContent.trim();
+              const oldVal = rec.scoreFlipFrom[i];
+              if (String(oldVal) !== curTxt) {
+                scNodes[i].dataset.hzFlipAt = String(at);
+                scNodes[i].style.setProperty('--popc', rec.scoreFlipColor[i] || '#38bdf8');
+                scNodes[i].classList.add('hz-jb-flip');
+                scNodes[i].innerHTML = '<i class="hz-jb-old">' + oldVal + '</i><i class="hz-jb-new">' + curTxt + '</i>';
+              }
+            }
+          }
+        }
+      }
+
+      // Compact momentum chip on non-compact Jumbotron tiles
+      if (!tile.classList.contains('is-compact') && item && rec) {
+        const hdrR = tile.querySelector('.jb-thdr-r');
+        if (hdrR) {
+          let chip = computeMomentumChip(rec, item.g);
+          if (chip && chip.tone === 'rz' && /RED ZONE/i.test(hdrR.textContent || '')) chip = null;
+          let cur = hdrR.querySelector(':scope > .hz-mom-chip');
+          if (!chip) {
+            if (cur) cur.remove();
+          } else {
+            if (!cur) {
+              cur = document.createElement('span');
+              hdrR.prepend(cur);
+            }
+            cur.className = 'hz-mom-chip hz-mom-' + chip.tone;
+            cur.textContent = chip.text;
+            cur.style.setProperty('--hz-chip-accent', chip.color);
+          }
+        }
+      }
+
+      if (key) glideTargets.push({ el: tile, keyPrefix: 'jb:' + key });
+    }
+
+    collectAndGlideMarkers(glideTargets);
+  }
+
+  let bodyObserver = null;
+  function observeJumbotron() {
+    const jbRoot = document.getElementById('jb-root');
+    if (jbRoot && !jbObserver) {
+      jbObserver = new MutationObserver(() => {
+        if (jbRaf) return;
+        jbRaf = requestAnimationFrame(() => {
+          jbRaf = 0;
+          const root = document.getElementById('jb-root');
+          if (root && !root.hidden) syncJumbotronTiles(Date.now());
+        });
+      });
+      jbObserver.observe(jbRoot, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      if (!jbRoot.hidden) syncJumbotronTiles(Date.now());
+    }
+    // #jb-root is created lazily on first open, after startup. Watch body so the first open attaches immediately.
+    if (!bodyObserver && document.body) {
+      bodyObserver = new MutationObserver((muts) => {
+        if (jbObserver) return;
+        for (const m of muts) {
+          for (const n of m.addedNodes) {
+            if (n.nodeType !== 1) continue;
+            if (n.id === 'jb-root' || (n.querySelector && n.querySelector('#jb-root'))) {
+              observeJumbotron();
+              return;
+            }
+          }
+        }
+      });
+      bodyObserver.observe(document.body, { childList: true });
+    }
+  }
+
+  function onPostRender() {
+    const now = Date.now();
+    const liveMap = collectLiveMap();
+    ingestPoll(liveMap, now);
+    syncMainCards(liveMap, now);
+    observeJumbotron();
+    syncJumbotronTiles(now);
+
+    // Trigger 1-shot "Live Heartbeat" shimmer on #note-pill whenever fresh live poll data lands
+    try {
+      const u = (typeof updated !== 'undefined' && updated instanceof Date) ? updated.getTime() : 0;
+      let hasLive = false;
+      for (const it of liveMap.values()) { if (it.g && it.g.state === 'in') { hasLive = true; break; } }
+      if (u && u !== lastPollTs) {
+        const hadPrev = lastPollTs > 0;
+        lastPollTs = u;
+        if (hadPrev && hasLive) triggerPollShimmer();
+      }
+    } catch {}
+  }
+
+  if (typeof registerPostRenderHook === 'function') {
+    registerPostRenderHook(onPostRender);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { observeJumbotron(); onPostRender(); }, { once: true });
+  } else {
+    observeJumbotron();
+    onPostRender();
+  }
+
+  
+
+  // Clean public handle for QA / unit verification
+  window.__livingMotion = {
+    ingest: (liveList, now) => {
+      const m = new Map();
+      for (const it of (liveList || [])) {
+        if (it && it.g && it.sp) m.set(it.sp + ':' + String(it.g.id), { g: it.g, sp: it.sp, gid: it.sp + ':' + String(it.g.id) });
+      }
+      ingestPoll(m, now || Date.now());
+      return hist;
+    },
+    chipFor: (gid, g) => computeMomentumChip(hist.get(gid), g),
+    stateFor: gid => hist.get(gid) || null,
+    historySize: () => hist.size,
+    triggerShimmer: triggerPollShimmer,
+    triggerSweep,
+    syncNow: onPostRender,
+    reset: () => { hist.clear(); posMem.clear(); lastPollTs = 0; },
   };
 })();
 </script>
