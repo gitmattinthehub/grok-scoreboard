@@ -42,3 +42,8 @@
 - Every live version must include the legal footer line and the About & Legal panel from `handoff/LEGAL.md`. A build without them is never ready for live.
 - Keep the "Sources & credits" section in LEGAL.md and the live panel accurate. When a build adds or drops a data source, update both in the same task and note it in PROGRESS.md.
 - The Privacy section must match what the build really does. Usage learning stays on the device, with a visible way to turn it off and reset it. If any usage data would ever leave the device (for example to a backend), stop and list it under "Needs Matt": the privacy text must be rewritten and approved before that ships.
+
+## Name changes (approved by Matt, Dec 30, 2026; include both in PLAN.md phase 0)
+- **Block game:** stop using the name "Tetris" anywhere users can see it. A rename alone is not enough, because the look is the bigger issue. Run an options task first: 4-6 directions with their own name, piece shapes, board size, colors and scoring twist, including at least one that is a different sports-themed mini game altogether. Don't reuse the seven classic four-block pieces as the main set, the classic 10x20 board, or the classic piece colors. Build only after Matt picks.
+- **Scoreboard name:** the public name must not use "Grok". Matt picks the new name. Until he does, don't invent one in the build. Once picked, update the page title, app name, manifest, icons and legal text.
+- **Repo and link:** never rename the repo yourself. Scoreboard Deploy does that with Matt, because it changes the live link and friends must re-add the app.
