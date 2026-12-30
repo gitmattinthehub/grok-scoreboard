@@ -1,0 +1,59 @@
+# Scoreboard roadmap (PLAN.md)
+
+Written by Scoreboard Deploy, Dec 30, 2026. RULES.md wins wherever this differs.
+Goal: a polished, backend-ready scoreboard. Each task fits one AG 5-hour window and ends with one `[DROP] <task id>`.
+Live pushes always need Matt's approval. The backend is built with Matt only after he says the look is nailed.
+
+**Legend**
+- 🟢 small · 🟡 medium · 🟠 large
+- **[OPT]** options task: 4-6 truly different mockups (keep-as-is when it exists, replacements, smarter placements, at least one bold direction), a recommendation, example data only, saved in `handoff/mockups/<task id>/`. Matt picks or mixes, then a refinement round (**-R**), then the build task (**-B**).
+- **[NO-LOOK]** needs no look decision. AG can work on these while Matt's picks are pending.
+- Order within a phase is a suggestion. Scoreboard Deploy assigns tasks one at a time in NEXT.md.
+
+## Phase 0: Key Lime finish (ends with v2.11 ready for Matt's live approval)
+| Id | Task | Size | Type |
+|---|---|---|---|
+| KL-r5 | Move the r5 build into `ag-preview`, PROGRESS.md, draft PR (no new changes) | 🟢 | [NO-LOOK] |
+| KL-AUD | Scoreboard Deploy audits r5; findings become the KL-FIX list | 🟢 | (Deploy) |
+| KL-FIX1 | Overlapping text, text positioning, duplicate BAL at CIN, carried-over v2.10.1 fixes | 🟡 | [NO-LOOK] |
+| KL-LEGAL | Legal footer line + About & Legal panel from LEGAL.md, Sources & credits and Privacy checked against the build | 🟢 | [NO-LOOK] (placement follows existing panel style) |
+| KL-UP | Bigger upcoming tiles, better space use (phone) | 🟡 | [OPT] → -R → -B. Round 1 made by Deploy Dec 30 |
+| KL-TV | Smarter 75-inch TV layout, full-width tiles (widescreen) | 🟡 | [OPT] → -R → -B. Round 1 made by Deploy Dec 30 |
+| KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -B |
+| KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B |
+| KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK] |
+
+## Phase 1: Modules (no visible change)
+| Id | Task | Size | Type |
+|---|---|---|---|
+| M1 | Split index.html into modules (core, data, sports adapters, UI, games, legal); output looks and behaves identically | 🟠 | [NO-LOOK] |
+| M2 | Before/after screenshot match on phone + TV, remove dead code, keep FEATURES flags and registerSport adapters | 🟡 | [NO-LOOK] |
+
+## Phase 2: Story and layout
+| Id | Task | Size | Type |
+|---|---|---|---|
+| S-LABELS-A | List every current label and where it's set (input for the one label picker) | 🟢 | [NO-LOOK] |
+| S-LABELS | "Why this game matters" labels + featured-game reason tag, one picker (RULES.md order) | 🟠 | [OPT] → -R → -B |
+| S-STORY | Story Cards for finals: lead line from loaded quarter scores starting at pregame odds, contrasty team-color gradient, close games end near the middle | 🟠 | [OPT] (continue earlier Story Card rounds) → -B |
+| S-LANES | Time lanes (live / soon / later / final) | 🟡 | [OPT] → -B |
+| S-SIZE | Smart tile sizing (more important games get more room) | 🟡 | [OPT] → -B |
+| S-CORNERS | Every corner of every tile carries a detail | 🟡 | [OPT] → -B |
+| S-TV | Self-running TV view (TV only, calm glides, Motion Dial, pauses on input, easy off) | 🟠 | [OPT] → -B |
+
+## Phase 3: Details, learning, fantasy
+| Id | Task | Size | Type |
+|---|---|---|---|
+| D-VIEW | Game details view: Story, Stats, Odds, Info tabs; swipe/arrows between games; smart starting tab | 🟠 | [OPT] → -R → -B |
+| D-LEARN | On-device learning that starts users where they're likely to go, no visible reshuffling, visible off + reset | 🟡 | [NO-LOOK] logic; settings toggle placement [OPT] 🟢 |
+| F-CHECK | Sleeper check: player-ID match against box scores, trimmed player list options; report only | 🟢 | [NO-LOOK] |
+| F-SLEEPER | Optional Sleeper fantasy (NFL/NBA adapter): link by username, leagues, head-to-head, "your players" markers, still-to-play | 🟠 | [OPT] → -R → -B |
+| F-STATS | Smart player stats: My Players strip, big-moment notes, next-morning recap | 🟠 | [OPT] → -B |
+
+## Phase 4: Polish and backend-ready
+| Id | Task | Size | Type |
+|---|---|---|---|
+| P-POLISH | Final polish pass (motion, spacing, empty states) | 🟡 | [OPT] for anything visible |
+| P-DATA | Clean data layer: one fetch/cache interface ready to swap to a Cloudflare Worker | 🟠 | [NO-LOOK] |
+| P-PRIV | Privacy and Sources & credits re-check for backend; anything leaving the device goes to "Needs Matt" | 🟢 | [NO-LOOK] |
+| P-NAME | New name (Scorelook front-runner, not locked) + own domain, title/manifest/icons/legal, favorites and settings carry-over. Only when NEXT.md says so, right before the backend goes to production | 🟡 | [OPT] for icon/wordmark |
+| — | Backend (caching, alerts, sync): built with Matt only after the look is nailed | 🟠 | (Matt + Deploy) |

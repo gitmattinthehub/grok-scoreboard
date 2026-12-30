@@ -1,6 +1,6 @@
 # NEXT TASK
 
-Status: WAIT (starts after Matt's usage reset, Dec 30 ~6:10 PM ET)
+Status: READY
 Task id: KL-r5
 Written by: Scoreboard Deploy, Dec 30, 2026
 
