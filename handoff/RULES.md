@@ -40,3 +40,4 @@
 
 ## Legal notice (from Matt, Dec 30, 2026)
 - Every live version must include the legal footer line and the About & Legal panel from `handoff/LEGAL.md`. A build without them is never ready for live.
+- Keep the "Sources & credits" section in LEGAL.md and the live panel accurate. When a build adds or drops a data source, update both in the same task and note it in PROGRESS.md.

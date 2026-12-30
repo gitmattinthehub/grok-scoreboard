@@ -13,6 +13,16 @@ This scoreboard is an independent, non-commercial personal project shared with f
 
 **Data.** Scores, schedules, stats, odds, market prices, and weather are pulled from publicly available third-party sources and shown as-is, with no guarantee of accuracy, completeness, or timeliness. Data may be delayed or wrong. Don't rely on it for any decision that matters. This site does not store, resell, or redistribute third-party data beyond displaying it in your browser.
 
+**Sources & credits.** Each source belongs to its owner and is credited here. Being listed does not mean the source endorses this site.
+- **Scores, schedules, stats, team logos:** ESPN (espn.com, ESPN public endpoints, espncdn.com images). ESPN is a trademark of ESPN, Inc.
+- **Team and league artwork:** TheSportsDB (thesportsdb.com), used under its free-tier terms.
+- **Weather:** [Open-Meteo](https://open-meteo.com/), weather data licensed under CC BY 4.0.
+- **Prediction market prices:** Polymarket (polymarket.com) public market data. Market links go to Kalshi (kalshi.com). Neither is affiliated with this site.
+- **Formula 1 data:** OpenF1 (openf1.org) and Jolpica F1 (jolpi.ca, the Ergast-compatible API). Unofficial and not associated with Formula 1 or the FIA. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V.
+- **Boxing schedules:** BoxerBook (boxerbook.com).
+- **Reference text and images:** Wikipedia and Wikimedia Commons, under CC BY-SA and the licenses listed on each file.
+- **Video links:** YouTube (youtube.com). Videos belong to their uploaders.
+
 **Odds and predictions.** Odds, market prices, win chances, picks, and any lean or confidence indicators are for entertainment and informational purposes only. They are not betting, financial, or investment advice, and this site does not accept wagers or facilitate gambling. If you choose to bet, follow the laws where you live and the age limits that apply (21+ in most US states). If gambling stops being fun, call or text 1-800-GAMBLER.
 
 **Privacy.** Your favorites, settings, and any learned preferences are stored only on your own device. No accounts, no tracking, no ads, and no personal data is collected or sold.
