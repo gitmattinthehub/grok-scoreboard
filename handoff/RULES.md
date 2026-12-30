@@ -37,3 +37,6 @@
 - Matt picks or mixes favorites, and the next options round refines that direction (shape it, then polish it) before anything is built.
 - Options tasks: render each option as a screenshot (phone and widescreen when it matters), save them in `handoff/mockups/<task id>/` on `ag-preview`, list them in PROGRESS.md under "Options for Matt", then make your `[DROP]` commit. Don't build the chosen version until a later NEXT.md tells you which option Matt picked.
 - Use clearly labeled example data in mockups, and don't hit live APIs for them.
+
+## Legal notice (from Matt, Dec 30, 2026)
+- Every live version must include the legal footer line and the About & Legal panel from `handoff/LEGAL.md`. A build without them is never ready for live.
