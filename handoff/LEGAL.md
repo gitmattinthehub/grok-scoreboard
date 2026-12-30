@@ -25,7 +25,7 @@ This scoreboard is an independent, non-commercial personal project shared with f
 
 **Odds and predictions.** Odds, market prices, win chances, picks, and any lean or confidence indicators are for entertainment and informational purposes only. They are not betting, financial, or investment advice, and this site does not accept wagers or facilitate gambling. If you choose to bet, follow the laws where you live and the age limits that apply (21+ in most US states). If gambling stops being fun, call or text 1-800-GAMBLER.
 
-**Privacy.** Your favorites, settings, and any learned preferences are stored only on your own device. No accounts, no tracking, no ads, and no personal data is collected or sold.
+**Privacy.** Your favorites, settings, and learned preferences (such as which sports, games, and tabs you open and for how long) are stored only on your own device and are used to start you where you're likely to look. They are not sent to the creator or sold. You can clear them any time by clearing this site's data in your browser. There are no accounts and no ads. To load the page, scores, and images, your browser connects directly to GitHub Pages and the sources listed above, which may receive standard technical information such as your IP address under their own privacy policies.
 
 **No warranty.** This site is provided "as is" without warranties of any kind. Use is at your own risk, and the creator is not liable for any loss or damage arising from its use.
 

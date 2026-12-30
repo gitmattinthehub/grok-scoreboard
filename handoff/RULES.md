@@ -41,3 +41,4 @@
 ## Legal notice (from Matt, Dec 30, 2026)
 - Every live version must include the legal footer line and the About & Legal panel from `handoff/LEGAL.md`. A build without them is never ready for live.
 - Keep the "Sources & credits" section in LEGAL.md and the live panel accurate. When a build adds or drops a data source, update both in the same task and note it in PROGRESS.md.
+- The Privacy section must match what the build really does. Usage learning stays on the device, with a visible way to turn it off and reset it. If any usage data would ever leave the device (for example to a backend), stop and list it under "Needs Matt": the privacy text must be rewritten and approved before that ships.
