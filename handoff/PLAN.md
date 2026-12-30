@@ -17,8 +17,8 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-AUD | Scoreboard Deploy audits r5; findings become the KL-FIX list | 🟢 | (Deploy) |
 | KL-FIX1 | Overlapping text, text positioning, duplicate BAL at CIN, carried-over v2.10.1 fixes | 🟡 | [NO-LOOK] |
 | KL-LEGAL | Legal footer line + About & Legal panel from LEGAL.md, Sources & credits and Privacy checked against the build | 🟢 | [NO-LOOK] (placement follows existing panel style) |
-| KL-UP | Bigger upcoming tiles, better space use (phone) | 🟡 | [OPT] → -R → -B. Round 1 made by Deploy Dec 30 |
-| KL-TV | Smarter 75-inch TV layout, full-width tiles (widescreen) | 🟡 | [OPT] → -R → -B. Round 1 made by Deploy Dec 30 |
+| KL-UP-B | Build phone upcoming tiles: C2 with importance order (LOOK-PICKS.md) | 🟡 | Picked by Matt Dec 30, ready to build after KL-AUD |
+| KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md) | 🟡 | Picked by Matt Dec 30, ready to build after KL-AUD |
 | KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -B |
 | KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B |
 | KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK] |

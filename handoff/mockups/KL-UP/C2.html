@@ -1,0 +1,171 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C2</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:412px;height:900px;overflow:hidden}
+body{background:radial-gradient(ellipse at 15% 0%,#172944 0,transparent 50%),radial-gradient(ellipse at 100% 80%,#211638 0,transparent 45%),#050811;color:#f1f5f9;font-family:Inter,system-ui,sans-serif;line-height:1.15;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.page{width:100%;height:100%;padding:12px;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:10px;flex:none;height:60px}
+.num{background:#fbbf24;color:#111827;font:900 30px/1 Inter,sans-serif;letter-spacing:-1.5px;border-radius:12px;min-width:62px;height:54px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.optname{flex:1;min-width:0}.optname strong{white-space:nowrap;display:block;font-size:21px;font-weight:850;letter-spacing:-.5px}.optname small{display:block;font-size:11px;color:#aebdd0;margin-top:5px}
+.example{background:#fff;color:#111827;font-size:10px;font-weight:900;letter-spacing:.04em;border-radius:5px;padding:6px 6px;white-space:nowrap}
+.sub{display:flex;justify-content:space-between;align-items:center;flex:none;height:32px;gap:6px}
+.tabs{display:flex;gap:5px}.tabs span{padding:7px 11px;border-radius:99px;background:#172236;color:#b8c5d7;font-size:12px;font-weight:700}.tabs .on{background:#22d3ee;color:#041018}
+.sub>small{font-size:11px;color:#b8c5d7;font-weight:600}
+.stack{flex:1;min-height:0;display:flex;flex-direction:column;gap:11px}
+.tile{position:relative;overflow:hidden;border-radius:22px;border:1px solid #ffffff38;box-shadow:0 10px 24px #0006;isolation:isolate;min-height:0}
+.tile>*{position:relative;z-index:1}
+.line{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;font-weight:750;line-height:1.2}
+.line>span{white-space:nowrap}
+.logo{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--c);color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px #0005;font-style:normal;font-weight:900;letter-spacing:-.5px;line-height:1}
+.logo i{font-style:normal}
+.live{background:#e11d36;color:white!important;border-radius:99px;padding:4px 8px;font-weight:850;display:inline-block}
+.why{color:#fff7cc;font-weight:800}
+.bar{height:7px;border-radius:9px;background:var(--h);display:flex;overflow:hidden;border:1px solid #ffffff30}
+.bar i{display:block;height:100%;background:var(--a);border-right:2px solid #fff}
+.form{display:inline-flex;gap:3px;vertical-align:middle}.form b{display:inline-flex;width:16px;height:16px;align-items:center;justify-content:center;border-radius:4px;font-size:9px;background:rgba(0,0,0,.38);color:#fff}.form .W{background:#ffffffeb;color:#10202b}
+.end{flex:none;display:flex;justify-content:space-between;align-items:center;height:22px;color:#b4c0d1;font-size:11px;font-weight:600}
+
+.page{padding:10px;gap:8px}
+.opt{height:46px;gap:9px}
+.num{height:44px;min-width:48px;font-size:23px;border-radius:10px;padding:0 5px}
+.optname strong{font-size:19px;letter-spacing:-.4px;line-height:1}
+.optname small{font-size:10px;margin-top:4px;color:#b5c2d4}
+.example{background:transparent;color:#b5c2d4;font-size:8px;font-weight:650;letter-spacing:.07em;padding:0;text-align:right}
+.sub{height:28px}.tabs span{padding:6px 11px}.sub>small{font-size:10px}
+.stack{gap:8px}
+.tile{border-radius:19px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;background:linear-gradient(115deg,var(--a) 0 49.5%,#ffffffb8 49.5%,#ffffffb8 50.2%,var(--h) 50.2%);padding:10px 11px;color:#fff}
+.tile:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 13px)}
+.ft{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0;gap:3px}
+.ft b{font:800 30px/.92 "Barlow Condensed",sans-serif;white-space:nowrap;text-shadow:0 1px 3px #0006}
+.ft small{font-size:11px;font-weight:750;white-space:nowrap}
+.logo{border-width:2px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;justify-self:center;border-radius:50%;background:#080e1c;border:2px solid #ffffffd9;box-shadow:0 5px 14px #0006;width:82px;height:82px;flex:none}
+.mid strong{font:800 38px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.mid span{white-space:nowrap;font-size:10px;color:#fde68a;font-weight:750;margin-top:3px}
+.face{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:3px}
+.chip{display:inline-flex;align-items:center;background:#070d1dc9;border-radius:7px;padding:4px 7px;font-size:10.5px;font-weight:750;white-space:nowrap;line-height:1.1}
+.meta{font-size:10.5px}
+.reason{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#070d1dd9;border-radius:9px;padding:6px 8px;line-height:1.1}
+.reason .rl{color:#ffe16b;font-weight:850;font-size:13px;white-space:nowrap}
+.reason .rp{font-size:10px;font-weight:650;color:#fff;white-space:nowrap}
+.hero{flex:2.05;padding:12px;border:1.5px solid #ffca3d}
+.hero .next{background:#ffca3d;color:#111827;font-weight:900;letter-spacing:.04em}
+.hero .ft b{font-size:43px}.hero .ft small{font-size:12px}.hero .ft{gap:4px}
+.hero .mid{width:104px;height:104px;border-width:3px}
+.hero .mid strong{font-size:48px}.hero .mid span{font-size:11px}
+.stats{background:#070d1dd6;border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;text-align:center;gap:4px}
+.statgrid>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.statgrid small{font-size:9px;color:#d5deeb;font-weight:700;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.statgrid strong{font:800 22px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.statgrid .form b{width:17px;height:17px;font-size:9px;background:#344055}
+.statgrid .form .W{background:#fff;color:#10202b}
+.statgrid .l{align-items:flex-start}.statgrid .r{align-items:flex-end}
+.chance{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;font-size:10px;font-weight:800}
+.chance .bar{height:8px;background:#ef3b56;border:0}
+.chance .bar i{background:#3981ff;border-right:2px solid #fff}
+.hero .reason{flex-direction:column;align-items:stretch;gap:3px;padding:7px 10px}
+.hero .reason .rl{font-size:16px}
+.hero .reason .rp{font-size:11px;color:#e6edf7}
+.hero .bottom{font-size:10.5px}
+
+.medium{flex:1;padding:9px 11px}
+.medium .ft b{font-size:28px}.medium .ft{gap:2px}.medium .ft small{font-size:11px}
+.medium .mid{width:76px;height:76px}
+.medium .mid strong{font-size:35px}
+.medium .reason{padding:5px 8px}
+.medium .sideform{font-size:9px}
+.mteam{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+.mteam.home{flex-direction:row-reverse;text-align:right}
+.mteam .ft{align-items:flex-start}.mteam.home .ft{align-items:flex-end}
+
+.grid{flex:1.12;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;min-height:0}
+.small{padding:8px;border-radius:16px;gap:4px}
+.small .chip{font-size:9.5px;padding:3px 5px}
+.small .face{display:grid;grid-template-columns:1fr;gap:3px}
+.smallteams{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px}
+.small .ft{gap:2px}.small .ft b{font-size:22px}.small .ft small{font-size:10px}
+.small .mid{width:auto;height:36px;border-radius:20px;flex-direction:row;gap:6px;padding:0 10px;justify-self:center;border-width:1.5px;margin-top:-3px}
+.small .mid strong{font-size:26px}.small .mid span{font-size:9px;margin:0}
+.small .reason{flex-direction:column;align-items:flex-start;gap:2px;padding:5px 6px;border-radius:8px}
+.small .reason .rl{font-size:11px;white-space:normal;line-height:1.1}
+.small .reason .rp{font-size:9.5px;white-space:normal}
+.small .pair{display:grid;grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);align-items:center;width:100%;position:relative}
+.small .timepill{position:relative}
+
+.compact{padding:7px 10px;border-radius:16px;gap:5px;flex:0 0 88px;justify-content:center}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);align-items:center;gap:5px}
+.ct{display:flex;align-items:center;gap:6px;min-width:0}
+.ct.home{flex-direction:row-reverse;text-align:right}
+.ct b{display:block;font:800 23px/.95 "Barlow Condensed",sans-serif;white-space:nowrap}
+.ct small{display:block;font-size:10px;font-weight:750;margin-top:3px;white-space:nowrap}
+.compact .mid{width:76px;height:45px;border-radius:13px;border-width:1.5px}
+.compact .mid strong{font-size:26px}.compact .mid span{font-size:9px;margin-top:1px}
+.compact .reason{padding:4px 7px;border-radius:7px}
+.compact .reason .rl{font-size:11px}
+.compact .reason .rp{font-size:9.5px}
+
+.c2hero{flex:1 1 0;flex-grow:0;flex-basis:376px}
+.grid{flex:1}
+.small .smallteams{grid-template-columns:54px 1fr 54px;align-items:start;gap:0;position:relative}
+.small .smallteams .ft{gap:3px}
+.small .smallteams .centerclock{width:64px;height:64px;margin:0 auto;padding:0;border-radius:50%;flex-direction:column;gap:0;justify-self:center;align-self:start}
+.small .smallteams .centerclock strong{font-size:25px}
+.small .smallteams .centerclock span{font-size:8.5px;margin-top:2px}
+.small .smallteams .ft b{font-size:23px}
+.small .smallteams .ft small{font-size:10px}
+.snrow{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.snrow b{display:block;font:800 24px/.95 "Barlow Condensed",sans-serif}
+.snrow small{display:block;font-size:10.5px;font-weight:750;margin-top:2px}
+.small .logo{margin-top:5px}
+
+.reason{gap:10px}
+.small{padding:8px 7px}
+.small .smallteams{grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:center;column-gap:1px}
+.small .smallteams .logo{justify-self:center;width:49px!important;height:49px!important;font-size:17px!important;margin:0}
+.small .smallteams .centerclock{width:60px;height:60px;margin:0}
+.small .smallteams .centerclock strong{font-size:25px}
+.small .smallteams .centerclock span{font-size:8px;letter-spacing:-.2px;margin-top:2px}
+.small .reason .rl{font-size:11.5px;text-wrap:balance}
+.small .reason .rp{font-size:10px}
+.snrow b{font-size:26px}
+.snrow small{font-size:11px}
+.hero .reason{gap:4px}
+
+ .small .smallteams .centerclock{width:64px;height:64px}
+ .small .smallteams{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)}
+ .small .smallteams .centerclock span{font-size:9px;letter-spacing:-.25px}
+ .small .smallteams .logo{width:50px!important;height:50px!important;font-size:17px!important}
+ </style></head><body><div class="page"><header class="opt"><div class="num">C2</div><div class="optname"><strong>Next game + grid</strong><small>Upcoming games · Phone</small></div><div class="example">EXAMPLE DATA</div></header><div class="sub"><div class="tabs"><span>All</span><span>Live</span><span class="on">Upcoming</span></div><small>Sunday · NFL · ET</small></div><main class="stack"><article class="tile hero c2hero" style="--a:#1251dc;--h:#d51032">
+ <div class="line meta"><span><span class="chip next">NEXT KICKOFF · CBS</span></span><span><span class="chip">Arrowhead Stadium</span></span></div>
+ <div class="face"><div class="ft"><span class="logo " style="--c:#1251dc;width:88px;height:88px;font-size:28px"><i>BUF</i></span><b>Bills</b><small>10–5 · Away</small></div><div class="mid"><strong>1:00</strong><span>In 25m</span></div><div class="ft"><span class="logo " style="--c:#d51032;width:88px;height:88px;font-size:33px"><i>KC</i></span><b>Chiefs</b><small>11–4 · Home</small></div></div>
+ <div class="stats">
+  <div class="statgrid">
+   <div class="l"><small>BUF last 5</small><span class="form"><b class="W">W</b><b class="W">W</b><b class="L">L</b><b class="W">W</b><b class="W">W</b></span></div>
+   <div><small>Points / game</small><strong>29.1 <span style="color:#a9b7cc">–</span> 27.4</strong></div>
+   <div class="r"><small>KC last 5</small><span class="form"><b class="W">W</b><b class="W">W</b><b class="W">W</b><b class="L">L</b><b class="W">W</b></span></div>
+  </div>
+  <div class="chance"><span>BUF 42% win chance</span><div class="bar"><i style="width:42%"></i></div><span>58% KC</span></div>
+ </div>
+ <div class="reason"><span class="rl">KC can clinch the AFC West</span><span class="rp">KC leads the AFC West at 11–4</span></div>
+ <div class="line meta bottom"><span><span class="chip">KC −3.5 · O/U 48.5</span></span><span><span class="chip">31°F · Light snow</span></span></div>
+ </article><div class="grid"><article class="tile small" style="--a:#1256a5;--h:#00796f">
+ <div class="line meta"><span><span class="chip">FOX</span></span><span><span class="chip">PHI −6.5</span></span></div>
+ <div class="smallteams"><span class="logo " style="--c:#1256a5;width:52px;height:52px;font-size:17px"><i>DAL</i></span><div class="mid centerclock"><strong>4:25</strong><span>In 3h 50m</span></div><span class="logo " style="--c:#00796f;width:52px;height:52px;font-size:17px"><i>PHI</i></span></div>
+ <div class="snrow"><div><b>Cowboys</b><small>8–7 · Away</small></div><div><b>Eagles</b><small>11–4 · Home</small></div></div>
+ <div class="reason"><span class="rl">PHI can sweep the season</span><span class="rp">PHI won first matchup</span></div>
+ </article><article class="tile small" style="--a:#006db5;--h:#1c7835">
+ <div class="line meta"><span><span class="chip">FOX</span></span><span><span class="chip">DET −3</span></span></div>
+ <div class="smallteams"><span class="logo " style="--c:#006db5;width:52px;height:52px;font-size:17px"><i>DET</i></span><div class="mid centerclock"><strong>4:25</strong><span>In 3h 50m</span></div><span class="logo " style="--c:#1c7835;width:52px;height:52px;font-size:19px"><i>GB</i></span></div>
+ <div class="snrow"><div><b>Lions</b><small>12–3 · Away</small></div><div><b>Packers</b><small>9–6 · Home</small></div></div>
+ <div class="reason"><span class="rl">DET defends NFC North lead</span><span class="rp">DET leads GB by 3 games</span></div>
+ </article><article class="tile small" style="--a:#6626c4;--h:#007f8e">
+ <div class="line meta"><span><span class="chip">NBC</span></span><span><span class="chip">BAL −4</span></span></div>
+ <div class="smallteams"><span class="logo " style="--c:#6626c4;width:52px;height:52px;font-size:17px"><i>BAL</i></span><div class="mid centerclock"><strong>8:20</strong><span>In 7h 45m</span></div><span class="logo " style="--c:#007f8e;width:52px;height:52px;font-size:17px"><i>MIA</i></span></div>
+ <div class="snrow"><div><b>Ravens</b><small>10–5 · Away</small></div><div><b>Dolphins</b><small>7–8 · Home</small></div></div>
+ <div class="reason"><span class="rl">MIA needs a win for playoffs</span><span class="rp">AFC wild-card race · MIA 7–8</span></div>
+ </article><article class="tile small" style="--a:#cc1830;--h:#243fdb">
+ <div class="line meta"><span><span class="chip">ESPN · Mon</span></span><span><span class="chip">LAR −2.5</span></span></div>
+ <div class="smallteams"><span class="logo " style="--c:#cc1830;width:52px;height:52px;font-size:19px"><i>SF</i></span><div class="mid centerclock"><strong>8:15</strong><span>Tomorrow</span></div><span class="logo " style="--c:#243fdb;width:52px;height:52px;font-size:17px"><i>LAR</i></span></div>
+ <div class="snrow"><div><b>49ers</b><small>9–6 · Away</small></div><div><b>Rams</b><small>10–5 · Home</small></div></div>
+ <div class="reason"><span class="rl">NFC West: one game apart</span><span class="rp">LAR leads SF: 10–5 to 9–6</span></div>
+ </article></div></main></div></body></html>
