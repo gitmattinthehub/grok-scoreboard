@@ -57,3 +57,14 @@
   - Smart player stats once linked (Matt asked Dec 30, 2026; options task first): a "My Players" strip with each starter's live stat line and game status; the user's players listed first in a game's details; a short note when a player has a big moment; "still to play" for both sides of the matchup; a next-morning recap of who carried or sank the week. Use box score data already loaded, or load on tap and cache. Fantasy points must come from Sleeper or the league's own scoring settings, never a guessed formula. Injury or lineup notes only when the source states them. Matching Sleeper players to box scores needs the player list, so report whether IDs line up before building.
   - Later, not now: Yahoo needs an approved app and sign-in (backend). ESPN has no official API and private leagues need login cookies, so never ask users for those.
 - These are our own designs. Don't copy another product's layout, graphics or wording.
+
+## Game labels: "why this game matters" (Matt, Dec 30, 2026; phase 2, options task first)
+Goal in Matt's words: every game is important somehow; express why it's relevant and connect people with their most valuable games.
+- Every game gets one main reason it matters, written from its own facts ("Tied after trailing by 14"), not a generic type ("Close Game"). The featured-game tag uses this same system, so build one label picker, not two.
+- Pick the reason in this order: (1) personal to the user: favorite team, fantasy players, a sport or team they often open, a game that affects their team's standing; (2) what's happening now; (3) stakes: playoffs, streaks, rivalry; (4) a true, interesting fact about the matchup. A quiet game still gets an honest reason; never hype it or invent one.
+- Use each sport's own language. Cover every stage: before, live, final. Finals respect Spoiler Shield.
+- One main label per tile. Don't repeat a label on screen when a more specific true one fits. A label holds long enough to read and changes calmly.
+- Vary the look by kind: bold color for big moments, quiet text for facts, a small icon for stakes. Fewer emoji and all-caps.
+- Only use data already loaded. Personal reasons come from on-device learning, and personal labels should feel helpful, never like the board is watching ("Your Celtics", not "You opened this 9 times").
+- The same reasons can help choose where the board starts the user, without visibly reshuffling.
+- First list every label the board has now and where it's set, then replace that scattered set with the one picker. Keep existing triggers that are correct.
