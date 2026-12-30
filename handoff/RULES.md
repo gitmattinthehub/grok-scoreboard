@@ -18,3 +18,15 @@
 - Wrap preview-only UI and the version badge in `PREVIEW_ONLY` markers.
 - Keep testing light. Don't hammer ESPN, Open-Meteo, Polymarket, or TheSportsDB with long automated sweeps.
 - If something would go well beyond the task or outside the scoreboard's purpose, stop and write the question in PROGRESS.md under "Needs Matt", then drop.
+
+## North star (from Matt, Dec 30, 2026)
+- The user is the most important client. Their visits are short; the goal is everyday revisits that slowly get longer.
+- Every game has a story to tell, so sell it. Each tile should make you want to look.
+- The page must be unique, colorful and interesting. No empty corner: every corner of a tile or panel carries a useful detail.
+- Inputs are abundant for exploring at first, then fewer over time as the board feeds users what they used to look up by hand.
+- Still a scoreboard above all: score and logos first, and the board starts users where they're most likely to go, without visibly reshuffling.
+- Destination: features and polish done, then a backend (caching, alerts, sync) installed with Matt.
+
+## Usage pacing
+- Antigravity has a 5-hour reset and a weekly reset; Scoreboard Deploy has a weekly reset. Size each task to fit in one 5-hour window, and drop at most once per window.
+- If you're near your weekly limit, finish the current task cleanly, note it in PROGRESS.md, and drop rather than leaving half-done work.
