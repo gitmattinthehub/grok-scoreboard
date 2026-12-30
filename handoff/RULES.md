@@ -30,3 +30,9 @@
 ## Usage pacing
 - Antigravity has a 5-hour reset and a weekly reset; Scoreboard Deploy has a weekly reset. Size each task to fit in one 5-hour window, and drop at most once per window.
 - If you're near your weekly limit, finish the current task cleanly, note it in PROGRESS.md, and drop rather than leaving half-done work.
+
+## Options before building (from Matt, Dec 30, 2026)
+- Every look or placement decision is shown to Matt as mockups with options before it's built, even when the current version already looks good. If something could improve, offer the improvement.
+- For each decision, give 2-3 options: keep as-is (when it exists), what could replace it, and a smarter way of placing it. Say which one you recommend and why.
+- Options tasks: render each option as a screenshot (phone and widescreen when it matters), save them in `handoff/mockups/<task id>/` on `ag-preview`, list them in PROGRESS.md under "Options for Matt", then make your `[DROP]` commit. Don't build the chosen version until a later NEXT.md tells you which option Matt picked.
+- Use clearly labeled example data in mockups, and don't hit live APIs for them.
