@@ -33,6 +33,7 @@
 
 ## Options before building (from Matt, Dec 30, 2026)
 - Every look or placement decision is shown to Matt as mockups with options before it's built, even when the current version already looks good. If something could improve, offer the improvement.
-- For each decision, give 2-3 options: keep as-is (when it exists), what could replace it, and a smarter way of placing it. Say which one you recommend and why.
+- For each decision, give 4-6 options that differ in a real way, like the Story Card rounds for finished games (ribbon, lead strip, logo split, logos on the line, full-bleed, full-card, market line). Include keep-as-is (when it exists), replacements, smarter placements, and at least one bold, unexpected direction. Say which one you recommend and why.
+- Matt picks or mixes favorites, and the next options round refines that direction (shape it, then polish it) before anything is built.
 - Options tasks: render each option as a screenshot (phone and widescreen when it matters), save them in `handoff/mockups/<task id>/` on `ag-preview`, list them in PROGRESS.md under "Options for Matt", then make your `[DROP]` commit. Don't build the chosen version until a later NEXT.md tells you which option Matt picked.
 - Use clearly labeled example data in mockups, and don't hit live APIs for them.
