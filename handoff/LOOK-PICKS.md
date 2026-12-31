@@ -46,3 +46,9 @@ Build Mix B from `handoff/mockups/KL-COLOR-R/` (mixB phone and TV) into the real
 - Replace r5's gradient card background cleanly; don't layer a new one on top. Works with the C2 phone tiles, the D3 TV layout and Board view.
 - No new API calls. Check at 390x844, 360x800 and 1920x1080 with saved or example data. Finish with `[DROP] KL-COLOR-B`.
 
+## KL-GAME-B: build Clutch Kick (locked by Matt, Dec 31; queued after KL-COLOR-B)
+Replace the Tetris block game everywhere: the dock button, modal, labels and saved high score key. Migrate the old best score only if it makes sense; otherwise start fresh. Use look **C Broadcast** from `handoff/mockups/KL-GAME-R/` (C phone and TV), with **A Stadium Night's team-color accent** on the bottom score bar and end zone. The team is the user's first favorite; with none set, use the featured game's home team, and fall back to neutral.
+- Everything in the KL-GAME-R section above still applies: one-button aim then power (phone tap, space or click, TV remote OK); distance goes up after makes; wind only from weather the board already loaded, calm when there's none; adaptive difficulty keeping the make rate in 51-75%, adjusted gradually from the last 5-10 kicks; skill level and best score saved on the device only; respect reduced motion; original name and look.
+- Football only. Keep the engine sport-agnostic, as one engine plus a sport skin, so the other sports can be added in a later release.
+- Mark it with a FEATURES flag, and don't monkey-patch. No new API calls. Check at 390x844, 360x800 and 1920x1080, including that a TV remote can play it. Finish with `[DROP] KL-GAME-B`.
+
