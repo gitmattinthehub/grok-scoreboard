@@ -31,6 +31,8 @@ Scoreboard Deploy playtested Clutch Kick (fcf6d88) with scripted skilled, averag
    - The adaptive easing applies at the start of each new run, so a struggling player still wins most early kicks.
    - Report how many makes a scripted skilled player reaches before 3 misses. The target is a long run ending somewhere around 35-45.
 
+11. **Scoring with a combo multiplier (Matt).** Replace the current point formula. Each made kick is worth 3 points times the current combo. The combo starts at x1 and goes up by 1 with each made kick in a row (x1, x2, x3, ...), with no cap. A miss resets the combo to x1, and it builds back from there. Show the combo clearly next to the score (for example "x7 COMBO"), give a short pop when it goes up, and show a quiet reset on a miss (respect reduced motion). Best run saves the highest points. Report the points a scripted skilled run reaches.
+
 ## Check
 Play it yourself in a script: about 30 kicks each for skilled, average and sloppy timing, report each make rate, and do 3 full skilled runs to 3 misses, reporting run length. Put it all in PROGRESS.md. Run `node --check`. Take one look each at 390x844, 844x390 and 1920x1080. No new API calls, no monkey-patching, keep the FEATURES flag.
 
