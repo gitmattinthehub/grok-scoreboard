@@ -2,6 +2,55 @@
 
 ## Completed Tasks
 
+### `KL-GAME-FIX4` — Done (2026-12-31)
+- **Status:** DONE (fast early skill convergence + bigger ~20-pt skill gap across `51–75%`, verified offline over 8-run fresh sessions & hot-streak check with zero live API calls)
+- **Base:** `ag-preview` at `4cbcf61` (`KL-GAME-FIX3`)
+- **Final `index.html` Metadata (verified via final script right before handoff):**
+  - **Preview build:** `2,025,256` bytes · `37,094` lines · SHA-256 `df1b8058a3fa3b471b0a88f627292848b7ddcb376134f1ec360b6240f44b9702`
+  - **`PREVIEW_ONLY`-stripped build:** `2,023,981` bytes · `37,058` lines · SHA-256 `67821c1f38e11dc32997b870c2c0d3b8171f51e31acb1b765ff6df1ed73ea559`
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`
+  - **Strike rule (`3` total misses), post-15 ramp (`t40`/`t60`), pre-15-only history, legal footer/modal, and `KL-COLOR-B` preserved untouched.**
+- **Fixes Completed (#1–#2):**
+  1. **Fast early convergence + settled stability (`defaultSave`, `loadSave`, `adaptDifficulty`):**
+     - Added lifetime pre-15 kick counter `pre15Kicks` to existing `sb-clutch-kick-v1` save (`defaultSave`: `skill: 0.50, pre15Kicks: 0`; old saves missing `pre15Kicks` load as `40`, treated as settled with gentle steps — verified `oldSavePre15 === 40`).
+     - During early calibration (`pre15Kicks <= 14`), `adaptDifficulty` engages at `n >= 2` using the last-5 window with fast steps decaying smoothly from `±0.175` down to settled gentle steps (`+0.010` max up / `−0.018` max down outside `51–75%`, `±0.005` inside, `n >= 5`, `HISTORY_MAX = 12`) by `pre15Kicks = 36`. Fresh players enter `51–75%` around **kick 10–15**, while a settled Average player going **13-for-13** only shifts `0.420 → 0.512` and stays inside `51–75%` on the next run.
+  2. **Bigger skill gap across the entire `51–75%` band (`getAttemptParams`):**
+     - Narrowed pre-15 floor (`0.02`) and cap (`0.98`) toward the middle (`aimWindow 0.370 → 0.149`, `aimSpeed 0.80 → 1.81`, `powerWindow 0.346 → 0.169`, `powerSpeed 0.82 → 1.91`, `windScale 0.34 → 1.16`, `gustSigma 0.155 → 0.568`) so player timing drives a **~19–22 point** spread across `51–75%` once settled (`Skilled ~73–74%`, `Average ~62–68%`, `Sloppy ~52–54%`), with nobody settling below `51%` or above `75%`.
+
+#### Scripted 8-Run Fresh Save, Convergence, Skill Gap & Hot-Streak Results (Real Browser Engine — Offline)
+
+**1. Fresh Save (`skill = 0.50, pre15Kicks = 0`) × 8 Back-to-Back Runs (50 sessions each, pre-15 make rates):**
+
+| Player Type | Weather | Runs 1–2 | Runs 3–4 | Runs 5–8 (Settled) | Avg Settled Skill | Model at Settled Skill | First Rolling-10 Kick in `51–75%` (Med / Avg) |
+|---|---|---:|---:|---:|---:|---:|---|
+| Skilled (`~25 ms`) | Wind 8 mph | 78.2% | **73.5%** | **74.2%** | `0.969` | 76.0% | **14** / 16.3 |
+| Average (`~85 ms`) | Wind 8 mph | **58.7%** | **66.6%** | **67.8%** | `0.420` | **63.5%** | **10** / 11.1 |
+| Sloppy (`~190 ms`) | Wind 8 mph | 37.8% | **50.8%** | **51.7%** | `0.026` | **53.9%** | **14** / 16.1 |
+| Skilled (`~25 ms`) | Calm 0 mph | 79.3% | **72.5%** | **73.1%** | `0.964` | **72.5%** | **18** / 19.3 |
+| Average (`~85 ms`) | Calm 0 mph | **59.9%** | **63.8%** | **69.4%** | `0.423` | **62.1%** | **10** / 10.9 |
+| Sloppy (`~190 ms`) | Calm 0 mph | 32.1% | 48.2% | **53.8%** | `0.025` | **57.3%** | **17** / 19.0 |
+
+- **Settled Skill Gap (`Skilled − Sloppy`, Runs 5–8):** **22.5 pts** (Wind 8 mph: `74.2%` vs `51.7%`) · **19.3 pts** (Calm 0 mph: `73.1%` vs `53.8%`).
+
+**2. Model Pre-15 Make Rate at Floor (`0.02`) and Cap (`0.98`) (800 kicks/cell):**
+
+| Player Type | Wind 8 mph — Floor (`0.02`) | Wind 8 mph — Cap (`0.98`) | Calm 0 mph — Floor (`0.02`) | Calm 0 mph — Cap (`0.98`) |
+|---|---:|---:|---:|---:|
+| Skilled (`~25 ms`) | 100.0% | **70.9%** | 100.0% | **72.9%** |
+| Average (`~85 ms`) | 97.5% | 16.3% | 96.8% | 14.8% |
+| Sloppy (`~190 ms`) | **55.1%** | 3.1% | **56.0%** | 4.1% |
+
+**3. Settled Average Hot-Streak Case (13-for-13 → Next Run) & Post-15 Tail Check:**
+- **Settled Average (`skill = 0.420, pre15Kicks = 45`) after 13-for-13:** `skill = 0.512` → next run model rate **56.0%**, 50 live next runs **51.0%** (stays inside `51–75%`).
+- **Post-15 Tail (Skilled at `0.98`, unchanged):**
+  - Wind 8 mph: `m14=72.9%`, `m15=69.9%`, `m16=69.4%`, `m20=67.0%`, `m40=32.6%`, `m60=13.5%`, `m75=11.1%`
+  - Calm 0 mph: `m14=73.5%`, `m15=70.9%`, `m16=69.1%`, `m20=66.4%`, `m40=31.3%`, `m60=11.6%`, `m75=10.4%`
+
+- **Guardrails & Offline Verification (Zero Live API Calls):**
+  - `node --check`: PASS on preview (`2/2`) & stripped (`2/2`); CSS braces balanced (`6440/6440`); `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `tetris` = `0`; `PREVIEW_ONLY` = `2/2` (`0` leaks); `0` console/page errors.
+
+---
+
 ### `KL-GAME-FIX3` — Done (2026-12-31)
 - **Status:** DONE (adaptive skill floor, cap & gentle step fix verified offline over 10-run settling sessions with zero live API calls)
 - **Base:** `ag-preview` at `88b6494` (`KL-GAME-FIX2`)
