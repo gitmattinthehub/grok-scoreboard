@@ -2,6 +2,36 @@
 
 ## Completed Tasks
 
+### `KL-GAME-R` — Done (2026-12-31)
+- **Status:** DONE (mockups only — zero changes to `index.html`, zero API calls, football only)
+- **Base:** `ag-preview` at `b47c42f` (`KL-COLOR-R`)
+
+#### Options for Matt (`handoff/mockups/KL-GAME-R/` — 3 Clutch Kick looks × Phone `390×844` + 75" TV `1920×1080`)
+All 6 mockups show the same core **1-button Aim → Power** flow (phone tap anywhere or desktop/TV remote **`OK` / `Space`**), escalating kick distance after makes (`32 → 41 → 48 → 54 → 58+ yds`), local on-device **Streak / Best / Score** saves, wind pulled strictly from weather already loaded by the board (**calm fallback when none — zero new weather calls**), zero empty vertical bands, zero overlapping text, original art/names, and Reduced Motion support:
+
+1. **Variation A — Stadium Night (Featured / Favorite Team Colors)** (`A-phone.png`, `A-tv.png`):
+   - *Look:* Under-the-lights night stadium dynamically themed in the featured or favorite team's colors (example: KC crimson painted endzone, gold/crimson uprights, split LED fascia ribbon) topped by a big stadium-scoreboard kick counter and distance-ladder pills.
+   - *Feel:* Feels deeply personal and connected to whoever you're rooting for tonight on a 75" living-room TV.
+
+2. **Variation B — Clean Arcade (Flat, Bright & Minimal)** (`B-phone.png`, `B-tv.png`):
+   - *Look:* Crisp flat-vector green turf stripes, bold high-contrast yellow uprights with target zone and clean directional wind arrows, giant flat green/amber Aim & Power tracks, and an oversized thumb trigger.
+   - *Feel:* Fastest 0.2-second scan on a phone screen with zero visual noise.
+
+3. **Variation C — Broadcast (TV Kick Replay)** (`C-phone.png`, `C-tv.png`):
+   - *Look:* Framed like a prime-time network kick replay with an on-field virtual `54 YD ATTEMPT` line, gradient flight tracer sailing through the uprights, on-turf distance/clearance and wind-drift telemetry callouts, a triumphant **`✓ IT'S GOOD! · 54 YARDS`** replay banner, and a sleek lower-third scorebug.
+   - *Feel:* Matches the live broadcast identity of the scoreboard itself — feels like a real halftime TV replay graphic you get to play.
+
+- **Adaptive Difficulty Curve (shared across A, B, and C — saved on device only):**
+  - Tracks a rolling window of the player's **last 5–10 kicks** and maintains an internal skill index `S ∈ [0, 1]` persisted only in `localStorage` (zero server sync).
+  - Target make rate is **51%–75%** (centered around ~63% so players win most kicks while still feeling real clutch tension).
+  - If rolling make rate rises **above 75%**, `S` nudges up gently (`+0.04` to `+0.06` per kick); if it falls **below 51%**, `S` eases down gently (`−0.04` to `−0.06`). Never announces difficulty shifts or jumps suddenly.
+  - `S` smoothly scales four levers together: **(1) base kick distance** (longer after makes, gentler step-back on miss), **(2) wind sway multiplier** (applied to loaded stadium wind, or gentle baseline breeze if calm), **(3) Aim green-zone width** (narrows gradually as `S` climbs), and **(4) Power-meter sweep speed** (tightens slightly at higher `S`, capped smoothly under Reduced Motion).
+- **Shared Sport-Agnostic Engine Note (for `KL-GAME-B` and future releases):**
+  - Football (`Clutch Kick`) ships alone in v2.11 Key Lime; no other sports are mocked up here. The build will separate the reusable 1-button `Aim → Power` timing engine, rolling adaptive difficulty controller, and on-device persistence from the football visual/physics skin so future releases can cleanly plug in basketball free throw, hockey shootout, soccer penalty kick, and baseball home run derby skins.
+- **Recommendation:** **Variation C (`Broadcast`)** — it fits the scoreboard's live-TV aesthetic better than any generic arcade skin, turns every made kick into a genuinely rewarding `"✓ IT'S GOOD!"` broadcast replay moment on both phone and 75" TV, and can easily adopt **Variation A's** favorite-team accent tint on the lower-third scorebug if Matt wants a subtle team nod! If Matt prefers raw minimal speed on mobile above all else, **Variation B (`Clean Arcade`)** is the cleanest runner-up.
+
+---
+
 ### `KL-COLOR-R` — Done (2026-12-31)
 - **Status:** DONE (mockups only — zero changes to `index.html`, zero API calls)
 - **Base:** `ag-preview` at `41e5c91` (`KL-GAME-OPT`)
