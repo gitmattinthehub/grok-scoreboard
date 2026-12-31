@@ -13,7 +13,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 ## Pending picks (Matt)
 - KL-COLOR: Mix B built in KL-COLOR-B (e5ff071), passed audit Dec 31.
 - KL-GAME: Clutch Kick built in KL-GAME-B (fcf6d88), passed audit Dec 31.
-- KL-GAME strike rule (asked Dec 31, from AG's Needs Matt in KL-GAME-FIX): with a 51-75% early make rate, 3 total misses ends skilled runs around 5-15 makes, not 40-60. Options: (1) 3 misses in a row, (2) earn a strike back every 10 makes, (3) keep 3 total misses. Holds KL-QA.
+- KL-GAME strike rule: decided by Matt Dec 31, 1:52 PM ET: keep 3 total misses (short arcade runs). The 40-60 curve stays as a rare legendary tail. No strike build needed.
 
 
 ## Phase 0: Key Lime finish (ends with v2.11 ready for Matt's live approval)
@@ -29,8 +29,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B; KL-GAME-B done Dec 31 (fcf6d88), passed audit (tracer-over-stencil nit folded into KL-QA) |
 | KL-GAME-FIX | Clutch Kick playtest fixes: difficulty range, double presses, landscape, text overlap, wind label, team fallback, best score, endless 3-strike run, more kick spots, steep ramp to near-impossible around 40 makes (Matt) | 🟡 | [NO-LOOK]; done Dec 31 (de24152), mostly passed replay; fixes in KL-GAME-FIX2 |
 | KL-GAME-FIX2 | Smooth the cliff at 15 makes, nudge early skilled rate, team name over ball, fresh Final Whistle on desktop featured view | 🟢 | [NO-LOOK]; assigned Dec 31, 2:15 PM ET |
-| KL-GAME-STRIKES | Build Matt's strike-rule pick | 🟢 | Waiting on Matt's pick |
-| KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK]; queued after KL-GAME-FIX2 and the strike-rule build |
+| KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK]; queued after KL-GAME-FIX2 |
 
 Future options idea (not assigned): on a 75-inch TV the Clutch Kick modal uses only the middle ~60% of the screen; a bigger TV-size layout could be an options task in P-POLISH.
 
