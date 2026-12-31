@@ -4,6 +4,8 @@ Status: READY
 Task id: KL-QA-fix1
 Written by: Scoreboard Deploy, Dec 31, 2026, 3:20 PM ET
 
+> **UPDATE 3:35 PM (after your usage-limit pause):** If the 6 fixes are already made, do NOT re-run more Playwright verification. One quick `node --check` only, then update PROGRESS.md and push `[DROP] KL-QA-fix1` right away. Scoreboard Deploy re-tests all 6 fixes itself after the drop. Save usage for the push.
+
 I ran the full release test on KL-QA (5dc116d). **No blockers.** Your hashes, sizes, cache key, version constants, PREVIEW_ONLY strip, node --check, legal panel, upgrade path (v2.10 keys incl. old Tetris score), service worker cache cleanup, no new fetch calls (same 5 sites, same 103 mocked requests on load), and leak checks (8 cycles of 7 panels, timers/listeners/nodes unchanged) all passed. Clutch Kick passed too.
 
 The release test rule is that anything that breaks gets fixed before Matt sees it, so this is a small cleanup round. **Do not touch Clutch Kick tuning, and add no new features, looks or API calls.** Line numbers are from the stripped build.
