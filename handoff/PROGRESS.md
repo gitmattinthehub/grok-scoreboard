@@ -2,6 +2,42 @@
 
 ## Completed Tasks
 
+### `KL-GAME-OPT` — Done (2026-12-31)
+- **Status:** DONE (mockups only — zero changes to `index.html`, zero API calls)
+- **Base:** `ag-preview` at `332d253` (`KL-COLOR-OPT`)
+
+#### Options for Matt (`handoff/mockups/KL-GAME-OPT/` — 5 options × Phone `390×844` + 75" TV `1920×1080`)
+All 10 PNGs use vivid, high-contrast team & stadium palettes with original art/names and zero trademarked names or classic looks (`"Tetris"` removed from all user-facing mockups; rename in `index.html` waits for the build task):
+
+1. **Option 1 — Current Block Game (Baseline — Comparison Only)** (`opt1-baseline-phone.png`, `opt1-baseline-tv.png`):
+   - *How it plays:* Existing `10×20` vertical well with classic 4-block falling pieces, Hold, Next queue, and line-clear scoring — included strictly as the before-baseline so Matt can compare against the 4 original sports-native replacements.
+   - *Controls:* Touch tap buttons (`◀ ▶ Rotate Drop`) + keyboard (`← →` Move, `↑` Rotate, `Space` Drop).
+   - *Fit:* Baseline reference only — uses the classic `10×20` well and 4-block silhouette we are replacing in `KL-GAME-B`.
+
+2. **Option 2 — YARD LINE (9×16 Football Field Formation Stacker)** (`opt2-yard-line-phone.png`, `opt2-yard-line-tv.png`):
+   - *How it plays:* Original **`9×16`** striped stadium turf board with a top Red Zone danger line and **3- & 5-block playbook formations** (`Goal-Line Cross`, `Wishbone V`, `Split-End U` — zero classic 4-block pieces) colored from today's teams; clearing lines marches the Drive Meter toward **TOUCHDOWN (+7 PTS)** and multi-line **2-PT CONVERSIONS (+8)**.
+   - *Controls:* Touch thumb buttons (`◀ ▶ ↻ Audible ⚡ Snap`) + swipe gestures on phone; keyboard/TV D-pad (`← →` Move, `↑` Audible/Rotate, `Space`/`OK` Snap).
+   - *Fit:* Keeps the instant falling-block arcade thrill Matt likes while giving the scoreboard an unmistakable, 100% original football identity tied to today's teams.
+
+3. **Option 3 — BUZZER HEX (61-Cell Honeycomb Court & 24s Shot Clock)** (`opt3-buzzer-hex-phone.png`, `opt3-buzzer-hex-tv.png`):
+   - *How it plays:* Original **61-cell hexagonal arena** (zero rectangular grid, zero falling gravity) where you place 2–4 hex team clusters (`3-Line`, `Triangle`, `4-Hex Arc`) to clear full lines across **all 3 axes** (horizontal + both diagonals); every clear resets the **24-second Shot Clock**, and multi-axis clears score **3× SWISH**.
+   - *Controls:* Tap or drag hex clusters onto any valid court cells on phone; keyboard/TV remote (`1/2/3` pick cluster, Arrows move target, `Space`/`OK` place).
+   - *Fit:* Plays fast and punchy with real basketball shot-clock adrenaline, looks ultra-distinct on a 75" TV, and works cleanly one-handed on phones.
+
+4. **Option 4 — CHALKBOARD 9×9 (Coach's 3×3 Zone Playbook)** (`opt4-chalkboard-9x9-phone.png`, `opt4-chalkboard-9x9-tv.png`):
+   - *How it plays:* Calm, zero-timer **`9×9`** tactical playbook split into nine **`3×3` coverage zones**; place 3 route tiles (`Audible 1-tile`, `Blitz T`, `Slant 3`) in any order to clear full rows, columns, or `3×3` zones, with a **`2×` Rivalry Bonus** when rival team colors clear together.
+   - *Controls:* Tap or drag tiles straight onto the board on phone; keyboard/TV remote (`Tab` or `1/2/3` pick route, Arrows move cursor, `Space`/`OK` drop).
+   - *Fit:* Built specifically for commercial breaks and TV timeouts — no falling timer means Matt can glance up at a live play and drop right back in without losing his run.
+
+5. **Option 5 — CLUTCH KICK (One-Button Stadium Field Goal & Wind Arcade — Non-Block Mini-Game)** (`opt5-clutch-kick-phone.png`, `opt5-clutch-kick-tv.png`):
+   - *How it plays:* Completely different sports mini-game (**not a block game**) — step onto the turf behind the tee, read the live stadium crosswind pulled from today's loaded game weather (`12 MPH ↗`), and lock two crisp meters (**1 · Aim** then **2 · Power**) to drill escalating game-winning kicks (`32 → 45 → 54 → 65+ yds`) with **Doink & In** and **Ice in the Veins** streak bonuses.
+   - *Controls:* Pure **1-button** gameplay — single thumb tap anywhere on phone, or a single **`Space` / TV Remote `OK`** press on desktop and 75" TV.
+   - *Fit:* Uses today's live matchups and stadium weather directly, requires zero D-pad juggling on a living-room TV remote, and feels genuinely native to a sports scoreboard.
+
+- **Recommendation:** **Option 5 (`CLUTCH KICK`)** for maximum sports-native fun and effortless 1-button play on both phones and a 75" TV remote (directly tying into today's matchups and stadium weather with zero extra API calls). If Matt wants to stay in the block-puzzle lane instead, **Option 2 (`YARD LINE`)** is the strongest arcade replacement (original `9×16` turf + 3/5-block formations + TD Drive Meter) and **Option 4 (`CHALKBOARD 9×9`)** is the best relaxed commercial-break puzzle.
+
+---
+
 ### `KL-COLOR-OPT` — Done (2026-12-31)
 - **Status:** DONE (mockups & `handoff/LEGAL.md` only — zero changes to `index.html`)
 - **Base:** `ag-preview` at `7be0344` (`KL-LEGAL`)
