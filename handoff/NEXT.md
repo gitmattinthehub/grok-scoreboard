@@ -21,8 +21,18 @@ Scoreboard Deploy playtested Clutch Kick (fcf6d88) with scripted skilled, averag
 6. **Team color fallback.** With no favorite and no live football, it used the Florida Panthers (hockey). Fall back to an NFL team from the slate, then neutral.
 7. **Best score.** "Best" shows the longest kick. Show best points, with longest kick as a smaller line.
 
+## Added by Matt, Dec 31, 11:32 AM ET (design calls already made, build them)
+8. **Endless run with 3 strikes.** A run keeps going with no kick limit and ends after 3 misses, then shows a final screen with points, makes, longest kick and a "Kick again" button. Best run is saved on the device only.
+9. **More kick spots.** Each kick starts from the left hash, middle or right hash, with varied angles and distances. Mix them so every few kicks look different, and make side angles slightly harder. Show the spot on the field and in the kick label (for example "41 YD · LEFT HASH").
+10. **Difficulty curve over a run.** Matt wants it harder for good players:
+   - For about the first 15 makes of a run, the adaptive system keeps the make rate in 51-75% (fix 1).
+   - After that, difficulty ramps with each make no matter how well the player is doing: longer distance, sharper angles, stronger wind, a smaller sweet spot and faster meters.
+   - By about 40 makes in a run it should be almost impossible, though one great kick can still happen, so runs naturally end around there.
+   - The adaptive easing applies at the start of each new run, so a struggling player still wins most early kicks.
+   - Report how many makes a scripted skilled player reaches before 3 misses. The target is a long run ending somewhere around 35-45.
+
 ## Check
-Play it yourself in a script: about 30 kicks each for skilled, average and sloppy timing, and report each make rate in PROGRESS.md. Run `node --check`. Take one look each at 390x844, 844x390 and 1920x1080. No new API calls, no monkey-patching, keep the FEATURES flag.
+Play it yourself in a script: about 30 kicks each for skilled, average and sloppy timing, report each make rate, and do 3 full skilled runs to 3 misses, reporting run length. Put it all in PROGRESS.md. Run `node --check`. Take one look each at 390x844, 844x390 and 1920x1080. No new API calls, no monkey-patching, keep the FEATURES flag.
 
 ## Finish
 Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX`. Then KL-QA (final check) follows.

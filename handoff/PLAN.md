@@ -27,7 +27,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md), plus desktop/TV ear-tab row gap, full-width Recent results in Board view, slightly less desktop bottom padding | 🟡 | Done Dec 30 (1dba00f), passed audit |
 | KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -R → -B, options delivered Dec 31 (332d253); Matt likes 4+5 with 3's aura; KL-COLOR-R delivered Dec 31 (b47c42f), passed audit; Matt picked Mix B; KL-COLOR-B done Dec 31 (e5ff071), passed audit |
 | KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B; KL-GAME-B done Dec 31 (fcf6d88), passed audit (tracer-over-stencil nit folded into KL-QA) |
-| KL-GAME-FIX | Clutch Kick playtest fixes: difficulty range, double presses, landscape, text overlap, wind label, team fallback, best score | 🟡 | [NO-LOOK]; assigned Dec 31, 11:35 AM ET, before KL-QA |
+| KL-GAME-FIX | Clutch Kick playtest fixes: difficulty range, double presses, landscape, text overlap, wind label, team fallback, best score, endless 3-strike run, more kick spots, steep ramp to near-impossible around 40 makes (Matt) | 🟡 | [NO-LOOK]; assigned Dec 31, 11:35 AM ET, before KL-QA |
 | KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK]; queued after KL-GAME-FIX |
 
 Future options idea (not assigned): on a 75-inch TV the Clutch Kick modal uses only the middle ~60% of the screen; a bigger TV-size layout could be an options task in P-POLISH.
