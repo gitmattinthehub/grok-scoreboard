@@ -1,22 +1,22 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-GAME-FIX3
-Written by: Scoreboard Deploy, Dec 31, 2026, 2:30 PM ET
+Task id: KL-GAME-FIX4
+Written by: Scoreboard Deploy, Dec 31, 2026, 2:45 PM ET
 
-KL-GAME-FIX2 (88b6494) passes most of my replay: the make-15 cliff is gone (my model, make 14 to 15: skilled 48% to 47%, average 36% to 35%, sloppy 85% to 82%), the skilled tail is right (34% at 40, 12.5% at 60, about 11-13% after, never 0), the team name now draws over the ball at 844x390, desktop featured view uses the shared `__v3JumboHTML` path with the spoiler guard, the dead `spotOpen` line is gone, node --check passes, there are no new fetch calls or URLs, no new `_orig`/`_prev`, double presses and held keys can't skip phases, and there were no console errors. One item is left. No new look and no new features.
+KL-GAME-FIX3 (4cbcf61) fixes the endpoints. I replayed it with real controls (8 back-to-back runs per player) and modeled it (800 kicks per point). These pass: skilled at the 0.98 cap makes 71-74% before 15 makes; sloppy at the 0.02 floor makes about 68% (live runs 8/14). Adapt only counts pre-15 kicks. Post-15 is unchanged (skilled 34% at 40 and 12.5% at 60). node --check passes. No new fetch calls, no `_orig`/`_prev`, no console errors, and the PREVIEW_ONLY badge is in place. One item is left. No new look and no new features.
 
-**Strike rule and the 15-60 curve are final.** Keep 3 total misses and the post-15 ramp exactly as built.
+**Strike rule, the post-15 ramp, the floor and cap endpoints, and the pre-15-only history are final.** Keep them exactly as built.
 
 ## Fix
-1. **Adaptive skill overshoots the 51-75% band before 15 makes.** Fresh runs look right (my live replays before 15 makes: skilled 19/28 = 68%, average 18/27 = 67%, sloppy 12/21 = 57%), but once `skill` settles it pushes players out of the band. My model, same harness as before (800 kicks per point):
-   - A near-perfect player (about 25 ms error) hits the 0.98 skill cap after one run, then makes only **48-50%** at makes 0-14. That is below 51%; it was 56% at the same skill in KL-GAME-FIX.
-   - An average player (about 85 ms) whose skill climbed to 0.73 after a 13-make run makes **33-36%** at makes 0-14.
-   - A sloppy player (about 190 ms) whose skill fell to 0.12 makes **85-91%** at makes 0-14.
-   Fix it so that before 15 makes every player stays inside 51-75% at any skill value they can reach. Suggested way (check it yourself): set the hardest pre-15 setting (skill cap) so a 25 ms player still makes about 65-70%, set the easiest (skill floor) so a 190 ms player makes no more than about 75%, and make `adaptDifficulty` steps smaller or aim at about 63% so one hot or cold run can't throw skill to an end. Keep the curve after 15 as built.
+1. **Skill moves too slowly from the 0.5 starting value, so new players sit outside 51-75% for several runs.** The steps are now so small (+0.010 max up, -0.020 max down, per kick) that it takes about 50 kicks to reach the cap or floor. Every new user plays these first runs:
+   - **Skilled** (25 ms, fresh): **45/47 = 96%** before 15 makes over runs 1-3 (15/15, 15/15, 15/17). Skill only reached 0.98 in run 4. After that, 42/57 = 74%, which is good.
+   - **Sloppy** (190 ms, fresh): **4/19 = 21%** in runs 2-6 while skill crawled down from 0.46 to 0.08. It only reached the floor in run 7 (then 8/14 = 57%).
+   - **Average** (85 ms): this is OK overall (55/74 = 74%) but swings from 0/3 to 15/15 between runs.
+   Fix it so a fresh player gets into 51-75% within about the first 10-15 kicks, while a settled player still can't be thrown to an end by one hot or cold run. Suggested way (check it yourself): base the step size on the player's lifetime pre-15 kick count instead of one fixed step. Use big steps at first (for example up to +/-0.08 per kick when the rate is outside the band, starting at n >= 3), then shrink them toward the current gentle steps by about 30-40 lifetime kicks. Store the lifetime count in the existing `sb-clutch-kick-v1` save. If an old save has no count, treat it as settled and use gentle steps. A two-sided version is fine too, for example "3 straight early misses or makes move skill faster".
 
 ## Check
-Run your scripted players over several back-to-back runs, so skill settles, and report make rate before 15 makes at the settled skill for skilled, average and sloppy. Also report the model rate at the skill cap and the skill floor for all three. node --check. No new API calls, no monkey-patching, keep FEATURES flags and PREVIEW_ONLY markers.
+Use a fresh save (skill 0.5) and run your scripted skilled, average and sloppy players for 8 back-to-back runs. Report the pre-15 make rate for runs 1-2, runs 3-4 and runs 5-8, plus the kick number where each player first enters 51-75% (over a rolling 10 kicks). Also report the hot-streak case (a settled average player going 13 for 13, then the next run). node --check. No new API calls, no monkey-patching, and keep the FEATURES flags and PREVIEW_ONLY markers.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX3`. Next comes KL-GAMES-OPT (new sport mini games, see PLAN.md), not KL-QA yet.
+Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX4`. KL-GAMES-OPT comes next (see PLAN.md), not KL-QA yet.
