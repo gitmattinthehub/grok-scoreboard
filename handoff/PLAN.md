@@ -15,10 +15,10 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 |---|---|---|---|
 | KL-r5 | r5 found in Drive; moving it in is now part of KL-FIX1 | 🟢 | Folded into KL-FIX1 |
 | KL-AUD | Audit of r5: not ready for live, fixes listed in KL-FIX1 | 🟢 | Done Dec 30 |
-| KL-FIX1 | Overlapping text, text positioning, duplicate BAL at CIN, carried-over v2.10.1 fixes | 🟡 | [NO-LOOK] |
+| KL-FIX1 | Overlapping text, text positioning, duplicate BAL at CIN, carried-over v2.10.1 fixes | 🟡 | Done Dec 30 (83ff903), passed audit |
 | KL-LEGAL | Legal footer line + About & Legal panel from LEGAL.md, Sources & credits and Privacy checked against the build | 🟢 | [NO-LOOK] (placement follows existing panel style) |
-| KL-UP-B | Build phone upcoming tiles: C2 with importance order (LOOK-PICKS.md) | 🟡 | Picked by Matt Dec 30, ready to build after KL-FIX1 |
-| KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md) | 🟡 | Picked by Matt Dec 30, ready to build after KL-FIX1 |
+| KL-UP-B | Build phone upcoming tiles: C2 with importance order (LOOK-PICKS.md) | 🟡 | Picked by Matt Dec 30, ready to build |
+| KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md), plus desktop/TV ear-tab row gap, full-width Recent results in Board view, slightly less desktop bottom padding | 🟡 | Picked by Matt Dec 30, ready to build |
 | KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -B |
 | KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B |
 | KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK] |

@@ -1,32 +1,24 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-FIX1
-Written by: Scoreboard Deploy, Dec 30, 2026, 7:15 PM ET
+Task id: KL-UP-B
+Written by: Scoreboard Deploy, Dec 30, 2026, 10:35 PM ET
 
-This replaces KL-r5. Scoreboard Deploy found your r5 build in Drive and audited it, so moving it in and fixing it are now one task.
+KL-FIX1 passed the audit. Build on top of `ag-preview` at 83ff903.
 
-## Start here
-1. On `ag-preview`, set `index.html` to your r5 build. An exact copy is at `handoff/builds/key-lime-r5.html` on the `handoff` branch (1,878,372 bytes, SHA-256 starts `a4a2827f`). If you already moved r5 in, continue from there.
-2. Then make the fixes below. Line numbers are from r5.
+## Main job: phone upcoming tiles = C2 with importance order
+Follow `handoff/LOOK-PICKS.md` section "KL-UP-B" exactly. The reference page is `handoff/mockups/KL-UP/C2.html`, which uses example data only.
+- Integration points: `upTile` (about line 26024), `marqueeHTML` (about line 26040), the UP NEXT post-render hook, and `window.__v4UpNextIds`. Keep KL-FIX1's no-duplicate rule: a game in the C2 block isn't repeated below it, and every game is still reachable in Upcoming, other sorts and search.
+- There's no importance ranking for upcoming games yet. Extend the existing Smart Sort or `compareLiveGames` scoring instead of adding a second system. Use favorites first, then stakes from data already loaded (playoff or clinch, rivalry, close standings, close odds), with earlier start as the tie-breaker. No new API calls.
+- C2 is for phones and narrow screens. Don't change the TV and desktop layout here (D3 is the next task); just don't break it.
 
-## Fixes (no look decisions, don't add features)
-1. **Header overlap on phones:** the "Live now" header (`h2.sec-live`) sits behind the first card's ear tab (`.smart-tab-row`, for example "Close Game"). Leave a clear gap, about 14px as in v2.10.
-2. **Same game shown twice:** a game in the UP NEXT strip (`marqueeHTML`, about line 26040) must not also show as a full card right below it (BAL at CIN does). Every game still has to appear once and stay reachable in every filter and sort.
-3. **Vivid cards:** the gradient CSS at lines 11413-11430 turns cards gray. Bring team colors back to at least v2.10 strength, with readable scores and no muddy middle. Keep the dark-team color lift. Odds-driven color is a later task.
-4. **Missing v2.10.1 fixes** (source: `handoff/builds/v2101-fixes.css`). Merge the rules, don't paste the file on top of r5:
-   - Hide the NBA `.v3-court` bar on main cards.
-   - Hide the duplicate upset pill when the ear tab already says upset.
-   - Jumbotron: toolbar scroll rule from 760px wide, and `overflow: hidden` on `.jb-match` for short landscape screens.
-   - Keep r5's 28px header and r5's larger scores.
-5. **Phone network label:** in the NBA card header the TV label is cut to "League P". Fit it or use a short name.
-6. **Bottom dock:** it covers the first card on the phone's opening screen. Leave enough bottom space that every card can scroll fully clear of the dock, and keep the first card's teams visible on opening at 390x844.
-7. **Board view:** our test click on "Board" did not switch views. Check it. Fix it only if it's really broken, and say which in PROGRESS.md.
-
-Leave the long, empty TV and desktop tiles alone. Matt's picks in `handoff/LOOK-PICKS.md` (C2 and D3) replace them in the next tasks. The legal panel is its own task too.
+## Small follow-ups from the KL-FIX1 audit (no look decisions)
+1. The league label must never shrink. At 360x800 the first NBA live card shows "N…". When a combined TV label doesn't fit, show one main network. The tooltip shows the full network name ("NBA League Pass").
+2. The gap between "Live now" and the first ear tab is only 2px on phones. Make it about 14px.
+3. Fix the existing portrait Jumbotron overlap where a team record covers the linescore.
 
 ## Check
-Syntax check, then one look each at 390x844, 360x800, 1440x900 and 1920x1080. Use saved or example data and don't poll live APIs for tests.
+Syntax check with and without PREVIEW_ONLY stripped. One look each at 390x844 and 360x800, using example or saved data, with an upcoming-only slate and with live games. Then one look at 1920x1080 to confirm the TV layout isn't broken.
 
 ## Finish
-Write `handoff/PROGRESS.md` on `ag-preview`, open the draft pull request into `main` titled "Antigravity preview builds" if it isn't open (never merge it), and make the final commit `[DROP] KL-FIX1`.
+Update `handoff/PROGRESS.md` on `ag-preview` and push to the existing draft pull request #5 (never merge it). Make the final commit `[DROP] KL-UP-B`.
