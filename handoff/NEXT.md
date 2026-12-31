@@ -1,21 +1,22 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-GAME-FIX2
-Written by: Scoreboard Deploy, Dec 31, 2026, 2:15 PM ET
+Task id: KL-GAME-FIX3
+Written by: Scoreboard Deploy, Dec 31, 2026, 2:30 PM ET
 
-KL-GAME-FIX (de24152) mostly passes my replay (real key and tap presses, skilled/average/sloppy players): 3-strike end, 3 x combo scoring and reset, L/M/R hashes (30/37/26), streak distance, double press and held keys, Next Kick double press, 844x390 fit, stale Final Whistle (4-hour gap silent), node --check, no new endpoints, no new _orig/_prev. Fix the items below. No new look and no new features. Line numbers are from de24152 `index.html`.
+KL-GAME-FIX2 (88b6494) passes most of my replay: the make-15 cliff is gone (my model, make 14 to 15: skilled 48% to 47%, average 36% to 35%, sloppy 85% to 82%), the skilled tail is right (34% at 40, 12.5% at 60, about 11-13% after, never 0), the team name now draws over the ball at 844x390, desktop featured view uses the shared `__v3JumboHTML` path with the spoiler guard, the dead `spotOpen` line is gone, node --check passes, there are no new fetch calls or URLs, no new `_orig`/`_prev`, double presses and held keys can't skip phases, and there were no console errors. One item is left. No new look and no new features.
 
-**Strike rule is final:** Matt decided (Dec 31, 1:52 PM ET) to keep 3 total misses. Do not change it. Keep your 40-60 difficulty curve as built; it is a rare, legendary tail.
+**Strike rule and the 15-60 curve are final.** Keep 3 total misses and the post-15 ramp exactly as built.
 
-## Fixes
-1. **Cliff at 15 makes (32941-32949).** At exactly 15 makes the aim/power windows, meter speeds, wind scale and gust SD are clamped to skilled-level values regardless of skill (aim window <=.108, aim speed >=1.88, power window <=.122, power speed >=1.98, wind >=1.25, gust SD >=.64). Simulated make chance from 14 to 15 makes: average 56% to 11%, sloppy 48% to 3%. Make the ramp start from each player's own current parameters at make 15 and move smoothly toward the hard targets, so make 16 is only slightly harder than make 15 for every player type. Keep Matt's curve for skilled players: below 50% at 40, about 10% at 60, never 0.
-2. **Early skilled rate a bit high.** My live skilled player (about 25 ms error) made 27/35 (77%) before 15 makes. Nudge the top end so a near-perfect player lands about 70-75%.
-3. **Team name covered in flight (33284-33285, 33325-33326).** The end zone team name is drawn before the ball, so the ball/tracer covers it at 390x844, 844x390 and 1920x1080. Draw the name and its backing pill after the ball and tracer, or keep the flight path off it, so it's always readable.
-4. **Fresh Final Whistle missing on desktop featured view (26319-26324, 36560-36661).** A fresh (under 3 min) in-to-post change fires the effect, but it only goes into `#list article.game`. The desktop featured renderer never shows it. Render it there too through the same shared path (no monkey-patching). Stale gaps must stay silent.
+## Fix
+1. **Adaptive skill overshoots the 51-75% band before 15 makes.** Fresh runs look right (my live replays before 15 makes: skilled 19/28 = 68%, average 18/27 = 67%, sloppy 12/21 = 57%), but once `skill` settles it pushes players out of the band. My model, same harness as before (800 kicks per point):
+   - A near-perfect player (about 25 ms error) hits the 0.98 skill cap after one run, then makes only **48-50%** at makes 0-14. That is below 51%; it was 56% at the same skill in KL-GAME-FIX.
+   - An average player (about 85 ms) whose skill climbed to 0.73 after a 13-make run makes **33-36%** at makes 0-14.
+   - A sloppy player (about 190 ms) whose skill fell to 0.12 makes **85-91%** at makes 0-14.
+   Fix it so that before 15 makes every player stays inside 51-75% at any skill value they can reach. Suggested way (check it yourself): set the hardest pre-15 setting (skill cap) so a 25 ms player still makes about 65-70%, set the easiest (skill floor) so a 190 ms player makes no more than about 75%, and make `adaptDifficulty` steps smaller or aim at about 63% so one hot or cold run can't throw skill to an end. Keep the curve after 15 as built.
 
 ## Check
-Re-run your scripted players: make rate by player type for the first 15 makes, skilled make chance at makes 14, 15, 16, 20, 40, 60, and average/sloppy at 14, 15, 16. node --check. One look at 390x844, 844x390 and 1920x1080 mid-flight. Desktop featured view with a fresh and a stale in-to-post. No new API calls, no monkey-patching, keep FEATURES flags and PREVIEW_ONLY markers.
+Run your scripted players over several back-to-back runs, so skill settles, and report make rate before 15 makes at the settled skill for skilled, average and sloppy. Also report the model rate at the skill cap and the skill floor for all three. node --check. No new API calls, no monkey-patching, keep FEATURES flags and PREVIEW_ONLY markers.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX2`. KL-QA follows.
+Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX3`. KL-QA follows.
