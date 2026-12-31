@@ -1,23 +1,23 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-QA
-Written by: Scoreboard Deploy, Dec 31, 2026, 2:55 PM ET
+Task id: KL-QA-fix1
+Written by: Scoreboard Deploy, Dec 31, 2026, 3:20 PM ET
 
-KL-GAME-FIX4 (1a40665) passed. I replayed it with real controls from a fresh save (skilled 8 runs, average 18 runs, sloppy 22 runs over two seeds). Pre-15 make rates: skilled 75.6%, average 69.7%, sloppy 54.8%, so the gap is about 20 points. Fresh players hit the cap or floor within their first run. Old saves load as settled. Post-15 ramp unchanged (34% at 40, 12.5% at 60). 3-miss end, 3 x combo scoring and all three kick spots check out, with 0 violations. node --check passes. No new fetch calls, no `_orig`/`_prev`, no console errors. **Clutch Kick tuning is final now. Do not change difficulty, strikes, scoring or the ramp.**
+I ran the full release test on KL-QA (5dc116d). **No blockers.** Your hashes, sizes, cache key, version constants, PREVIEW_ONLY strip, node --check, legal panel, upgrade path (v2.10 keys incl. old Tetris score), service worker cache cleanup, no new fetch calls (same 5 sites, same 103 mocked requests on load), and leak checks (8 cycles of 7 panels, timers/listeners/nodes unchanged) all passed. Clutch Kick passed too.
 
-This is the last task before v2.11 Key Lime goes to Matt for live approval tonight. Football Clutch Kick only; new sport games are v2.12 Loki. No new look and no new features.
+The release test rule is that anything that breaks gets fixed before Matt sees it, so this is a small cleanup round. **Do not touch Clutch Kick tuning, and add no new features, looks or API calls.** Line numbers are from the stripped build.
 
-## Do
-1. **Tracer-over-stencil nit (carried from KL-GAME-B):** the ball tracer draws over the stencil/team lettering. Draw it under, or clip it, so the text stays readable. No other visual changes.
-2. **PREVIEW_ONLY sweep:** every preview badge, simulator, debug hook and test helper sits inside `PREVIEW_ONLY` markers. Strip them and confirm the stripped build has no "KL-GAME-FIX", "preview", or badge text showing, and that both builds pass `node --check` on every inline script.
-3. **Live constants:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`. Bump the service worker cache key to a new v2.11 value so phones pick up the update. Make sure the old v2.10 caches get cleaned up on activate.
-4. **Upgrade path:** load with saved v2.10 localStorage keys (scoreboardSettings-v1, scoreboardFavorites, scoreboardWatched-v1, sb-notif-prefs-v2, sb-jellybean-prefs-v1, hiddenSports-v1, sportOrder-v1, and any old Tetris best-score key). Settings and favorites carry over with no errors. The old Tetris key is safely ignored or migrated.
-5. **Legal:** the legal footer line and the About & Legal panel are present in the stripped build. Sources & credits and Privacy still match what the build loads.
-6. **CHANGELOG:** add concise v2.11 Key Lime notes (what's new: Clutch Kick, Color Mix B, C2 phone tiles, D3 TV layout, legal) plus lessons learned from the Clutch Kick tuning rounds.
-7. **Hygiene:** no duplicate timers or loops after opening and closing Clutch Kick, Settings and About 10 times. No horizontal overflow at 390x844, 360x800, 844x390, 1440x900, 1920x1080. Use saved fixtures only, with no live ESPN, Open-Meteo, Polymarket or TheSportsDB calls.
+## Fix
+1. **Stale Final Whistle after an offline gap:** hide the tab, advance about 4 hours, show it while offline, then reconnect and refresh. A game that ended hours ago shows Final Whistle and gets Live grace. `_coreRefresh` marks the snapshot fresh even when no data was actually replaced (about lines 16402-16412). Only mark it fresh when new data came in, and treat transitions found after a gap as silent updates.
+2. **CLOSE GAME tab overlap (390x844, 360x800):** the card's "CLOSE GAME" smart tab covers the previous card's "NEW YEAR" holiday badge. Fix the spacing in `.smart-tab-row` (about lines 5524 and 5563) so nothing overlaps. Keep the current look.
+3. **D3 rail + Spoiler Shield (1920x1080):** in the bottom-rail final tiles, team logos overlap the team abbreviations when Spoiler Shield is on (`renderRailTileHTML`, about line 36749). Also check that no rail tile renders nearly empty.
+4. **Pulse clipping (390x844):** with several pulse items, a cut-off PULSE item sits right against the dismiss button (`.jb-sp-item`, about line 8785). Give it clean spacing, or fade or clip it neatly.
+5. **Jumbotron keyboard focus (TV remote):** when the Jumbotron opens, move focus into it and keep Tab inside it while it's open. Escape still closes it and returns focus to the button that opened it.
+6. **Strip leftovers:** remove the unused `#util-row .kl-prev-wrap` CSS rule (about line 11938). Either move `__klPersonal._triggerCatchupForTest` (about line 36078) inside PREVIEW_ONLY markers or remove it.
 
-No new API calls, no monkey-patching, and keep the FEATURES flags and registerSport adapters.
+## Check (light, saved fixtures only)
+Run node --check on both builds and sw.js. Check that the four spots above look right at their viewports. Keep the sw.js cache key at `scoreboard-pwa-v2.11`, since v2.11 never went live. Don't hit live ESPN, Open-Meteo, Polymarket or TheSportsDB.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview` with what you checked, the preview and stripped build sizes and SHA-256 hashes, and the new cache key. Push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-QA`. After that, Scoreboard Deploy runs the full release test before Matt sees it.
+Update `handoff/PROGRESS.md` on `ag-preview` with the new preview and stripped sizes and SHA-256 hashes. Push to draft PR #5 (never merge it). Make the final commit `[DROP] KL-QA-fix1`. After that, I re-test only the changed paths, with a quick regression pass, before Matt gets the live approval.
