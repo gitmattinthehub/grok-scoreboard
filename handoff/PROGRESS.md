@@ -2,6 +2,61 @@
 
 ## Completed Tasks
 
+### `KL-GAME-FIX2` — Done (2026-12-31)
+- **Status:** DONE (all 4 audit fixes + dead `spotOpen` fix verified offline with zero live API calls)
+- **Base:** `ag-preview` at `3ddbf81` (`KL-GAME-FIX`)
+- **Final `index.html` Metadata (verified via final script right before handoff):**
+  - **Preview build:** `2,024,153` bytes · `37,078` lines · SHA-256 `e5badc4bba927251d272ce247f002b88cb1fba8e6948896d55a34e669a2696a6`
+  - **`PREVIEW_ONLY`-stripped build:** `2,022,878` bytes · `37,042` lines · SHA-256 `91aeec501cfe252bdbc4f4ce52aabfac25616586b69add3b75e2185e24d48254`
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`
+  - **Legal footer, About & Legal modal, `KL-COLOR-B`, and 3-total-miss strike rule preserved:** `#app-disclaimer`, `#legal-modal`, Color Mix B, and Matt's locked 3-total-miss rule intact.
+- **Fixes Completed (#1–#4 + Bonus Crash Fix):**
+  1. **Eliminated make-15 cliff (`getAttemptParams`):** Removed the `Math.min` / `Math.max` skilled-value clamps at `m >= 15`. Now `m > 15 && m <= 40` interpolates smoothly **from each player's own make-15 parameters** (`aimWindow`, `aimSpeed`, `powerWindow`, `powerSpeed`, `windScale`, `gustSigma`, `angleFactor`) toward the make-40 targets (`r1 = (m - 15) / 25`), then `m > 40` tapers smoothly to the make-60 targets (`~10%` floor, never `0%`). Make 16 is only slightly harder than make 15 for every player type (skilled, average, sloppy).
+  2. **Nudged early skilled make rate to ~70% (`defaultSave`, `adaptDifficulty`, `getAttemptParams`):** Raised default initial `skill` from `0.38` to `0.48`, enabled early adaptive tuning starting at `n >= 3` (`rate > 0.74` → `+0.095`), and applied a smooth convex `gustSigma` ceiling (`0.73`). A near-perfect (`~25 ms`) skilled player lands right around **69.7%–69.8%** over the first 15 makes across both calm (`0 mph`) and windy (`8 mph`) slates (down from 77%), while Average (`62.4%–62.6%`) and Sloppy (`61.5%–61.7%`) sit comfortably in the `51–75%` band.
+  3. **End-zone team name always readable in flight (`drawStage`):** Reordered canvas draw layers so golden goalposts (Step 5) and football (Step 6) draw **before** the wing-aligned LED ribbon labels and end-zone team nameplate + opaque backing pill (Step 7). Verified visually right as the ball passes behind `C H I E F S` at `390×844`, `844×390`, and `1920×1080` — zero pixels covered by ball or tracer.
+  4. **Fresh Final Whistle on Desktop Featured View (`D3`) + dead `spotOpen` fix:**
+     - Shared `findJumboTiles(key)` inside `triggerJumbo` and `cleanupExpiredJumbos` targets both `#list article.game[data-gid=...]` and `#list .d3-tile[data-d3-key=...]` (skipping spoiler-masked tiles). Same shared selector added to `isCardVisible`.
+     - Wired shared `window.__v3JumboHTML(g, sp)` (guarded by `!spHidden`, zero monkey-patching) into `renderFeaturedHTML`, `renderGroupCardHTML`, and `renderRailTileHTML`.
+     - Fixed `.d3-tile > :not(.v3-jumbo-fx)` CSS so `.d3-tile > .v3-jumbo-fx` retains `position: absolute; inset: 0; z-index: 9;` (plus compact padding/font sizing for `.d3-rt` rail tiles).
+     - Removed dead `if (spotOpen && spotAuto) spotKey = sp + ':' + g.id;` line in `__v3RecordDelta` that threw `ReferenceError: spotOpen is not defined` on `in → post` transitions.
+     - Verified on `1920×1080` D3: **fresh (15s)** `in → post` renders `FINAL WHISTLE · Chiefs WIN!` over the D3 tile (`position: absolute`, `z-index: 9`); **stale (4h)** `in → post` stays 100% silent (`0` DOM overlays, empty `__v3JumboHTML`).
+
+#### Scripted Playtest Results (Real Browser Engine — Offline, Zero Live APIs)
+
+**1. First-15 Makes Rate by Player Type (Fresh Start, 35 kicks × 40 trials = 1,400 kicks each):**
+
+| Player Type | Timing Jitter | Wind 8 mph (`Makes / 1400`) | Calm 0 mph (`Makes / 1400`) | Settled Skill (Wind / Calm) |
+|---|---:|---:|---:|---|
+| Skilled | ~25 ms | **69.8%** (`977/1400`) | **69.7%** (`976/1400`) | `0.876` / `0.793` |
+| Average | ~85 ms | **62.6%** (`877/1400`) | **62.4%** (`874/1400`) | `0.517` / `0.486` |
+| Sloppy | ~190 ms | **61.5%** (`861/1400`) | **61.7%** (`864/1400`) | `0.339` / `0.384` |
+
+**2. Make Chance Across Makes `14, 15, 16, 20, 40, 60, 75` (800 trials per cell at settled skill — Zero Cliff):**
+
+| Player Type (Skill) | Weather | Make 14 | Make 15 | Make 16 | Make 20 | Make 40 | Make 60 | Make 75 (60+) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Skilled (`0.876`) | Wind 8 mph | **66.4%** | **67.1%** | **67.3%** | **59.3%** | **31.6%** | **13.1%** | **11.4%** |
+| Skilled (`0.876`) | Calm 0 mph | **64.9%** | **68.1%** | **68.6%** | **61.0%** | **30.0%** | **8.6%** | **9.4%** |
+| Average (`0.517`) | Wind 8 mph | **66.9%** | **68.8%** | **63.3%** | — | — | — | — |
+| Average (`0.517`) | Calm 0 mph | **68.6%** | **65.9%** | **64.0%** | — | — | — | — |
+| Sloppy (`0.339`) | Wind 8 mph | **47.4%** | **50.5%** | **42.4%** | — | — | — | — |
+| Sloppy (`0.339`) | Calm 0 mph | **53.0%** | **46.0%** | **46.9%** | — | — | — | — |
+
+**3. Raw Parameter Continuity (`m = 14 → 15 → 16`, confirming zero cliff):**
+- **Skilled (`0.876`):** `aimW: 0.1578 → 0.1578 → 0.1548` · `aimS: 1.789 → 1.789 → 1.804` · `gust: 0.658 → 0.658 → 0.664`
+- **Average (`0.517`):** `aimW: 0.3308 → 0.3308 → 0.3209` · `aimS: 1.236 → 1.236 → 1.273` · `gust: 0.379 → 0.379 → 0.397`
+- **Sloppy (`0.339`):** `aimW: 0.4166 → 0.4166 → 0.4033` · `aimS: 0.962 → 0.962 → 1.010` · `gust: 0.208 → 0.208 → 0.232`
+
+- **Guardrails & Offline Verification (Zero Live API Calls):**
+  - `node --check`: PASS on preview (`2/2`) & stripped (`2/2`); CSS braces balanced (`6440/6440`); `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `tetris` = `0`; `PREVIEW_ONLY` = `2/2` (`0` leaks); `0` console/page errors; `0px` horizontal overflow (`390×844`, `844×390`, `1920×1080`).
+  - Verified screenshots saved in `handoff/mockups/KL-GAME-FIX2/`:
+    - `390x844-midflight.png` (`115,591` bytes) — Portrait phone mid-flight (`flightT = 0.26`): ball & tracer pass cleanly behind crisp `C H I E F S` nameplate.
+    - `844x390-midflight.png` (`108,508` bytes) — Landscape phone mid-flight (`btnBottom: 353 <= 390`, `0px` scroll): `C H I E F S` nameplate 100% uncovered.
+    - `1920x1080-midflight.png` (`340,481` bytes) — 75" TV mid-flight: `C H I E F S` nameplate & wing ribbon labels 100% uncovered.
+    - `1920x1080-d3-fresh-final.png` (`694,436` bytes) — Desktop D3 view showing fresh (15s) `FINAL WHISTLE · CHIEFS WIN! · BUF 21 – 27 KC` takeover (`position: absolute; z-index: 9`); 4-hour stale gap confirmed silent (`0` overlays).
+
+---
+
 ### `KL-GAME-FIX` — Done (2026-12-31)
 - **Status:** DONE (all 12 fixes & upgrades built in `index.html`, playtested & verified offline with zero live API calls)
 - **Base:** `ag-preview` at `fcf6d88` (`KL-GAME-B`)

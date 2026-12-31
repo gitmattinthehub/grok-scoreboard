@@ -12545,9 +12545,24 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
 .d3-tile::before {
   content: none;
 }
-.d3-tile > * {
+.d3-tile > :not(.v3-jumbo-fx) {
   position: relative;
   z-index: 1;
+}
+.d3-tile > .v3-jumbo-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+}
+.d3-rt > .v3-jumbo-fx {
+  padding: 6px 12px;
+  gap: 2px;
+}
+.d3-rt > .v3-jumbo-fx .v3-jumbo-title {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+}
+.d3-rt > .v3-jumbo-fx .v3-jumbo-sub {
+  font-size: .72rem;
 }
 
 /* Real team logo disc with crisp onerror monogram fallback */
@@ -26294,17 +26309,20 @@ window.__cvDragEnd=()=>{};
       + (j.sub ? '<div class="v3-jumbo-sub">' + esc(j.sub) + '</div>' : '')
       + '</div>';
   }
+  function findJumboTiles(key) {
+    const kEsc = CSS.escape(key);
+    return document.querySelectorAll('#list article.game[data-gid="' + kEsc + '"], #list .d3-tile[data-d3-key="' + kEsc + '"]');
+  }
   function cleanupExpiredJumbos() {
     const now = Date.now();
     for (const [k, v] of jumboMap) {
       if (now - v.at >= JUMBO_MS) {
         jumboMap.delete(k);
         try {
-          const card = document.querySelector('#list article.game[data-gid="' + CSS.escape(k) + '"]');
-          if (card) {
+          findJumboTiles(k).forEach(card => {
             card.querySelectorAll(':scope > .v3-jumbo-fx').forEach(n => n.remove());
             card.classList.remove('v3-has-jumbo');
-          }
+          });
         } catch {}
       }
     }
@@ -26316,12 +26334,12 @@ window.__cvDragEnd=()=>{};
     jumboMap.set(key, entry);
     fireAmbientFlash(payload.color);
     try {
-      const card = document.querySelector('#list article.game[data-gid="' + CSS.escape(key) + '"]');
-      if (card) {
+      findJumboTiles(key).forEach(card => {
+        if (card.hasAttribute('data-jb-spoiler-reveal')) return;
         card.querySelectorAll(':scope > .v3-jumbo-fx').forEach(n => n.remove());
         card.classList.add('v3-has-jumbo');
         card.insertAdjacentHTML('afterbegin', makeJumboMarkup(entry, 0));
-      }
+      });
     } catch {}
     clearTimeout(jumboCleanupT);
     jumboCleanupT = setTimeout(cleanupExpiredJumbos, JUMBO_MS + 60);
@@ -27054,7 +27072,8 @@ window.__cvDragEnd=()=>{};
   window.__v3DigestCount = () => 0;
   function isCardVisible(id) {
     try {
-      const el = document.querySelector('#list article.game[data-open="' + CSS.escape(String(id)) + '"]');
+      const idEsc = CSS.escape(String(id));
+      const el = document.querySelector('#list article.game[data-open="' + idEsc + '"], #list .d3-tile[data-open="' + idEsc + '"]');
       if (!el) return false;
       const r = el.getBoundingClientRect();
       return r.bottom > 40 && r.top < (window.innerHeight || 844) - 20;
@@ -27100,7 +27119,6 @@ window.__cvDragEnd=()=>{};
             label: (isFavG ? '★ ' : spIcon + ' ') + 'FINAL · ' + g.teams[0].name + ' ' + a1 + '–' + h1 + ' ' + g.teams[1].name
           });
         }
-        if (spotOpen && spotAuto) spotKey = sp + ':' + g.id;
         continue;
       }
       if (o.state === 'in' && g.state === 'in') {
@@ -32531,7 +32549,7 @@ document.addEventListener('click', e => {
   //    difficulty for early run (0-15 makes) + endless ramp past 15 makes.
   // ---------------------------------------------------------------------------
   function createTimingEngine(skin) {
-    const defaultSave = () => ({ bestScore: 0, bestMakes: 0, bestDist: 0, skill: 0.38, history: [] });
+    const defaultSave = () => ({ bestScore: 0, bestMakes: 0, bestDist: 0, skill: 0.48, history: [] });
 
     function loadSave() {
       try {
@@ -32542,7 +32560,7 @@ document.addEventListener('click', e => {
           bestScore: Number.isFinite(raw.bestScore) ? Math.max(0, Math.round(raw.bestScore)) : 0,
           bestMakes: Number.isFinite(raw.bestMakes) ? Math.max(0, Math.round(raw.bestMakes)) : 0,
           bestDist: Number.isFinite(raw.bestDist) ? Math.max(0, Math.round(raw.bestDist)) : 0,
-          skill: Number.isFinite(raw.skill) ? clamp(raw.skill, 0.02, 0.98) : 0.38,
+          skill: Number.isFinite(raw.skill) ? clamp(raw.skill, 0.02, 0.98) : 0.48,
           history: hist,
         };
       } catch {
@@ -32612,14 +32630,14 @@ document.addEventListener('click', e => {
       persisted.history.push(made ? 1 : 0);
       if (persisted.history.length > HISTORY_MAX) persisted.history.shift();
       const n = persisted.history.length;
-      if (n >= 5) {
+      if (n >= 3) {
         const rate = persisted.history.reduce((a, b) => a + b, 0) / n;
-        if (rate > TARGET_HIGH) {
-          persisted.skill = clamp(persisted.skill + 0.065, 0.02, 0.98);
+        if (rate > 0.74) {
+          persisted.skill = clamp(persisted.skill + 0.095, 0.02, 0.98);
         } else if (rate < TARGET_LOW) {
-          persisted.skill = clamp(persisted.skill - 0.075, 0.02, 0.98);
+          persisted.skill = clamp(persisted.skill - 0.085, 0.02, 0.98);
         } else {
-          persisted.skill = clamp(persisted.skill + (rate - TARGET_MID) * 0.045, 0.02, 0.98);
+          persisted.skill = clamp(persisted.skill + (rate - TARGET_MID) * 0.05, 0.02, 0.98);
         }
       }
       persist();
@@ -32928,35 +32946,39 @@ document.addEventListener('click', e => {
       const m = Math.max(0, runMakes || 0);
       const spInfo = SPOT_META[spot] || SPOT_META.middle;
 
-      // Segment 1 (0-15 makes): wide adaptive band (51-75% across sloppy ~190ms -> skilled ~25ms)
-      let aimWindow = lerp(0.58, 0.108, s);
-      let aimSpeed = lerp(0.44, 1.88, s);
-      let powerWindow = lerp(0.52, 0.122, s);
-      let powerSpeed = lerp(0.48, 1.98, s);
-      let windScale = lerp(0.18, 1.25, s);
-      let gustSigma = lerp(0.03, 0.64, clamp((s - 0.35) / 0.63, 0, 1));
+      // Segment 1 (0-15 makes): wide adaptive band (51-75%; ~25ms skilled settles ~70-74%)
+      let aimWindow = lerp(0.58, 0.098, s);
+      let aimSpeed = lerp(0.44, 1.98, s);
+      let powerWindow = lerp(0.52, 0.114, s);
+      let powerSpeed = lerp(0.48, 2.08, s);
+      let windScale = lerp(0.18, 1.30, s);
+      let gustSigma = lerp(0.03, 0.73, Math.pow(clamp((s - 0.22) / 0.76, 0, 1), 0.74));
       let angleFactor = spInfo.angleTight;
 
-      // Segment 2 (16-40 makes): steady ramp down regardless of skill -> ~42-46% (<50%) at 40
-      if (m >= 15 && m < 40) {
+      // Hard ramp endpoints: make 40 (<50% skilled) -> make 60 (~10% skilled, never 0%)
+      const t40 = { aimW: 0.084, aimS: 2.16, powW: 0.098, powS: 2.26, wind: 1.56, gust: 0.82, ang: 0.85 };
+      const t60 = { aimW: 0.052, aimS: 2.76, powW: 0.062, powS: 2.86, wind: 1.96, gust: 1.22, ang: 0.80 };
+
+      // Segment 2 (16-40 makes): ramp smoothly FROM this player's own make-15 params (zero cliff!)
+      if (m > 15 && m <= 40) {
         const r1 = (m - 15) / 25;
-        aimWindow = lerp(Math.min(aimWindow, 0.108), 0.086, r1);
-        aimSpeed = lerp(Math.max(aimSpeed, 1.88), 2.12, r1);
-        powerWindow = lerp(Math.min(powerWindow, 0.122), 0.100, r1);
-        powerSpeed = lerp(Math.max(powerSpeed, 1.98), 2.22, r1);
-        windScale = lerp(Math.max(windScale, 1.25), 1.55, r1);
-        gustSigma = lerp(Math.max(gustSigma, 0.64), 0.78, r1);
-        angleFactor = spot === 'middle' ? 1.0 : lerp(0.91, 0.85, r1);
-      } else if (m >= 40) {
-        // Segment 3 (40-60) -> smooth taper to ~10-12% at 60; Segment 4 (60+) -> plateau ~10% (never 0%)
+        aimWindow = lerp(aimWindow, t40.aimW, r1);
+        aimSpeed = lerp(aimSpeed, t40.aimS, r1);
+        powerWindow = lerp(powerWindow, t40.powW, r1);
+        powerSpeed = lerp(powerSpeed, t40.powS, r1);
+        windScale = lerp(windScale, t40.wind, r1);
+        gustSigma = lerp(gustSigma, t40.gust, r1);
+        angleFactor = spot === 'middle' ? 1.0 : lerp(spInfo.angleTight, t40.ang, r1);
+      } else if (m > 40) {
+        // Segment 3 (41-60) -> smooth taper to ~10% at 60; Segment 4 (60+) -> plateau ~10% (never 0%)
         const r2 = clamp((m - 40) / 20, 0, 1);
-        aimWindow = lerp(0.086, 0.054, r2);
-        aimSpeed = lerp(2.12, 2.75, r2);
-        powerWindow = lerp(0.100, 0.064, r2);
-        powerSpeed = lerp(2.22, 2.85, r2);
-        windScale = lerp(1.55, 1.95, r2);
-        gustSigma = lerp(0.78, 1.20, r2);
-        angleFactor = spot === 'middle' ? 1.0 : lerp(0.85, 0.80, r2);
+        aimWindow = lerp(t40.aimW, t60.aimW, r2);
+        aimSpeed = lerp(t40.aimS, t60.aimS, r2);
+        powerWindow = lerp(t40.powW, t60.powW, r2);
+        powerSpeed = lerp(t40.powS, t60.powS, r2);
+        windScale = lerp(t40.wind, t60.wind, r2);
+        gustSigma = lerp(t40.gust, t60.gust, r2);
+        angleFactor = spot === 'middle' ? 1.0 : lerp(t40.ang, t60.ang, r2);
       }
 
       // Side hash angles slightly tighten the effective upright window
@@ -33245,47 +33267,7 @@ document.addEventListener('click', e => {
         ballDraw = { x: bx, y: by, scale: bScale, rot: Math.sin(spin) * 0.25 };
       }
 
-      // 5. Ribbon & End-Zone Labels Drawn ABOVE Tracer with Backing (Fix #4: 100% readable, zero overlap!)
-      const ribFont = Math.max(9, Math.round(ribH * 0.56));
-      ctx.font = '850 ' + ribFont + 'px system-ui, -apple-system, sans-serif';
-      ctx.textBaseline = 'middle';
-      const drawBackedLabel = (txt, cx, cy, padX, bgAlpha) => {
-        const lw = ctx.measureText(txt).width + padX * 2;
-        const lh = Math.max(ribH - 2, ribFont + 6);
-        ctx.fillStyle = 'rgba(7, 13, 25, ' + bgAlpha + ')';
-        ctx.beginPath();
-        ctx.roundRect(cx - lw / 2, cy - lh / 2, lw, lh, 5);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-        ctx.textAlign = 'center';
-        ctx.fillText(txt, cx, cy + 0.5);
-      };
-      // Wing-aligned ribbon labels stay completely clear of the center flight corridor
-      drawBackedLabel('★ ' + teamNick, Math.round(w * 0.19), horizonY - ribH * 0.5, 8, 0.72);
-      drawBackedLabel(p.distance + ' YD · ' + p.spotShort, Math.round(w * 0.81), horizonY - ribH * 0.5, 8, 0.72);
-
-      // End-zone team nameplate with clean team-tinted backing drawn above tracer
-      const ezFont = Math.max(12, Math.round(ezH * 0.52));
-      ctx.font = '900 ' + ezFont + 'px system-ui, -apple-system, sans-serif';
-      const ezTxt = teamNick.split('').join(' ');
-      const ezW = ctx.measureText(ezTxt).width + 24;
-      const ezCy = horizonY + ezH * 0.52;
-      ctx.save();
-      ctx.fillStyle = teamHex;
-      ctx.globalAlpha = 0.92;
-      ctx.beginPath();
-      ctx.roundRect(postCX - ezW / 2, ezCy - ezFont * 0.62, ezW, ezFont * 1.24, 6);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
-      ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(ezTxt, postCX, ezCy);
-      ctx.restore();
-
-      // 6. Golden Goalposts + Team Base Pad + Wind Ribbons
+      // 5. Golden Goalposts + Team Base Pad + Wind Ribbons
       ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
       ctx.lineWidth = barW + 4;
       ctx.lineCap = 'round';
@@ -33322,8 +33304,50 @@ document.addEventListener('click', e => {
         ctx.stroke();
       }
 
-      // 7. Football on top of everything
+      // 6. Football (drawn before ribbon & end-zone nameplates so ball/tracer never cover team name in flight!)
       if (ballDraw) drawFootball(ctx, ballDraw.x, ballDraw.y, ballDraw.scale, ballDraw.rot);
+
+      // 7. Ribbon & End-Zone Team Nameplate Drawn LAST (above ball & tracer: 100% readable mid-flight!)
+      const ribFont = Math.max(9, Math.round(ribH * 0.56));
+      ctx.font = '850 ' + ribFont + 'px system-ui, -apple-system, sans-serif';
+      ctx.textBaseline = 'middle';
+      const drawBackedLabel = (txt, cx, cy, padX, bgAlpha) => {
+        const lw = ctx.measureText(txt).width + padX * 2;
+        const lh = Math.max(ribH - 2, ribFont + 6);
+        ctx.fillStyle = 'rgba(7, 13, 25, ' + bgAlpha + ')';
+        ctx.beginPath();
+        ctx.roundRect(cx - lw / 2, cy - lh / 2, lw, lh, 5);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, cx, cy + 0.5);
+      };
+      // Wing-aligned ribbon labels stay completely clear of the center flight corridor
+      drawBackedLabel('★ ' + teamNick, Math.round(w * 0.19), horizonY - ribH * 0.5, 8, 0.80);
+      drawBackedLabel(p.distance + ' YD · ' + p.spotShort, Math.round(w * 0.81), horizonY - ribH * 0.5, 8, 0.80);
+
+      // End-zone team nameplate with opaque team-tinted backing drawn above ball & tracer
+      const ezFont = Math.max(12, Math.round(ezH * 0.52));
+      ctx.font = '900 ' + ezFont + 'px system-ui, -apple-system, sans-serif';
+      const ezTxt = teamNick.split('').join(' ');
+      const ezW = ctx.measureText(ezTxt).width + 24;
+      const ezCy = horizonY + ezH * 0.52;
+      ctx.save();
+      ctx.fillStyle = teamHex;
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.roundRect(postCX - ezW / 2, ezCy - ezFont * 0.62, ezW, ezFont * 1.24, 6);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ezTxt, postCX, ezCy);
+      ctx.restore();
     },
   };
 
@@ -35210,7 +35234,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-FIX</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-FIX2</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -36640,12 +36664,14 @@ document.addEventListener('click', e => {
     const leadersHTML = leaders.length
       ? '<div class="d3-feat-leaders">' + leaders.map(s => '<span class="d3-chip">' + esc(s) + '</span>').join('') + '</div>'
       : (g.venue ? '<div class="d3-feat-leaders"><span class="d3-chip">' + esc(g.venue) + '</span></div>' : '');
+    const jumboHTML = (!spHidden && typeof window.__v3JumboHTML === 'function') ? window.__v3JumboHTML(g, sp) : '';
 
-    return '<article class="d3-tile d3-feature' + (isPre ? ' is-up' : '') + '" tabindex="0" role="button"'
+    return '<article class="d3-tile d3-feature' + (isPre ? ' is-up' : '') + (jumboHTML ? ' v3-has-jumbo' : '') + '" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
       + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + jumboHTML
       + '<div class="d3-tmeta">' + statusBadge + '<div class="d3-meta-r">' + metaChips + '</div></div>'
       + '<div class="d3-fcluster">'
       +   '<div class="d3-b2cluster">'
@@ -36738,12 +36764,14 @@ document.addEventListener('click', e => {
         + (showVenueChip ? '<span class="d3-chip">' + esc(g.venue) + '</span>' : '')
         + '</div>'
       : '';
+    const jumboHTML = (!spHidden && typeof window.__v3JumboHTML === 'function') ? window.__v3JumboHTML(g, sp) : '';
 
-    return '<article class="d3-tile d3-card' + (span2 ? ' d3-span2' : '') + '" tabindex="0" role="button"'
+    return '<article class="d3-tile d3-card' + (span2 ? ' d3-span2' : '') + (jumboHTML ? ' v3-has-jumbo' : '') + '" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
       + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + jumboHTML
       + '<div class="d3-tmeta">' + statusBadge + (tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '') + '</div>'
       + qtableHTML
       + wpCardHTML
@@ -36776,12 +36804,14 @@ document.addEventListener('click', e => {
     const topL = spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'Upcoming') : 'Final');
     const topR = [tv, wx].filter(Boolean).join(' · ');
     const botL = isPre ? (countdownLabel(g.date) + (wc ? ' · Win chances' : '')) : (leaders[0] || g.venue || 'Final');
+    const jumboHTML = (!spHidden && typeof window.__v3JumboHTML === 'function') ? window.__v3JumboHTML(g, sp) : '';
 
-    return '<article class="d3-tile d3-rt" tabindex="0" role="button"'
+    return '<article class="d3-tile d3-rt' + (jumboHTML ? ' v3-has-jumbo' : '') + '" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
       + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + jumboHTML
       + '<div class="d3-railscore">'
       +   '<div class="d3-rsrow">' + logoHTML(A) + '<b>' + esc(A.name) + '</b><small>' + esc(A.record || A.rec || '') + '</small><strong class="' + (aDim ? 'dim' : '') + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(vA) + '</strong></div>'
       +   '<div class="d3-rsrow">' + logoHTML(H) + '<b>' + esc(H.name) + '</b><small>' + esc(H.record || H.rec || '') + '</small><strong class="' + (hDim ? 'dim' : '') + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(vH) + '</strong></div>'
