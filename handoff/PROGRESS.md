@@ -2,6 +2,23 @@
 
 ## Completed Tasks
 
+### `KL-COLOR-OPT` — Done (2026-12-31)
+- **Status:** DONE (mockups & `handoff/LEGAL.md` only — zero changes to `index.html`)
+- **Base:** `ag-preview` at `7be0344` (`KL-LEGAL`)
+- **Carry-over (`handoff/LEGAL.md` on `ag-preview`):** Added the updated `handoff/LEGAL.md` matching the audited live `About & Legal` panel in `index.html` (including UFC & PGA Tour in the non-affiliation league list, full `Sources & credits` hosts, and exact on-device `Privacy` text) ready for Scoreboard Deploy to mirror onto `handoff`.
+
+#### Options for Matt (`handoff/mockups/KL-COLOR-OPT/` — 5 options × Phone `390×844` + 75" TV D3 `1920×1080`)
+All 10 PNGs use the same multi-state example slate (live close `BUF 21–24 KC`, live upset `CIN 20–17 PIT`, live blowout `BOS 112–84 WAS`, live 1-goal NHL `NYR 3–2 NYI`, upcoming w/ odds `BAL @ MIA`, and final `DET 31–20 GB`) with verified high-contrast scores/logos across Dark, OLED, and Daylight swatches:
+1. **Option 1 — Keep Current (`opt1-keep-current-phone.png`, `opt1-keep-current-tv.png`):** Baseline Key Lime equal diagonal team split with no odds-driven color shift.
+2. **Option 2 — Team-Color-Forward (`opt2-team-forward-phone.png`, `opt2-team-forward-tv.png`):** Deeper, richer saturated team-color gradients paired with a crisp `FAV` / `UPSET` / `★ FAV` odds pill and thin proportional top tension bar.
+3. **Option 3 — Odds-Driven Tint (`opt3-odds-tint-phone.png`, `opt3-odds-tint-tv.png`):** Card background tint hue & intensity follow win probability (emerald heavy-favorite wash, warm gold/cyan close glow, violet upset border/pulse), keeping pure team colors on logos and score glow only.
+4. **Option 4 — Smarter Placement / Edge Rails & Score Bar (`opt4-edge-bar-phone.png`, `opt4-edge-bar-tv.png`):** Jet-dark obsidian card body for maximum bar-distance score contrast (`18.6:1` Dark / `20.1:1` OLED), concentrating all vivid team color and odds proportion into thick 6px left/right edge rails and a sculpted WP score bar.
+5. **Option 5 — Bold Full-Bleed Odds Tug-of-War Split (`opt5-live-tug-split-phone.png`, `opt5-live-tug-split-tv.png`):** Vivid full-bleed dual-team split whose diagonal white/gold seam physically shifts with live or pregame win probability (a 99% blowout floods ~84% of the card in the winner's color; a close game holds near center), anchored by an opaque jet-dark score capsule so scores & logos read effortlessly from 15 feet away.
+
+- **Recommendation:** **Option 5 (Full-Bleed Odds Tug-of-War Split)** — it turns loaded win probability into an unmistakable across-the-room visual signal (blowouts vs toss-ups vs upsets read in 0.2 seconds on a 75" TV) while preserving vivid team identity and AAA score contrast (`17.4:1` Dark / `19.0:1` OLED / `16.2:1` Daylight) inside the dark score capsule. If Matt wants a calmer phone scroll with the same contrast, **Option 2** (richer team split + odds accent pill) or **Option 4** (edge rails + score bar) are the cleanest runners-up.
+
+---
+
 ### `KL-LEGAL` — Done (2026-12-30)
 - **Status:** DONE
 - **Base:** `ag-preview` at `1dba00f` (`KL-TV-B`)
