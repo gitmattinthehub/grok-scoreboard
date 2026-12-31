@@ -11,8 +11,9 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 - Order within a phase is a suggestion. Scoreboard Deploy assigns tasks one at a time in NEXT.md.
 
 ## Pending picks (Matt)
-- KL-COLOR: Matt picked Mix B (Dec 31, 9:32 AM ET). KL-COLOR-B assigned Dec 31, 10:05 AM ET.
-- KL-GAME: Matt picked C Broadcast with A's team-color accent (Dec 31, 10:09 AM ET). KL-GAME-B (spec in LOOK-PICKS.md) is NEXT right after KL-COLOR-B passes audit. Do not overwrite the active KL-COLOR-B task.
+- KL-COLOR: Mix B built in KL-COLOR-B (e5ff071), passed audit Dec 31.
+- KL-GAME: Matt picked C Broadcast with A's team-color accent (Dec 31, 10:09 AM ET). KL-GAME-B assigned Dec 31, 10:55 AM ET.
+- No picks pending right now.
 
 
 ## Phase 0: Key Lime finish (ends with v2.11 ready for Matt's live approval)
@@ -24,8 +25,8 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-LEGAL | Legal footer line + About & Legal panel from LEGAL.md, Sources & credits and Privacy checked against the build, plus phone-landscape check of D3 | 🟢 | Done Dec 31 (7be0344), passed audit |
 | KL-UP-B | Build phone upcoming tiles: C2 with importance order (LOOK-PICKS.md) | 🟡 | Done Dec 30 (38884f1), passed audit |
 | KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md), plus desktop/TV ear-tab row gap, full-width Recent results in Board view, slightly less desktop bottom padding | 🟡 | Done Dec 30 (1dba00f), passed audit |
-| KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -R → -B, options delivered Dec 31 (332d253); Matt likes 4+5 with 3's aura; KL-COLOR-R delivered Dec 31 (b47c42f), passed audit; Matt picked Mix B; KL-COLOR-B assigned Dec 31 |
-| KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B; Matt picked C Broadcast + A team accent Dec 31, KL-GAME-B queued after KL-COLOR-B |
+| KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -R → -B, options delivered Dec 31 (332d253); Matt likes 4+5 with 3's aura; KL-COLOR-R delivered Dec 31 (b47c42f), passed audit; Matt picked Mix B; KL-COLOR-B done Dec 31 (e5ff071), passed audit |
+| KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B; Matt picked C Broadcast + A team accent Dec 31, KL-GAME-B assigned Dec 31 |
 | KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK] |
 
 ## Phase 1: Modules (no visible change)
