@@ -19,4 +19,4 @@ KL-GAME-FIX2 (88b6494) passes most of my replay: the make-15 cliff is gone (my m
 Run your scripted players over several back-to-back runs, so skill settles, and report make rate before 15 makes at the settled skill for skilled, average and sloppy. Also report the model rate at the skill cap and the skill floor for all three. node --check. No new API calls, no monkey-patching, keep FEATURES flags and PREVIEW_ONLY markers.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX3`. KL-QA follows.
+Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX3`. Next comes KL-GAMES-OPT (new sport mini games, see PLAN.md), not KL-QA yet.

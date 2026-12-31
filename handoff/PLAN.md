@@ -29,7 +29,8 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B; KL-GAME-B done Dec 31 (fcf6d88), passed audit (tracer-over-stencil nit folded into KL-QA) |
 | KL-GAME-FIX | Clutch Kick playtest fixes: difficulty range, double presses, landscape, text overlap, wind label, team fallback, best score, endless 3-strike run, more kick spots, steep ramp to near-impossible around 40 makes (Matt) | 🟡 | [NO-LOOK]; done Dec 31 (de24152), mostly passed replay; fixes in KL-GAME-FIX2 |
 | KL-GAME-FIX2 | Smooth the cliff at 15 makes, nudge early skilled rate, team name over ball, fresh Final Whistle on desktop featured view | 🟢 | [NO-LOOK]; assigned Dec 31, 2:15 PM ET |
-| KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK]; queued after KL-GAME-FIX2 |
+| KL-GAMES | Clutch Kick sport versions on the shared engine (Matt, Dec 31, 2:09 PM; he reopened the Key Lime freeze for this): 🏎️ F1 3-lane runner (swipe/arrow to switch lanes, dodge obstacles, a crash counts as a miss), 🏀 basketball (hoop moves more and faster as you score), 🏒 hockey (a cover shrinks the gap in the net and the gap moves as you progress), ⛳ PGA putting (greens get harder). All share scoring, combo multiplier, 3 total misses, adaptive 51-75% pre-ramp band and late ramp. Picker: the first open defaults to the featured game's sport, there is an in-game sport switcher, and it remembers the last game played (localStorage). Soccer and baseball wait for later. Reuse engine/art, don't duplicate (file is ~1.9 MB). F1 swipes must not trigger the iOS edge back-swipe. | 🟠 | [OPT] → -R → -B, after KL-GAME-FIX3 |
+| KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK]; queued after KL-GAMES-B |
 
 Future options idea (not assigned): on a 75-inch TV the Clutch Kick modal uses only the middle ~60% of the screen; a bigger TV-size layout could be an options task in P-POLISH.
 
@@ -69,4 +70,4 @@ Future options idea (not assigned): on a 75-inch TV the Clutch Kick modal uses o
 | — | Backend (caching, alerts, sync): built with Matt only after the look is nailed | 🟠 | (Matt + Deploy) |
 
 ## Queued for the next release (after Key Lime)
-- Mini game sport versions on the shared Clutch Kick engine: basketball free throw, hockey shootout, soccer penalty, baseball home run derby (Matt asked Dec 31). Only after the football look is nailed.
+- Mini game sport versions still waiting: soccer penalty, baseball home run derby (F1, basketball, hockey, putting moved into Key Lime as KL-GAMES on Dec 31).
