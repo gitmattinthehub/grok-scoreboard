@@ -8107,17 +8107,17 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   position: absolute;
   left: 14px;
   right: 14px;
-  bottom: 72px;
+  top: 48px;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   pointer-events: none;
   z-index: 3;
 }
 .ck-callout {
-  padding: 7px 12px;
-  border-radius: 11px;
+  padding: 6px 11px;
+  border-radius: 10px;
   background: rgba(7, 13, 25, .90);
   border: 1.5px solid rgba(56, 189, 248, .55);
   text-align: center;
@@ -8126,7 +8126,7 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
 .ck-callout.is-clear { border-color: rgba(250, 204, 21, .68); }
 .ck-callout b {
   display: block;
-  font-size: .82rem;
+  font-size: .78rem;
   font-weight: 950;
   letter-spacing: .03em;
   color: #7dd3fc;
@@ -8135,7 +8135,7 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
 .ck-callout small {
   display: block;
   margin-top: 2px;
-  font-size: .66rem;
+  font-size: .62rem;
   font-weight: 800;
   letter-spacing: .04em;
   color: #e2e8f0;
@@ -8144,12 +8144,12 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
 .ck-banner {
   position: absolute;
   left: 50%;
-  bottom: 12px;
+  bottom: 10px;
   transform: translateX(-50%);
-  max-width: calc(100% - 20px);
-  padding: 9px 18px;
-  border-radius: 13px;
-  font-size: .95rem;
+  max-width: calc(100% - 18px);
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: .9rem;
   font-weight: 950;
   letter-spacing: .03em;
   text-transform: uppercase;
@@ -8171,7 +8171,108 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   color: #fffbeb;
 }
 .ck-banner[hidden],
-.ck-callouts[hidden] { display: none !important; }
+.ck-callouts[hidden],
+.ck-summary[hidden] { display: none !important; }
+
+/* Run Complete Summary Overlay (after 3 strikes) */
+.ck-summary {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(4, 8, 18, .86);
+  z-index: 5;
+}
+.ck-sum-card {
+  width: min(100%, 420px);
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #111c33 0%, #080f1f 100%);
+  border: 1.5px solid color-mix(in srgb, var(--ck-team) 72%, rgba(255, 255, 255, .28));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .78);
+  text-align: center;
+}
+.ck-sum-kicker {
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: #fde047;
+}
+.ck-sum-title {
+  margin: 4px 0 12px;
+  font-size: 1.24rem;
+  font-weight: 950;
+  letter-spacing: .02em;
+  color: #ffffff;
+}
+.ck-sum-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ck-sum-box {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(3, 7, 16, .82);
+  border: 1px solid rgba(255, 255, 255, .10);
+}
+.ck-sum-box small {
+  display: block;
+  font-size: .58rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+.ck-sum-box b {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.22rem;
+  font-weight: 950;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+.ck-sum-box.is-pts b { color: #fde047; }
+.ck-sum-box.is-best b { color: #7dd3fc; }
+.ck-sum-note {
+  font-size: .66rem;
+  font-weight: 750;
+  color: #94a3b8;
+}
+
+/* 3-Strike Indicator Pips */
+.ck-strikes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(4, 8, 18, .82);
+  border: 1px solid rgba(255, 255, 255, .14);
+  font-size: .64rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.ck-spip {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, .28);
+  border: 1.5px solid rgba(148, 163, 184, .58);
+  display: inline-block;
+}
+.ck-spip.is-hit {
+  background: #ef4444;
+  border-color: #fca5a5;
+  box-shadow: 0 0 6px rgba(239, 68, 68, .75);
+}
 
 /* Broadcast Lower-Third Scorebug + Team-Color Accent (Look C + Look A) */
 .ck-bug {
@@ -8193,15 +8294,16 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   gap: 8px;
 }
 .ck-stat {
-  padding: 7px 10px;
+  padding: 6px 9px;
   border-radius: 11px;
   background: rgba(4, 8, 18, .84);
   border: 1px solid rgba(255, 255, 255, .10);
   text-align: center;
+  min-width: 0;
 }
 .ck-stat small {
   display: block;
-  font-size: .58rem;
+  font-size: .56rem;
   font-weight: 850;
   letter-spacing: .08em;
   color: #94a3b8;
@@ -8210,15 +8312,35 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
 .ck-stat b {
   display: block;
   margin-top: 2px;
-  font-size: 1.18rem;
+  font-size: 1.12rem;
   font-weight: 950;
   line-height: 1.05;
   color: #f8fafc;
   font-variant-numeric: tabular-nums;
 }
+.ck-stat em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: .56rem;
+  font-weight: 850;
+  letter-spacing: .05em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ck-stat.is-score b { color: #fde047; }
-.ck-stat.is-streak b { color: #4ade80; }
+.ck-stat.is-combo b { color: #4ade80; }
 .ck-stat.is-best b { color: #7dd3fc; }
+.ck-stat.is-combo.ck-combo-pop { animation: ckComboPop 280ms cubic-bezier(.22, 1, .36, 1); }
+.ck-stat.is-combo.ck-combo-reset b { color: #94a3b8; }
+@keyframes ckComboPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); border-color: rgba(74, 222, 128, .75); }
+  100% { transform: scale(1); }
+}
 
 .ck-meters {
   display: flex;
@@ -8274,6 +8396,18 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   border-right: 1.5px solid rgba(255, 255, 255, .78);
   pointer-events: none;
 }
+/* Light wind compensation hint marker on Aim meter */
+.ck-wind-hint {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: rgba(56, 189, 248, .92);
+  box-shadow: 0 0 6px rgba(56, 189, 248, .85);
+  pointer-events: none;
+}
+.ck-wind-hint[hidden] { display: none; }
 .ck-needle {
   position: absolute;
   top: -1px;
@@ -8291,7 +8425,7 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   flex-direction: column;
   align-items: stretch;
   gap: 5px;
-  min-width: 225px;
+  min-width: 220px;
 }
 .ck-action {
   appearance: none;
@@ -8323,8 +8457,8 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   line-height: 1.25;
 }
 
-/* Phone & Narrow Viewport Stack (360x800 & 390x844 — zero overflow, crisp broadcast layout) */
-@media (max-width: 820px) {
+/* Phone Portrait Stack (360x800 & 390x844 — zero overflow, crisp broadcast layout) */
+@media (max-width: 820px) and (min-height: 521px) {
   #ck-modal { padding: 6px; }
   .ck-shell {
     width: 100%;
@@ -8335,15 +8469,16 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   }
   .ck-sub { display: none; }
   .ck-title { font-size: .9rem; }
-  .ck-badge { font-size: .62rem; padding: 3px 8px; }
+  .ck-badge { font-size: .60rem; padding: 3px 7px; }
+  .ck-strikes { padding: 3px 7px; font-size: .58rem; gap: 4px; }
   .ck-stage {
     aspect-ratio: auto;
     min-height: 220px;
-    height: min(44dvh, 360px);
+    height: min(44dvh, 350px);
     max-height: none;
   }
   .ck-pill { font-size: .64rem; padding: 4px 8px; }
-  .ck-callouts { bottom: 54px; left: 8px; right: 8px; justify-content: flex-end; }
+  .ck-callouts { top: 42px; left: 8px; right: 8px; justify-content: flex-end; }
   .ck-callout.is-clear { display: none; }
   .ck-callout { padding: 5px 9px; }
   .ck-callout b { font-size: .72rem; }
@@ -8351,24 +8486,91 @@ html[data-theme="daylight"] .hdr-tools #ck-dock-btn {
   .ck-banner { bottom: 8px; padding: 7px 12px; font-size: .78rem; }
   .ck-bug {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 7px;
     padding: 8px 9px;
   }
   .ck-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .ck-stat { padding: 5px 4px; }
-  .ck-stat b { font-size: .95rem; }
+  .ck-stat b { font-size: .92rem; }
   .ck-cta-col { min-width: 0; }
-  .ck-action { min-height: 46px; font-size: .84rem; }
+  .ck-action { min-height: 44px; font-size: .82rem; }
 }
-@media (max-width: 380px) {
-  .ck-stage { height: min(41dvh, 310px); min-height: 200px; }
-  .ck-stat b { font-size: .86rem; }
+@media (max-width: 520px) and (min-height: 521px) {
+  .ck-badge { display: none; }
+  .ck-hdr-right { gap: 6px; }
+  .ck-title { font-size: .88rem; }
+  .ck-strikes { padding: 3px 7px; font-size: .56rem; gap: 4px; }
+  .ck-close { height: 28px; padding: 0 8px; font-size: .74rem; }
+}
+@media (max-width: 380px) and (min-height: 521px) {
+  .ck-stage { height: min(40dvh, 300px); min-height: 196px; }
+  .ck-stat b { font-size: .84rem; }
   .ck-mlbl { font-size: .62rem; }
+  .ck-strikes span { display: none; }
 }
+
+/* Landscape Phone Side-by-Side Layout (844x390 etc. — everything fits on 1 screen, zero scroll) */
+@media (max-height: 520px) and (min-width: 560px) {
+  #ck-modal { padding: 6px; }
+  .ck-shell {
+    width: 100%;
+    height: calc(100dvh - 12px);
+    max-height: calc(100dvh - 12px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px 8px;
+    padding: 7px 9px 8px;
+    border-radius: 16px;
+  }
+  .ck-hdr { grid-column: 1 / -1; }
+  .ck-sub { display: none; }
+  .ck-title { font-size: .86rem; }
+  .ck-badge { font-size: .60rem; padding: 2px 8px; }
+  .ck-close { height: 28px; font-size: .74rem; padding: 0 8px; }
+  .ck-stage {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+  }
+  .ck-pill { font-size: .62rem; padding: 3px 7px; }
+  .ck-callouts { top: 38px; left: 8px; right: 8px; }
+  .ck-callout { padding: 4px 8px; }
+  .ck-callout b { font-size: .68rem; }
+  .ck-callout small { font-size: .54rem; }
+  .ck-banner { bottom: 6px; padding: 5px 11px; font-size: .74rem; }
+  .ck-bug {
+    height: 100%;
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    gap: 6px;
+    padding: 7px 9px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .ck-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .ck-stat { padding: 4px 4px; }
+  .ck-stat small { font-size: .52rem; }
+  .ck-stat b { font-size: .88rem; }
+  .ck-stat em { font-size: .50rem; }
+  .ck-meters { gap: 5px; }
+  .ck-mlbl { font-size: .62rem; }
+  .ck-track { height: 10px; }
+  .ck-cta-col { min-width: 0; gap: 3px; }
+  .ck-action { min-height: 40px; padding: 7px 10px; font-size: .8rem; }
+  .ck-foot-note { font-size: .56rem; }
+  .ck-sum-card { padding: 10px 12px; }
+  .ck-sum-title { font-size: 1rem; margin: 2px 0 8px; }
+  .ck-sum-box { padding: 5px 8px; }
+  .ck-sum-box b { font-size: 1rem; }
+}
+
 html[data-motion="off"] .ck-action,
-html[data-motion="off"] .ck-dot { transition: none; box-shadow: none; }
+html[data-motion="off"] .ck-dot,
+html[data-motion="off"] .ck-stat.is-combo.ck-combo-pop { transition: none; animation: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
-  .ck-action, .ck-dot { transition: none !important; animation: none !important; }
+  .ck-action, .ck-dot, .ck-stat.is-combo.ck-combo-pop { transition: none !important; animation: none !important; }
 }
 
 
@@ -13564,6 +13766,33 @@ const POST_RENDER_HOOKS = [];
 function registerSport(id, adapter) {
   SPORT_ADAPTERS[id] = adapter;
 }
+
+// KL-GAME-FIX #12: Shared snapshot freshness guard (3-minute window).
+// Prevents stale "Final Whistle", Live grace, scoring pops, lead changes, and alerts after reopening app/tab.
+const SNAPSHOT_FRESH_MS = 180000;
+let _lastPollOkAt = 0;
+let _hiddenSinceAt = 0;
+let _resumeBaselinePending = false;
+function isSnapshotFresh(prevTs) {
+  if (_resumeBaselinePending) return false;
+  const ts = prevTs instanceof Date ? prevTs.getTime() : (typeof prevTs === 'number' ? prevTs : _lastPollOkAt);
+  if (!ts || !Number.isFinite(ts)) return false;
+  return (Date.now() - ts) <= SNAPSHOT_FRESH_MS;
+}
+function markSnapshotFresh(ts) {
+  _lastPollOkAt = (typeof ts === 'number' && Number.isFinite(ts)) ? ts : Date.now();
+  _resumeBaselinePending = false;
+}
+function markResumeBaselineNeeded() {
+  _resumeBaselinePending = true;
+}
+window.__snapshotFresh = {
+  FRESH_MS: SNAPSHOT_FRESH_MS,
+  isFresh: isSnapshotFresh,
+  markFresh: markSnapshotFresh,
+  markBaselineNeeded: markResumeBaselineNeeded,
+  isBaselinePending: () => _resumeBaselinePending,
+};
 function registerFeature(id, mod) {
   FEATURE_REGISTRY[id] = mod;
   return mod;
@@ -16166,7 +16395,8 @@ async function _coreRefresh(opts){
     if(full||Date.now()-upcomingAt>=UPCOMING_MS) upcomingAt=Date.now();
     if(mine!==request||key!==sport){loadCount=Math.max(0,loadCount-1);return;}
     const prev=new Map(games.map(x=>[x.id,x]));
-    if(updated){ // not on first load / sport switch
+    const _freshSnap=!!(updated && isSnapshotFresh(updated));
+    if(_freshSnap){ // only fire live/final moments when previous snapshot came from a fresh poll (<=3m)
       for(const g of found){
         const o=prev.get(g.id);
         if(!o||o.state!=='in'||g.state!=='in')continue;
@@ -16175,12 +16405,18 @@ async function _coreRefresh(opts){
       }
       try{laTrack(prev,found,updated,key);}catch(e){}
       try{laSitDetect(prev,found,updated,key);}catch(e){}
-      try{ if(typeof window.__v3RecordDelta==='function') window.__v3RecordDelta(prev,found,key); }catch{}
+      try{ if(typeof window.__v3RecordDelta==='function') window.__v3RecordDelta(prev,found,key,updated); }catch{}
+    }else if(updated){
+      // Stale snapshot (e.g., reopened app hours later): silently clear any lingering grace/flash state so finished games go straight to Results
+      for(const g of found){
+        if(g.state!=='in'){ try{ laFinal.delete(laFwKey(String(g.id),key)); laRuns.delete(String(g.id)); }catch{} }
+      }
     }
     for(const g of found){const o=prev.get(g.id);if(o&&o.state===g.state){g.weather=o.weather;g.weatherLong=o.weatherLong;if(o.poly)g.poly=o.poly;if(o.pmMkts)g.pmMkts=o.pmMkts;}}
     try{ if(typeof recordWinProbSwings==='function') recordWinProbSwings(found,key); }catch{}
     const _changed=gamesSig(found)!==gamesSig(games);
     games=found; if(key==='ufc') buildUfcEventMap(found); updated=new Date();
+    markSnapshotFresh(updated.getTime());
     try{ memPutSport(key,found,{updatedAt:Date.now(),slateReady,upcomingAt}); }catch{}
     if(!/^\d+ (games?|fights?)/.test($('note').textContent)) $('note-txt').textContent=updatedNoteText();
     carryClosingLines(found,key);
@@ -18414,11 +18650,19 @@ $('detail').addEventListener('click',e=>{
 let searchTimer=0;
 $('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render(true),120);});
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){clearTimeout(timer);return;}
+  if(document.hidden){_hiddenSinceAt=Date.now();clearTimeout(timer);return;}
+  const now=Date.now();
+  const hiddenGap=_hiddenSinceAt?(now-_hiddenSinceAt):0;
+  _hiddenSinceAt=0;
   const hasLive=games.some(g=>g.state==='in');
   const staleMs=hasLive?20000:90000;
-  const age=updated?(Date.now()-updated.getTime()):Infinity;
-  if(age>=staleMs) refresh({silent:true});
+  const age=updated?(now-updated.getTime()):Infinity;
+  if(hiddenGap>SNAPSHOT_FRESH_MS || age>SNAPSHOT_FRESH_MS){
+    // Returned after a long gap: clear stale grace/moment state and require 1 fresh baseline poll before firing any moment triggers
+    markResumeBaselineNeeded();
+    try{ laFinal.clear(); laEvents.clear(); laSit.clear(); flashMap.clear(); }catch{}
+  }
+  if(age>=staleMs || _resumeBaselinePending) refresh({silent:true});
   else{clearTimeout(timer);timer=setTimeout(()=>refresh({silent:true}),Math.max(1000,staleMs-age));}
 });
 
@@ -19144,9 +19388,14 @@ function laPopKind(sp){return sp==='nhl'?' la-pop-ice':sp==='mlb'?' la-pop-gold'
 function laRunNeed(sp){return (sp==='nfl'||sp==='cfb')?6:sp==='nba'?8:sp==='nhl'?2:99;}
 function laTrack(prev,found,updated,sp){
   const now=Date.now();
+  const fresh=!!(updated && isSnapshotFresh(updated));
   for(const g of found){
     const id=String(g.id), o=prev.get(g.id);
     const sc=[parseFloat(g.teams[0]?.score)||0, parseFloat(g.teams[1]?.score)||0];
+    if(!fresh){
+      if(g.state!=='in'){ laRuns.delete(id); laFinal.delete(laFwKey(id,sp)); }
+      continue;
+    }
     if(updated && o){
       if(o.state==='in' && g.state==='post'){ laFinal.set(laFwKey(id,sp),now); laFwSchedule(); }
       if(o.state==='in' && g.state==in_()){
@@ -25751,8 +26000,11 @@ window.__cvDragEnd=()=>{};
     for (const g of games) {
       if (!g.teams?.some(t => myFavs.has(t.name))) continue;
       const k = sport + ':' + g.id;
-      const prev = seenStates.get(k);
-      seenStates.set(k, g.state);
+      const prevRec = seenStates.get(k);
+      const prev = prevRec ? prevRec.state : undefined;
+      const freshPrev = !!(prevRec && isSnapshotFresh(prevRec.at));
+      seenStates.set(k, { state: g.state, at: now });
+      if (!freshPrev && prev === 'in' && g.state === 'post') continue;
       const matchup = g.teams[0].name + ' @ ' + g.teams[1].name;
       const tNames = [g.teams[0].name, g.teams[1].name];
       if (prefs.gametime && g.state === 'pre') {
@@ -25765,7 +26017,7 @@ window.__cvDragEnd=()=>{};
         const sc = g.teams[0].name + ' ' + g.teams[0].score + ' – ' + g.teams[1].name + ' ' + g.teams[1].score;
         pushAlert({ id: g.id, sp: sport, teams: tNames, tag: k + ':crunch', kind: 'crunch', badge: '🔥 CRUNCH', title: sc, sub: g.detail || 'Close game late' });
       }
-      if (prefs.finals && prev === 'in' && g.state === 'post' && !sentTags.has(k + ':fin')) {
+      if (prefs.finals && freshPrev && prev === 'in' && g.state === 'post' && !sentTags.has(k + ':fin')) {
         const sc = g.teams[0].name + ' ' + g.teams[0].score + ' – ' + g.teams[1].name + ' ' + g.teams[1].score;
         pushAlert({ id: g.id, sp: sport, teams: tNames, tag: k + ':fin', kind: 'final', badge: '🏁 FINAL', title: sc, sub: g.headline || g.detail || 'Final' });
       }
@@ -26808,8 +27060,9 @@ window.__cvDragEnd=()=>{};
       return r.bottom > 40 && r.top < (window.innerHeight || 844) - 20;
     } catch { return false; }
   }
-  window.__v3RecordDelta = function (prevMap, foundList, sp) {
+  window.__v3RecordDelta = function (prevMap, foundList, sp, prevUpdated) {
     if (!prevMap || !Array.isArray(foundList)) return;
+    if (typeof isSnapshotFresh === 'function' && !isSnapshotFresh(prevUpdated)) return;
     const isCurrentTab = sp === sport;
     const spFavs = new Set((typeof favs !== 'undefined' && Array.isArray(favs[sp])) ? favs[sp] : []);
     const spIcon = SPORTS[sp]?.icon || '🔔';
@@ -31489,6 +31742,13 @@ document.addEventListener('click', e => {
         continue;
       }
 
+      if (!isSnapshotFresh(rec.seenAt)) {
+        rec.sA = nA; rec.sH = nH; rec.prevA = nA; rec.prevH = nH;
+        rec.lead = curLead;
+        if (curLead !== 't') rec.lastNonZeroLead = curLead;
+        rec.rz = rz; rec.tension = tension; rec.seenAt = now;
+        continue;
+      }
       const dA = nA - rec.sA;
       const dH = nH - rec.sH;
       if (dA !== 0 || dH !== 0) dirty = true;
@@ -32152,7 +32412,7 @@ document.addEventListener('click', e => {
   if (typeof registerFeature === 'function') registerFeature('playoffLiveRefresh', api);
 })();
 
-// ===== KL-GAME-B: Clutch Kick — Sport-Agnostic 1-Button Timing Engine + Football Broadcast Skin =====
+// ===== KL-GAME-FIX: Clutch Kick — Sport-Agnostic 1-Button Timing Engine + Football Broadcast Skin =====
 // Features: FEATURES.clutchKick, registerFeature('clutchKick', api), ZERO new API calls, ZERO idle CPU, ZERO monkey-patching.
 (function initClutchKick() {
   if (!FEATURES || !FEATURES.clutchKick) return;
@@ -32162,6 +32422,8 @@ document.addEventListener('click', e => {
   const TARGET_LOW = 0.51;
   const TARGET_HIGH = 0.75;
   const TARGET_MID = 0.63;
+  const MAX_STRIKES = 3;
+  const PHASE_LOCKOUT_MS = 300;
 
   // Built-in NFL fallback palette (used ONLY if a user's favorite NFL team isn't in today's loaded slate)
   const NFL_FALLBACK = {
@@ -32201,6 +32463,15 @@ document.addEventListener('click', e => {
   };
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function lerp(a, b, t) { return a + (b - a) * clamp(t, 0, 1); }
+
+  function gaussRand() {
+    // Box-Muller normal(0, 1) for realistic stadium gust variance
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
 
   function isReducedMotion() {
     try {
@@ -32254,12 +32525,13 @@ document.addEventListener('click', e => {
   }
 
   // ---------------------------------------------------------------------------
-  // 1. SPORT-AGNOSTIC TIMING ENGINE (reusable for future sports skins)
-  //    Manages 1-button Aim -> Power -> Flight -> Result, on-device persistence,
-  //    and rolling 5-10 attempt adaptive difficulty targeting 51%-75% make rate.
+  // 1. SPORT-AGNOSTIC TIMING ENGINE (reusable for future sport skins)
+  //    Manages 1-button Aim -> Power -> Flight -> Result -> GameOver (3 strikes),
+  //    300ms phase lockout, 3x combo scoring, on-device saves, and 51-75% adaptive
+  //    difficulty for early run (0-15 makes) + endless ramp past 15 makes.
   // ---------------------------------------------------------------------------
   function createTimingEngine(skin) {
-    const defaultSave = () => ({ bestScore: 0, bestStreak: 0, bestDist: 0, skill: 0.36, history: [] });
+    const defaultSave = () => ({ bestScore: 0, bestMakes: 0, bestDist: 0, skill: 0.38, history: [] });
 
     function loadSave() {
       try {
@@ -32268,9 +32540,9 @@ document.addEventListener('click', e => {
         const hist = Array.isArray(raw.history) ? raw.history.filter(x => x === 0 || x === 1).slice(-HISTORY_MAX) : [];
         return {
           bestScore: Number.isFinite(raw.bestScore) ? Math.max(0, Math.round(raw.bestScore)) : 0,
-          bestStreak: Number.isFinite(raw.bestStreak) ? Math.max(0, Math.round(raw.bestStreak)) : 0,
+          bestMakes: Number.isFinite(raw.bestMakes) ? Math.max(0, Math.round(raw.bestMakes)) : 0,
           bestDist: Number.isFinite(raw.bestDist) ? Math.max(0, Math.round(raw.bestDist)) : 0,
-          skill: Number.isFinite(raw.skill) ? clamp(raw.skill, 0.05, 0.96) : 0.36,
+          skill: Number.isFinite(raw.skill) ? clamp(raw.skill, 0.02, 0.98) : 0.38,
           history: hist,
         };
       } catch {
@@ -32284,63 +32556,114 @@ document.addEventListener('click', e => {
     }
 
     const st = {
-      phase: 'aim',       // 'aim' | 'power' | 'flight' | 'result'
+      phase: 'aim',        // 'aim' | 'power' | 'flight' | 'result' | 'gameover'
       score: 0,
+      combo: 1,            // x1, x2, x3... uncapped; resets to 1 on miss
+      comboEvt: '',        // '' | 'up' | 'reset'
       streak: 0,
+      runMakes: 0,         // total makes in current run (drives 15/40/60+ curve)
+      runLongest: 0,
+      strikes: 0,          // 0..MAX_STRIKES (3 misses ends run)
+      isNewBestRun: false,
+      currentDist: 33,     // never drops during a streak; eases -3 yds on miss
       attemptNum: 0,
-      aimPos: 0.5,        // [0..1], 0.5 = center
+      aimPos: 0.5,         // [0..1]
       aimDir: 1,
-      powerPos: 0.15,     // [0..1], 1.0 = max
+      powerPos: 0.12,      // [0..1]
       powerDir: 1,
-      flightT: 0,         // [0..1]
+      flightT: 0,
       clock: 0,
-      context: null,      // resolved by skin (team accent, loaded wind, etc.)
-      params: null,       // current attempt difficulty params from skin
-      lastShot: null,     // evaluated shot result & trajectory
+      lastPhaseAt: 0,
+      spotBag: [],
+      context: null,
+      params: null,
+      lastShot: null,
     };
 
+    function stampPhase() {
+      st.lastPhaseAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    }
+
+    function isLockedOut() {
+      const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      return (now - st.lastPhaseAt) < PHASE_LOCKOUT_MS;
+    }
+
+    function nextSpot() {
+      if (st.attemptNum === 0) return 'middle';
+      if (!st.spotBag.length) {
+        const bag = ['left', 'middle', 'right', 'left', 'right', 'middle'];
+        for (let i = bag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
+        }
+        st.spotBag = bag;
+      }
+      return st.spotBag.pop();
+    }
+
     function adaptDifficulty(made) {
+      // Adaptive skill tunes ONLY during the early adaptive band (first 15 makes of a run),
+      // so post-15 difficulty ramp stays pure and fair for every player.
+      if (st.runMakes > 15) {
+        persist();
+        return;
+      }
       persisted.history.push(made ? 1 : 0);
       if (persisted.history.length > HISTORY_MAX) persisted.history.shift();
       const n = persisted.history.length;
       if (n >= 5) {
         const rate = persisted.history.reduce((a, b) => a + b, 0) / n;
         if (rate > TARGET_HIGH) {
-          persisted.skill = clamp(persisted.skill + 0.045, 0.05, 0.96);
+          persisted.skill = clamp(persisted.skill + 0.065, 0.02, 0.98);
         } else if (rate < TARGET_LOW) {
-          persisted.skill = clamp(persisted.skill - 0.05, 0.05, 0.96);
+          persisted.skill = clamp(persisted.skill - 0.075, 0.02, 0.98);
         } else {
-          // Gentle settle toward middle (~63%) without noticeable jumps
-          persisted.skill = clamp(persisted.skill + (rate - TARGET_MID) * 0.04, 0.05, 0.96);
+          persisted.skill = clamp(persisted.skill + (rate - TARGET_MID) * 0.045, 0.02, 0.98);
         }
       }
       persist();
     }
 
     function prepareAttempt() {
+      const spot = nextSpot();
       st.attemptNum += 1;
       st.phase = 'aim';
-      st.aimPos = 0.20 + Math.random() * 0.60;
+      st.aimPos = 0.18 + Math.random() * 0.64;
       st.aimDir = Math.random() < 0.5 ? 1 : -1;
-      st.powerPos = 0.12;
+      st.powerPos = 0.10;
       st.powerDir = 1;
       st.flightT = 0;
       st.lastShot = null;
+      st.comboEvt = '';
       st.params = skin.getAttemptParams({
         skill: persisted.skill,
+        runMakes: st.runMakes,
         streak: st.streak,
+        currentDist: st.currentDist,
+        spot,
         context: st.context,
         reducedMotion: isReducedMotion(),
       });
+      stampPhase();
     }
 
     function startSession() {
       persisted = loadSave();
       st.score = 0;
+      st.combo = 1;
+      st.comboEvt = '';
       st.streak = 0;
+      st.runMakes = 0;
+      st.runLongest = 0;
+      st.strikes = 0;
+      st.isNewBestRun = false;
       st.attemptNum = 0;
       st.clock = 0;
+      st.spotBag = [];
       st.context = skin.resolveContext();
+      // Adaptive starting distance at start of each new run (shorter for struggling players, longer for skilled)
+      st.currentDist = Math.round(lerp(27, 37, persisted.skill));
       prepareAttempt();
     }
 
@@ -32357,7 +32680,7 @@ document.addEventListener('click', e => {
         if (st.powerPos >= 1) { st.powerPos = 1; st.powerDir = -1; }
         else if (st.powerPos <= 0.05) { st.powerPos = 0.05; st.powerDir = 1; }
       } else if (st.phase === 'flight') {
-        const dur = isReducedMotion() ? 0.22 : 1.05;
+        const dur = isReducedMotion() ? 0.22 : 1.02;
         st.flightT = Math.min(1, st.flightT + clampedDt / dur);
         if (st.flightT >= 1) {
           finishShot();
@@ -32366,34 +32689,49 @@ document.addEventListener('click', e => {
     }
 
     function finishShot() {
-      st.phase = 'result';
       const shot = st.lastShot;
-      if (!shot) return;
+      if (!shot) { st.phase = 'result'; stampPhase(); return; }
       if (shot.made) {
+        const earned = 3 * st.combo;
+        shot.points = earned;
+        shot.comboUsed = st.combo;
+        st.score += earned;
+        st.combo += 1;
+        st.comboEvt = 'up';
         st.streak += 1;
-        st.score += shot.points;
-        if (st.score > persisted.bestScore) persisted.bestScore = st.score;
-        if (st.streak > persisted.bestStreak) persisted.bestStreak = st.streak;
+        st.runMakes += 1;
+        if (shot.distance > st.runLongest) st.runLongest = shot.distance;
+        // Distance NEVER drops during a streak: climbs smoothly up to 68 yd cap
+        const stepUp = st.currentDist < 42 ? 3 : (st.currentDist < 54 ? 2 : 1);
+        st.currentDist = Math.min(68, st.currentDist + stepUp);
+
+        if (st.score > persisted.bestScore) { persisted.bestScore = st.score; st.isNewBestRun = true; }
+        if (st.runMakes > persisted.bestMakes) persisted.bestMakes = st.runMakes;
         if (shot.distance > persisted.bestDist) persisted.bestDist = shot.distance;
+        st.phase = 'result';
       } else {
+        shot.points = 0;
+        shot.comboUsed = st.combo;
+        st.combo = 1;
+        st.comboEvt = 'reset';
         st.streak = 0;
+        st.strikes += 1;
+        // Ease distance down gently on a miss (never crash from 65 -> 37!)
+        st.currentDist = Math.max(26, st.currentDist - 3);
+        st.phase = st.strikes >= MAX_STRIKES ? 'gameover' : 'result';
       }
       adaptDifficulty(shot.made);
-      // Precompute what the next kick distance will be so the banner can preview it
-      const nextPreview = skin.getAttemptParams({
-        skill: persisted.skill,
-        streak: st.streak,
-        context: st.context,
-        reducedMotion: isReducedMotion(),
-      });
-      shot.nextDistance = nextPreview.distance;
+      shot.nextDistance = st.currentDist;
+      stampPhase();
     }
 
-    function trigger() {
+    function trigger(force) {
+      if (!force && isLockedOut()) return null;
       if (st.phase === 'aim') {
         st.phase = 'power';
-        st.powerPos = 0.10;
+        st.powerPos = 0.08;
         st.powerDir = 1;
+        stampPhase();
         return 'power';
       }
       if (st.phase === 'power') {
@@ -32401,10 +32739,10 @@ document.addEventListener('click', e => {
           aimPos: st.aimPos,
           powerPos: st.powerPos,
           params: st.params,
-          streak: st.streak,
         });
         st.flightT = 0;
         st.phase = 'flight';
+        stampPhase();
         if (isReducedMotion()) {
           st.flightT = 1;
           finishShot();
@@ -32412,13 +32750,18 @@ document.addEventListener('click', e => {
         return 'flight';
       }
       if (st.phase === 'flight') {
+        // Ignore rapid taps mid-flight during lockout; allow skip after 300ms
         st.flightT = 1;
         finishShot();
-        return 'result';
+        return st.phase;
       }
       if (st.phase === 'result') {
         st.context = skin.resolveContext();
         prepareAttempt();
+        return 'aim';
+      }
+      if (st.phase === 'gameover') {
+        startSession();
         return 'aim';
       }
       return st.phase;
@@ -32432,10 +32775,13 @@ document.addEventListener('click', e => {
       step,
       trigger,
       prepareAttempt,
+      isLockedOut,
+      _setSkill: (v) => { persisted.skill = clamp(v, 0.02, 0.98); persist(); },
+      _setRunMakes: (m) => { st.runMakes = Math.max(0, Math.round(m)); },
       _setShotForTest: (aimPos, powerPos) => {
         st.aimPos = clamp(aimPos, 0, 1);
         st.powerPos = clamp(powerPos, 0, 1);
-        st.lastShot = skin.evaluateShot({ aimPos: st.aimPos, powerPos: st.powerPos, params: st.params, streak: st.streak });
+        st.lastShot = skin.evaluateShot({ aimPos: st.aimPos, powerPos: st.powerPos, params: st.params });
         st.flightT = 1;
         finishShot();
         return st.lastShot;
@@ -32446,25 +32792,33 @@ document.addEventListener('click', e => {
   // ---------------------------------------------------------------------------
   // 2. FOOTBALL SKIN ("Clutch Kick" — Look C Broadcast + Look A Team Accent)
   // ---------------------------------------------------------------------------
+  const SPOT_META = {
+    left:   { label: 'LEFT HASH',  short: 'L HASH', xOff: -0.22, angleTight: 0.91 },
+    middle: { label: 'MIDDLE',     short: 'MID',    xOff:  0.00, angleTight: 1.00 },
+    right:  { label: 'RIGHT HASH', short: 'R HASH', xOff:  0.22, angleTight: 0.91 },
+  };
+
   const footballSkin = {
     id: 'football',
     name: 'Clutch Kick',
-    subtitle: 'Broadcast Kick Replay · 1-Button Aim & Power',
+    subtitle: 'Broadcast Kick Replay · 3-Strike Endless Run',
 
     resolveContext() {
       const pool = gatherLoadedGames();
-      // A. Team-Color Accent Priority: 1) first favorite team, 2) featured game's home team, 3) neutral
+      // A. Team-Color Accent Priority:
+      //    1) user's first favorite NFL/CFB team (or other favorite if set)
+      //    2) featured/slate football game's home team (NEVER hockey/basketball!)
+      //    3) neutral broadcast blue
       let teamInfo = null;
       let favAbbr = '';
+      let favSp = '';
       try {
         if (typeof favs !== 'undefined' && favs && typeof favs === 'object') {
-          const order = ['nfl', 'cfb', 'nba', 'nhl', 'mlb'];
-          for (const sp of order) {
-            if (Array.isArray(favs[sp]) && favs[sp].length) { favAbbr = String(favs[sp][0]).toUpperCase(); break; }
-          }
-          if (!favAbbr) {
-            for (const k of Object.keys(favs)) {
-              if (Array.isArray(favs[k]) && favs[k].length) { favAbbr = String(favs[k][0]).toUpperCase(); break; }
+          for (const sp of ['nfl', 'cfb', 'nba', 'nhl', 'mlb']) {
+            if (Array.isArray(favs[sp]) && favs[sp].length) {
+              favAbbr = String(favs[sp][0]).toUpperCase();
+              favSp = sp;
+              break;
             }
           }
         }
@@ -32472,6 +32826,7 @@ document.addEventListener('click', e => {
 
       if (favAbbr) {
         for (const it of pool) {
+          if (favSp && it.sp && it.sp !== favSp) continue;
           const found = it.g.teams.find(t => String(t.name || '').toUpperCase() === favAbbr);
           if (found) {
             teamInfo = {
@@ -32483,23 +32838,18 @@ document.addEventListener('click', e => {
             break;
           }
         }
-        if (!teamInfo && NFL_FALLBACK[favAbbr]) {
+        if (!teamInfo && (!favSp || favSp === 'nfl') && NFL_FALLBACK[favAbbr]) {
           const fb = NFL_FALLBACK[favAbbr];
-          teamInfo = {
-            abbr: favAbbr,
-            nick: fb.nick.toUpperCase(),
-            hex: liftTeamColor(fb),
-            source: 'fav',
-          };
+          teamInfo = { abbr: favAbbr, nick: fb.nick.toUpperCase(), hex: liftTeamColor(fb), source: 'fav' };
         }
       }
 
       if (!teamInfo && pool.length) {
-        // Featured game's home team (prefer live NFL/CFB -> live any -> first loaded)
-        const feat = pool.find(it => it.g.state === 'in' && (it.sp === 'nfl' || it.sp === 'cfb'))
-          || pool.find(it => it.g.state === 'in')
-          || pool.find(it => it.sp === 'nfl' || it.sp === 'cfb')
-          || pool[0];
+        // Football-only fallback: live NFL -> live CFB -> any NFL on slate -> any CFB on slate -> neutral
+        const feat = pool.find(it => it.g.state === 'in' && it.sp === 'nfl')
+          || pool.find(it => it.g.state === 'in' && it.sp === 'cfb')
+          || pool.find(it => it.sp === 'nfl')
+          || pool.find(it => it.sp === 'cfb');
         const home = feat && feat.g && feat.g.teams[1];
         if (home) {
           teamInfo = {
@@ -32515,12 +32865,12 @@ document.addEventListener('click', e => {
         teamInfo = { abbr: 'LIVE', nick: 'STADIUM', hex: '#2563eb', source: 'neutral' };
       }
 
-      // B. Wind strictly from weather already loaded by the board (calm when none; ZERO API calls)
-      let wind = { mph: 0, dir: 0, arrow: '•', label: 'CALM · NO WX LOADED', shortLabel: 'CALM', source: 'calm' };
+      // B. Honest Wind from already-loaded board weather (label EST when estimated from conditions; calm when none; ZERO API calls)
+      let wind = { mph: 0, dir: 0, arrow: '•', label: 'CALM · NO WX', shortLabel: 'CALM', tag: 'CALM', source: 'calm' };
       const wxCandidates = pool
-        .filter(it => it.sp === 'nfl' || it.sp === 'cfb' || !it.g.indoor)
+        .filter(it => it.sp === 'nfl' || it.sp === 'cfb')
         .sort((a, b) => {
-          const rank = x => (x.g.state === 'in' ? 4 : x.g.state === 'pre' ? 2 : 0) + ((x.sp === 'nfl' || x.sp === 'cfb') ? 2 : 0);
+          const rank = x => (x.g.state === 'in' ? 4 : x.g.state === 'pre' ? 2 : 0) + (x.sp === 'nfl' ? 2 : 1);
           return rank(b) - rank(a);
         });
 
@@ -32542,11 +32892,11 @@ document.addEventListener('click', e => {
         if (explicitMph != null) {
           const mph = Math.round(clamp(explicitMph, 0, 28));
           wind = mph <= 1
-            ? { mph: 0, dir: 0, arrow: '•', label: 'CALM · LOADED WX', shortLabel: 'CALM', source: 'loaded' }
-            : { mph, dir: dirSign, arrow: dirSign > 0 ? '↗' : '↖', label: mph + ' MPH ' + (dirSign > 0 ? '↗' : '↖') + ' · LOADED WX', shortLabel: mph + ' MPH ' + (dirSign > 0 ? '↗' : '↖'), source: 'loaded' };
+            ? { mph: 0, dir: 0, arrow: '•', label: 'CALM · WX', shortLabel: 'CALM', tag: 'WX', source: 'wx' }
+            : { mph, dir: dirSign, arrow: dirSign > 0 ? '↗' : '↖', label: mph + ' MPH ' + (dirSign > 0 ? '↗' : '↖') + ' · WX', shortLabel: mph + ' MPH ' + (dirSign > 0 ? '↗' : '↖') + ' · WX', tag: 'WX', source: 'wx' };
           break;
         }
-        // Loaded outdoor weather text or WMO weather code (from already-loaded Open-Meteo payload)
+        // Estimated from loaded outdoor weather conditions (honestly labeled EST!)
         if (wxStr || g.wxCode != null) {
           const code = typeof g.wxCode === 'number' ? g.wxCode : -1;
           let est = 0;
@@ -32554,15 +32904,16 @@ document.addEventListener('click', e => {
           else if ((code >= 71 && code <= 86) || /snow|flurr|blizz/i.test(wxStr)) est = 10;
           else if ((code >= 51 && code <= 67) || /rain|shower/i.test(wxStr)) est = 8;
           else if (code >= 2 || /cloud|overcast|fog/i.test(wxStr)) est = 5;
-          else if (code === 0 || code === 1 || /clear|sun|fair|\d+°/i.test(wxStr)) est = 3;
+          else if (code === 0 || code === 1 || /clear|sun|fair|\d+°/i.test(wxStr)) est = 4;
           if (est > 0) {
             wind = {
               mph: est,
               dir: dirSign,
               arrow: dirSign > 0 ? '↗' : '↖',
-              label: est + ' MPH ' + (dirSign > 0 ? '↗' : '↖') + ' · LOADED WX',
-              shortLabel: est + ' MPH ' + (dirSign > 0 ? '↗' : '↖'),
-              source: 'loaded',
+              label: est + ' MPH ' + (dirSign > 0 ? '↗' : '↖') + ' · EST',
+              shortLabel: est + ' MPH ' + (dirSign > 0 ? '↗' : '↖') + ' · EST',
+              tag: 'EST',
+              source: 'est',
             };
             break;
           }
@@ -32572,61 +32923,106 @@ document.addEventListener('click', e => {
       return { team: teamInfo, wind };
     },
 
-    getAttemptParams({ skill, streak, context }) {
-      const s = clamp(skill, 0.05, 0.96);
-      // Distance rises cleanly after makes, gently scaled by skill (starts 32-38 yd, climbs up to 64 yd)
-      const baseDist = Math.round(31 + s * 8);
-      const stepPerMake = streak < 3 ? 5 : streak < 6 ? 4 : 3;
-      const distance = clamp(baseDist + streak * stepPerMake, 30, 65);
+    getAttemptParams({ skill, runMakes, currentDist, spot, context }) {
+      const s = clamp(skill, 0.02, 0.98);
+      const m = Math.max(0, runMakes || 0);
+      const spInfo = SPOT_META[spot] || SPOT_META.middle;
 
-      // Adaptive levers: aim window width, sweep speeds, and wind drift multiplier (calibrated for 51%-75% natural make rate)
-      const aimWindow = clamp(0.32 - s * 0.16 - Math.min(streak, 8) * 0.008, 0.13, 0.34);
-      const aimSpeed = 0.72 + s * 0.44 + Math.min(streak, 8) * 0.025;
-      const powerSpeed = 0.88 + s * 0.48 + Math.min(streak, 8) * 0.025;
+      // Segment 1 (0-15 makes): wide adaptive band (51-75% across sloppy ~190ms -> skilled ~25ms)
+      let aimWindow = lerp(0.58, 0.108, s);
+      let aimSpeed = lerp(0.44, 1.88, s);
+      let powerWindow = lerp(0.52, 0.122, s);
+      let powerSpeed = lerp(0.48, 1.98, s);
+      let windScale = lerp(0.18, 1.25, s);
+      let gustSigma = lerp(0.03, 0.64, clamp((s - 0.35) / 0.63, 0, 1));
+      let angleFactor = spInfo.angleTight;
 
-      // Minimum power needed increases smoothly with yardage
-      const minPower = clamp(0.46 + (distance - 30) * 0.0115, 0.46, 0.86);
+      // Segment 2 (16-40 makes): steady ramp down regardless of skill -> ~42-46% (<50%) at 40
+      if (m >= 15 && m < 40) {
+        const r1 = (m - 15) / 25;
+        aimWindow = lerp(Math.min(aimWindow, 0.108), 0.086, r1);
+        aimSpeed = lerp(Math.max(aimSpeed, 1.88), 2.12, r1);
+        powerWindow = lerp(Math.min(powerWindow, 0.122), 0.100, r1);
+        powerSpeed = lerp(Math.max(powerSpeed, 1.98), 2.22, r1);
+        windScale = lerp(Math.max(windScale, 1.25), 1.55, r1);
+        gustSigma = lerp(Math.max(gustSigma, 0.64), 0.78, r1);
+        angleFactor = spot === 'middle' ? 1.0 : lerp(0.91, 0.85, r1);
+      } else if (m >= 40) {
+        // Segment 3 (40-60) -> smooth taper to ~10-12% at 60; Segment 4 (60+) -> plateau ~10% (never 0%)
+        const r2 = clamp((m - 40) / 20, 0, 1);
+        aimWindow = lerp(0.086, 0.054, r2);
+        aimSpeed = lerp(2.12, 2.75, r2);
+        powerWindow = lerp(0.100, 0.064, r2);
+        powerSpeed = lerp(2.22, 2.85, r2);
+        windScale = lerp(1.55, 1.95, r2);
+        gustSigma = lerp(0.78, 1.20, r2);
+        angleFactor = spot === 'middle' ? 1.0 : lerp(0.85, 0.80, r2);
+      }
+
+      // Side hash angles slightly tighten the effective upright window
+      aimWindow = clamp(aimWindow * angleFactor, 0.036, 0.62);
+
+      const distance = clamp(Math.round(currentDist || 34), 26, 68);
+      const minPower = clamp(0.36 + (distance - 26) * 0.0115, 0.36, 0.84);
       const sweetPowerLo = minPower;
-      const sweetPowerHi = clamp(minPower + 0.18 - s * 0.04, minPower + 0.10, 0.97);
+      const sweetPowerHi = clamp(minPower + powerWindow, minPower + 0.044, 0.985);
 
       const rawMph = context && context.wind ? context.wind.mph : 0;
-      const effMph = rawMph > 0 ? Math.round(clamp(rawMph * (0.72 + s * 0.56), 1, 24)) : 0;
       const windDir = context && context.wind ? context.wind.dir : 0;
+      const windTag = context && context.wind ? context.wind.tag : 'CALM';
+      const windSource = context && context.wind ? context.wind.source : 'calm';
+      const effMph = rawMph > 0 ? Math.round(clamp(rawMph * windScale, 1, 26)) : 0;
 
-      // Wind pushes ball laterally across uprights; normalized upright half-width = 1.0
-      const windDriftNorm = effMph > 0 ? windDir * (effMph / 18) * (distance / 45) * 0.58 : 0;
+      // Crosswind drift in upright-half-width units (1.0 = edge of upright)
+      // At high skill/late run, wind genuinely requires aiming into the breeze!
+      const windDriftNorm = effMph > 0 ? windDir * (effMph / 13.5) * (distance / 42) * 0.76 : 0;
       const windDriftFt = +(windDriftNorm * 9.25).toFixed(1);
+
+      // Ideal wind-compensated aim meter position (clamped inside playable track)
+      const halfWin = Math.max(0.018, aimWindow / 2);
+      const aimTarget = clamp(0.5 - windDriftNorm * halfWin, 0.14, 0.86);
 
       return {
         distance,
+        spot,
+        spotLabel: spInfo.label,
+        spotShort: spInfo.short,
+        spotXOff: spInfo.xOff,
         aimWindow,
         aimSpeed,
+        aimTarget,
+        powerWindow,
         powerSpeed,
         minPower,
         sweetPowerLo,
         sweetPowerHi,
         effMph,
         windDir,
+        windTag,
+        windSource,
         windDriftNorm,
         windDriftFt,
-        windSource: context && context.wind ? context.wind.source : 'calm',
+        gustSigma,
       };
     },
 
-    evaluateShot({ aimPos, powerPos, params, streak }) {
-      // Aim offset: 0 = dead center; aimHalfWindow maps to the inside edge of the uprights (norm ±1.0)
-      const aimOffset = aimPos - 0.5; // [-0.5 .. +0.5]
-      const halfWin = Math.max(0.065, params.aimWindow / 2);
-      const aimNorm = aimOffset / halfWin; // [-1..+1] would split uprights with zero wind
+    evaluateShot({ aimPos, powerPos, params }) {
+      const aimOffset = aimPos - 0.5;
+      const halfWin = Math.max(0.018, params.aimWindow / 2);
+      const aimNorm = aimOffset / halfWin;
 
-      // Overpowering slightly (>0.96) adds minor hook/slice spray
-      const overSpray = powerPos > 0.96 ? (aimOffset >= 0 ? 1 : -1) * ((powerPos - 0.96) * 7.5) : 0;
-      const finalXNorm = aimNorm + params.windDriftNorm + overSpray; // [-1..+1] = between uprights
+      // Overpowering past sweetPowerHi adds realistic hook/slice spray
+      const overAmt = Math.max(0, powerPos - params.sweetPowerHi);
+      const overSpray = overAmt > 0 ? (aimOffset >= 0 ? 1 : -1) * (overAmt * 18.0) : 0;
 
-      // Realistic broadcast kick clearance in yards relative to attempt distance
-      const reqPow = params.minPower;
-      const clearanceYds = +((powerPos - reqPow) * 26).toFixed(1);
-      const apexFt = Math.round(30 + powerPos * 22 + (params.distance - 30) * 0.22);
+      // Authentic stadium gust turbulence (near 0 at low skill, scales smoothly at high skill & 40-60+ makes)
+      const gustX = params.gustSigma > 0 ? gaussRand() * params.gustSigma : 0;
+      const finalXNorm = aimNorm + params.windDriftNorm + overSpray + gustX;
+
+      // Clearance in yards relative to required power
+      const gustLeg = params.gustSigma > 0 ? gaussRand() * (params.gustSigma * 1.1) : 0;
+      const clearanceYds = +((powerPos - params.minPower) * 26 - Math.max(0, gustLeg)).toFixed(1);
+      const apexFt = Math.round(30 + powerPos * 22 + (params.distance - 26) * 0.20);
 
       const goodLine = Math.abs(finalXNorm) <= 1.0;
       const goodDist = clearanceYds >= 0;
@@ -32643,15 +33039,13 @@ document.addEventListener('click', e => {
         reason = 'DOINKED IN!';
       }
 
-      const points = made
-        ? Math.round((120 + (params.distance - 25) * 6 + streak * 25 + (Math.abs(finalXNorm) <= 0.25 ? 40 : 0)) / 10) * 10
-        : 0;
-
       return {
         made,
         reason,
-        points,
+        points: 0, // filled by engine using 3 * combo
         distance: params.distance,
+        spot: params.spot,
+        spotLabel: params.spotLabel,
         aimPos,
         powerPos,
         aimNorm,
@@ -32661,6 +33055,8 @@ document.addEventListener('click', e => {
         windDriftFt: params.windDriftFt,
         effMph: params.effMph,
         windDir: params.windDir,
+        windTag: params.windTag,
+        windSource: params.windSource,
       };
     },
 
@@ -32668,9 +33064,10 @@ document.addEventListener('click', e => {
       const ctxInfo = st.context || { team: { nick: 'STADIUM', hex: '#2563eb' }, wind: { mph: 0, dir: 0 } };
       const teamHex = ctxInfo.team.hex || '#2563eb';
       const teamNick = ctxInfo.team.nick || 'STADIUM';
-      const p = st.params || { distance: 35, effMph: 0, windDir: 0, aimWindow: 0.24 };
-      const horizonY = Math.round(h * 0.46);
-      const ezH = Math.round(h * 0.085);
+      const p = st.params || { distance: 35, spot: 'middle', spotLabel: 'MIDDLE', spotXOff: 0, effMph: 0, windDir: 0, aimWindow: 0.24 };
+      const horizonY = Math.round(h * 0.45);
+      const ezH = Math.round(h * 0.095);
+      const ribH = Math.max(12, Math.round(h * 0.038));
 
       // 1. Broadcast Night Sky + subtle team-colored stadium wash at horizon
       const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
@@ -32689,30 +33086,24 @@ document.addEventListener('click', e => {
       ctx.fillRect(0, 0, w, horizonY);
       ctx.restore();
 
-      // Stadium upper/lower deck arcs
+      // Stadium deck arcs
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(0, horizonY * 0.68);
-      ctx.quadraticCurveTo(w * 0.5, horizonY * 0.54, w, horizonY * 0.68);
+      ctx.moveTo(0, horizonY * 0.66);
+      ctx.quadraticCurveTo(w * 0.5, horizonY * 0.52, w, horizonY * 0.66);
       ctx.stroke();
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
       ctx.beginPath();
-      ctx.moveTo(0, horizonY * 0.84);
-      ctx.quadraticCurveTo(w * 0.5, horizonY * 0.75, w, horizonY * 0.84);
+      ctx.moveTo(0, horizonY * 0.82);
+      ctx.quadraticCurveTo(w * 0.5, horizonY * 0.73, w, horizonY * 0.82);
       ctx.stroke();
 
-      // Team-accented stadium LED ribbon right above end zone (Look A nod)
-      const ribH = Math.max(10, Math.round(h * 0.032));
+      // Team-accented stadium LED ribbon background
       ctx.fillStyle = teamHex;
       ctx.fillRect(0, horizonY - ribH, w, ribH);
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
       ctx.fillRect(0, horizonY - ribH, w, ribH);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
-      ctx.font = '800 ' + Math.max(9, Math.round(ribH * 0.58)) + 'px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('★  ' + teamNick + '  ·  ' + p.distance + ' YD ATTEMPT  ·  CLUTCH KICK  ★', w * 0.5, horizonY - ribH * 0.5);
 
       // 2. Emerald Field Turf + Look A Team-Colored Painted End Zone
       const turfGrad = ctx.createLinearGradient(0, horizonY, 0, h);
@@ -32727,23 +33118,14 @@ document.addEventListener('click', e => {
       ctx.fillStyle = teamHex;
       ctx.globalAlpha = 0.78;
       ctx.fillRect(0, horizonY, w, ezH);
-      ctx.globalAlpha = 0.24;
+      ctx.globalAlpha = 0.26;
       ctx.fillStyle = '#000000';
       ctx.fillRect(0, horizonY, w, ezH);
       ctx.restore();
 
-      // End zone team stencil
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-      ctx.font = '900 ' + Math.max(13, Math.round(ezH * 0.56)) + 'px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(teamNick.split('').join(' '), w * 0.5, horizonY + ezH * 0.52);
-      ctx.restore();
-
-      // Goal line + yard lines + perspective sidelines
+      // Goal line, yard lines, hash marks & perspective sidelines
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.90)';
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(0, horizonY); ctx.lineTo(w, horizonY); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, horizonY + ezH); ctx.lineTo(w, horizonY + ezH); ctx.stroke();
 
@@ -32752,24 +33134,28 @@ document.addEventListener('click', e => {
       for (let i = 1; i <= 4; i++) {
         const y = horizonY + ezH + (h - horizonY - ezH) * (i / 4.4);
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        // Hash tick pairs on left & right hash lanes
+        const spread = 0.14 + (i / 4.4) * 0.09;
+        ctx.beginPath();
+        ctx.moveTo(w * (0.5 - spread), y - 4); ctx.lineTo(w * (0.5 - spread), y + 4);
+        ctx.moveTo(w * (0.5 + spread), y - 4); ctx.lineTo(w * (0.5 + spread), y + 4);
+        ctx.stroke();
       }
-      // Perspective sidelines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
       ctx.beginPath(); ctx.moveTo(w * 0.14, horizonY); ctx.lineTo(w * 0.01, h); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(w * 0.86, horizonY); ctx.lineTo(w * 0.99, h); ctx.stroke();
 
-      // 3. Virtual Cyan Attempt Line (Look C Broadcast signature)
-      const kickY = Math.round(h * 0.79);
+      // 3. Virtual Cyan Attempt Line + Hash Spot Pill (placed opposite the ball so zero collision!)
+      const kickY = Math.round(h * 0.77);
       ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(w * 0.08, kickY); ctx.lineTo(w * 0.92, kickY); ctx.stroke();
+      ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(w * 0.07, kickY); ctx.lineTo(w * 0.93, kickY); ctx.stroke();
 
-      // Attempt line pill label on turf
-      const tagTxt = p.distance + ' YD LINE';
-      ctx.font = '850 ' + Math.max(10, Math.round(w < 460 ? 10 : 12)) + 'px system-ui, -apple-system, sans-serif';
+      const tagTxt = p.distance + ' YD · ' + (w < 430 ? p.spotShort : p.spotLabel);
+      ctx.font = '850 ' + Math.max(9.5, Math.round(w < 460 ? 10 : 12)) + 'px system-ui, -apple-system, sans-serif';
       const tw = ctx.measureText(tagTxt).width + 16;
-      const th = 22;
-      const tx = Math.round(w * 0.09);
+      const th = 21;
+      const tx = p.spot === 'left' ? Math.round(w * 0.92 - tw) : Math.round(w * 0.08);
       const ty = kickY - th / 2;
       ctx.fillStyle = 'rgba(7, 13, 25, 0.92)';
       ctx.strokeStyle = '#38bdf8';
@@ -32783,70 +33169,21 @@ document.addEventListener('click', e => {
       ctx.textBaseline = 'middle';
       ctx.fillText(tagTxt, tx + tw / 2, kickY + 0.5);
 
-      // 4. Golden Goalposts (scale slightly smaller as kick distance increases)
-      const distScale = clamp(1.06 - (p.distance - 30) * 0.0085, 0.76, 1.06);
-      const postHalfW = Math.round(Math.min(w * 0.14, 96) * distScale);
+      // Geometry for goalposts & ball start (varied by Left / Middle / Right hash!)
+      const distScale = clamp(1.06 - (p.distance - 26) * 0.0085, 0.72, 1.06);
+      const postHalfW = Math.round(Math.min(w * 0.14, 92) * distScale);
       const postTopY = Math.round(horizonY - h * 0.30 * distScale);
       const crossbarY = Math.round(horizonY - h * 0.105 * distScale);
       const postBaseY = Math.round(horizonY + 2);
       const postCX = w * 0.5;
-      const barW = Math.max(6, Math.round(9 * distScale));
-
-      // Post shadow
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
-      ctx.lineWidth = barW + 4;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(postCX, postBaseY);
-      ctx.lineTo(postCX, crossbarY);
-      ctx.moveTo(postCX - postHalfW, postTopY);
-      ctx.lineTo(postCX - postHalfW, crossbarY);
-      ctx.lineTo(postCX + postHalfW, crossbarY);
-      ctx.lineTo(postCX + postHalfW, postTopY);
-      ctx.stroke();
-
-      // Main yellow-gold uprights
-      ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = barW;
-      ctx.beginPath();
-      ctx.moveTo(postCX, postBaseY);
-      ctx.lineTo(postCX, crossbarY);
-      ctx.moveTo(postCX - postHalfW, postTopY);
-      ctx.lineTo(postCX - postHalfW, crossbarY);
-      ctx.lineTo(postCX + postHalfW, crossbarY);
-      ctx.lineTo(postCX + postHalfW, postTopY);
-      ctx.stroke();
-
-      // Team-colored upright base pad (Look A touch)
-      ctx.fillStyle = teamHex;
-      ctx.beginPath();
-      ctx.roundRect(postCX - barW * 0.9, postBaseY - Math.round(h * 0.055), barW * 1.8, Math.round(h * 0.055), 4);
-      ctx.fill();
-
-      // Wind ribbons on top of both uprights (bend smoothly with loaded wind; calm/static if 0 mph or Reduced Motion)
-      const flutter = isReducedMotion() || p.effMph <= 0 ? 0 : Math.sin(st.clock * (4 + p.effMph * 0.35)) * 4;
-      const ribLen = p.effMph > 0 ? clamp(16 + p.effMph * 1.5, 16, 42) : 12;
-      const ribDir = p.effMph > 0 ? (p.windDir || 1) : 0;
-      ctx.strokeStyle = '#f43f5e';
-      ctx.lineWidth = 3.2;
-      for (const sx of [postCX - postHalfW, postCX + postHalfW]) {
-        ctx.beginPath();
-        ctx.moveTo(sx, postTopY);
-        if (ribDir === 0) {
-          ctx.lineTo(sx, postTopY + ribLen);
-        } else {
-          ctx.quadraticCurveTo(sx + ribDir * ribLen * 0.55, postTopY - 4 + flutter * 0.5, sx + ribDir * ribLen, postTopY + 3 + flutter);
-        }
-        ctx.stroke();
-      }
-
-      // 5. Aim Preview / Broadcast Flight Tracer & Ball
-      const ballStartX = postCX;
+      const barW = Math.max(6, Math.round(8.5 * distScale));
+      const ballStartX = Math.round(postCX + p.spotXOff * w);
       const ballStartY = kickY;
 
+      // 4. Draw Aim Guide / Dashed Flight Tracer UNDER Ribbon & End-Zone Labels (Fix #4: zero text overlap!)
+      let ballDraw = null;
       if (st.phase === 'aim' || st.phase === 'power') {
-        const halfWin = Math.max(0.065, p.aimWindow / 2);
+        const halfWin = Math.max(0.018, p.aimWindow / 2);
         const aimNorm = (st.aimPos - 0.5) / halfWin;
         const targetX = postCX + clamp(aimNorm, -1.9, 1.9) * postHalfW;
         const targetY = crossbarY - (crossbarY - postTopY) * 0.48;
@@ -32860,21 +33197,17 @@ document.addEventListener('click', e => {
         ctx.quadraticCurveTo((ballStartX + targetX) * 0.5, horizonY + 12, targetX, targetY);
         ctx.stroke();
         ctx.restore();
-
-        drawFootball(ctx, ballStartX, ballStartY, 1.05, 0);
-      } else if ((st.phase === 'flight' || st.phase === 'result') && st.lastShot) {
+        ballDraw = { x: ballStartX, y: ballStartY, scale: 1.02, rot: 0 };
+      } else if ((st.phase === 'flight' || st.phase === 'result' || st.phase === 'gameover') && st.lastShot) {
         const shot = st.lastShot;
-        const tMax = st.phase === 'result' ? 1 : st.flightT;
+        const tMax = st.phase === 'flight' ? st.flightT : 1;
         const endX = postCX + clamp(shot.finalXNorm, -2.1, 2.1) * postHalfW;
-        // Height at crossbar plane depends on clearance
         const endY = shot.clearanceYds >= 0
           ? clamp(crossbarY - (crossbarY - postTopY) * clamp(0.28 + shot.clearanceYds * 0.055, 0.16, 0.86), postTopY + 8, crossbarY - 8)
           : clamp(crossbarY + Math.min(34, Math.abs(shot.clearanceYds) * 4.5), crossbarY + 6, postBaseY + 12);
-        // Control point curves with wind drift
         const ctrlX = (ballStartX + endX) * 0.5 - (shot.windDriftFt / 9.25) * postHalfW * 0.45;
         const ctrlY = Math.min(ballStartY, endY) - Math.round(h * 0.18);
 
-        // Broadcast gradient dashed flight tracer (cyan -> gold -> emerald/amber)
         const steps = 28;
         const maxStep = Math.max(1, Math.round(steps * tMax));
         ctx.save();
@@ -32884,8 +33217,8 @@ document.addEventListener('click', e => {
         traceGrad.addColorStop(0.5, '#fde047');
         traceGrad.addColorStop(1, shot.made ? '#4ade80' : '#fb923c');
         ctx.strokeStyle = traceGrad;
-        ctx.lineWidth = 5;
-        ctx.setLineDash([10, 7]);
+        ctx.lineWidth = 4.6;
+        ctx.setLineDash([9, 6]);
         ctx.beginPath();
         for (let i = 0; i <= maxStep; i++) {
           const u = i / steps;
@@ -32901,17 +33234,96 @@ document.addEventListener('click', e => {
         // Kick-spot marker ring on attempt line
         ctx.fillStyle = '#070d19';
         ctx.strokeStyle = '#7dd3fc';
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(ballStartX, ballStartY, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.arc(ballStartX, ballStartY, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-        // Current ball position along Bezier arc
         const inv = 1 - tMax;
         const bx = inv * inv * ballStartX + 2 * inv * tMax * ctrlX + tMax * tMax * endX;
         const by = inv * inv * ballStartY + 2 * inv * tMax * ctrlY + tMax * tMax * endY;
-        const bScale = 1.05 - tMax * 0.44;
+        const bScale = 1.02 - tMax * 0.44;
         const spin = isReducedMotion() ? 0.12 : (tMax * 7.5);
-        drawFootball(ctx, bx, by, bScale, Math.sin(spin) * 0.25);
+        ballDraw = { x: bx, y: by, scale: bScale, rot: Math.sin(spin) * 0.25 };
       }
+
+      // 5. Ribbon & End-Zone Labels Drawn ABOVE Tracer with Backing (Fix #4: 100% readable, zero overlap!)
+      const ribFont = Math.max(9, Math.round(ribH * 0.56));
+      ctx.font = '850 ' + ribFont + 'px system-ui, -apple-system, sans-serif';
+      ctx.textBaseline = 'middle';
+      const drawBackedLabel = (txt, cx, cy, padX, bgAlpha) => {
+        const lw = ctx.measureText(txt).width + padX * 2;
+        const lh = Math.max(ribH - 2, ribFont + 6);
+        ctx.fillStyle = 'rgba(7, 13, 25, ' + bgAlpha + ')';
+        ctx.beginPath();
+        ctx.roundRect(cx - lw / 2, cy - lh / 2, lw, lh, 5);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+        ctx.textAlign = 'center';
+        ctx.fillText(txt, cx, cy + 0.5);
+      };
+      // Wing-aligned ribbon labels stay completely clear of the center flight corridor
+      drawBackedLabel('★ ' + teamNick, Math.round(w * 0.19), horizonY - ribH * 0.5, 8, 0.72);
+      drawBackedLabel(p.distance + ' YD · ' + p.spotShort, Math.round(w * 0.81), horizonY - ribH * 0.5, 8, 0.72);
+
+      // End-zone team nameplate with clean team-tinted backing drawn above tracer
+      const ezFont = Math.max(12, Math.round(ezH * 0.52));
+      ctx.font = '900 ' + ezFont + 'px system-ui, -apple-system, sans-serif';
+      const ezTxt = teamNick.split('').join(' ');
+      const ezW = ctx.measureText(ezTxt).width + 24;
+      const ezCy = horizonY + ezH * 0.52;
+      ctx.save();
+      ctx.fillStyle = teamHex;
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.roundRect(postCX - ezW / 2, ezCy - ezFont * 0.62, ezW, ezFont * 1.24, 6);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ezTxt, postCX, ezCy);
+      ctx.restore();
+
+      // 6. Golden Goalposts + Team Base Pad + Wind Ribbons
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.lineWidth = barW + 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(postCX, postBaseY); ctx.lineTo(postCX, crossbarY);
+      ctx.moveTo(postCX - postHalfW, postTopY); ctx.lineTo(postCX - postHalfW, crossbarY);
+      ctx.lineTo(postCX + postHalfW, crossbarY); ctx.lineTo(postCX + postHalfW, postTopY);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = barW;
+      ctx.beginPath();
+      ctx.moveTo(postCX, postBaseY); ctx.lineTo(postCX, crossbarY);
+      ctx.moveTo(postCX - postHalfW, postTopY); ctx.lineTo(postCX - postHalfW, crossbarY);
+      ctx.lineTo(postCX + postHalfW, crossbarY); ctx.lineTo(postCX + postHalfW, postTopY);
+      ctx.stroke();
+
+      ctx.fillStyle = teamHex;
+      ctx.beginPath();
+      ctx.roundRect(postCX - barW * 0.9, postBaseY - Math.round(h * 0.052), barW * 1.8, Math.round(h * 0.052), 4);
+      ctx.fill();
+
+      const flutter = isReducedMotion() || p.effMph <= 0 ? 0 : Math.sin(st.clock * (4 + p.effMph * 0.35)) * 4;
+      const ribLen = p.effMph > 0 ? clamp(15 + p.effMph * 1.4, 15, 40) : 11;
+      const ribDir = p.effMph > 0 ? (p.windDir || 1) : 0;
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 3.2;
+      for (const sx of [postCX - postHalfW, postCX + postHalfW]) {
+        ctx.beginPath();
+        ctx.moveTo(sx, postTopY);
+        if (ribDir === 0) ctx.lineTo(sx, postTopY + ribLen);
+        else ctx.quadraticCurveTo(sx + ribDir * ribLen * 0.55, postTopY - 4 + flutter * 0.5, sx + ribDir * ribLen, postTopY + 3 + flutter);
+        ctx.stroke();
+      }
+
+      // 7. Football on top of everything
+      if (ballDraw) drawFootball(ctx, ballDraw.x, ballDraw.y, ballDraw.scale, ballDraw.rot);
     },
   };
 
@@ -32927,7 +33339,6 @@ document.addEventListener('click', e => {
     ctx.ellipse(0, 0, 12, 18, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    // White laces
     ctx.strokeStyle = '#ffffff';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
@@ -32947,6 +33358,7 @@ document.addEventListener('click', e => {
   let isOpen = false;
   let rafId = 0;
   let lastTs = 0;
+  let lastComboStamp = -1;
   let els = {};
 
   function buildModal() {
@@ -32963,9 +33375,10 @@ document.addEventListener('click', e => {
       +     '<div class="ck-brand">'
       +       '<span class="ck-dot" aria-hidden="true"></span>'
       +       '<span class="ck-title">Clutch Kick</span>'
-      +       '<span class="ck-sub" id="ck-sub">Broadcast Kick Replay · 1-Button Aim &amp; Power</span>'
+      +       '<span class="ck-sub" id="ck-sub">Broadcast Kick Replay · 3-Strike Endless Run</span>'
       +     '</div>'
       +     '<div class="ck-hdr-right">'
+      +       '<span class="ck-strikes" id="ck-strikes" aria-label="Strikes"><span>Misses</span><i class="ck-spip"></i><i class="ck-spip"></i><i class="ck-spip"></i></span>'
       +       '<span class="ck-badge" id="ck-badge">BROADCAST REPLAY</span>'
       +       '<button type="button" class="ck-close" id="ck-close-btn" aria-label="Close Clutch Kick">✕ Close</button>'
       +     '</div>'
@@ -32973,29 +33386,42 @@ document.addEventListener('click', e => {
       +   '<div class="ck-stage" id="ck-stage">'
       +     '<canvas id="ck-canvas"></canvas>'
       +     '<div class="ck-hud-top">'
-      +       '<span class="ck-pill" id="ck-hud-dist">● KICK TRACKER · 35 YDS</span>'
-      +       '<span class="ck-pill ck-pill-wind" id="ck-hud-wind">💨 CALM · NO WX LOADED</span>'
+      +       '<span class="ck-pill" id="ck-hud-dist">● 35 YD · MIDDLE</span>'
+      +       '<span class="ck-pill ck-pill-wind" id="ck-hud-wind">💨 CALM · NO WX</span>'
       +     '</div>'
       +     '<div class="ck-callouts" id="ck-callouts" hidden>'
       +       '<div class="ck-callout is-clear"><b id="ck-c-clear">CLEARANCE +0.0 YDS</b><small id="ck-c-apex">APEX 40 FT · SPLIT CENTER</small></div>'
-      +       '<div class="ck-callout"><b id="ck-c-drift">WIND DRIFT 0.0 FT</b><small id="ck-c-wsrc">CALM · NO WX LOADED</small></div>'
+      +       '<div class="ck-callout"><b id="ck-c-drift">WIND DRIFT 0.0 FT</b><small id="ck-c-wsrc">CALM · NO WX</small></div>'
       +     '</div>'
       +     '<div class="ck-banner is-good" id="ck-banner" hidden>✓ IT\'S GOOD!</div>'
+      +     '<div class="ck-summary" id="ck-summary" hidden>'
+      +       '<div class="ck-sum-card">'
+      +         '<div class="ck-sum-kicker" id="ck-sum-kicker">RUN COMPLETE · 3 STRIKES</div>'
+      +         '<div class="ck-sum-title" id="ck-sum-title">Final Broadcast Summary</div>'
+      +         '<div class="ck-sum-grid">'
+      +           '<div class="ck-sum-box is-pts"><small>Points</small><b id="ck-sum-pts">0</b></div>'
+      +           '<div class="ck-sum-box"><small>Makes</small><b id="ck-sum-makes">0</b></div>'
+      +           '<div class="ck-sum-box"><small>Longest Kick</small><b id="ck-sum-long">—</b></div>'
+      +           '<div class="ck-sum-box is-best"><small>Best Run</small><b id="ck-sum-best">0</b></div>'
+      +         '</div>'
+      +         '<div class="ck-sum-note">Saved on device only · Press Tap, Space or OK to kick again</div>'
+      +       '</div>'
+      +     '</div>'
       +   '</div>'
       +   '<div class="ck-bug">'
       +     '<div class="ck-stats">'
-      +       '<div class="ck-stat is-score"><small>Score</small><b id="ck-s-score">0</b></div>'
-      +       '<div class="ck-stat is-streak"><small>Streak</small><b id="ck-s-streak">0</b></div>'
-      +       '<div class="ck-stat"><small>Kick</small><b id="ck-s-dist">35 YD</b></div>'
-      +       '<div class="ck-stat is-best"><small>Best</small><b id="ck-s-best">0 YD</b></div>'
+      +       '<div class="ck-stat is-score"><small>Score</small><b id="ck-s-score">0</b><em id="ck-s-makes">0 MADE</em></div>'
+      +       '<div class="ck-stat is-combo" id="ck-combo-box"><small>Combo</small><b id="ck-s-combo">x1</b><em id="ck-s-combo-sub">COMBO</em></div>'
+      +       '<div class="ck-stat"><small>Kick</small><b id="ck-s-dist">35 YD</b><em id="ck-s-spot">MIDDLE</em></div>'
+      +       '<div class="ck-stat is-best"><small>Best</small><b id="ck-s-best">0</b><em id="ck-s-long">LONG —</em></div>'
       +     '</div>'
       +     '<div class="ck-meters">'
       +       '<div class="ck-mrow">'
       +         '<div class="ck-mlbl"><span>1 · Aim</span><em id="ck-aim-lbl">TAP / OK TO LOCK</em></div>'
-      +         '<div class="ck-track is-aim"><span class="ck-sweet" id="ck-aim-sweet"></span><span class="ck-needle" id="ck-aim-needle"></span></div>'
+      +         '<div class="ck-track is-aim"><span class="ck-sweet" id="ck-aim-sweet"></span><span class="ck-wind-hint" id="ck-aim-hint" hidden></span><span class="ck-needle" id="ck-aim-needle"></span></div>'
       +       '</div>'
       +       '<div class="ck-mrow">'
-      +         '<div class="ck-mlbl"><span>2 · Power</span><em id="ck-pwr-lbl" class="is-dim">WAITING FOR AIM</em></div>'
+      +         '<div class="ck-mlbl"><span>2 · Power</span><em id="ck-pwr-lbl" class="is-dim">NEXT: POWER</em></div>'
       +         '<div class="ck-track is-pwr"><span class="ck-sweet" id="ck-pwr-sweet"></span><span class="ck-needle" id="ck-pwr-needle"></span></div>'
       +       '</div>'
       +     '</div>'
@@ -33012,6 +33438,7 @@ document.addEventListener('click', e => {
     els = {
       stage: modal.querySelector('#ck-stage'),
       badge: modal.querySelector('#ck-badge'),
+      strikes: modal.querySelector('#ck-strikes'),
       closeBtn: modal.querySelector('#ck-close-btn'),
       hudDist: modal.querySelector('#ck-hud-dist'),
       hudWind: modal.querySelector('#ck-hud-wind'),
@@ -33021,13 +33448,26 @@ document.addEventListener('click', e => {
       cDrift: modal.querySelector('#ck-c-drift'),
       cWsrc: modal.querySelector('#ck-c-wsrc'),
       banner: modal.querySelector('#ck-banner'),
+      summary: modal.querySelector('#ck-summary'),
+      sumKicker: modal.querySelector('#ck-sum-kicker'),
+      sumTitle: modal.querySelector('#ck-sum-title'),
+      sumPts: modal.querySelector('#ck-sum-pts'),
+      sumMakes: modal.querySelector('#ck-sum-makes'),
+      sumLong: modal.querySelector('#ck-sum-long'),
+      sumBest: modal.querySelector('#ck-sum-best'),
       sScore: modal.querySelector('#ck-s-score'),
-      sStreak: modal.querySelector('#ck-s-streak'),
+      sMakes: modal.querySelector('#ck-s-makes'),
+      comboBox: modal.querySelector('#ck-combo-box'),
+      sCombo: modal.querySelector('#ck-s-combo'),
+      sComboSub: modal.querySelector('#ck-s-combo-sub'),
       sDist: modal.querySelector('#ck-s-dist'),
+      sSpot: modal.querySelector('#ck-s-spot'),
       sBest: modal.querySelector('#ck-s-best'),
+      sLong: modal.querySelector('#ck-s-long'),
       aimLbl: modal.querySelector('#ck-aim-lbl'),
       pwrLbl: modal.querySelector('#ck-pwr-lbl'),
       aimSweet: modal.querySelector('#ck-aim-sweet'),
+      aimHint: modal.querySelector('#ck-aim-hint'),
       pwrSweet: modal.querySelector('#ck-pwr-sweet'),
       aimNeedle: modal.querySelector('#ck-aim-needle'),
       pwrNeedle: modal.querySelector('#ck-pwr-needle'),
@@ -33054,8 +33494,8 @@ document.addEventListener('click', e => {
   function resizeCanvas() {
     if (!canvas || !els.stage) return { w: 640, h: 360 };
     const rect = els.stage.getBoundingClientRect();
-    const cssW = Math.max(240, Math.round(rect.width || 640));
-    const cssH = Math.max(180, Math.round(rect.height || 360));
+    const cssW = Math.max(220, Math.round(rect.width || 640));
+    const cssH = Math.max(150, Math.round(rect.height || 360));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pw = Math.round(cssW * dpr);
     const ph = Math.round(cssH * dpr);
@@ -33073,7 +33513,8 @@ document.addEventListener('click', e => {
     const sv = engine.saved;
     const p = st.params;
     const team = st.context && st.context.team ? st.context.team : { abbr: 'LIVE', nick: 'STADIUM', hex: '#2563eb', source: 'neutral' };
-    const wind = st.context && st.context.wind ? st.context.wind : { mph: 0, arrow: '•', label: 'CALM · NO WX LOADED', source: 'calm' };
+    const wind = st.context && st.context.wind ? st.context.wind : { mph: 0, arrow: '•', label: 'CALM · NO WX', tag: 'CALM', source: 'calm' };
+    const compactHud = (window.innerWidth || 999) < 520 || (window.innerHeight || 999) <= 500;
 
     modal.style.setProperty('--ck-team', team.hex);
     els.badge.textContent = team.source === 'fav'
@@ -33082,41 +33523,71 @@ document.addEventListener('click', e => {
         ? (team.abbr + ' · REPLAY')
         : 'BROADCAST REPLAY';
 
-    const compactHud = (window.innerWidth || 999) < 520;
+    // 3-strike pips
+    const pips = els.strikes.querySelectorAll('.ck-spip');
+    pips.forEach((pip, idx) => pip.classList.toggle('is-hit', idx < st.strikes));
+
     els.hudDist.textContent = compactHud
-      ? ('● ' + p.distance + ' YD KICK')
-      : ('● KICK TRACKER · ' + p.distance + ' YDS');
+      ? ('● ' + p.distance + ' YD · ' + p.spotShort)
+      : ('● ' + p.distance + ' YD · ' + p.spotLabel);
+    const wTag = p.windTag === 'WX' ? 'WX' : 'EST';
     els.hudWind.textContent = p.effMph > 0
-      ? ('💨 ' + p.effMph + ' MPH ' + (p.windDir > 0 ? '↗' : '↖') + (compactHud ? ' · WX' : ' · LOADED WX'))
+      ? ('💨 ' + p.effMph + ' MPH ' + (p.windDir > 0 ? '↗' : '↖') + ' · ' + wTag)
       : ('💨 ' + (compactHud ? 'CALM' : wind.label));
 
+    // Score, Combo (xN COMBO), Kick Distance/Spot, Best Points + Longest Kick subline
     els.sScore.textContent = st.score.toLocaleString();
-    els.sStreak.textContent = st.streak > 0 ? (st.streak + ' GOOD') : '0';
-    els.sDist.textContent = (st.phase === 'result' && st.lastShot && st.lastShot.nextDistance ? st.lastShot.nextDistance : p.distance) + ' YD';
-    els.sBest.textContent = sv.bestDist > 0 ? (sv.bestDist + ' YD') : (sv.bestScore > 0 ? sv.bestScore.toLocaleString() : '—');
+    els.sMakes.textContent = st.runMakes + ' MADE';
+    els.sCombo.textContent = 'x' + st.combo;
+    els.sComboSub.textContent = st.comboEvt === 'reset' ? 'RESET' : 'COMBO';
+    if (st.lastPhaseAt !== lastComboStamp) {
+      lastComboStamp = st.lastPhaseAt;
+      els.comboBox.classList.remove('ck-combo-pop', 'ck-combo-reset');
+      if (st.comboEvt === 'up' && !isReducedMotion()) {
+        void els.comboBox.offsetWidth;
+        els.comboBox.classList.add('ck-combo-pop');
+      } else if (st.comboEvt === 'reset') {
+        els.comboBox.classList.add('ck-combo-reset');
+      }
+    }
 
-    // Sweet-spot highlight bands
-    const aimW = clamp(p.aimWindow * 100, 12, 36);
+    const dispDist = (st.phase === 'result' && st.lastShot && st.lastShot.nextDistance ? st.lastShot.nextDistance : p.distance);
+    els.sDist.textContent = dispDist + ' YD';
+    els.sSpot.textContent = p.spotShort;
+    els.sBest.textContent = sv.bestScore > 0 ? sv.bestScore.toLocaleString() : '0';
+    els.sLong.textContent = sv.bestDist > 0 ? ('LONG ' + sv.bestDist + ' YD') : 'LONG —';
+
+    // Sweet-spot highlight bands + light wind-compensation hint on Aim track
+    const aimW = clamp(p.aimWindow * 100, 4, 62);
     els.aimSweet.style.left = (50 - aimW / 2) + '%';
     els.aimSweet.style.width = aimW + '%';
-    const pwrLo = clamp(p.sweetPowerLo * 100, 35, 88);
-    const pwrHi = clamp(p.sweetPowerHi * 100, pwrLo + 8, 98);
+    if (p.effMph >= 3) {
+      els.aimHint.hidden = false;
+      els.aimHint.style.left = (clamp(p.aimTarget, 0.08, 0.92) * 100) + '%';
+    } else {
+      els.aimHint.hidden = true;
+    }
+
+    const pwrLo = clamp(p.sweetPowerLo * 100, 30, 88);
+    const pwrHi = clamp(p.sweetPowerHi * 100, pwrLo + 4, 99);
     els.pwrSweet.style.left = pwrLo + '%';
     els.pwrSweet.style.width = (pwrHi - pwrLo) + '%';
 
-    // Needles
     els.aimNeedle.style.left = (clamp(st.aimPos, 0, 1) * 100) + '%';
     els.pwrNeedle.style.left = (clamp(st.powerPos, 0, 1) * 100) + '%';
 
-    // Phase-specific meter labels & CTA button text
+    const windHintCue = p.effMph >= 3 ? (p.windDir > 0 ? 'AIM LEFT ↖' : 'AIM RIGHT ↗') : 'TAP / OK TO LOCK';
+
+    // Phase-specific UI
     if (st.phase === 'aim') {
-      els.aimLbl.textContent = 'TAP / SPACE TO LOCK';
+      els.aimLbl.textContent = windHintCue;
       els.aimLbl.className = 'is-warn';
       els.pwrLbl.textContent = 'NEXT: POWER';
       els.pwrLbl.className = 'is-dim';
       els.actionBtn.textContent = '⚡ Lock Aim (' + p.distance + ' YD)';
       els.callouts.hidden = true;
       els.banner.hidden = true;
+      els.summary.hidden = true;
     } else if (st.phase === 'power') {
       els.aimLbl.textContent = 'AIM LOCKED ✓';
       els.aimLbl.className = '';
@@ -33125,6 +33596,7 @@ document.addEventListener('click', e => {
       els.actionBtn.textContent = '⚡ Kick Now!';
       els.callouts.hidden = true;
       els.banner.hidden = true;
+      els.summary.hidden = true;
     } else if (st.phase === 'flight') {
       els.aimLbl.textContent = 'AIM LOCKED ✓';
       els.aimLbl.className = '';
@@ -33133,16 +33605,16 @@ document.addEventListener('click', e => {
       els.actionBtn.textContent = 'Kicking…';
       els.callouts.hidden = true;
       els.banner.hidden = true;
+      els.summary.hidden = true;
     } else if (st.phase === 'result' && st.lastShot) {
       const sh = st.lastShot;
       els.aimLbl.textContent = sh.reason;
       els.aimLbl.className = sh.made ? '' : 'is-warn';
-      els.pwrLbl.textContent = Math.round(sh.powerPos * 100) + '% · ' + (sh.clearanceYds >= 0 ? ('CLEARED +' + sh.clearanceYds.toFixed(1) + ' YD') : ('SHORT ' + Math.abs(sh.clearanceYds).toFixed(1) + ' YD'));
+      els.pwrLbl.textContent = Math.round(sh.powerPos * 100) + '% · ' + (sh.clearanceYds >= 0 ? ('+' + sh.clearanceYds.toFixed(1) + ' YD') : ('SHORT ' + Math.abs(sh.clearanceYds).toFixed(1) + ' YD'));
       els.pwrLbl.className = sh.made ? '' : 'is-warn';
       const nextYd = sh.nextDistance || p.distance;
       els.actionBtn.textContent = '⚡ Next Kick (' + nextYd + ' YD)';
 
-      // Broadcast telemetry callouts & celebration/result banner
       els.cClear.textContent = sh.clearanceYds >= 0
         ? ('CLEARANCE +' + sh.clearanceYds.toFixed(1) + ' YDS')
         : ('SHORT BY ' + Math.abs(sh.clearanceYds).toFixed(1) + ' YDS');
@@ -33151,26 +33623,47 @@ document.addEventListener('click', e => {
       els.cDrift.textContent = sh.effMph > 0
         ? ('WIND DRIFT ' + sign + sh.windDriftFt.toFixed(1) + ' FT ' + (sh.windDir > 0 ? '↗' : '↖'))
         : 'WIND DRIFT 0.0 FT';
-      els.cWsrc.textContent = sh.effMph > 0 ? (sh.effMph + ' MPH · LOADED WEATHER') : 'CALM · NO WEATHER LOADED';
+      els.cWsrc.textContent = sh.effMph > 0
+        ? (sh.effMph + ' MPH · ' + (sh.windTag === 'WX' ? 'WX' : 'EST FROM WX'))
+        : 'CALM · NO WX';
       els.callouts.hidden = false;
 
       els.banner.className = 'ck-banner ' + (sh.made ? 'is-good' : 'is-miss');
       els.banner.textContent = sh.made
         ? (compactHud
-            ? ('✓ GOOD! · ' + sh.distance + ' YDS · +' + sh.points + ' PTS')
-            : ('✓ IT\'S GOOD! · ' + sh.distance + ' YDS · +' + sh.points + ' PTS · NEXT ' + nextYd + ' YD'))
+            ? ('✓ GOOD! · ' + sh.distance + ' YDS · +' + sh.points + ' (x' + sh.comboUsed + ')')
+            : ('✓ IT\'S GOOD! · ' + sh.distance + ' YDS · +' + sh.points + ' PTS (x' + sh.comboUsed + ' COMBO)'))
         : (compactHud
-            ? ('✕ ' + sh.reason + ' · ' + sh.distance + ' YDS')
-            : ('✕ ' + sh.reason + ' · ' + sh.distance + ' YDS · NEXT ' + nextYd + ' YD'));
+            ? ('✕ ' + sh.reason + ' · STRIKE ' + st.strikes + '/3')
+            : ('✕ ' + sh.reason + ' · ' + sh.distance + ' YDS · STRIKE ' + st.strikes + '/3 · COMBO RESET'));
       els.banner.hidden = false;
+      els.summary.hidden = true;
+    } else if (st.phase === 'gameover') {
+      els.aimLbl.textContent = st.lastShot ? st.lastShot.reason : 'RUN COMPLETE';
+      els.aimLbl.className = 'is-warn';
+      els.pwrLbl.textContent = '3 STRIKES';
+      els.pwrLbl.className = 'is-warn';
+      els.actionBtn.textContent = '⚡ Kick Again';
+      els.callouts.hidden = true;
+      els.banner.hidden = true;
+      els.sumKicker.textContent = st.isNewBestRun ? '🏆 NEW BEST RUN · 3 STRIKES' : 'RUN COMPLETE · 3 STRIKES';
+      els.sumTitle.textContent = st.runMakes + ' Made · ' + st.score.toLocaleString() + ' Points';
+      els.sumPts.textContent = st.score.toLocaleString();
+      els.sumMakes.textContent = String(st.runMakes);
+      els.sumLong.textContent = st.runLongest > 0 ? (st.runLongest + ' YD') : '—';
+      els.sumBest.textContent = sv.bestScore.toLocaleString();
+      els.summary.hidden = false;
     }
   }
 
-  function handleTrigger() {
-    if (!isOpen) return;
-    engine.trigger();
-    syncUI();
-    drawFrame();
+  function handleTrigger(force) {
+    if (!isOpen) return null;
+    const res = engine.trigger(force);
+    if (res !== null) {
+      syncUI();
+      drawFrame();
+    }
+    return res;
   }
 
   function drawFrame() {
@@ -33191,6 +33684,11 @@ document.addEventListener('click', e => {
 
   function onKeyDown(e) {
     if (!isOpen) return;
+    if (e.repeat) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
     const k = e.key || '';
     const c = e.code || '';
     if (k === 'Escape' || k === 'BrowserBack' || (k === 'Backspace' && document.activeElement !== els.closeBtn)) {
@@ -33208,12 +33706,13 @@ document.addEventListener('click', e => {
       }
       e.preventDefault();
       e.stopPropagation();
-      handleTrigger();
+      handleTrigger(false);
     }
   }
 
   function onResize() {
     if (!isOpen) return;
+    syncUI();
     drawFrame();
   }
 
@@ -33254,12 +33753,18 @@ document.addEventListener('click', e => {
     open,
     close,
     isOpen: () => isOpen,
-    trigger: handleTrigger,
+    trigger: (force) => handleTrigger(!!force),
     getState: () => ({
       phase: engine.state.phase,
       score: engine.state.score,
+      combo: engine.state.combo,
       streak: engine.state.streak,
+      runMakes: engine.state.runMakes,
+      runLongest: engine.state.runLongest,
+      strikes: engine.state.strikes,
       distance: engine.state.params ? engine.state.params.distance : 0,
+      spot: engine.state.params ? engine.state.params.spot : 'middle',
+      params: engine.state.params ? Object.assign({}, engine.state.params) : null,
       team: engine.state.context ? engine.state.context.team : null,
       wind: engine.state.context ? engine.state.context.wind : null,
       saved: Object.assign({}, engine.saved, { history: engine.saved.history.slice() }),
@@ -33277,6 +33782,7 @@ document.addEventListener('click', e => {
   window.__clutchKick = api;
   if (typeof registerFeature === 'function') registerFeature('clutchKick', api);
 })();
+
 
 
 
@@ -33795,10 +34301,12 @@ document.addEventListener('click', e => {
       const sA = parseFloat(A.score) || 0, sH = parseFloat(H.score) || 0;
       const lead = sA > sH ? 0 : (sH > sA ? 1 : -1);
       const prev = pinScoreMem.get(it.gid);
-      if (!prev) {
-        pinScoreMem.set(it.gid, { a: sA, h: sH, lead });
+      const nowMs = Date.now();
+      if (!prev || !isSnapshotFresh(prev.at)) {
+        pinScoreMem.set(it.gid, { a: sA, h: sH, lead, at: nowMs });
         continue;
       }
+      prev.at = nowMs;
       const dA = sA - prev.a, dH = sH - prev.h;
       let msg = '', col = '';
       let scoredTeam = null, scoredDelta = 0, tookLead = false;
@@ -34702,7 +35210,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-B</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-FIX</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -34953,8 +35461,9 @@ document.addEventListener('click', e => {
       const sA = parseFloat(A.score) || 0, sH = parseFloat(H.score) || 0;
       const lead = sA > sH ? 0 : (sH > sA ? 1 : -1);
       const prev = momentState.get(gid);
-      if (!prev) {
-        momentState.set(gid, { sA, sH, state: g.state, lead, runTeam: -1, runPts: 0 });
+      const nowMs = Date.now();
+      if (!prev || !isSnapshotFresh(prev.at)) {
+        momentState.set(gid, { sA, sH, state: g.state, lead, runTeam: -1, runPts: 0, at: nowMs });
         continue;
       }
       const dA = sA - prev.sA, dH = sH - prev.sH;
@@ -34976,7 +35485,7 @@ document.addEventListener('click', e => {
           triggerMomentVisual(gid, lbl, safeTeamAccent(scT));
         }
       }
-      momentState.set(gid, { sA, sH, state: g.state, lead, runTeam, runPts });
+      momentState.set(gid, { sA, sH, state: g.state, lead, runTeam, runPts, at: nowMs });
     }
   }
 

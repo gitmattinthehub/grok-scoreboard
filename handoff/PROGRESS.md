@@ -2,6 +2,73 @@
 
 ## Completed Tasks
 
+### `KL-GAME-FIX` — Done (2026-12-31)
+- **Status:** DONE (all 12 fixes & upgrades built in `index.html`, playtested & verified offline with zero live API calls)
+- **Base:** `ag-preview` at `fcf6d88` (`KL-GAME-B`)
+- **Final `index.html` Metadata (verified via `ls -l`, `wc -l`, `sha256sum` after final edit):**
+  - **Preview build:** `2,022,774` bytes · `37,048` lines · SHA-256 `a774c59236e88d999bf810017409da201b015dc5a6fe32012df9c598bef021f9`
+  - **`PREVIEW_ONLY`-stripped build:** `2,021,500` bytes · `37,012` lines · SHA-256 `88b5c0f84111522ecf4f2dae1fdde2cbd41d3d0ef999cd85c30d974ed6da4e32`
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`
+  - **Legal footer, About & Legal modal, and `KL-COLOR-B` preserved:** `#app-disclaimer`, `#legal-modal`, and Color Mix B intact
+- **Fixes & Upgrades Completed (#1–#12):**
+  1. **Widened adaptive difficulty (51–75% across all player types) + smooth distance:** Widened Aim (`10.8%–58%`) & Power (`12.2%–52%`) sweet spots, broadened meter speeds, added real wind compensation + stadium gust variance at high skill so near-perfect timing never auto-succeeds 100%, calmed low-skill wind & shortened early kicks for sloppy players (`~190 ms`). Distance is tracked continuously on the run (`currentDist`), **never drops during a streak** (`distDropsOnStreak = 0`), and eases down gently by only `−3 yds` on a miss (`maxMissDrop = 3`, never crashing from `65 → 37`).
+  2. **Double-press & key-repeat protection:** Ignores `event.repeat` on `keydown` and enforces a `300 ms` lockout (`PHASE_LOCKOUT_MS = 300`) after every phase change (`aim → power → flight → result → aim / gameover`) across taps, clicks, `Space`, and TV Remote `OK`/`Enter`.
+  3. **Landscape phone (`844×390`) side-by-side layout:** Dedicated `@media (max-height: 520px) and (min-width: 560px)` 2-column layout puts the stadium field on the left and the scorebug, meters, and CTA button on the right — fits cleanly on 1 screen (`btnBottom: 353 <= 390`, `0px` scroll). Moved clearance/wind callouts to the top (`top: 38–48px`) so they never overlap the turf yard-line pill.
+  4. **Zero text overlap on LED ribbon & end zone:** Drawn flight tracer underneath ribbon/end-zone typography, moved ribbon labels to left/right wings (`★ CHIEFS`, `37 YD · L HASH`), and backed the end-zone team stencil with a crisp team-colored pill so tracer lines never cross letters at any viewport.
+  5. **Honest wind labeling (`EST`) + light aim-meter hint:** Weather-estimated wind is labeled **`EST`** (`6 MPH ↖ · EST`, `EST FROM WX`) instead of `"LOADED WX"`, and `#ck-aim-hint` shows a light cyan compensation tick on the Aim track (`AIM LEFT ↖` / `AIM RIGHT ↗`).
+  6. **Football-only team color fallback:** When no favorite is set, checks live NFL → live CFB → any NFL/CFB game on the loaded slate → neutral broadcast blue (`#2563eb`). Verified with live NHL Florida Panthers + upcoming NFL GB (`→ GB`) and live NHL only (`→ neutral`).
+  7. **Best Score shows Best Points + Longest Kick subline:** `BEST` displays highest points (`#ck-s-best`) with `LONG XX YD` (`#ck-s-long`) underneath.
+  8. **Endless run with 3 strikes + Run Complete screen:** Tracks `0..3` strikes with header pips (`MISSES ○ ○ ○`), ends run on the 3rd miss (`phase = 'gameover'`), shows Run Complete summary (`Points`, `Makes`, `Longest Kick`, `Best Run` saved on device only), and switches the CTA to `"⚡ Kick Again"`.
+  9. **Varied kick spots (`Left Hash`, `Middle`, `Right Hash`):** Shuffled spot rotation moves the ball & attempt ring on the field across left/middle/right hashes, applies slightly tighter side-angle windows, and displays the spot in the kick label (`37 YD · LEFT HASH`).
+  10. **Post-15 endless difficulty ramp:** First 15 makes stay in the adaptive 51–75% band; makes 16–40 ramp steadily down to `<50%` at make 40; makes 41–60 taper smoothly down to `~10%` at make 60; makes 60+ plateau cleanly around `~10%` (never `0%`).
+  11. **Combo multiplier scoring (`3 × combo`):** Replaced old point formula; each make scores `3 × combo` (`+3`, `+6`, `+9`, ...), `combo` starts at `x1` and increments `+1` per consecutive make with no cap (short `.ck-combo-pop` animation respecting Reduced Motion), and resets quietly to `x1` on a miss.
+  12. **Board bug fix — no stale "Final Whistle" or Live grace after reopening app:** Added one shared 3-minute snapshot freshness guard (`SNAPSHOT_FRESH_MS = 180000`, `isSnapshotFresh`, `markSnapshotFresh`, `markResumeBaselineNeeded` on `window.__snapshotFresh`) wired cleanly into `refresh()`, `visibilitychange`, `laTrack`, `window.__v3RecordDelta`, `checkFavoriteAlerts`, `ingestPoll`, `detectPinnedScorePops`, and `detectScoreMoments` (zero monkey-patching). Returning after a `>3 min` gap clears stale grace/flash maps and takes 1 quiet baseline poll before firing any moment triggers. Verified offline: 6-hour-old `in → post` produces `isJustFinal = false` & zero `FINAL WHISTLE` popup; fresh 15-second `in → post` triggers normally (`isJustFinal = true`).
+
+#### Scripted Playtest Results (30 Kicks Adaptive · Skilled Segment Curve · 3 Full Runs)
+
+**1. Adaptive Band (30 kicks each, realistic millisecond timing jitter):**
+
+| Player Type | Timing Jitter | Wind Comp | Makes / 30 | Make Rate | End Skill | Streak Dist Drops | Max Miss Drop | Hash Mix (L/M/R) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Skilled | ~25 ms | 95% | 20 / 30 | **66.7%** | 0.675 | 0 | 3 yd | 8 / 13 / 9 |
+| Average | ~85 ms | 55% | 22 / 30 | **73.3%** | 0.764 | 0 | 3 yd | 8 / 13 / 9 |
+| Sloppy | ~190 ms | 15% | 21 / 30 | **70.0%** | 0.384 | 0 | 3 yd | 10 / 11 / 9 |
+
+**2. Skilled Player Make Rate by Run Segment (`~25 ms` jitter, `skill = 0.92`):**
+
+| Run Segment | Makes / Trials | Make Rate | Target |
+|---|---:|---:|---|
+| Makes `1–15` (adaptive band) | 75 / 120 | **62.5%** | 51–75% |
+| Makes `16–40` (steady ramp) | 52 / 120 | **43.3%** | Steady ramp down |
+| At Make `40` | 24 / 80 | **30.0%** | Below 50% |
+| Makes `41–60` (smooth taper) | 22 / 120 | **18.3%** | Taper toward ~10% |
+| At Make `60` | 7 / 80 | **8.8%** | ~10% |
+| Past `60` (`65 / 75 / 90`) | 17 / 120 | **14.2%** | ~10% floor (never 0%) |
+
+**3. Three Full Endless Skilled Runs to 3 Strikes (`3 × combo` points):**
+
+| Run | Makes Reached | Total Kicks | Strikes | Points (`3×combo`) | Longest Kick |
+|---:|---:|---:|---:|---:|---:|
+| Run 1 | **5** | 8 | 3 | **33** | 44 yd |
+| Run 2 | **5** | 8 | 3 | **27** | 44 yd |
+| Run 3 | **13** | 16 | 3 | **207** | 55 yd |
+
+#### Needs Matt (Math Tradeoff on 3-Total-Miss Run Length vs 51–75% Adaptive Cap)
+- Because Fix #1 and Item #10 both cap a skilled player's early make chance (`makes 1–15`) inside the **51%–75%** adaptive band (`62.5%–66.7%` above), basic negative-binomial math limits a **3-total-miss** run to an expected length of $E[\text{makes}] \approx 3p/(1-p) \approx 5\text{–}9$ makes (reaching 40–60 makes with at most 2 misses total is `< 0.06%` probable if $p \le 75\%$ on makes 1–15).
+- **Decision for Matt before `KL-QA`:** If you want skilled runs to regularly reach **40–60 makes** *while keeping* makes 1–15 at **51%–75%**, which strike rule do you prefer?
+  1. **3 misses in a row** (a make clears strikes, so runs naturally travel through the 15→40→60 curve and end around 40–60 when misses cluster!).
+  2. **Earn a strike back every 10 makes** (e.g., `+1` life at 10, 20, 30, 40 makes).
+  3. **Keep 3 total misses as built** (shorter, high-tension arcade runs).
+
+- **Guardrails & Offline Verification (Zero Live API Calls):**
+  - `tetris` mentions = `0`; `node --check` PASS on preview (`2/2`) & stripped (`2/2`); CSS braces balanced (`6436/6436`); `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `PREVIEW_ONLY` = `2/2` (`0` leaks); `0` console/page errors; `0px` horizontal overflow.
+  - Verified screenshots saved in `handoff/mockups/KL-GAME-FIX/`:
+    - `390x844-phone.png` (`126,827` bytes) — Portrait phone (`MISSES ○ ○ ○`, `6 MPH ↖ · EST`, `SCORE 18 / 3 MADE`, `COMBO x4`, `BEST 18 / LONG 37 YD`, clean non-overlapping header & wing ribbon).
+    - `844x390-landscape.png` (`124,110` bytes) — Landscape phone side-by-side (`btnBottom: 353 <= 390`, zero scroll, clearance box completely clear of `37 YD · LEFT HASH`).
+    - `1920x1080-tv.png` (`349,096` bytes) — 75" TV Broadcast Replay (`37 YD · LEFT HASH`, zero tracer-over-text overlap, crisp combo/strikes/EST wind).
+
+---
+
 ### `KL-GAME-B` — Done (2026-12-31)
 - **Status:** DONE (replaced Tetris everywhere with **Clutch Kick**, verified offline with zero live API calls)
 - **Base:** `ag-preview` at `e5ff071` (`KL-COLOR-B`)
