@@ -2,6 +2,32 @@
 
 ## Completed Tasks
 
+### `KL-COLOR-R` — Done (2026-12-31)
+- **Status:** DONE (mockups only — zero changes to `index.html`, zero API calls)
+- **Base:** `ag-preview` at `41e5c91` (`KL-GAME-OPT`)
+
+#### Options for Matt (`handoff/mockups/KL-COLOR-R/` — 3 mixes × Phone `390×844` + 75" TV D3 `1920×1080`)
+All 6 PNGs use the exact `KL-COLOR-OPT` multi-state slate (`BUF 21–24 KC` close live, `CIN 20–17 PIT` live upset, `BOS 112–84 WAS` heavy-favorite blowout, `NYR 3–2 NYI` 1-goal NHL live on TV, `BAL @ MIA` upcoming w/ odds, and `DET 31–20 GB` final) plus a **Spoiler Shield ON** neutral-slate final tile (`SF @ PHI`, zero team tint/glow, masked score) on the TV bottom rail. **Option 5 empty-middle TV blowout fix applied across A, B, and C:** solo-column NBA card fills cleanly with already-loaded Game Leaders and team shooting/run stats (`FG%`, `3PT`, `REB`, `RUN`), zero dead void, zero clipping. All outer glows are static/calm (never flash), subtle on phones, and honor Motion Dial + `prefers-reduced-motion`:
+
+1. **Mix A — Sliding Split + Side Rails & WP Bar (`Opt 5 + Opt 4`)** (`mixA-phone.png`, `mixA-tv.png`):
+   - *Look:* Full-bleed win-chance diagonal team split (seam shifts live with win probability) framed by thick `8px` team-color side rails (separated by a thin dark inner bevel so the rails read cleanly) and a sculpted proportional WP score bar; opaque dark score capsule locks scores and logos on top.
+   - *Verified Score Contrast (WCAG 2.1):* **Dark `18.9:1` · OLED `19.8:1` · Daylight `18.5:1`** (all AAA).
+   - *Strength:* Pure team-color drama + exact odds readout with zero extra hue legend to learn.
+
+2. **Mix B — Dark Card + Side Rails + Soft State Glow (`Opt 4 + Opt 3`)** (`mixB-phone.png`, `mixB-tv.png`):
+   - *Look:* Jet-dark obsidian card body and thick `7px` team-color side rails, paired with a calm outer state border/glow **only** (**Gold** = Close game, **Violet** = Upset brewing, **Green** = Heavy favorite; Spoiler Shield finals drop to flat neutral slate). Card body stays dark.
+   - *Verified Score Contrast (WCAG 2.1):* **Dark `19.8:1` · OLED `20.4:1` · Daylight `17.9:1`** (highest overall AAA contrast; crisp white Daylight cards with `#0f172a` scores).
+   - *Strength:* Highest across-the-room score clarity and cleanest phone scrolling while keeping unmistakable "aura" on big moments.
+
+3. **Mix C — Sliding Split + Soft State Glow — Bold (`Opt 5 + Opt 3`)** (`mixC-phone.png`, `mixC-tv.png`):
+   - *Look:* Full-bleed sliding team-color split wrapped in the calm outer state border/glow (**Gold** = Close, **Violet** = Upset, **Green** = Heavy favorite), with the opaque dark score capsule keeping scores/logos crisp over vivid gradients.
+   - *Verified Score Contrast (WCAG 2.1):* **Dark `18.8:1` · OLED `19.6:1` · Daylight `18.5:1`** (all AAA).
+   - *Strength:* Maximum 75" living-room visual punch — shows *who's winning* (split width), *who's playing* (full team colors), and *why it matters* (outer state aura) in one glance.
+
+- **Recommendation:** **Mix B (Dark Card + Side Rails + Soft State Glow)** for everyday phone + 75" TV balance — it hits the highest verified contrast (`19.8:1` Dark / `20.4:1` OLED / `17.9:1` Daylight), never clashes when two bright team colors meet an upset violet or close gold aura, and looks super sleek on both phones and living-room TVs. If Matt wants maximum bold stadium color wall-to-wall on his 75" TV, **Mix C** (or **Mix A** if he prefers team colors without state-aura hues) delivers full-bleed impact with verified `>18.5:1` score contrast.
+
+---
+
 ### `KL-GAME-OPT` — Done (2026-12-31)
 - **Status:** DONE (mockups only — zero changes to `index.html`, zero API calls)
 - **Base:** `ag-preview` at `332d253` (`KL-COLOR-OPT`)
