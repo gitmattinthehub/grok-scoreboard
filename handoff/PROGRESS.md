@@ -2,6 +2,39 @@
 
 ## Completed Tasks
 
+### `KL-GAME-B` — Done (2026-12-31)
+- **Status:** DONE (replaced Tetris everywhere with **Clutch Kick**, verified offline with zero live API calls)
+- **Base:** `ag-preview` at `e5ff071` (`KL-COLOR-B`)
+- **Final `index.html` Metadata (verified via `ls -l`, `wc -l`, `sha256sum` after final edit):**
+  - **Preview build:** `2,002,698` bytes · `36,539` lines · SHA-256 `d2ad228ff9fcfad4bead8ed2667effd16c205b4070a811f1a83be594c6c12a4d` (net **−8,048 bytes / −67 lines** vs `KL-COLOR-B`!)
+  - **`PREVIEW_ONLY`-stripped build:** `2,001,426` bytes · `36,503` lines · SHA-256 `1c83448d0d00e7d5f1327d6cc0b996d1cbd79db088dbd746a64d3fe1ad4b4269`
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`
+  - **Legal footer & modal + `KL-COLOR-B` preserved:** `#app-disclaimer`, `#legal-modal`, and Color Mix B intact
+- **What Changed (Matt's Locked Look C Broadcast + Look A Team-Color Accent):**
+  1. **Complete Tetris removal (`0` remaining matches for `tetris` anywhere in `index.html`):**
+     - Replaced `#tetris-dock-btn` with `#ck-dock-btn` (original football-through-uprights SVG icon, `aria-label="Clutch Kick"`, `title="Clutch Kick"`).
+     - Removed all legacy Tetris CSS (`#tetris-modal`, `.tt-*`) and the `initScoreboardTetris` IIFE; replaced `FEATURES.tetris` with `FEATURES.clutchKick: true` and registered cleanly via `registerFeature('clutchKick', api)` (`window.__clutchKick`).
+     - Fresh on-device storage key `sb-clutch-kick-v1` (stores `{ bestScore, bestStreak, bestDist, skill, history }` locally on device only — old Tetris point totals do not translate meaningfully to kick yards/streaks, so starting fresh).
+  2. **Sport-Agnostic 1-Button Engine + Football Skin (`createTimingEngine(skin)` + `footballSkin`):**
+     - Shared timing state machine (`aim` → `power` → `flight` → `result`), rolling 5–10 attempt adaptive difficulty controller targeting **51%–75%** make rate (gentle `+0.045` / `−0.05` skill nudges toward `~63%`, never sudden or announced), on-device persistence, and motion-safe timing — cleanly separated from `footballSkin` so basketball/hockey/soccer/baseball skins can plug in later without touching engine internals.
+     - **One-button controls everywhere:** phone tap (button or stage canvas), desktop `Space` / click / `Enter`, and **TV remote `OK` (`Enter` / `Select`)** + `Escape`/`Backspace` to close. Opening moves focus directly to `#ck-action-btn`; closing immediately cancels `requestAnimationFrame` (`rafActive === false`), detaches listeners, and restores focus to `#ck-dock-btn` without ever interrupting or slowing the board's existing polling loop.
+  3. **Look C Broadcast Replay + Look A Team-Color Accent:**
+     - **Team accent priority:** (1) user's first favorite team (`favs`), (2) featured game's home team, (3) neutral broadcast blue (`#2563eb`, `STADIUM`) — always passed through existing dark-team lift (`klVibrantTeamHex`, verified with `PIT` `#101820` → `#ffb612` gold).
+     - Applied to the painted end zone + team stencil, stadium LED ribbon, modal top rail, lower-third scorebug side rails, and primary one-button CTA.
+     - **Loaded-weather wind only (zero new API calls):** reads explicit mph/direction or loaded outdoor weather from games already in memory; falls back cleanly to **0 mph · Calm (`CALM · NO WX LOADED`)** when no outdoor weather is loaded.
+     - Escalating kick distance after makes (`30–65 yds`), curved broadcast dashed flight tracer, post-kick clearance/apex & wind-drift telemetry callouts, and `"✓ IT'S GOOD!"` / miss banner. Honors Motion Dial (`data-motion="off"` / `subtle`) and `prefers-reduced-motion`.
+  4. **Preview-only badge updated** inside `PREVIEW_ONLY_START` / `PREVIEW_ONLY_END` to `v2.11 · Key Lime · KL-GAME-B`.
+- **Guardrails & Offline Verification (Zero Live API Calls):**
+  - `tetris` mentions = `0` (`rg -ni tetris index.html`).
+  - `node --check`: PASS on both preview (`2/2` scripts) and stripped (`2/2` scripts) builds; CSS braces balanced (`6374/6374`).
+  - `fetch(` = `5` (unchanged), `backdrop-filter` = `61` (unchanged), `_orig`/`_prev` = `2` (unchanged), `PREVIEW_ONLY` = `2/2` (`0` leaks).
+  - Offline Playwright verification (`0` console/page errors, `0px` horizontal overflow, adaptive skill rise/ease, team fallback priority, calm wind fallback, keyboard-only / TV-remote `Enter`/`Space`/`Escape` play, and `rAF` cleanup on close):
+    - `handoff/mockups/KL-GAME-B/390x844-phone.png` (`131,794` bytes) — `KC` crimson favorite accent, `10 MPH ↗ · WX` loaded wind, `"✓ GOOD! · 34 YDS · +210 PTS"`.
+    - `handoff/mockups/KL-GAME-B/360x800-phone.png` (`127,393` bytes) — `PIT` dark-team lifted gold (`#ffb612`) accent, crisp fit at `360px` with zero clipping.
+    - `handoff/mockups/KL-GAME-B/1920x1080-tv.png` (`367,343` bytes) — 75" TV Broadcast Replay (`KC` crimson accent, `44 YDS`, full clearance & wind-drift callouts, golden TV-remote focus ring on `⚡ NEXT KICK (46 YD)`).
+
+---
+
 ### `KL-COLOR-B` — Done (2026-12-31)
 - **Status:** DONE (built directly into `index.html`, verified offline with zero live API calls)
 - **Base:** `ag-preview` at `6eb6c21` (`KL-GAME-R`)
