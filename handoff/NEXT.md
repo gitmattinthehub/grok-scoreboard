@@ -22,4 +22,4 @@ Also report the settled pre-15 make rate for skilled, average and sloppy, and sh
 Use a fresh save (skill 0.5) and run your scripted skilled, average and sloppy players for 8 back-to-back runs. Report the pre-15 make rate for runs 1-2, runs 3-4 and runs 5-8, plus the kick number where each player first enters 51-75% (over a rolling 10 kicks). Also report the hot-streak case (a settled average player going 13 for 13, then the next run). node --check. No new API calls, no monkey-patching, and keep the FEATURES flags and PREVIEW_ONLY markers.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX4`. KL-GAMES-OPT comes next (see PLAN.md), not KL-QA yet.
+Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX4`. KL-QA comes next. Key Lime ships tonight with football Clutch Kick only; the new sport games moved to v2.12 Loki (Matt, 2:29 PM).
