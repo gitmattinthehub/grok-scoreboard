@@ -2,6 +2,45 @@
 
 ## Completed Tasks
 
+### `KL-TV-B` — Done (2026-12-30)
+- **Status:** DONE
+- **Base:** `ag-preview` at `38884f1` (`KL-UP-B`)
+- **Final build (`index.html` on `ag-preview`):**
+  - Preview: `1,985,952` bytes, `36,006` lines, SHA-256 `9b3980f128b7d68601563b7971d88156e0d038957f785d719431d0a52d648ad5`
+  - Stripped (`PREVIEW_ONLY` removed): `1,984,682` bytes, `35,970` lines, SHA-256 `43cfc4ff4ad264b3fc3f49292ca18958d3c53b7dbe7b079dcb3a7d87419d2822`
+  - `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'` preserved outside `PREVIEW_ONLY`.
+
+#### Main Job — 75-Inch TV Layout = D3 (`handoff/LOOK-PICKS.md` & `D3.html`)
+- **Standalone Modular Feature (`initKlD3TvBoard`, registered as `d3TvBoard`, zero monkey-patching, zero new API calls):**
+  - Active on wide screens (`≥768px`, desktop/TV/tablet) in `Cards` view on default unfiltered `All` + `Smart Sort` + `Any` time window across core team sports (`NFL`, `CFB`, `NBA`, `NHL`, `MLB`). Steps aside cleanly for `Board` view, any filter (`Live`/`Upcoming`/`Results`/`★`), any time window, manual sort (`Closest`/`Soonest`/`High Score`), or search. Leaves phone **C2** (`<640px`) 100% untouched.
+  - **Shared Ranking (No Second System):** Reuses exact `compareLiveGames()` for live games (Featured Left + order inside each sport group) and `compareUpcomingGames()` / `upcomingImportanceInfo()` for upcoming games, reading only already-loaded payloads (`games[]`, `window.__allLivePool`, `window.SPORT_MEM`).
+  - **D3 Layout & Mockup Fixes:**
+    - Featured Left (`.d3-feature`) with `145deg` vivid team-color diagonal split, gold `#ffca3d` border, centered horizontal `.d3-b2cluster` (real team logos + huge tabular scores + clock pill), integrated `.d3-lines` period linescore table, football turf yard-line bar / live situation bar, gold reason box, and top stat leaders.
+    - Right Grouped Live Column (`.d3-groups`): live games grouped by sport (`.d3-group`, balanced 2 columns at `≥1400px` or 2-col single-sport grid when one sport owns the right side; clean 1-col stack under `1400px` so `1280×720`, `1024×768`, and `800×1280` never clip team names). Empty sport groups disappear completely and remaining groups fill the space.
+    - **Required mockup fixes verified (`0` clips):** Period headers (`Q1–Q4`, `P1–P3`) sit 100% inside `.d3-qtable` / `.d3-lines` with generous column gap (`6px`); 2nd team row and `TOTAL` use `min-height: max-content; overflow: visible` and are never cut off; secondary detail lines (`.d3-submeta`, `.d3-feat-leaders`) drop FIRST on shorter/narrower screens (`max-height: 820px` / `max-width: 1399px`) before shrinking scores.
+    - Bottom Strip (`.d3-rail`): Recent Finals & Top Upcoming tiles filling 100% width via responsive `auto-fit` grid. Respects Spoiler Shield (tap-to-reveal blurred finals) and Card Content Toggles (`showOdds`, `showWeather`, `showPbp`).
+    - **No-Live-Games Mode:** Top upcoming game (by `compareUpcomingGames`) fills Featured Left with start time, live countdown, and spread-aware win-chance bar; remaining upcoming & finals fill Right groups and Bottom Strip with zero dead space.
+    - **Real Team Logos & Click-to-Detail:** Real `<img>` logos with crisp `onerror` monogram fallback; clicking or pressing Enter/Space on any same-sport or cross-sport D3 tile opens `#detail` cleanly (resolving `SPORT_MEM` games too).
+    - **Order & Motion Guardrails:** Order is computed before first paint via `window.__klD3ActiveIds`; later order changes defer during scroll/wheel/touch/pointer/keyboard input (`900ms`) and glide calmly (`d3CalmGlide`), honoring Motion Dial (`data-motion="off"`) and `prefers-reduced-motion`.
+    - **No-Duplicate Rule (`KL-FIX1`):** `_coreRender` excludes active-sport IDs shown in D3 from cards below and suppresses legacy `.v4-marquee` UP NEXT when D3 is rendered (`0` duplicates).
+
+#### Small Follow-Ups (from `PLAN.md`)
+1. **Desktop/TV ear-tab row gap (`~22px`):** Updated `@media (min-width: 640px)` Cards rules so `h2.sec-h.sec-live` / headers preceding `.has-smart-tab` use `margin-bottom: 34px` (`22px` measured clear gap) and multi-row live grids space stacked `.has-smart-tab` rows cleanly (`margin-bottom: 34px` on `article.game.live`, pulling following `h2.sec-h` back `-22px` so rows stay flush top & bottom and stacked ear tabs measure exact **`22px`** clear gap instead of `-12px` overlap).
+2. **Board view `Recent results` full width:** Upgraded `activeGridSpec()` to use `window.matchMedia` matching exact CSS breakpoints, skipped hidden articles in `rebalanceListRows()`, wired `applyView()` to call `render(true)` + `rebalanceListRows()` on view switch (so D3 cleanly yields to Board view), and added pure-CSS `1 / -1` fallback for lone `h2.sec-day + article.game.final` rows.
+3. **Slightly less desktop bottom padding:** Added `@media (min-width: 960px)` body `padding-bottom: calc(92px + env(safe-area-inset-bottom))` (`116px` with pin pill / A2HS), removing `76px` of empty bottom band on desktop/TV while keeping phones `<960px` at `168px` / `232px`.
+
+#### Verification (`KL-TV-B`, Local Example Data Only — Zero Live API Calls)
+- **Guardrails vs live `main` (`500fab18`):** `fetch(` `5 → 5`, `backdrop-filter` `61 → 61`, `AudioContext`/WebGL/SVG lighting `0`, `_orig`/`_prev` `2 → 2`, balanced `PREVIEW_ONLY` markers (`2/2`, `0` leaks on strip), CSS braces balanced (`6332/6332`), `node --check` **PASS** on both preview & stripped builds.
+- **Playwright checks (`0` page errors, `0px` horizontal overflow, `0` period-header clips, `0` 2nd-row/total clips, `0` team-name clips):**
+  - `1920×1080` Live (NFL + NBA + NHL): Featured Left (`nfl:nfl1`) + multi-sport grouped Right (`nba`, `nhl`, `nfl`) + Bottom Rail (`3` tiles), `0` duplicates, cross-sport NBA tile click opens `#detail` (`open: true`, `hasBOS: true`), Board view hides D3 & `Recent results` spans `1904/1904px` (`span 60`, `rightGap: 0`), manual Sort hides D3, `padBottom: 92px`.
+  - `1920×1080` No-Live: Upcoming & Finals fill Featured + Right (`nba`, `nfl`) + Bottom Rail (`4` tiles) with `0` dead space and `0` duplicates.
+  - `1280×720` Live & No-Live: Secondary leader/venue rows drop cleanly before shrinking scores, `0` clips, `0px` overflow.
+  - `1024×768` Live & No-Live + `800×1280` Tablet Live: Clean responsive layout, `0` clips, `0px` overflow.
+  - `1440×900` Live filter Cards view: Non-holiday desktop ear-tab gaps measured exact **`headerToTab: 22px`** and **`row1ToRow2Tab: 22px`**.
+  - `390×844` Phone: C2 (`KL-UP-B`) unchanged (`hasD3: false`, `hasC2: true`, `c2Tiles: 3`, `padBottom: 168px`, `0px` overflow).
+
+---
+
 ### `KL-UP-B` — Done (2026-12-30)
 - **Status:** DONE
 - **Base:** `ag-preview` at `83ff903` (`KL-FIX1`)

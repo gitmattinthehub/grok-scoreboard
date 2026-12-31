@@ -11617,7 +11617,16 @@ html:not([data-kl-view="board"]) #list h2.sec-h + .live-spotlight > article.game
   html:not([data-kl-view="board"]) #list h2.sec-h:has(+ article.game.has-smart-tab),
   html:not([data-kl-view="board"]) #list h2.sec-h:has(+ .live-spotlight > article.game.has-smart-tab),
   html:not([data-kl-view="board"]) #list .time-window:has(+ article.game.has-smart-tab) {
-    margin-bottom: 26px !important;
+    margin-bottom: 34px !important;
+  }
+  /* KL-TV-B follow-up #1: clear ~22px gap between stacked desktop/TV ear-tab rows while keeping every row flush */
+  html:not([data-kl-view="board"]) #list:has(article.game.has-smart-tab) > article.game.live,
+  html:not([data-kl-view="board"]) #list:has(article.game.has-smart-tab) > .live-spotlight > article.game.live {
+    margin-bottom: 34px !important;
+  }
+  html:not([data-kl-view="board"]) #list:has(article.game.has-smart-tab) > article.game.live + h2.sec-h,
+  html:not([data-kl-view="board"]) #list:has(article.game.has-smart-tab) > .live-spotlight + h2.sec-h {
+    margin-top: -22px !important;
   }
 }
 @media (max-width: 639px) {
@@ -11694,6 +11703,18 @@ html[data-theme="daylight"] body {
 body.has-pin-pill,
 body:has(#a2hs.on) {
   padding-bottom: calc(232px + env(safe-area-inset-bottom)) !important;
+}
+/* KL-TV-B follow-up #3: slightly less desktop bottom padding (no oversized empty band under the last row) */
+@media (min-width: 960px) {
+  html:not([data-theme="daylight"]):not([data-theme="oled"]) body,
+  html[data-theme="oled"] body,
+  html[data-theme="daylight"] body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+  body.has-pin-pill,
+  body:has(#a2hs.on) {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+  }
 }
 @media (max-width: 639px) {
   #util-row {
@@ -12169,6 +12190,851 @@ html[data-kl-hide-weather="1"] .c2-tile .c2-wx { display: none !important; }
   .c2-small .c2-mid span { font-size: 11px !important; }
   .c2-snc b { font-size: 15px; }
   .c2-snc small { font-size: 10px; }
+}
+
+
+/* ===== KL-TV-B: 75-Inch TV Layout = D3 (Wide Screens >= 768px, Cards View) + Board View Recent Results Full-Width Guard ===== */
+/* Follow-up #2: Ensure lone Recent results cards in Board view span full width even before JS rebalance runs */
+html[data-kl-view="board"] #list > h2.sec-day + article.game.final:last-child,
+html[data-kl-view="board"] #list > h2.sec-day + article.game.final:has(+ h2),
+html[data-kl-view="board"] #list > h2.sec-day + article.game.final:has(+ .show-more-wrap),
+html[data-kl-view="board"] #list > h2.sec-rec + h2.sec-day + article.game.final:last-child {
+  grid-column: 1 / -1 !important;
+}
+
+.d3-board {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #f8fbff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 2px 0 6px;
+}
+.d3-board.d3-glide {
+  animation: d3CalmGlide 280ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes d3CalmGlide {
+  from { opacity: .88; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .d3-board.d3-glide { animation: none !important; }
+}
+html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
+
+.d3-main {
+  display: grid;
+  grid-template-columns: minmax(430px, 39%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+.d3-main.d3-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Shared D3 tile shell */
+.d3-tile {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .20);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .16);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 150ms cubic-bezier(.22, 1, .36, 1), border-color 150ms ease;
+}
+.d3-tile:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(255, 255, 255, .34);
+}
+.d3-tile:focus-visible {
+  outline: 2px solid #ffca3d;
+  outline-offset: 2px;
+}
+.d3-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 16px);
+  pointer-events: none;
+  z-index: 0;
+}
+.d3-tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Real team logo disc with crisp onerror monogram fallback */
+.d3-logo {
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .24), rgba(7, 13, 29, .62) 72%), var(--c, #334155);
+  border: 2px solid rgba(255, 255, 255, .34);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.d3-logo i {
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+  line-height: 1;
+}
+.d3-logo img {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+  background: transparent;
+  z-index: 2;
+}
+.d3-logo:has(img) i { opacity: 0; }
+
+/* Meta & Badges */
+.d3-tmeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.d3-meta-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.d3-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(153, 27, 27, .92);
+  border: 1px solid rgba(252, 165, 165, .48);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  flex: none;
+}
+.d3-live.is-up {
+  background: rgba(12, 74, 110, .92);
+  border-color: rgba(125, 211, 252, .48);
+}
+.d3-live.is-final {
+  background: rgba(30, 41, 59, .92);
+  border-color: rgba(148, 163, 184, .42);
+}
+.d3-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5a6b;
+  box-shadow: 0 0 8px #ff5a6b;
+  flex: none;
+}
+.d3-chip {
+  background: rgba(7, 13, 29, .84);
+  border: 1px solid rgba(255, 255, 255, .14);
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+/* LEFT: Featured Game Card */
+.d3-feature {
+  border: 2px solid #ffca3d;
+  padding: clamp(11px, 1vw, 16px) clamp(13px, 1.15vw, 18px);
+  gap: clamp(8px, .7vw, 11px);
+  justify-content: space-between;
+  align-self: stretch;
+  background: linear-gradient(145deg, var(--a, #1d4ed8) 0 49.4%, rgba(255, 255, 255, .72) 49.4%, rgba(255, 255, 255, .72) 50.1%, var(--h, #b91c1c) 50.1%);
+}
+.d3-fcluster {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  background: rgba(7, 13, 29, .85);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 16px;
+  padding: clamp(10px, .95vw, 16px) clamp(10px, 1vw, 16px);
+  gap: clamp(8px, .8vw, 12px);
+  min-width: 0;
+}
+.d3-b2cluster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(4px, .6vw, 10px);
+}
+.d3-b2team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  min-width: 0;
+}
+.d3-b2team .d3-logo {
+  width: clamp(48px, 4.2vw, 76px);
+  height: clamp(48px, 4.2vw, 76px);
+}
+.d3-b2team .d3-logo i {
+  font-size: clamp(15px, 1.35vw, 23px);
+}
+.d3-b2team b {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(18px, 1.75vw, 32px);
+  line-height: 1;
+  color: #fff;
+}
+.d3-b2team small {
+  display: block;
+  font-size: clamp(11px, .88vw, 15px);
+  font-weight: 750;
+  color: #dbe6f4;
+  white-space: nowrap;
+}
+.d3-b2center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.d3-b2score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .10em;
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 4.5vw, 88px);
+  line-height: .88;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.d3-b2score .d3-sc-num.dim { color: #cbd5e1; opacity: .78; }
+.d3-b2score .d3-sc-num.lead { color: #ffffff; text-shadow: 0 2px 14px rgba(255, 255, 255, .22); }
+.d3-b2score i {
+  font-style: normal;
+  font-size: .36em;
+  color: #9fb0c8;
+  letter-spacing: 0;
+}
+.d3-b2score.is-time {
+  font-size: clamp(28px, 2.8vw, 52px);
+  letter-spacing: -.01em;
+}
+.d3-b2clock {
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: clamp(12px, .95vw, 16px);
+  font-weight: 850;
+  color: #fff;
+  white-space: nowrap;
+}
+.d3-star {
+  color: #ffca3d;
+  margin-left: 4px;
+}
+
+/* Featured Linescore Table (100% inside panel, zero clipping) */
+.d3-lines {
+  display: grid;
+  align-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 12px;
+  padding: 6px 10px;
+  column-gap: 4px;
+  row-gap: 3px;
+  overflow: visible;
+  min-height: max-content;
+  font-variant-numeric: tabular-nums;
+}
+.d3-lines > div {
+  padding: 2px 2px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.d3-lines .d3-lh {
+  font-size: clamp(11px, .82vw, 14px);
+  font-weight: 850;
+  color: #cbd5e1;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.d3-lines .d3-lt {
+  text-align: left;
+  font-size: clamp(13px, .95vw, 17px);
+  font-weight: 900;
+  color: #fff;
+  padding-right: 6px;
+}
+.d3-lines .d3-lv {
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(17px, 1.3vw, 23px);
+  font-weight: 800;
+  color: #f1f5f9;
+}
+.d3-lines .d3-cur {
+  color: #ffe16b !important;
+  background: rgba(255, 225, 107, .12);
+  border-radius: 5px;
+}
+.d3-lines .d3-ls {
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(20px, 1.5vw, 26px);
+  font-weight: 900;
+  color: #fff;
+  border-left: 2px solid rgba(255, 255, 255, .24);
+  padding-left: 6px;
+}
+
+/* Featured Win-Chance Bar (used on no-live upcoming hero) */
+.d3-wpbar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.d3-wpbar-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(12px, .9vw, 15px);
+  font-weight: 850;
+  color: #e2e8f0;
+}
+.d3-wpbar-track {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: rgba(255, 255, 255, .12);
+}
+.d3-wpbar-a { background: var(--a, #38bdf8); height: 100%; }
+.d3-wpbar-h { background: var(--h, #f87171); height: 100%; }
+
+/* Football Turf Field Bar */
+.d3-field {
+  position: relative;
+  min-height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(90deg, #087a4b 0, #087a4b 56px, #68c196 56px, #68c196 58px);
+  border: 1px solid rgba(255, 255, 255, .32);
+  overflow: hidden;
+  padding: 4px 10px;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 850;
+}
+.d3-field i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #ffdf45;
+  box-shadow: 0 0 10px rgba(255, 223, 69, .8);
+  z-index: 1;
+}
+.d3-field span {
+  position: relative;
+  z-index: 2;
+  background: rgba(7, 16, 30, .92);
+  padding: 3px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: #fff;
+}
+
+/* Reason Bar */
+.d3-reason {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(7, 13, 29, .86);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 11px;
+  padding: 7px 11px;
+  min-width: 0;
+}
+.d3-reason b {
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 900;
+  color: #ffe16b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.d3-reason span {
+  font-size: clamp(11px, .9vw, 15px);
+  font-weight: 750;
+  color: #f1f5f9;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.d3-feature .d3-reason {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 9px 13px;
+}
+.d3-feature .d3-reason b {
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(20px, 1.65vw, 28px);
+  line-height: 1.05;
+}
+.d3-feature .d3-reason .d3-rr {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.d3-feature .d3-reason .d3-rr span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
+.d3-feat-leaders {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.d3-feat-leaders .d3-chip {
+  flex: 0 1 auto;
+  font-size: clamp(11px, .88vw, 14px);
+}
+
+/* RIGHT: Live Games Grouped by Sport */
+.d3-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+  align-items: stretch;
+}
+.d3-groups.d3-gcols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.d3-gcol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.d3-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* When a single sport owns the entire right side with 2+ cards, arrange in a crisp 2-col grid (zero skyscraper!) */
+.d3-group-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.d3-groups.d3-gcols-1 .d3-group-cards.d3-gc-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.d3-groups.d3-gcols-1 .d3-group-cards.d3-gc-2 > .d3-card.d3-span2 {
+  grid-column: 1 / -1;
+}
+.d3-gh {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px;
+  white-space: nowrap;
+  flex: none;
+}
+.d3-gh .d3-gt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(16px, 1.25vw, 21px);
+  font-weight: 900;
+  letter-spacing: .01em;
+  color: #f8fbff;
+}
+html[data-theme="daylight"] .d3-gh .d3-gt { color: #0f172a; }
+.d3-gh .d3-gd {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--gc, #38bdf8);
+  flex: none;
+}
+.d3-gh small {
+  font-size: clamp(12px, .88vw, 14px);
+  font-weight: 750;
+  color: #c1cede;
+}
+html[data-theme="daylight"] .d3-gh small { color: #475569; }
+
+/* Right-side Live / Upcoming Grouped Card */
+.d3-card {
+  flex: 1 1 auto;
+  padding: clamp(10px, .9vw, 14px) clamp(12px, 1.1vw, 16px);
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(115deg, var(--a, #1d4ed8) 0 49.5%, rgba(255, 255, 255, .64) 49.5%, rgba(255, 255, 255, .64) 50.1%, var(--h, #b91c1c) 50.1%);
+}
+
+/* Integrated Score + Period Panel — Mockup Fixes Applied!
+   - Period headers (Q1-Q4, P1-P3) sit 100% inside the dark panel with generous padding
+   - 2nd team row and TOTAL are NEVER clipped (min-height: max-content; overflow: visible) */
+.d3-qtable {
+  display: grid;
+  align-items: center;
+  background: rgba(7, 13, 29, .88);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px;
+  padding: 8px 12px 9px;
+  column-gap: 6px;
+  row-gap: 3px;
+  min-width: 0;
+  min-height: max-content;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+.d3-qtable .d3-hd {
+  color: #cbd5e1;
+  font-size: clamp(11px, .82vw, 14px);
+  font-weight: 850;
+  text-align: center;
+  padding: 2px 2px 5px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.d3-qtable .d3-hd.cur { color: #ffe16b; }
+.d3-qteam {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 4px 4px 4px 0;
+}
+.d3-qteam .d3-logo {
+  width: clamp(38px, 3.2vw, 54px);
+  height: clamp(38px, 3.2vw, 54px);
+}
+.d3-qteam .d3-logo i {
+  font-size: clamp(13px, 1vw, 17px);
+}
+.d3-qteam .d3-names {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.d3-qteam .d3-names b {
+  display: block;
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(20px, 1.65vw, 29px);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+.d3-qteam .d3-names small {
+  display: block;
+  font-size: clamp(11px, .85vw, 14px);
+  font-weight: 700;
+  color: #d6e1f0;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.d3-qv {
+  text-align: center;
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(18px, 1.45vw, 26px);
+  line-height: 1.1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+  padding: 2px 2px;
+}
+.d3-qv.cur {
+  background: rgba(255, 225, 107, .12);
+  color: #ffe16b;
+  border-radius: 5px;
+}
+.d3-total {
+  text-align: center;
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(36px, 3.2vw, 58px);
+  line-height: .95;
+  color: #fff;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2px solid rgba(255, 255, 255, .24);
+  margin-left: 4px;
+  padding: 2px 2px 2px 8px;
+  white-space: nowrap;
+}
+.d3-total.dim { color: #cbd5e1; opacity: .78; }
+.d3-total.is-pct {
+  font-size: clamp(24px, 2vw, 36px);
+}
+.d3-divider {
+  background: rgba(255, 255, 255, .16);
+  height: 1px;
+  grid-column: 1 / -1;
+  margin: 1px 0;
+}
+
+/* Situation Bar */
+.d3-sit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(7, 13, 29, .78);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: clamp(12px, .95vw, 16px);
+  font-weight: 750;
+  min-width: 0;
+}
+.d3-sit > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.d3-sit > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.d3-sit.football {
+  background: repeating-linear-gradient(90deg, #087a4b 0, #087a4b 44px, #55b98c 44px, #55b98c 46px);
+  border: 1px solid rgba(255, 255, 255, .28);
+  padding: 4px 8px;
+}
+.d3-sit.football > span {
+  background: rgba(7, 16, 30, .92);
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.d3-submeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.d3-submeta .d3-chip {
+  font-size: clamp(11px, .85vw, 14px);
+  padding: 4px 9px;
+}
+
+/* BOTTOM STRIP: Finals & Upcoming Rail */
+.d3-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+.d3-rt {
+  padding: 10px 14px;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: minmax(180px, auto) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  background: linear-gradient(110deg, var(--a, #1d4ed8) 0 49.5%, rgba(255, 255, 255, .56) 49.5%, rgba(255, 255, 255, .56) 50.1%, var(--h, #b91c1c) 50.1%);
+}
+.d3-railscore {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(7, 13, 29, .86);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+.d3-rsrow {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.d3-rsrow .d3-logo {
+  width: clamp(32px, 2.4vw, 42px);
+  height: clamp(32px, 2.4vw, 42px);
+  padding: 3px;
+}
+.d3-rsrow .d3-logo img {
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+}
+.d3-rsrow .d3-logo i { font-size: 12px; }
+.d3-rsrow b {
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(18px, 1.35vw, 24px);
+  color: #fff;
+}
+.d3-rsrow small {
+  font-size: clamp(11px, .82vw, 13px);
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.d3-rsrow strong {
+  font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(24px, 1.85vw, 34px);
+  line-height: 1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  padding-left: 8px;
+}
+.d3-rsrow strong.dim { color: #cbd5e1; opacity: .76; }
+.d3-railinfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.d3-bottommeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(11px, .85vw, 14px);
+  font-weight: 800;
+  background: rgba(7, 13, 29, .78);
+  padding: 4px 9px;
+  border-radius: 7px;
+  color: #e2e8f0;
+  min-width: 0;
+}
+.d3-bottommeta > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.d3-bottommeta > span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.d3-railinfo .d3-reason {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 10px;
+}
+.d3-railinfo .d3-reason b {
+  font-size: clamp(14px, 1.05vw, 18px);
+  max-width: 100%;
+}
+.d3-railinfo .d3-reason span {
+  font-size: clamp(11px, .85vw, 14px);
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Card content toggles respected cleanly inside D3 */
+html[data-kl-hide-odds="1"] .d3-board .d3-odds { display: none !important; }
+html[data-kl-hide-wx="1"] .d3-board .d3-wx { display: none !important; }
+html[data-kl-hide-pbp="1"] .d3-board .d3-field,
+html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
+
+/* Drop secondary detail lines FIRST on 1280x720 / 1024x768 before ever shrinking scores */
+@media (max-height: 820px), (max-width: 1399px) {
+  .d3-submeta,
+  .d3-feat-leaders { display: none !important; }
+  .d3-main { grid-template-columns: minmax(360px, 39%) minmax(0, 1fr); gap: 11px; }
+  .d3-groups { gap: 10px; }
+  .d3-card { padding: 9px 11px; gap: 6px; }
+  .d3-qtable { padding: 7px 10px 8px; }
+}
+@media (max-width: 1399px) {
+  .d3-feature { align-self: start; }
+  .d3-groups,
+  .d3-groups.d3-gcols-1 .d3-group-cards.d3-gc-2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+}
+/* Portrait tablet (768px - 1023px, e.g. 800x1280): stack Featured cleanly on top, Groups & Rail below */
+@media (max-width: 1023px) {
+  .d3-main { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .d3-groups { grid-template-columns: minmax(0, 1fr); }
+  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+}
+@media (max-width: 767px) {
+  .d3-board { display: none !important; }
 }
 
 </style>
@@ -16146,15 +17012,19 @@ function _coreRender(skipTimer){
       return;
     }
   }
-  // Pinned ★ teams on the All tab: each favorited team shows only its next game, with a per-team "Show next 3" dropdown.
-  const pinSec=filter==='all'?pinnedTeamsHTML(q):{html:'',ids:new Set()};
-  const restAfterPin=pinSec.ids.size?shown.filter(g=>!pinSec.ids.has(String(g.id))):shown;
-  // KL-FIX1: Deduplicate UP NEXT strip games so a game shown in UP NEXT never also appears as a full card right below.
+  // KL-FIX1 / KL-TV-B: Deduplicate D3 TV board (wide screens) & UP NEXT / C2 strip so no game ever shows twice.
   const klTw=(window.__keyLime&&window.__keyLime.getTimeWindow)?window.__keyLime.getTimeWindow():'any';
-  const upNextActive=filter==='all'&&!q&&klTw==='any'&&sortMode==='smart'&&!games.some(g=>g.state==='in');
+  const klViewNow=document.documentElement.dataset.klView||'cards';
+  const d3Eligible=filter==='all'&&!q&&klTw==='any'&&sortMode==='smart'&&klViewNow!=='board';
+  const d3Ids=(d3Eligible&&typeof window.__klD3ActiveIds==='function')?window.__klD3ActiveIds(shown,sport):new Set();
+  window.__klActiveD3Ids=d3Ids;
+  // Pinned ★ teams on the All tab (skipped when D3 TV board is active since D3 already ranks favorites first with zero duplicates).
+  const pinSec=(filter==='all'&&!d3Ids.size)?pinnedTeamsHTML(q):{html:'',ids:new Set()};
+  const restAfterPin=pinSec.ids.size?shown.filter(g=>!pinSec.ids.has(String(g.id))):shown;
+  const upNextActive=!d3Ids.size&&filter==='all'&&!q&&klTw==='any'&&sortMode==='smart'&&!games.some(g=>g.state==='in');
   const upNextIds=(upNextActive&&typeof window.__v4UpNextIds==='function')?window.__v4UpNextIds(restAfterPin,sport):new Set();
   window.__v4ActiveUpNextIds=upNextIds;
-  const rest=upNextIds.size?restAfterPin.filter(g=>!upNextIds.has(String(g.id))):restAfterPin;
+  const rest=d3Ids.size?restAfterPin.filter(g=>!d3Ids.has(String(g.id))):(upNextIds.size?restAfterPin.filter(g=>!upNextIds.has(String(g.id))):restAfterPin);
   html+=pinSec.html;
   const capRecent=(sport==='nba'||sport==='nhl') && filter==='all';
   const capUpcoming=sport==='nhl' && (filter==='all'||filter==='upcoming') && !q;
@@ -17039,9 +17909,11 @@ document.addEventListener('click',e=>{
     render();
     try{syncDetailFavs()}catch{}
   }else if(d.open){
-    const csp=card?.dataset?.cardSport;
-    let target=games.find(g=>g.id===d.open);
+    const csp=card?.dataset?.cardSport||b?.dataset?.cardSport;
+    let target=(!csp||csp===sport)?games.find(g=>String(g.id)===String(d.open)):null;
     if(!target && csp && window.__allLivePool) target=window.__allLivePool.get(csp+':'+d.open);
+    if(!target && csp && typeof SPORT_MEM!=='undefined' && SPORT_MEM[csp] && Array.isArray(SPORT_MEM[csp].games)) target=SPORT_MEM[csp].games.find(g=>String(g.id)===String(d.open));
+    if(!target) target=games.find(g=>String(g.id)===String(d.open));
     if(target){
       if(csp && csp!==sport){ const prevSp=sport; sport=csp; try{ details(target, card); }finally{ sport=prevSp; } }
       else details(target, card);
@@ -27002,7 +27874,7 @@ document.addEventListener('click', e => {
         return;
       }
       const ids = window.__v4ActiveUpNextIds;
-      if (!ids || !ids.size) {
+      if ((window.__klActiveD3Ids && window.__klActiveD3Ids.size) || !ids || !ids.size) {
         if (old) old.remove();
         lastOrderKey = '';
         return;
@@ -33258,6 +34130,7 @@ document.addEventListener('click', e => {
   }
 
   function applyView(next, persistFlag) {
+    const prev = view;
     view = next === 'board' ? 'board' : 'cards';
     document.documentElement.dataset.klView = view;
     if (persistFlag !== false) { try { localStorage.setItem(VIEW_KEY, view); } catch {} }
@@ -33268,6 +34141,9 @@ document.addEventListener('click', e => {
         btn.classList.toggle('on', on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+    }
+    if (persistFlag !== false && prev !== view) {
+      try { if (typeof render === 'function') render(true); } catch {}
     }
     try { if (window.__klPersonal && window.__klPersonal.rebalanceListRows) window.__klPersonal.rebalanceListRows(); } catch {}
   }
@@ -33406,7 +34282,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-UP-B</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-TV-B</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -33505,18 +34381,18 @@ document.addEventListener('click', e => {
   // B. LEFTOVER-TILE LCM GRID REBALANCER (Zero Dead Space at Any Viewport/Count)
   // -------------------------------------------------------------------------
   function activeGridSpec() {
-    const w = window.innerWidth || 1024;
+    const mq = (px) => window.matchMedia ? window.matchMedia('(min-width: ' + px + 'px)').matches : ((window.innerWidth || 1024) >= px);
     const isBoard = document.documentElement.dataset.klView === 'board';
     if (isBoard) {
-      if (w >= 1920) return { cols: 5, tracks: 60 };
-      if (w >= 1160) return { cols: 4, tracks: 12 };
-      if (w >= 640) return { cols: 3, tracks: 6 };
+      if (mq(1920)) return { cols: 5, tracks: 60 };
+      if (mq(1160)) return { cols: 4, tracks: 12 };
+      if (mq(640)) return { cols: 3, tracks: 6 };
       return { cols: 2, tracks: 2 };
     }
-    if (w >= 2000) return { cols: 5, tracks: 60 };
-    if (w >= 1600) return { cols: 4, tracks: 12 };
-    if (w >= 1160) return { cols: 3, tracks: 6 };
-    if (w >= 640) return { cols: 2, tracks: 2 };
+    if (mq(2000)) return { cols: 5, tracks: 60 };
+    if (mq(1600)) return { cols: 4, tracks: 12 };
+    if (mq(1160)) return { cols: 3, tracks: 6 };
+    if (mq(640)) return { cols: 2, tracks: 2 };
     return { cols: 1, tracks: 1 };
   }
 
@@ -33525,23 +34401,24 @@ document.addEventListener('click', e => {
     if (!list) return;
     const { cols, tracks } = activeGridSpec();
     const clearSpan = el => { if (el.hasAttribute('data-kl-span')) el.removeAttribute('data-kl-span'); };
+    const isVis = el => !el.hidden && el.style.display !== 'none';
     const allCards = list.querySelectorAll('article.game');
     if (cols <= 1) {
       allCards.forEach(clearSpan);
       return;
     }
 
-    // Helper: rebalance contiguous article.game runs inside any LCM grid container (#list or .pin-team)
+    // Helper: rebalance contiguous visible article.game runs inside any LCM grid container (#list or .pin-team)
     const rebalanceContainer = (container) => {
       const runs = [];
       let cur = [];
       const flush = () => { if (cur.length) { runs.push(cur); cur = []; } };
       for (const child of container.children) {
         if (child.tagName === 'ARTICLE' && child.classList.contains('game')) {
-          cur.push(child);
+          if (isVis(child)) cur.push(child);
         } else if (child.classList && child.classList.contains('live-spotlight')) {
           for (const sub of child.children) {
-            if (sub.tagName === 'ARTICLE' && sub.classList.contains('game')) cur.push(sub);
+            if (sub.tagName === 'ARTICLE' && sub.classList.contains('game') && isVis(sub)) cur.push(sub);
           }
         } else {
           flush();
@@ -34291,6 +35168,839 @@ document.addEventListener('click', e => {
   window.__klPersonal = personalApi;
   if (typeof registerFeature === 'function') registerFeature('keyLimePersonalization', personalApi);
 })();
+
+// ===== KL-TV-B: 75-Inch TV Layout = D3 (Wide Screens >= 768px, Shared Ranking, Zero New APIs) =====
+(function initKlD3TvBoard() {
+  const SUPPORTED = ['nfl', 'cfb', 'nba', 'nhl', 'mlb'];
+  const SKIP = new Set(['ufc', 'racing', 'pga', 'boxing']);
+  const SPORT_ACCENT = { nfl: '#38bdf8', cfb: '#facc15', nba: '#fb923c', nhl: '#c4b5fd', mlb: '#4ade80' };
+
+  const isWideD3 = () => window.matchMedia ? window.matchMedia('(min-width: 768px)').matches : ((window.innerWidth || 1024) >= 768);
+
+  let lastInteractAt = 0;
+  let lastOrderSig = '';
+  let lastSportSig = '';
+  let deferTimer = 0;
+  let latestPlan = null;
+
+  const markInteract = () => { lastInteractAt = Date.now(); };
+  window.addEventListener('scroll', markInteract, { passive: true });
+  window.addEventListener('wheel', markInteract, { passive: true });
+  window.addEventListener('touchstart', markInteract, { passive: true });
+  window.addEventListener('touchmove', markInteract, { passive: true });
+  window.addEventListener('pointerdown', markInteract, { passive: true });
+  window.addEventListener('keydown', markInteract, { passive: true });
+  const isBusy = () => (Date.now() - lastInteractAt) < 900;
+
+  function isFavTeam(t, sp) {
+    if (!t || !t.name) return false;
+    try { return Array.isArray(favs[sp]) && favs[sp].includes(t.name); } catch { return false; }
+  }
+
+  function logoHTML(t) {
+    const col = typeof klVibrantTeamHex === 'function' ? klVibrantTeamHex(t) : (typeof rtHex === 'function' ? rtHex(t?.color) : '#334155');
+    const ab = esc(t?.name || '?');
+    const srcUrl = (t && t.logo) ? (typeof espnImg === 'function' ? espnImg(t.logo, 128) : t.logo) : '';
+    const img = srcUrl ? '<img src="' + esc(srcUrl) + '" alt="" loading="lazy" onerror="this.remove()">' : '';
+    return '<span class="d3-logo" style="--c:' + col + '">' + img + '<i>' + ab + '</i></span>';
+  }
+
+  function teamColor(t) {
+    return typeof klVibrantTeamHex === 'function' ? klVibrantTeamHex(t) : (typeof rtHex === 'function' ? rtHex(t?.color) : '#1d4ed8');
+  }
+
+  function isSpoiler(sp, state, id) {
+    return !!(window.__jellybean && typeof window.__jellybean.isSpoilerHidden === 'function' && window.__jellybean.isSpoilerHidden(sp, state, sp + ':' + String(id)));
+  }
+
+  function collectCrossSportPool(activeList, activeSp) {
+    const map = new Map();
+    const add = (g, sp) => {
+      if (!g || !g.id || !Array.isArray(g.teams) || g.teams.length < 2) return;
+      const sk = String(g._laSport || sp || activeSp || '').toLowerCase();
+      if (!SUPPORTED.includes(sk)) return;
+      const key = sk + ':' + String(g.id);
+      if (!map.has(key)) map.set(key, { g, sp: sk, key });
+    };
+    if (Array.isArray(activeList)) {
+      for (const g of activeList) add(g, activeSp);
+    }
+    if (window.__allLivePool && typeof window.__allLivePool.entries === 'function') {
+      for (const [k, g] of window.__allLivePool.entries()) add(g, String(k).split(':')[0]);
+    }
+    if (typeof SPORT_MEM !== 'undefined' && SPORT_MEM) {
+      for (const sp of SUPPORTED) {
+        const mem = SPORT_MEM[sp];
+        if (mem && Array.isArray(mem.games)) {
+          for (const g of mem.games) add(g, sp);
+        }
+      }
+    }
+    return [...map.values()];
+  }
+
+  function compareLiveItems(a, b, bestId) {
+    // Reuse exact KL-UP-B / board compareLiveGames ranking (zero second ranking system!)
+    const ga = a.g._laSport === a.sp ? a.g : { ...a.g, _laSport: a.sp };
+    const gb = b.g._laSport === b.sp ? b.g : { ...b.g, _laSport: b.sp };
+    if (typeof compareLiveGames === 'function') {
+      const c = compareLiveGames(ga, gb, a.sp, bestId);
+      if (c !== 0) return c;
+    }
+    return (a.g.date?.getTime?.() || 0) - (b.g.date?.getTime?.() || 0);
+  }
+
+  function compareUpcomingItems(a, b) {
+    // Reuse exact KL-UP-B compareUpcomingGames ranking (zero second ranking system!)
+    if (typeof compareUpcomingGames === 'function') {
+      const ga = a.g._laSport === a.sp ? a.g : { ...a.g, _laSport: a.sp };
+      const gb = b.g._laSport === b.sp ? b.g : { ...b.g, _laSport: b.sp };
+      const c = compareUpcomingGames(ga, gb, a.sp);
+      if (c !== 0) return c;
+    }
+    return (a.g.date?.getTime?.() || 0) - (b.g.date?.getTime?.() || 0);
+  }
+
+  function compareFinalItems(a, b, activeSp) {
+    const favA = a.g.teams.some(t => isFavTeam(t, a.sp)) ? 0 : 1;
+    const favB = b.g.teams.some(t => isFavTeam(t, b.sp)) ? 0 : 1;
+    if (favA !== favB) return favA - favB;
+    const ta = a.g.date instanceof Date ? a.g.date.getTime() : 0;
+    const tb = b.g.date instanceof Date ? b.g.date.getTime() : 0;
+    if (Math.abs(tb - ta) > 6 * 36e5) return tb - ta;
+    const actA = a.sp === activeSp ? 0 : 1;
+    const actB = b.sp === activeSp ? 0 : 1;
+    if (actA !== actB) return actA - actB;
+    return tb - ta;
+  }
+
+  function buildD3Plan(activeList, activeSp) {
+    if (!isWideD3() || SKIP.has(activeSp) || !Array.isArray(activeList) || !activeList.length) return null;
+    const all = collectCrossSportPool(activeList, activeSp);
+    if (!all.length) return null;
+
+    const nowMs = Date.now();
+    const live = [];
+    const upcoming = [];
+    const finals = [];
+
+    for (const item of all) {
+      const g = item.g;
+      if (typeof laIsLive === 'function' ? laIsLive(g) : g.state === 'in') {
+        live.push(item);
+      } else if (g.state === 'pre') {
+        const ts = g.date instanceof Date && !isNaN(g.date) ? g.date.getTime() : 0;
+        if (ts >= nowMs - 4 * 36e5 && !/postpon|delay|suspend|cancel/i.test(String(g.detail || ''))) {
+          upcoming.push(item);
+        }
+      } else if (g.state === 'post') {
+        const ts = g.date instanceof Date && !isNaN(g.date) ? g.date.getTime() : 0;
+        if (!ts || nowMs - ts <= 72 * 36e5) finals.push(item);
+      }
+    }
+
+    // Best live game ID from active sport (reuses existing pickBestGame if available)
+    let bestId = null;
+    try {
+      const activeLive = live.filter(x => x.sp === activeSp).map(x => x.g);
+      if (typeof pickBestGame === 'function' && activeLive.length) {
+        bestId = pickBestGame(activeLive, activeSp)?.id || null;
+      }
+    } catch {}
+
+    live.sort((a, b) => compareLiveItems(a, b, bestId));
+    upcoming.sort(compareUpcomingItems);
+    finals.sort((a, b) => compareFinalItems(a, b, activeSp));
+
+    const wideScreen = window.matchMedia ? window.matchMedia('(min-width: 1400px)').matches : ((window.innerWidth || 1024) >= 1400);
+    const maxRight = wideScreen ? 4 : 3;
+    const maxRail = wideScreen ? 4 : 2;
+    const usedKeys = new Set();
+
+    let featured = null;
+    let rightItems = [];
+    let railItems = [];
+    let mode = 'live';
+
+    if (live.length > 0) {
+      mode = 'live';
+      featured = live[0];
+      usedKeys.add(featured.key);
+
+      // Right side: remaining live games grouped by sport (up to maxRight)
+      for (const it of live.slice(1)) {
+        if (rightItems.length >= maxRight) break;
+        rightItems.push(it);
+        usedKeys.add(it.key);
+      }
+      // If only 1 live game exists total, fill Right with top upcoming/finals so there's zero dead space!
+      if (!rightItems.length) {
+        const fillers = [...upcoming, ...finals];
+        for (const it of fillers) {
+          if (rightItems.length >= Math.min(2, maxRight)) break;
+          if (usedKeys.has(it.key)) continue;
+          rightItems.push(it);
+          usedKeys.add(it.key);
+        }
+      }
+      // Bottom rail: mix recent finals & top upcoming (balanced 1:1 where available, filling up to maxRail)
+      const remFinals = finals.filter(it => !usedKeys.has(it.key));
+      const remUp = upcoming.filter(it => !usedKeys.has(it.key));
+      let fi = 0, ui = 0;
+      while (railItems.length < maxRail && (fi < remFinals.length || ui < remUp.length)) {
+        if (fi < remFinals.length) { railItems.push(remFinals[fi++]); usedKeys.add(railItems[railItems.length - 1].key); }
+        if (railItems.length < maxRail && ui < remUp.length) { railItems.push(remUp[ui++]); usedKeys.add(railItems[railItems.length - 1].key); }
+      }
+    } else {
+      // NO LIVE GAMES: Upcoming & Finals fill the entire D3 layout with zero dead space!
+      mode = 'nolive';
+      const primary = upcoming.length ? upcoming : finals;
+      if (!primary.length) return null;
+      featured = primary[0];
+      usedKeys.add(featured.key);
+
+      // Right side: next top upcoming games (or finals if upcoming ran out)
+      const rightPool = [...upcoming.filter(it => !usedKeys.has(it.key)), ...finals.filter(it => !usedKeys.has(it.key))];
+      for (const it of rightPool) {
+        if (rightItems.length >= maxRight) break;
+        rightItems.push(it);
+        usedKeys.add(it.key);
+      }
+      // Bottom rail: prefer finals first so both finals & upcoming shine, then remaining upcoming
+      const remFinals = finals.filter(it => !usedKeys.has(it.key));
+      const remUp = upcoming.filter(it => !usedKeys.has(it.key));
+      let fi = 0, ui = 0;
+      while (railItems.length < maxRail && (fi < remFinals.length || ui < remUp.length)) {
+        if (fi < remFinals.length) { railItems.push(remFinals[fi++]); usedKeys.add(railItems[railItems.length - 1].key); }
+        if (railItems.length < maxRail && ui < remUp.length) { railItems.push(remUp[ui++]); usedKeys.add(railItems[railItems.length - 1].key); }
+      }
+    }
+
+    // Group rightItems by sport while preserving rank order (empty groups never created!)
+    const groupMap = new Map();
+    for (const it of rightItems) {
+      if (!groupMap.has(it.sp)) groupMap.set(it.sp, []);
+      groupMap.get(it.sp).push(it);
+    }
+    const groups = [...groupMap.entries()].map(([sp, items]) => ({ sp, items }));
+
+    // Active-sport IDs shown inside D3 (for KL-FIX1 no-duplicate filtering in _coreRender)
+    const activeIds = new Set();
+    const recordActive = (it) => {
+      if (it && it.sp === activeSp) activeIds.add(String(it.g.id));
+    };
+    recordActive(featured);
+    rightItems.forEach(recordActive);
+    railItems.forEach(recordActive);
+
+    // Earliest upcoming timestamp across pool for accurate "Next kickoff/tipoff/puck drop" check
+    const earliestUpTs = upcoming.length
+      ? Math.min(...upcoming.map(it => it.g.date instanceof Date ? it.g.date.getTime() : Infinity))
+      : Infinity;
+
+    const sig = [mode, featured.key, ...rightItems.map(x => x.key), ...railItems.map(x => x.key)].join('|');
+    return { mode, featured, groups, rightItems, railItems, activeIds, earliestUpTs, sig };
+  }
+
+  function periodLabels(g, sp) {
+    const [A, H] = g.teams;
+    const pA = Array.isArray(A.periods) ? A.periods : [];
+    const pH = Array.isArray(H.periods) ? H.periods : [];
+    const have = Math.max(pA.length, pH.length, 0);
+    const reg = sp === 'nhl' ? 3 : (sp === 'mlb' ? 9 : 4);
+    const curP = Math.max(1, +g.period || have || 1);
+    let count = sp === 'mlb' ? Math.max(have, Math.min(9, curP)) : Math.max(reg, have);
+    if (sp === 'mlb' && count > 9) count = have;
+    const cols = [];
+    for (let i = 0; i < count; i++) {
+      let lbl;
+      if (sp === 'nhl') lbl = i < 3 ? 'P' + (i + 1) : (i === 3 ? 'OT' : 'SO');
+      else if (sp === 'mlb') lbl = String(i + 1);
+      else lbl = i < 4 ? 'Q' + (i + 1) : (i === 4 ? 'OT' : (i - 3) + 'OT');
+      cols.push({
+        lbl,
+        cur: g.state === 'in' && (i + 1) === curP,
+        va: pA[i] !== undefined && pA[i] !== '' ? String(pA[i]) : (i + 1 <= curP && g.state !== 'pre' ? '0' : '–'),
+        vh: pH[i] !== undefined && pH[i] !== '' ? String(pH[i]) : (i + 1 <= curP && g.state !== 'pre' ? '0' : '–'),
+      });
+    }
+    // For MLB with many innings, show last 5 innings on tight tiles
+    return { cols, showPeriods: g.state !== 'pre' && (have > 0 || sp !== 'mlb') };
+  }
+
+  function livePeriodClock(g, sp) {
+    const p = +g.period || 0;
+    const clk = String(g.clock || '').trim();
+    if (g.state === 'post') return 'FINAL';
+    if (g.state === 'pre') return typeof clockText === 'function' ? clockText(g.date) : (g.detail || 'UPCOMING');
+    if (sp === 'mlb') return g.detail || ('Inn ' + (p || 1));
+    const pTag = sp === 'nhl'
+      ? (p > 3 ? (p === 4 ? 'OT' : 'SO') : 'P' + Math.max(1, p))
+      : (p > 4 ? (p === 5 ? 'OT' : (p - 4) + 'OT') : 'Q' + Math.max(1, p));
+    if (clk && clk !== '0:00') return pTag + ' · ' + clk;
+    return g.detail || pTag;
+  }
+
+  function tvShort(g) {
+    const raw = String(g.tv || '').trim();
+    if (!raw) return '';
+    return typeof shortTv === 'function' ? shortTv(raw.split(',')[0].trim()) : raw.split(',')[0].trim();
+  }
+
+  function oddsText(g) {
+    const parts = [];
+    if (g.spread) parts.push(String(g.spread).replace(/-/g, '−'));
+    if (g.total) parts.push('O/U ' + g.total);
+    return parts.join(' · ');
+  }
+
+  function countdownLabel(d) {
+    if (!(d instanceof Date) || isNaN(d)) return '';
+    const diffMin = Math.round((d.getTime() - Date.now()) / 60000);
+    if (diffMin <= 0) return 'Starting soon';
+    if (diffMin < 60) return 'Starts in ' + diffMin + ' min';
+    const hrs = Math.floor(diffMin / 60), mins = diffMin % 60;
+    if (hrs < 24) return 'Starts in ' + hrs + 'h' + (mins ? ' ' + mins + 'm' : '');
+    const days = Math.floor(hrs / 24);
+    return days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+  }
+
+  function winChances(g) {
+    const [A, H] = g.teams;
+    if (g.sit && typeof g.sit.wpA === 'number' && typeof g.sit.wpH === 'number') {
+      const a = Math.max(1, Math.min(99, Math.round(g.sit.wpA)));
+      return { a, h: 100 - a };
+    }
+    // Derive honest implied win chance from loaded spread string (respecting which team is favored!)
+    const spText = String(g.spread || g.od?.d || '').trim();
+    const m = /^([A-Z]{2,5})\s*([+-]?\d+(?:\.\d+)?)/i.exec(spText);
+    if (m) {
+      const favCode = m[1].toUpperCase();
+      const mag = Math.abs(parseFloat(m[2]));
+      const shift = Math.max(0, Math.min(34, Math.round(mag * 3.1)));
+      if (favCode === String(A.name || '').toUpperCase()) {
+        const a = Math.max(50, Math.min(84, 50 + shift));
+        return { a, h: 100 - a };
+      }
+      if (favCode === String(H.name || '').toUpperCase()) {
+        const h = Math.max(50, Math.min(84, 50 + shift));
+        return { a: 100 - h, h };
+      }
+    }
+    const spNum = g.od && typeof g.od.sp === 'number' && !isNaN(g.od.sp) ? g.od.sp : null;
+    if (spNum !== null) {
+      const shift = Math.max(-34, Math.min(34, Math.round(-spNum * 3.1)));
+      const h = Math.max(16, Math.min(84, 50 + shift));
+      return { a: 100 - h, h };
+    }
+    // Fallback to record win% if both teams have records
+    if (typeof klParseRecPct === 'function') {
+      const pa = klParseRecPct(A.record || A.rec);
+      const ph = klParseRecPct(H.record || H.rec);
+      if (pa !== null && ph !== null && (pa + ph) > 0) {
+        const a = Math.max(20, Math.min(80, Math.round((pa / (pa + ph)) * 100)));
+        return { a, h: 100 - a };
+      }
+    }
+    return null;
+  }
+
+  function situationInfo(g, sp) {
+    const [A, H] = g.teams;
+    const isFb = sp === 'nfl' || sp === 'cfb';
+    const wx = g.indoor ? 'Indoor' : (g.weather || '');
+    if (g.state === 'in' && g.sit) {
+      const s = g.sit;
+      if (isFb) {
+        const possT = s.poss ? (String(s.poss) === String(A.id) || String(s.poss).toUpperCase() === String(A.name).toUpperCase() ? A.name : (String(s.poss) === String(H.id) || String(s.poss).toUpperCase() === String(H.name).toUpperCase() ? H.name : s.poss)) : '';
+        const dd = s.dd || (s.down && s.dist ? (['1st','2nd','3rd','4th'][s.down - 1] || (s.down + 'th')) + ' & ' + s.dist : '');
+        const spot = s.spot || s.ylText || (typeof s.yl === 'number' ? 'at ' + s.yl + ' yd' : '');
+        const txt = [possT ? possT + ' ball' : '', dd, spot].filter(Boolean).join(' · ') || s.last || g.detail || '';
+        // Compute marker % (0..100)
+        let pct = 50;
+        if (typeof s.yl === 'number' && s.yl >= 0 && s.yl <= 100) {
+          const isHomePoss = possT && String(possT).toUpperCase() === String(H.name).toUpperCase();
+          pct = isHomePoss ? Math.max(6, Math.min(94, 100 - s.yl)) : Math.max(6, Math.min(94, s.yl));
+        }
+        return { isFb: true, text: txt, right: wx, pct };
+      }
+      const playTxt = s.last || s.text || (s.lastPlay && s.lastPlay.text) || g.headline || '';
+      if (playTxt) return { isFb: false, text: playTxt, right: wx, pct: 50 };
+      if (sp === 'mlb' && (s.outs !== undefined || s.balls !== undefined)) {
+        return { isFb: false, text: (s.balls ?? 0) + '-' + (s.strikes ?? 0) + ' · ' + (s.outs ?? 0) + ' out', right: wx, pct: 50 };
+      }
+    }
+    if (g.state === 'pre') {
+      const cd = countdownLabel(g.date);
+      return { isFb: false, text: cd || (g.venue || 'Upcoming'), right: wx || (g.venue ? '' : ''), pct: 50 };
+    }
+    return { isFb: false, text: g.venue || (g.state === 'post' ? 'Final' : ''), right: wx, pct: 50 };
+  }
+
+  function liveReasonInfo(g, sp, earliestUpTs) {
+    const [A, H] = g.teams;
+    const favA = isFavTeam(A, sp), favH = isFavTeam(H, sp);
+    if (g.state === 'pre') {
+      const info = typeof upcomingImportanceInfo === 'function' ? upcomingImportanceInfo(g, sp) : { reason: 'Upcoming matchup', proof: '' };
+      let reason = info.reason || 'Upcoming matchup';
+      const ts = g.date instanceof Date ? g.date.getTime() : Infinity;
+      if (ts <= earliestUpTs + 60e3 && !info.isFav && !info.isPlayoff && !info.isRivalry) {
+        const noun = sp === 'nba' ? 'Next tipoff' : (sp === 'nhl' ? 'Next puck drop' : (sp === 'mlb' ? 'Next first pitch' : 'Next kickoff'));
+        reason = noun;
+      }
+      return { headline: reason, proof: info.proof || (g.venue || '') };
+    }
+    if (g.state === 'post') {
+      if (isSpoiler(sp, 'post', g.id)) {
+        return { headline: 'Final score hidden', proof: 'Tap to reveal' };
+      }
+      const sa = +A.score || 0, sh = +H.score || 0;
+      const win = sa >= sh ? A : H, lose = sa >= sh ? H : A;
+      const diff = Math.abs(sa - sh);
+      const unit = sp === 'nhl' ? (diff === 1 ? 'goal' : 'goals') : (sp === 'mlb' ? (diff === 1 ? 'run' : 'runs') : (diff === 1 ? 'point' : 'points'));
+      const headline = (favA || favH)
+        ? '★ ' + (win.name) + ' beat ' + lose.name + ' by ' + diff
+        : win.name + ' beat ' + lose.name + ' by ' + diff + ' ' + unit;
+      const proof = A.name + ' ' + sa + ' · ' + H.name + ' ' + sh + (g.venue ? ' at ' + g.venue : '');
+      return { headline, proof };
+    }
+    // Live honest reason from loaded data only
+    const sa = +A.score || 0, sh = +H.score || 0;
+    const diff = Math.abs(sa - sh);
+    const leader = sa > sh ? A : (sh > sa ? H : null);
+    const trailer = sa > sh ? H : (sh > sa ? A : null);
+    const isRz = typeof isRedZoneGame === 'function' && isRedZoneGame(g);
+    const isRival = typeof klIsRivalryPair === 'function' && klIsRivalryPair(sp, A.name, H.name);
+    const unit = sp === 'nhl' ? (diff === 1 ? 'goal' : 'goals') : (sp === 'mlb' ? (diff === 1 ? 'run' : 'runs') : (diff === 1 ? 'pt' : 'pts'));
+
+    if (favA || favH) {
+      const favT = favA ? A : H;
+      if (!leader) return { headline: '★ Your ' + (favT.nick || favT.name) + ' tied in ' + livePeriodClock(g, sp).split(' · ')[0], proof: 'Deadlocked at ' + sa };
+      if (leader === favT) return { headline: '★ Your ' + (favT.nick || favT.name) + ' lead by ' + diff, proof: favT.name + ' ahead ' + Math.max(sa, sh) + '–' + Math.min(sa, sh) };
+      return { headline: '★ Your ' + (favT.nick || favT.name) + ' trail by ' + diff, proof: leader.name + ' ahead ' + Math.max(sa, sh) + '–' + Math.min(sa, sh) };
+    }
+    if (isRz) {
+      const rzLine = (diff <= 3 && trailer) ? (trailer.name + ' can tie or take the lead') : 'Red zone drive underway';
+      return { headline: 'Red Zone · ' + rzLine, proof: leader ? (leader.name + ' leads by ' + diff + ' ' + unit) : 'Tied ' + sa + '–' + sh };
+    }
+    if (!leader) {
+      return { headline: (isRival ? 'Rivals tied' : 'Tied game') + ' in ' + livePeriodClock(g, sp).split(' · ')[0], proof: 'Even at ' + sa + '–' + sh };
+    }
+    if (isRival && diff <= (sp === 'nba' ? 8 : (sp === 'nhl' ? 2 : 8))) {
+      return { headline: 'Rivals separated by ' + diff + ' ' + unit, proof: leader.name + ' leads ' + Math.max(sa, sh) + '–' + Math.min(sa, sh) };
+    }
+    if ((sp === 'nfl' || sp === 'cfb') && diff <= 3 && (+g.period || 0) >= 4) {
+      return { headline: trailer.name + ' can tie with a field goal', proof: leader.name + ' leads by ' + diff + ' ' + unit };
+    }
+    if ((sp === 'nfl' || sp === 'cfb') && diff <= 8) {
+      return { headline: 'One-possession game', proof: leader.name + ' leads by ' + diff + ' ' + unit };
+    }
+    if (sp === 'nba' && diff <= 6 && (+g.period || 0) >= 4) {
+      return { headline: 'Close 4th-quarter finish', proof: leader.name + ' leads by ' + diff };
+    }
+    return { headline: leader.name + ' leads ' + trailer.name + ' by ' + diff, proof: livePeriodClock(g, sp) };
+  }
+
+  function topLeadersChips(g, maxCount) {
+    const out = [];
+    const [A, H] = g.teams;
+    const raw = Array.isArray(g.leaders) ? g.leaders : [];
+    const pairs = [
+      { tm: A.name, list: Array.isArray(raw[0]) ? raw[0] : [] },
+      { tm: H.name, list: Array.isArray(raw[1]) ? raw[1] : [] },
+    ];
+    for (const p of pairs) {
+      if (out.length >= maxCount) break;
+      const ld = p.list[0];
+      if (ld && ld.who && ld.val) {
+        out.push(p.tm + ': ' + ld.who + ' · ' + ld.val + (ld.cat ? ' ' + ld.cat : ''));
+      }
+    }
+    return out;
+  }
+
+  function renderFeaturedHTML(item, earliestUpTs) {
+    const { g, sp } = item;
+    const [A, H] = g.teams;
+    const colA = teamColor(A), colH = teamColor(H);
+    const spLbl = (SPORTS[sp]?.label || sp).toUpperCase();
+    const tv = tvShort(g);
+    const tvTitle = g.tvRaw || g.tv || '';
+    const wx = g.indoor ? 'Indoor' : (g.weather || '');
+    const favA = isFavTeam(A, sp), favH = isFavTeam(H, sp);
+    const isLive = g.state === 'in';
+    const isPre = g.state === 'pre';
+    const spHidden = isSpoiler(sp, g.state, g.id);
+    const sa = isPre ? '' : (spHidden ? '••' : String(A.score ?? '0'));
+    const sh = isPre ? '' : (spHidden ? '••' : String(H.score ?? '0'));
+    const nA = +A.score || 0, nH = +H.score || 0;
+    const aLead = !isPre && !spHidden && nA > nH;
+    const hLead = !isPre && !spHidden && nH > nA;
+    const sit = situationInfo(g, sp);
+    const rsn = liveReasonInfo(g, sp, earliestUpTs);
+    const od = oddsText(g);
+    const leaders = topLeadersChips(g, 2);
+
+    const statusBadge = isLive
+      ? '<span class="d3-live"><i class="d3-live-dot" aria-hidden="true"></i>' + esc(spLbl + ' · ' + livePeriodClock(g, sp)) + '</span>'
+      : '<span class="d3-live ' + (isPre ? 'is-up' : 'is-final') + '">' + esc(spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'UPCOMING') : 'FINAL')) + '</span>';
+
+    const metaChips = [
+      tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '',
+      wx ? '<span class="d3-chip d3-wx">' + esc(wx) + '</span>' : '',
+    ].filter(Boolean).join('');
+
+    // Center score or start time
+    const centerMain = isPre
+      ? '<div class="d3-b2score is-time">' + esc(typeof clockText === 'function' ? clockText(g.date) : (g.detail || 'TBD')) + '</div>'
+        + '<div class="d3-b2clock">' + esc(countdownLabel(g.date) || (typeof dayName === 'function' ? dayName(g.date) : 'Upcoming')) + '</div>'
+      : '<div class="d3-b2score' + (spHidden ? ' jb-spoiler-blur' : '') + '">'
+        + '<span class="d3-sc-num' + (hLead ? ' dim' : (aLead ? ' lead' : '')) + '">' + esc(sa) + '</span>'
+        + '<i>–</i>'
+        + '<span class="d3-sc-num' + (aLead ? ' dim' : (hLead ? ' lead' : '')) + '">' + esc(sh) + '</span>'
+        + '</div>'
+        + '<div class="d3-b2clock">' + esc(isLive ? livePeriodClock(g, sp) : 'FINAL') + '</div>';
+
+    // Period linescore (for live/final) OR win-chance bar (for upcoming)
+    let subCluster = '';
+    if (isPre) {
+      const wc = winChances(g);
+      if (wc) {
+        subCluster = '<div class="d3-wpbar">'
+          + '<div class="d3-wpbar-lbl"><span>' + esc(A.name) + ' ' + wc.a + '%</span><span>Win chance</span><span>' + esc(H.name) + ' ' + wc.h + '%</span></div>'
+          + '<div class="d3-wpbar-track"><div class="d3-wpbar-a" style="width:' + wc.a + '%"></div><div class="d3-wpbar-h" style="width:' + wc.h + '%"></div></div>'
+          + '</div>';
+      }
+    } else if (!spHidden) {
+      const pl = periodLabels(g, sp);
+      if (pl.showPeriods && pl.cols.length) {
+        const cols = pl.cols.length > 6 ? pl.cols.slice(-5) : pl.cols;
+        const gridCols = 'minmax(48px, auto) repeat(' + cols.length + ', minmax(0, 1fr)) minmax(42px, auto)';
+        subCluster = '<div class="d3-lines" style="grid-template-columns:' + gridCols + '">'
+          + '<div class="d3-lh"></div>'
+          + cols.map(c => '<div class="d3-lh' + (c.cur ? ' d3-cur' : '') + '">' + esc(c.lbl) + '</div>').join('')
+          + '<div class="d3-lh">T</div>'
+          + '<div class="d3-lt">' + esc(A.name) + '</div>'
+          + cols.map(c => '<div class="d3-lv' + (c.cur ? ' d3-cur' : '') + '">' + esc(c.va) + '</div>').join('')
+          + '<div class="d3-ls">' + esc(sa) + '</div>'
+          + '<div class="d3-lt">' + esc(H.name) + '</div>'
+          + cols.map(c => '<div class="d3-lv' + (c.cur ? ' d3-cur' : '') + '">' + esc(c.vh) + '</div>').join('')
+          + '<div class="d3-ls">' + esc(sh) + '</div>'
+          + '</div>';
+      }
+    }
+
+    // Field bar (football live) or situation bar
+    let sitHTML = '';
+    if (sit.isFb && isLive) {
+      sitHTML = '<div class="d3-field"><i style="left:' + sit.pct + '%"></i><span>' + esc(sit.text) + '</span></div>';
+    } else if (sit.text) {
+      sitHTML = '<div class="d3-sit"><span>' + esc(sit.text) + '</span>' + (sit.right ? '<span class="d3-wx">' + esc(sit.right) + '</span>' : '') + '</div>';
+    }
+
+    const leadersHTML = leaders.length
+      ? '<div class="d3-feat-leaders">' + leaders.map(s => '<span class="d3-chip">' + esc(s) + '</span>').join('') + '</div>'
+      : (g.venue ? '<div class="d3-feat-leaders"><span class="d3-chip">' + esc(g.venue) + '</span></div>' : '');
+
+    return '<article class="d3-tile d3-feature' + (isPre ? ' is-up' : '') + '" tabindex="0" role="button"'
+      + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
+      + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
+      + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + '<div class="d3-tmeta">' + statusBadge + '<div class="d3-meta-r">' + metaChips + '</div></div>'
+      + '<div class="d3-fcluster">'
+      +   '<div class="d3-b2cluster">'
+      +     '<div class="d3-b2team">' + logoHTML(A) + '<b>' + esc(A.nick || A.name) + (favA ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([A.name, A.record || A.rec].filter(Boolean).join(' · ')) + '</small></div>'
+      +     '<div class="d3-b2center">' + centerMain + '</div>'
+      +     '<div class="d3-b2team">' + logoHTML(H) + '<b>' + esc(H.nick || H.name) + (favH ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([H.name, H.record || H.rec].filter(Boolean).join(' · ')) + '</small></div>'
+      +   '</div>'
+      +   subCluster
+      + '</div>'
+      + sitHTML
+      + '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b><div class="d3-rr"><span>' + esc(rsn.proof) + '</span>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div></div>'
+      + leadersHTML
+      + '</article>';
+  }
+
+  function renderGroupCardHTML(item, earliestUpTs, span2) {
+    const { g, sp } = item;
+    const [A, H] = g.teams;
+    const colA = teamColor(A), colH = teamColor(H);
+    const spLbl = (SPORTS[sp]?.label || sp).toUpperCase();
+    const tv = tvShort(g);
+    const tvTitle = g.tvRaw || g.tv || '';
+    const favA = isFavTeam(A, sp), favH = isFavTeam(H, sp);
+    const isLive = g.state === 'in';
+    const isPre = g.state === 'pre';
+    const spHidden = isSpoiler(sp, g.state, g.id);
+    const sa = isPre ? '' : (spHidden ? '••' : String(A.score ?? '0'));
+    const sh = isPre ? '' : (spHidden ? '••' : String(H.score ?? '0'));
+    const nA = +A.score || 0, nH = +H.score || 0;
+    const aLead = !isPre && !spHidden && nA > nH;
+    const hLead = !isPre && !spHidden && nH > nA;
+    const sit = situationInfo(g, sp);
+    const rsn = liveReasonInfo(g, sp, earliestUpTs);
+    const od = oddsText(g);
+    const leaders = topLeadersChips(g, 1);
+
+    const statusBadge = isLive
+      ? '<span class="d3-live"><i class="d3-live-dot" aria-hidden="true"></i>' + esc(spLbl + ' · ' + livePeriodClock(g, sp)) + '</span>'
+      : '<span class="d3-live ' + (isPre ? 'is-up' : 'is-final') + '">' + esc(spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'UPCOMING') : 'FINAL')) + '</span>';
+
+    // Integrated Score + Period Panel (Mockup fix: headers 100% inside, 2nd team & total NEVER cut off!)
+    let qtableHTML = '';
+    if (!isPre && !spHidden) {
+      const pl = periodLabels(g, sp);
+      const cols = pl.showPeriods ? (pl.cols.length > 5 ? pl.cols.slice(-4) : pl.cols) : [];
+      const colW = cols.length <= 3 ? 'minmax(30px, 40px)' : 'minmax(28px, 36px)';
+      const gridCols = cols.length
+        ? 'minmax(0, 1fr) repeat(' + cols.length + ', ' + colW + ') minmax(54px, auto)'
+        : 'minmax(0, 1fr) minmax(60px, auto)';
+      qtableHTML = '<div class="d3-qtable" style="grid-template-columns:' + gridCols + '">'
+        + '<div></div>'
+        + cols.map(c => '<div class="d3-hd' + (c.cur ? ' cur' : '') + '">' + esc(c.lbl) + '</div>').join('')
+        + '<div class="d3-hd">TOTAL</div>'
+        + '<div class="d3-qteam">' + logoHTML(A) + '<div class="d3-names"><b>' + esc(A.nick || A.name) + (favA ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([A.name, A.record || A.rec].filter(Boolean).join(' · ')) + '</small></div></div>'
+        + cols.map(c => '<div class="d3-qv' + (c.cur ? ' cur' : '') + '">' + esc(c.va) + '</div>').join('')
+        + '<div class="d3-total' + (hLead ? ' dim' : '') + '">' + esc(sa) + '</div>'
+        + '<div class="d3-divider"></div>'
+        + '<div class="d3-qteam">' + logoHTML(H) + '<div class="d3-names"><b>' + esc(H.nick || H.name) + (favH ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([H.name, H.record || H.rec].filter(Boolean).join(' · ')) + '</small></div></div>'
+        + cols.map(c => '<div class="d3-qv' + (c.cur ? ' cur' : '') + '">' + esc(c.vh) + '</div>').join('')
+        + '<div class="d3-total' + (aLead ? ' dim' : '') + '">' + esc(sh) + '</div>'
+        + '</div>';
+    } else {
+      const wc = isPre ? winChances(g) : null;
+      const rA = isPre ? (wc ? wc.a + '%' : 'AWAY') : '••';
+      const rH = isPre ? (wc ? wc.h + '%' : 'HOME') : '••';
+      const hdLbl = isPre ? (wc ? 'WIN %' : 'SIDE') : 'FINAL';
+      qtableHTML = '<div class="d3-qtable" style="grid-template-columns:minmax(0, 1fr) minmax(64px, auto)">'
+        + '<div></div><div class="d3-hd">' + hdLbl + '</div>'
+        + '<div class="d3-qteam">' + logoHTML(A) + '<div class="d3-names"><b>' + esc(A.nick || A.name) + (favA ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([A.name, A.record || A.rec].filter(Boolean).join(' · ')) + '</small></div></div>'
+        + '<div class="d3-total is-pct' + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(rA) + '</div>'
+        + '<div class="d3-divider"></div>'
+        + '<div class="d3-qteam">' + logoHTML(H) + '<div class="d3-names"><b>' + esc(H.nick || H.name) + (favH ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([H.name, H.record || H.rec].filter(Boolean).join(' · ')) + '</small></div></div>'
+        + '<div class="d3-total is-pct' + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(rH) + '</div>'
+        + '</div>';
+    }
+
+    const sitHTML = sit.text
+      ? '<div class="d3-sit' + (sit.isFb && isLive ? ' football' : '') + '"><span>' + esc(sit.text) + '</span>' + (sit.right ? '<span class="d3-wx">' + esc(sit.right) + '</span>' : '') + '</div>'
+      : '';
+
+    const showVenueChip = g.venue && sit.text !== g.venue;
+    const subMetaHTML = leaders[0]
+      ? '<div class="d3-submeta">'
+        + '<span class="d3-chip">' + esc(leaders[0]) + '</span>'
+        + (showVenueChip ? '<span class="d3-chip">' + esc(g.venue) + '</span>' : '')
+        + '</div>'
+      : '';
+
+    return '<article class="d3-tile d3-card' + (span2 ? ' d3-span2' : '') + '" tabindex="0" role="button"'
+      + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
+      + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
+      + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + '<div class="d3-tmeta">' + statusBadge + (tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '') + '</div>'
+      + qtableHTML
+      + sitHTML
+      + subMetaHTML
+      + '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div>'
+      + '</article>';
+  }
+
+  function renderRailTileHTML(item, earliestUpTs) {
+    const { g, sp } = item;
+    const [A, H] = g.teams;
+    const colA = teamColor(A), colH = teamColor(H);
+    const spLbl = (SPORTS[sp]?.label || sp).toUpperCase();
+    const tv = tvShort(g);
+    const wx = g.indoor ? 'Indoor' : (g.weather || '');
+    const isPre = g.state === 'pre';
+    const spHidden = isSpoiler(sp, g.state, g.id);
+    const wc = isPre ? winChances(g) : null;
+    const vA = isPre ? (wc ? wc.a + '%' : '—') : (spHidden ? '••' : String(A.score ?? '0'));
+    const vH = isPre ? (wc ? wc.h + '%' : '—') : (spHidden ? '••' : String(H.score ?? '0'));
+    const nA = +A.score || 0, nH = +H.score || 0;
+    const aDim = !isPre && !spHidden && nH > nA;
+    const hDim = !isPre && !spHidden && nA > nH;
+    const rsn = liveReasonInfo(g, sp, earliestUpTs);
+    const od = oddsText(g);
+    const leaders = topLeadersChips(g, 1);
+
+    const topL = spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'Upcoming') : 'Final');
+    const topR = [tv, wx].filter(Boolean).join(' · ');
+    const botL = isPre ? (countdownLabel(g.date) + (wc ? ' · Win chances' : '')) : (leaders[0] || g.venue || 'Final');
+
+    return '<article class="d3-tile d3-rt" tabindex="0" role="button"'
+      + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
+      + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
+      + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + '<div class="d3-railscore">'
+      +   '<div class="d3-rsrow">' + logoHTML(A) + '<b>' + esc(A.name) + '</b><small>' + esc(A.record || A.rec || '') + '</small><strong class="' + (aDim ? 'dim' : '') + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(vA) + '</strong></div>'
+      +   '<div class="d3-rsrow">' + logoHTML(H) + '<b>' + esc(H.name) + '</b><small>' + esc(H.record || H.rec || '') + '</small><strong class="' + (hDim ? 'dim' : '') + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(vH) + '</strong></div>'
+      + '</div>'
+      + '<div class="d3-railinfo">'
+      +   '<div class="d3-bottommeta"><span>' + esc(topL) + '</span>' + (topR ? '<span title="' + esc(g.tvRaw || g.tv || '') + '">' + esc(topR) + '</span>' : '') + '</div>'
+      +   '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b>' + (rsn.proof ? '<span>' + esc(rsn.proof) + '</span>' : '') + '</div>'
+      +   '<div class="d3-bottommeta"><span>' + esc(botL) + '</span>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div>'
+      + '</div>'
+      + '</article>';
+  }
+
+  function renderD3HTML(plan) {
+    if (!plan || !plan.featured) return '';
+    const featHTML = renderFeaturedHTML(plan.featured, plan.earliestUpTs);
+
+    // Pack sport groups into 1 or 2 balanced columns (matching D3.html!)
+    let rightHTML = '';
+    if (plan.groups.length > 0) {
+      const renderGroup = (grp, soloGrid) => {
+        const spLbl = (SPORTS[grp.sp]?.label || grp.sp).toUpperCase();
+        const gc = SPORT_ACCENT[grp.sp] || '#38bdf8';
+        const hasLive = grp.items.some(x => x.g.state === 'in');
+        const cntWord = hasLive
+          ? (grp.items.length === 1 ? '1 live game' : grp.items.length + ' live games')
+          : (grp.items.length === 1 ? '1 matchup' : grp.items.length + ' matchups');
+        const useTwoCol = !!soloGrid && grp.items.length >= 2;
+        const cardsHTML = grp.items.map((it, idx) =>
+          renderGroupCardHTML(it, plan.earliestUpTs, useTwoCol && grp.items.length % 2 === 1 && idx === grp.items.length - 1)
+        ).join('');
+        return '<div class="d3-group" data-d3-sport="' + esc(grp.sp) + '">'
+          + '<div class="d3-gh" style="--gc:' + gc + '"><div class="d3-gt"><i class="d3-gd"></i>' + esc(spLbl) + '</div><small>' + esc(cntWord) + '</small></div>'
+          + '<div class="d3-group-cards' + (useTwoCol ? ' d3-gc-2' : '') + '">' + cardsHTML + '</div>'
+          + '</div>';
+      };
+
+      if (plan.groups.length === 1) {
+        rightHTML = '<div class="d3-groups d3-gcols-1"><div class="d3-gcol">' + renderGroup(plan.groups[0], true) + '</div></div>';
+      } else {
+        // Greedy 2-column balance by card count so 2-game NFL sits left and 1 NBA + 1 NHL stack cleanly right!
+        const col1 = [], col2 = [];
+        let c1 = 0, c2 = 0;
+        for (const grp of plan.groups) {
+          if (c1 <= c2) { col1.push(grp); c1 += grp.items.length; }
+          else { col2.push(grp); c2 += grp.items.length; }
+        }
+        rightHTML = '<div class="d3-groups">'
+          + '<div class="d3-gcol">' + col1.map(g => renderGroup(g, false)).join('') + '</div>'
+          + '<div class="d3-gcol">' + col2.map(g => renderGroup(g, false)).join('') + '</div>'
+          + '</div>';
+      }
+    }
+
+    const railHTML = plan.railItems.length
+      ? '<div class="d3-rail">' + plan.railItems.map(it => renderRailTileHTML(it, plan.earliestUpTs)).join('') + '</div>'
+      : '';
+
+    return '<section class="d3-board" data-gid="d3:' + esc(sport) + '" data-d3-mode="' + esc(plan.mode) + '" aria-label="TV Stadium Board">'
+      + '<div class="d3-main' + (rightHTML ? '' : ' d3-solo') + '">' + featHTML + rightHTML + '</div>'
+      + railHTML
+      + '</section>';
+  }
+
+  // Expose synchronous pre-render ID helper (reuses KL-FIX1 pattern, zero monkey-patching!)
+  window.__klD3ActiveIds = (activeList, activeSp) => {
+    latestPlan = buildD3Plan(activeList, activeSp);
+    return latestPlan ? latestPlan.activeIds : new Set();
+  };
+
+  function paintD3Board(fromDefer) {
+    try {
+      const list = document.getElementById('list');
+      if (!list) return;
+      const old = list.querySelector(':scope > .d3-board');
+      let q = ''; try { q = (document.getElementById('search')?.value || '').trim(); } catch {}
+      const tw = (window.__keyLime && window.__keyLime.getTimeWindow) ? window.__keyLime.getTimeWindow() : 'any';
+      const sm = (window.__keyLime && window.__keyLime.getSort) ? window.__keyLime.getSort() : 'smart';
+      const vw = document.documentElement.dataset.klView || 'cards';
+
+      if (!isWideD3() || filter !== 'all' || q || tw !== 'any' || sm !== 'smart' || vw === 'board' || SKIP.has(sport) || !latestPlan || !window.__klActiveD3Ids || !window.__klActiveD3Ids.size) {
+        if (old) old.remove();
+        lastOrderSig = '';
+        return;
+      }
+
+      // Never reshuffle existing D3 board while user is scrolling, touching, or interacting!
+      if (old && old.dataset.gid === ('d3:' + sport) && lastOrderSig && lastOrderSig !== latestPlan.sig && isBusy()) {
+        clearTimeout(deferTimer);
+        deferTimer = setTimeout(() => paintD3Board(true), 950);
+        return;
+      }
+
+      const orderChanged = !!old && lastSportSig === sport && lastOrderSig && lastOrderSig !== latestPlan.sig;
+      const html = renderD3HTML(latestPlan);
+      if (old) old.remove();
+      if (html) {
+        list.insertAdjacentHTML('afterbegin', html);
+        const added = list.querySelector(':scope > .d3-board');
+        if (added && (orderChanged || fromDefer)) {
+          added.classList.add('d3-glide');
+          setTimeout(() => added.classList.remove('d3-glide'), 340);
+        }
+        // Remove empty "No games" placeholder if D3 displayed all active games
+        const emptyEl = list.querySelector(':scope > .empty');
+        if (emptyEl && added) emptyEl.remove();
+      }
+      lastSportSig = sport;
+      lastOrderSig = latestPlan.sig;
+    } catch {}
+  }
+
+  // Click & Keyboard activation on D3 tiles (opens Game Detail modal, including cross-sport SPORT_MEM games)
+  document.addEventListener('click', (e) => {
+    const tile = e.target && e.target.closest ? e.target.closest('#list .d3-tile[data-open]') : null;
+    if (!tile) return;
+    if (tile.hasAttribute('data-jb-spoiler-reveal')) return; // let Spoiler Shield reveal on first tap
+    const id = tile.dataset.open;
+    const csp = tile.dataset.cardSport || sport;
+    let target = (!csp || csp === sport) ? games.find(g => String(g.id) === String(id)) : null;
+    if (!target && csp && window.__allLivePool) target = window.__allLivePool.get(csp + ':' + id);
+    if (!target && csp && typeof SPORT_MEM !== 'undefined' && SPORT_MEM[csp] && Array.isArray(SPORT_MEM[csp].games)) {
+      target = SPORT_MEM[csp].games.find(g => String(g.id) === String(id));
+    }
+    if (!target) target = games.find(g => String(g.id) === String(id));
+    if (target && typeof details === 'function') {
+      if (csp && csp !== sport) {
+        const prevSp = sport;
+        sport = csp;
+        try { details(target, tile); } finally { sport = prevSp; }
+      } else {
+        details(target, tile);
+      }
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const tile = e.target && e.target.closest ? e.target.closest('.d3-tile[data-open]') : null;
+    if (!tile) return;
+    e.preventDefault();
+    tile.click();
+  });
+
+  if (typeof registerPostRenderHook === 'function') registerPostRenderHook(() => paintD3Board(false));
+
+  // Re-evaluate D3 cleanly when crossing the 768px or 1400px breakpoints
+  let wasWide = isWideD3(), rsT = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rsT);
+    rsT = setTimeout(() => {
+      const nowWide = isWideD3();
+      if (nowWide !== wasWide) {
+        wasWide = nowWide;
+        try { if (typeof render === 'function') render(true); } catch {}
+      } else if (nowWide && document.querySelector('#list > .d3-board')) {
+        try { if (typeof render === 'function') render(true); } catch {}
+      }
+    }, 150);
+  }, { passive: true });
+
+  const d3Api = {
+    isActive: () => !!document.querySelector('#list > .d3-board'),
+    plan: () => latestPlan,
+    refresh: () => paintD3Board(false),
+  };
+  window.__klD3 = d3Api;
+  if (typeof registerFeature === 'function') registerFeature('d3TvBoard', d3Api);
+})();
+
 </script>
 </body>
 </html>
