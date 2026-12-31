@@ -13033,9 +13033,170 @@ html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
   .d3-groups { grid-template-columns: minmax(0, 1fr); }
   .d3-rail { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
 }
-@media (max-width: 767px) {
+@media (max-width: 767px), (max-height: 599px) {
   .d3-board { display: none !important; }
 }
+
+
+/* ===== KL-LEGAL: Short Legal Footer Line & About & Legal Panel (Ships to Live) ===== */
+footer#app-disclaimer.app-disclaimer {
+  max-width: 960px;
+  margin: 14px auto 12px !important;
+  padding: 8px 14px !important;
+  text-align: center;
+  font-size: .72rem !important;
+  line-height: 1.5 !important;
+  color: rgba(203, 213, 225, .78) !important;
+  letter-spacing: .01em;
+}
+@media (min-width: 960px) {
+  footer#app-disclaimer.app-disclaimer {
+    margin: 14px auto 62px !important;
+  }
+}
+html[data-theme="daylight"] footer#app-disclaimer.app-disclaimer {
+  color: #475569 !important;
+}
+footer#app-disclaimer .legal-link-btn {
+  display: inline;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: #7dd3fc;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+footer#app-disclaimer .legal-link-btn:hover { color: #bae6fd; }
+footer#app-disclaimer .legal-link-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; border-radius: 4px; }
+html[data-theme="daylight"] footer#app-disclaimer .legal-link-btn { color: #0369a1; }
+html[data-theme="daylight"] footer#app-disclaimer .legal-link-btn:hover { color: #0284c7; }
+
+/* About & Legal dialog — matches #settings-modal card style (solid dark scrim, no blur) */
+dialog#legal-modal {
+  margin: auto;
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(84dvh, 720px);
+  padding: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, .24);
+  background: #0d1424 !important;
+  color: #f8fafc;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+dialog#legal-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: smPopIn .22s cubic-bezier(.22, 1, .36, 1);
+}
+dialog#legal-modal::backdrop {
+  background: rgba(4, 8, 18, .78);
+}
+dialog#legal-modal .sm-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(15, 23, 42, .96);
+  flex: none;
+}
+dialog#legal-modal .sm-hdr h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: .01em;
+  color: #f8fafc;
+}
+dialog#legal-modal .sm-body {
+  padding: 14px 16px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+dialog#legal-modal .sm-sec {
+  background: rgba(15, 23, 42, .72);
+  border: 1px solid rgba(148, 163, 184, .18);
+  border-radius: 13px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+dialog#legal-modal .sm-sec-t {
+  font-size: .72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: #7dd3fc;
+}
+dialog#legal-modal p {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+}
+dialog#legal-modal ul {
+  margin: 2px 0 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+dialog#legal-modal li {
+  font-size: .80rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+dialog#legal-modal strong {
+  color: #ffffff;
+  font-weight: 800;
+}
+dialog#legal-modal a {
+  color: #7dd3fc;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+dialog#legal-modal a:hover { color: #bae6fd; }
+
+html[data-theme="oled"] dialog#legal-modal {
+  background: #05080f !important;
+  border-color: rgba(148, 163, 184, .22);
+}
+html[data-theme="oled"] dialog#legal-modal .sm-hdr { background: #070b14; }
+html[data-theme="oled"] dialog#legal-modal .sm-sec { background: #0b1120; }
+
+html[data-theme="daylight"] dialog#legal-modal {
+  background: #ffffff !important;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, .16);
+  box-shadow: 0 22px 54px rgba(15, 23, 42, .26);
+}
+html[data-theme="daylight"] dialog#legal-modal .sm-hdr {
+  background: #f8fafc;
+  border-bottom-color: rgba(15, 23, 42, .10);
+}
+html[data-theme="daylight"] dialog#legal-modal .sm-hdr h3 { color: #0f172a; }
+html[data-theme="daylight"] dialog#legal-modal .sm-sec {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, .12);
+}
+html[data-theme="daylight"] dialog#legal-modal .sm-sec-t { color: #0369a1; }
+html[data-theme="daylight"] dialog#legal-modal p,
+html[data-theme="daylight"] dialog#legal-modal li { color: #334155; }
+html[data-theme="daylight"] dialog#legal-modal strong { color: #0f172a; }
+html[data-theme="daylight"] dialog#legal-modal a { color: #0369a1; }
+@media (prefers-reduced-motion: reduce) {
+  dialog#legal-modal[open] { animation: none !important; }
+}
+html[data-motion="off"] dialog#legal-modal[open] { animation: none !important; }
 
 </style>
 </head>
@@ -13160,7 +13321,8 @@ html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
 <section id="playoff" hidden></section>
 </div>
 <main id="list"></main>
-<footer id="app-disclaimer" class="app-disclaimer" role="contentinfo">Personal, non-commercial hobby project with no ads or monetization. All team, league, event, and provider names, logos, and trademarks belong to their respective owners. Not affiliated with, sponsored by, or endorsed by the NFL, NCAA/CFB, NBA, NHL, MLB, UFC, F1, NASCAR, PGA, ESPN, Kalshi, Polymarket, or any other third party. Provided “as is” without warranty of any kind; third-party scores, stats, and market prices may be delayed or inaccurate. For personal informational and entertainment use only — not betting, gambling, or financial advice. The author assumes no liability for any decisions or losses made using this app.</footer>
+<footer id="app-disclaimer" class="app-disclaimer" role="contentinfo"><span>Unofficial fan project · Not affiliated with any league, team, or data provider · For entertainment only · </span><button type="button" class="legal-link-btn" data-legal-open aria-haspopup="dialog">About &amp; Legal</button></footer>
+<dialog id="legal-modal" aria-label="About &amp; Legal"></dialog>
 <dialog id="detail"></dialog>
 <dialog id="settings-modal" aria-label="Settings"></dialog>
 <dialog id="notif-prompt" aria-label="Enable Notifications"></dialog>
@@ -25539,7 +25701,9 @@ window.__cvDragEnd=()=>{};
       + '<div class="sm-row"><div class="sm-lbl">Hidden sports<small>Restore sports removed from dock</small></div></div>' + hiddenHTML
       + '<div class="sm-row" style="margin-top:8px"><div class="sm-lbl">Clear cached slates<small>Clears IndexedDB cache &amp; refreshes live</small></div><button type="button" class="sm-btn" data-sm-clear-cache>🗑️ Clear Cache</button></div>'
       + '</div>'
-      + '<div class="sm-disc">Personal, non-commercial hobby project. Not affiliated with or endorsed by any league or provider; all trademarks belong to their respective owners. Provided “as is” without warranty. For informational and entertainment use only — not betting or financial advice.</div>'
+      + '<div class="sm-sec"><div class="sm-sec-t">About &amp; Legal</div>'
+      + '<div class="sm-row"><div class="sm-lbl">Sources, credits &amp; privacy<small>Unofficial fan project · Trademarks, data sources &amp; on-device privacy</small></div><button type="button" class="sm-btn" data-legal-open>About &amp; Legal</button></div>'
+      + '</div>'
       + '</div>';
   }
 
@@ -34282,7 +34446,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-TV-B</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-LEGAL</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -35175,7 +35339,7 @@ document.addEventListener('click', e => {
   const SKIP = new Set(['ufc', 'racing', 'pga', 'boxing']);
   const SPORT_ACCENT = { nfl: '#38bdf8', cfb: '#facc15', nba: '#fb923c', nhl: '#c4b5fd', mlb: '#4ade80' };
 
-  const isWideD3 = () => window.matchMedia ? window.matchMedia('(min-width: 768px)').matches : ((window.innerWidth || 1024) >= 768);
+  const isWideD3 = () => window.matchMedia ? window.matchMedia('(min-width: 768px) and (min-height: 600px)').matches : ((window.innerWidth || 1024) >= 768 && (window.innerHeight || 768) >= 600);
 
   let lastInteractAt = 0;
   let lastOrderSig = '';
@@ -35999,6 +36163,99 @@ document.addEventListener('click', e => {
   };
   window.__klD3 = d3Api;
   if (typeof registerFeature === 'function') registerFeature('d3TvBoard', d3Api);
+})();
+
+// ===== KL-LEGAL: About & Legal Panel (Ships to Live, Audited Against Actual Build, Zero New APIs) =====
+(function initKlAboutLegal() {
+  const dlg = document.getElementById('legal-modal');
+  if (!dlg) return;
+
+  function renderLegalModal() {
+    dlg.innerHTML =
+      '<div class="sm-hdr">'
+      + '<h3>About &amp; Legal</h3>'
+      + '<button type="button" class="dp-x" data-legal-close aria-label="Close About &amp; Legal">✕</button>'
+      + '</div>'
+      + '<div class="sm-body">'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">About &amp; Non-Affiliation</div>'
+      +     '<p>This scoreboard is an independent, non-commercial personal project shared with friends. It is not affiliated with, endorsed by, or sponsored by the NFL, NBA, NHL, MLB, NCAA, UFC, PGA Tour, Formula 1, NASCAR, IndyCar, MLS, any other league, team, or governing body, or any data, odds, or media provider.</p>'
+      +   '</div>'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">Trademarks</div>'
+      +     '<p>All team names, logos, league marks, and other trademarks shown belong to their respective owners and are used only to identify teams and events (nominative use). No ownership or endorsement is claimed.</p>'
+      +   '</div>'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">Data</div>'
+      +     '<p>Scores, schedules, stats, odds, market prices, and weather are pulled from publicly available third-party sources and shown as-is, with no guarantee of accuracy, completeness, or timeliness. Data may be delayed or wrong. Don&rsquo;t rely on it for any decision that matters. This site does not store, resell, or redistribute third-party data beyond displaying and caching it locally in your browser.</p>'
+      +   '</div>'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">Sources &amp; Credits</div>'
+      +     '<p>Each source belongs to its owner and is credited here. Being listed does not mean the source endorses this site.</p>'
+      +     '<ul>'
+      +       '<li><strong>Scores, schedules, stats, team logos:</strong> ESPN (espn.com, ESPN public endpoints, espncdn.com images). ESPN is a trademark of ESPN, Inc.</li>'
+      +       '<li><strong>Team, fighter &amp; league artwork:</strong> TheSportsDB (thesportsdb.com, r2.thesportsdb.com images), used under its free-tier terms.</li>'
+      +       '<li><strong>Weather &amp; stadium geocoding:</strong> <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (open-meteo.com), weather data licensed under CC BY 4.0.</li>'
+      +       '<li><strong>Prediction market prices:</strong> Polymarket (gamma-api.polymarket.com) public market data. Market links go to Kalshi (kalshi.com). Neither is affiliated with this site.</li>'
+      +       '<li><strong>Formula 1 data:</strong> OpenF1 (api.openf1.org) and Jolpica F1 (api.jolpi.ca, the Ergast-compatible API). Unofficial and not associated with Formula 1 or the FIA. F1 and FORMULA 1 are trademarks of Formula One Licensing B.V.</li>'
+      +       '<li><strong>Boxing schedules &amp; results:</strong> BoxerBook (boxerbook.com), loaded on demand when opening the Boxing tab.</li>'
+      +       '<li><strong>Reference text &amp; images:</strong> Wikipedia (en.wikipedia.org) and Wikimedia Commons (upload.wikimedia.org), under CC BY-SA and the licenses listed on each file.</li>'
+      +       '<li><strong>Video links:</strong> YouTube (youtube.com). Videos belong to their uploaders.</li>'
+      +     '</ul>'
+      +   '</div>'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">Odds &amp; Predictions</div>'
+      +     '<p>Odds, market prices, win chances, picks, and any lean or confidence indicators are for entertainment and informational purposes only. They are not betting, financial, or investment advice, and this site does not accept wagers or facilitate gambling. If you choose to bet, follow the laws where you live and the age limits that apply (21+ in most US states). If gambling stops being fun, call or text <strong>1-800-GAMBLER</strong>.</p>'
+      +   '</div>'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">Privacy</div>'
+      +     '<p>Your favorites, watched games, settings, temporary schedule caches, and learned preferences (which sports you open by time of day, which teams, games, filters, and detail tabs you open, and which alert types you dismiss) are stored only on your own device in browser storage and are used to start you where you&rsquo;re likely to look. They are not sent to the creator or sold. You can turn off Board Learning or reset learned data any time in Settings, or clear everything by clearing this site&rsquo;s data in your browser. There are no accounts and no ads. To load the page, scores, and images, your browser connects directly to GitHub Pages and the sources listed above, which may receive standard technical information such as your IP address under their own privacy policies.</p>'
+      +   '</div>'
+      +   '<div class="sm-sec">'
+      +     '<div class="sm-sec-t">No Warranty &amp; Takedown Requests</div>'
+      +     '<p><strong>No warranty.</strong> This site is provided &ldquo;as is&rdquo; without warranties of any kind. Use is at your own risk, and the creator is not liable for any loss or damage arising from its use.</p>'
+      +     '<p><strong>Takedown requests.</strong> If you own content shown here and want it removed, contact the creator through the <a href="https://github.com/gitmattinthehub/grok-scoreboard" target="_blank" rel="noopener noreferrer">GitHub repository</a> and it will be handled promptly.</p>'
+      +   '</div>'
+      + '</div>';
+  }
+
+  function openLegal() {
+    const sm = document.getElementById('settings-modal');
+    if (sm && sm.open) {
+      sm.close();
+      try { if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs(); } catch {}
+    }
+    renderLegalModal();
+    if (!dlg.open) {
+      dlg.showModal();
+      try { if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs(); } catch {}
+    }
+  }
+
+  function closeLegal() {
+    if (dlg.open) dlg.close();
+    try { if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs(); } catch {}
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target && e.target.closest ? e.target.closest('[data-legal-open]') : null;
+    if (!trigger) return;
+    e.preventDefault();
+    openLegal();
+  });
+
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || (e.target && e.target.closest && e.target.closest('[data-legal-close]'))) {
+      closeLegal();
+    }
+  });
+  dlg.addEventListener('close', () => {
+    try { if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs(); } catch {}
+  });
+
+  const api = { open: openLegal, close: closeLegal };
+  window.__klLegal = api;
+  if (typeof registerFeature === 'function') registerFeature('aboutLegal', api);
 })();
 
 </script>

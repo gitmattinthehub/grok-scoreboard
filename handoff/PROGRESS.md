@@ -2,6 +2,45 @@
 
 ## Completed Tasks
 
+### `KL-LEGAL` — Done (2026-12-30)
+- **Status:** DONE
+- **Base:** `ag-preview` at `1dba00f` (`KL-TV-B`)
+- **Final build (`index.html` on `ag-preview`):**
+  - Preview: `1,997,419` bytes, `36,263` lines, SHA-256 `b3cdfd22488e9deb49dbaf320e8b87825e568e4f469ad554f3701f9fe0bfeab6`
+  - Stripped (`PREVIEW_ONLY` removed): `1,996,148` bytes, `36,227` lines, SHA-256 `b203f8c7f86f3cf6a143a3a61a95bbda53a44dacd0fc4a97eed7283194d58943`
+  - `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`, `<footer id="app-disclaimer">`, `<dialog id="legal-modal">`, and `initKlAboutLegal` all live **outside** `PREVIEW_ONLY` and survive live stripping intact.
+
+#### Main Job — Short Legal Footer Line & About & Legal Panel (`handoff/LEGAL.md` & `RULES.md`)
+- **Short Legal Footer Line (`<footer id="app-disclaimer">`):** Replaced the long legacy disclaimer paragraph with the exact short line from `LEGAL.md` (`"Unofficial fan project · Not affiliated with any league, team, or data provider · For entertainment only · About & Legal"`). Always visible at the bottom of every view (Phone C2, Desktop/TV D3, Board view), styled to match Dark, OLED, and Daylight themes, and positioned cleanly above the floating dock (`14px` clear gap above dock at `1920×1080`, clear at `390×844` too, never covering tiles).
+- **About & Legal Panel (`<dialog id="legal-modal">`, standalone `initKlAboutLegal` module registered as `aboutLegal`):** Matches `#settings-modal` styling (`.sm-hdr` / `.sm-body` / `.sm-sec` / `.sm-sec-t` with Dark, OLED, and Daylight support and zero new `backdrop-filter`). Opens from both the footer `"About & Legal"` button and a new `"About & Legal"` section in Settings (replacing the old `.sm-disc` paragraph; closes Settings cleanly when launched from Settings and restores `ScrollLock.syncDialogs()` on close).
+- **Sources & Credits + Privacy Audit vs Actual Build (`LEGAL.md` reconciliation):**
+  - **Every external host in `index.html` audited & verified against CSP + `fetch(` + image/link hosts:**
+    - `ESPN` (`site.api.espn.com`, `site.web.api.espn.com`, `sports.core.api.espn.com`, `a.espncdn.com`, `www.espn.com`) — matches `LEGAL.md`.
+    - `TheSportsDB` (`www.thesportsdb.com`, `r2.thesportsdb.com` CDN images) — matches `LEGAL.md` (noted fighter & team/league artwork + `r2.thesportsdb.com`).
+    - `Open-Meteo` (`api.open-meteo.com`, `archive-api.open-meteo.com`, `geocoding-api.open-meteo.com`) — matches `LEGAL.md` (CC BY 4.0 link preserved; noted stadium geocoding).
+    - `Polymarket` (`gamma-api.polymarket.com`) + `Kalshi` (`kalshi.com` outbound links only, zero Kalshi API fetches) — matches `LEGAL.md`.
+    - `OpenF1` (`api.openf1.org`) & `Jolpica F1` (`api.jolpi.ca`) — matches `LEGAL.md`.
+    - `BoxerBook` (`boxerbook.com`, loaded on demand on the Boxing tab) — matches `LEGAL.md`.
+    - `Wikipedia` (`en.wikipedia.org`) & `Wikimedia Commons` (`upload.wikimedia.org`) — matches `LEGAL.md`.
+    - `YouTube` (`www.youtube.com` outbound highlight search links) — matches `LEGAL.md`.
+    - Zero undocumented external hosts found (`www.w3.org` appears only as inline SVG XML namespace).
+  - **2 small `LEGAL.md` vs build refinements reconciled in the live panel:**
+    1. Added **UFC** and **PGA Tour** to the non-affiliation league list alongside NFL, NBA, NHL, MLB, NCAA, Formula 1, NASCAR, IndyCar, and MLS (since the build includes active UFC and PGA tabs).
+    2. Updated the **Privacy** wording to match what the build actually stores on-device: `sb-kl-learn-v1` / `sb-kl-personal-v1` store sports opened by time-of-day bucket, teams/games/filters/detail tabs opened, and dismissed alert types (14-day decay), plus favorites, watched games, settings, and temporary browser caches (`localStorage`, `sessionStorage`, IndexedDB) — it does **not** track dwell duration ("for how long"). Also noted the in-app **Board Learning** toggle and **Reset Learned Data** button in Settings alongside clearing browser site data.
+
+#### Carry-Over Check from `KL-TV-B`: Phone Landscape (`844×390`, `932×430`)
+- Checked `844×390` and `932×430` with both multi-sport live games and no-live slates: D3's `345px` Featured card did not fit cleanly alongside the top bar and floating bottom dock in `390–430px` viewport height.
+- Added `(min-height: 600px)` to `isWideD3` (and `@media (max-width: 767px), (max-height: 599px)`) so sideways phones fall back cleanly to the existing compact cards / UP NEXT layout while tablets (`1024×768`, `800×1280`), laptops (`1280×720`), desktops (`1440×900`), and TVs (`1920×1080`) all keep D3.
+
+#### Verification (`KL-LEGAL`, Local Example Data Only — Zero Live API Calls)
+- **Guardrails vs live `main` (`500fab18`):** `fetch(` `5 → 5`, `backdrop-filter` `61 → 61`, `AudioContext`/WebGL/SVG lighting `0`, `_orig`/`_prev` `2 → 2`, balanced `PREVIEW_ONLY` markers (`2/2`, `0` leaks on strip; footer & `#legal-modal` intact after strip), CSS braces balanced (`6366/6366`), `node --check` **PASS** on both preview & stripped builds.
+- **Playwright checks (`0` page errors, `0px` horizontal overflow):**
+  - `390×844` Phone C2 & Board view: exact short legal footer below `#list` and clear of dock, opens `#legal-modal` from both footer & Settings (`0px` modal overflow, all required sections verified), closes cleanly, C2 unchanged (`hasC2: true`, `hasD3: false`).
+  - `844×390` & `932×430` Sideways phones (live & no-live): D3 cleanly off (`hasD3: false`), clean Cards / UP NEXT fallback, footer visible below `#list`, `0px` overflow.
+  - `1920×1080` TV D3: D3 active (`hasD3: true`), legal footer sits `14px` clear above the floating dock, `#legal-modal` opens cleanly (`526px` wide, crisp opaque surface).
+
+---
+
 ### `KL-TV-B` — Done (2026-12-30)
 - **Status:** DONE
 - **Base:** `ag-preview` at `38884f1` (`KL-UP-B`)
