@@ -29,3 +29,10 @@ Matt, Dec 31: options 4 (edge rails) and 5 (tug-of-war split) are his favorites,
 - **B:** option 4's dark card and rails plus option 3's state glow as a soft outer glow or border only: gold for a close game, violet for an upset, green for a heavy favorite. The card body stays dark.
 - **C:** option 5's split plus option 3's state glow. This is the bold one.
 Rules: scores stay readable on Dark, OLED and Daylight (report contrast); the glow is subtle on phones and never flashes; finals go neutral when Spoiler Shield is on; respect the Motion Dial and reduced motion. Fix option 5's empty middle on the TV blowout card in A and C. Mockups only, with no index.html change. List them under "Options for Matt" in PROGRESS.md with a recommendation.
+
+## KL-GAME-R: Clutch Kick refinement mockups (queued after KL-COLOR-R)
+Matt picked option 5, Clutch Kick, on Dec 31 to replace the Tetris block game. Make 3 variations, each as a phone and a TV mockup in `handoff/mockups/KL-GAME-R/`:
+- **A, Stadium night:** the field and posts in the featured or favorite team's colors, with a big scoreboard-style kick counter.
+- **B, Clean arcade:** a flat, bright, minimal look that's fastest to read on a phone.
+- **C, Broadcast:** framed like a TV kick replay, with a distance and wind graphic and a "Good!" banner.
+Each one shows: the one-button controls (aim, then power) on phone tap and TV remote OK; scoring and difficulty, with distance going up after makes and a streak or best score saved on the device only; and wind taken from weather the board already loaded, falling back to calm when there's none (no new weather calls). Keep it original, with no copied game names or looks. Respect reduced motion. Mockups only, with no index.html change. Put a recommendation under "Options for Matt" in PROGRESS.md.

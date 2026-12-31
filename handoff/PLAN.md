@@ -11,7 +11,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 - Order within a phase is a suggestion. Scoreboard Deploy assigns tasks one at a time in NEXT.md.
 
 ## Pending picks (Matt)
-- KL-GAME: 5 game options delivered Dec 31 (41e5c91), sent to Matt 9:20 AM ET. Waiting on his pick; then KL-GAME-R, then KL-GAME-B.
+- KL-GAME: Matt picked option 5, Clutch Kick (Dec 31, 9:16 AM ET). Next is KL-GAME-R (spec in LOOK-PICKS.md). Assign it as NEXT right after KL-COLOR-R passes audit; then KL-GAME-B.
 - KL-COLOR: Matt picked 4 + 5 with 3's aura. KL-COLOR-R (3 mixes) assigned Dec 31, 9:20 AM ET; his pick among the mixes comes next.
 
 ## Phase 0: Key Lime finish (ends with v2.11 ready for Matt's live approval)
@@ -24,7 +24,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-UP-B | Build phone upcoming tiles: C2 with importance order (LOOK-PICKS.md) | 🟡 | Done Dec 30 (38884f1), passed audit |
 | KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md), plus desktop/TV ear-tab row gap, full-width Recent results in Board view, slightly less desktop bottom padding | 🟡 | Done Dec 30 (1dba00f), passed audit |
 | KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -R → -B, options delivered Dec 31 (332d253); Matt likes 4+5 with 3's aura; KL-COLOR-R assigned Dec 31 |
-| KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B, options delivered Dec 31 (41e5c91), passed audit; waiting on Matt's pick |
+| KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B, options delivered Dec 31 (41e5c91), passed audit; Matt picked 5 Clutch Kick, KL-GAME-R queued after KL-COLOR-R |
 | KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK] |
 
 ## Phase 1: Modules (no visible change)
