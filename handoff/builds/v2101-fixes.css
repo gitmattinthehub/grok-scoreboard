@@ -1,0 +1,284 @@
+/* ===== v2.10.1 Jumbotron phone layout hotfix — score + logo first, drop secondary when tight ===== */
+/* Root causes:
+   1) .jb-bar is a 3-col grid (minmax(0,1fr) auto minmax(0,1fr)); on narrow phones the side tracks shrink below their nowrap content, which paints over the center group.
+   2) .jb-match was switched to overflow:visible (v2.9 logo-clip fix) and has min-height:0, so on short landscape heroes it shrinks and logos/names/records spill onto the linescore.
+   3) .jb-rail-rows has min-height:0 and overflow visible, so short rail tiles collapse the rows to 0 height and the team rows paint over the header, badges, and play-by-play. Rail headers also wrap, eating the remaining height.
+*/
+
+@media (max-width: 760px) {
+  #jb-root .jb-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #jb-root .jb-bar::-webkit-scrollbar { display: none; }
+  #jb-root .jb-bar-g {
+    position: static;
+    transform: none;
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+  #jb-root .jb-bar-l,
+  #jb-root .jb-bar-c,
+  #jb-root .jb-bar-r { justify-self: auto; }
+  #jb-root .jb-bar-r { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  #jb-root .jb-brand { display: none; }
+  #jb-root .jb-bar { gap: 4px; padding-left: 6px; padding-right: 6px; }
+  #jb-root .jb-bar-g { gap: 4px; }
+  #jb-root .jb-bar .jb-seg button,
+  #jb-root .jb-bar .jb-btn { padding: 3px 4px; font-size: 10px; }
+  #jb-root .jb-bar .jb-ico { width: 24px; height: 26px; }
+  #jb-root .jb-bar .jb-exit-split { margin: 0; }
+}
+
+/* Short / landscape phones: drop tracker + secondary hero widgets, keep logo + score */
+@media (max-height: 560px) {
+  #jb-root .jb-tile:not(.is-rail) .jb-field,
+  #jb-root .jb-tile:not(.is-rail) .jb-wp,
+  #jb-root .jb-tile:not(.is-rail) .jb-leads,
+  #jb-root .jb-tile:not(.is-rail) .jb-play {
+    display: none !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-match {
+    min-height: min-content;
+    flex: 1 1 auto;
+    overflow: hidden;
+    align-items: center;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-team {
+    overflow: hidden;
+    max-height: none;
+    justify-content: center;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-hud {
+    flex: none;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+}
+@media (max-height: 480px) {
+  #jb-root .jb-tile:not(.is-rail) .jb-ls { display: none !important; }
+  #jb-root .jb-tile:not(.is-rail) .jb-logo,
+  #jb-root .jb-tile:not(.is-rail) .jb-mono {
+    width: clamp(36px, min(12cqi, 28cqh), 72px);
+    height: clamp(36px, min(12cqi, 28cqh), 72px);
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-sc {
+    font-size: clamp(32px, min(12cqi, 34cqh), 72px);
+  }
+}
+
+/* Narrow or short displays: rail tiles become a clean 3-row stack; drop tracker, leaders, pbp */
+@media (max-width: 960px), (max-height: 560px) {
+  #jb-root .jb-rail {
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-content: start;
+  }
+  #jb-root .jb-rail.r-1 { grid-template-rows: minmax(0, 1fr); }
+  #jb-root .jb-rail.r-2 { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  #jb-root .jb-rail.r-3 { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  #jb-root .jb-tile.is-rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    min-height: 0;
+    overflow: hidden;
+    padding: 4px 8px;
+  }
+  #jb-root .jb-tile.is-rail .jb-tv { display: none; }
+  #jb-root .jb-tile.is-rail .jb-hud,
+  #jb-root .jb-tile.is-rail .jb-rail-extra,
+  #jb-root .jb-tile.is-rail .jb-field,
+  #jb-root .jb-tile.is-rail .jb-play {
+    display: none !important;
+  }
+  #jb-root .jb-tile.is-rail .jb-thdr {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding-bottom: 3px;
+  }
+  #jb-root .jb-tile.is-rail .jb-thdr-l,
+  #jb-root .jb-tile.is-rail .jb-thdr-r {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  #jb-root .jb-tile.is-rail .jb-thdr-l { flex: 1 1 auto; overflow: hidden; }
+  #jb-root .jb-tile.is-rail .jb-thdr-r { flex: 0 0 auto; }
+  #jb-root .jb-tile.is-rail .jb-alert,
+  #jb-root .jb-tile.is-rail .jb-radar-jb {
+    flex: 0 0 auto;
+    position: static;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-rows {
+    flex: 1 1 auto;
+    min-height: min-content;
+    overflow: hidden;
+    justify-content: center;
+    gap: 3px;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-row {
+    flex: 0 0 auto;
+    min-height: 0;
+    position: relative;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-row .jb-logo,
+  #jb-root .jb-tile.is-rail .jb-rail-row .jb-mono {
+    width: 20px;
+    height: 20px;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-row .jb-tnm {
+    font-size: 13px;
+    line-height: 1.1;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-row .jb-sc {
+    font-size: 20px;
+    line-height: 1;
+  }
+  #jb-root .jb-tile.is-rail .jb-lg,
+  #jb-root .jb-tile.is-rail .jb-clk,
+  #jb-root .jb-tile.is-rail .jb-tv,
+  #jb-root .jb-tile.is-rail .jb-alert {
+    font-size: 10px;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-row .jb-sc {
+    flex: 0 0 auto;
+    margin-left: auto;
+    position: static;
+  }
+}
+
+
+/* ===== v2.10.1 card header: one crisp row, score first ===== */
+#list .game.rt > .rt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  margin-bottom: 4px;
+  padding-top: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+#list .game.rt > .rt-top > .rt-lg {
+  flex: 0 0 auto;
+  min-width: 1.8em;
+  max-width: 48%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#list .game.rt > .rt-top > .hz-mom-chip,
+#list .game.rt > .rt-top > .jb-radar-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#list .game.rt > .rt-top > .rt-tr {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+#list .game.rt > .rt-top .tv-pill {
+  flex: 0 1 auto;
+  min-width: 2.4em;
+  max-width: 8.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#list .game.rt > .rt-top .rt-badge,
+#list .game.rt > .rt-top .watch-btn,
+#list .game.rt > .rt-top .gp-btn {
+  flex: 0 0 auto;
+}
+#list .game.rt > .rt-top .watch-btn,
+#list .game.rt > .rt-top .gp-btn {
+  width: 26px;
+  height: 26px;
+}
+/* Duplicate upset: ear tab already says UPSET */
+#list .game.rt:has(> .smart-tab-row .smart-pill.sp-upset) > .rt-top > .jb-radar-pill.is-upset,
+#list .game.rt:has(> .smart-tab-row .smart-pill.sp-upset) > .rt-top .upset-pill,
+#list .game.rt:has(> .smart-pill.sp-upset) > .rt-top > .jb-radar-pill.is-upset {
+  display: none !important;
+}
+
+/* Score priority on main cards */
+#list .game.rt.live .rt-score {
+  font-size: 2.28rem;
+  font-weight: 950;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  line-height: .95;
+}
+#list .game.rt.live .rt-row:not(.dim) .rt-score {
+  color: #ffffff;
+}
+#list .game.rt.live .rt-row.dim .rt-score {
+  color: #cbd5e1;
+  opacity: .78;
+}
+@media (max-width: 430px) {
+  #list .game.rt > .rt-top { margin-bottom: 3px; gap: 5px; }
+  #list .game.rt.live .rt-score { font-size: 2.2rem; }
+  #list .game.rt { padding-top: 8px; }
+}
+
+/* Jumbotron phone: tighter top padding so logos + score lead */
+@media (max-width: 960px), (max-height: 560px) {
+  #jb-root .jb-tile { padding-top: 6px; }
+  #jb-root .jb-tile .jb-thdr { padding-bottom: 3px; }
+  #jb-root .jb-tile:not(.is-rail) .jb-sc {
+    font-weight: 950;
+    letter-spacing: -.04em;
+  }
+  #jb-root .jb-tile.is-rail .jb-rail-row .jb-sc {
+    font-weight: 950;
+    font-size: 22px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  #list .game.rt:not(:has(> .smart-tab-row .smart-pill.sp-upset)) > .rt-top:has(> .jb-radar-pill) > .rt-lg .rt-wx,
+  #list .game.rt > .rt-top:has(> .hz-mom-chip) > .rt-lg .rt-wx { display: none; }
+  #list .game.rt > .rt-top > .jb-radar-pill { max-width: none; flex: 0 1 auto; }
+}
+
+
+@media (max-width: 480px) {
+  #list .game.rt > .rt-top:has(> .jb-radar-pill),
+  #list .game.rt > .rt-top:has(> .hz-mom-chip) { gap: 3px; }
+  #list .game.rt > .rt-top:has(> .jb-radar-pill) > .rt-tr,
+  #list .game.rt > .rt-top:has(> .hz-mom-chip) > .rt-tr { gap: 3px; }
+  #list .game.rt > .rt-top:has(> .jb-radar-pill) .rt-badge,
+  #list .game.rt > .rt-top:has(> .hz-mom-chip) .rt-badge { padding-left: 5px; padding-right: 5px; letter-spacing: .01em; }
+  #list .game.rt > .rt-top:has(> .jb-radar-pill) .tv-pill,
+  #list .game.rt > .rt-top:has(> .hz-mom-chip) .tv-pill { padding-left: 4px; padding-right: 4px; min-width: 0; }
+  #list .game.rt > .rt-top > .jb-radar-pill { padding-left: 5px; padding-right: 5px; flex-shrink: 1; }
+}
+
+
+/* ===== v2.10.1 drop redundant NBA court bar; keep MARKET bar ===== */
+#list .game.rt[data-card-sport="nba"] > .v3-court { display: none !important; }
+
