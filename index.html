@@ -32436,7 +32436,7 @@ document.addEventListener('click', e => {
   if (!FEATURES || !FEATURES.clutchKick) return;
 
   const STORAGE_KEY = 'sb-clutch-kick-v1';
-  const HISTORY_MAX = 10;
+  const HISTORY_MAX = 12;
   const TARGET_LOW = 0.51;
   const TARGET_HIGH = 0.75;
   const TARGET_MID = 0.63;
@@ -32630,15 +32630,18 @@ document.addEventListener('click', e => {
       persisted.history.push(made ? 1 : 0);
       if (persisted.history.length > HISTORY_MAX) persisted.history.shift();
       const n = persisted.history.length;
-      if (n >= 3) {
+      if (n >= 5) {
         const rate = persisted.history.reduce((a, b) => a + b, 0) / n;
-        if (rate > 0.74) {
-          persisted.skill = clamp(persisted.skill + 0.095, 0.02, 0.98);
+        const err = rate - TARGET_MID;
+        let step = 0;
+        if (rate > TARGET_HIGH) {
+          step = clamp(err * 0.038, 0, 0.010);
         } else if (rate < TARGET_LOW) {
-          persisted.skill = clamp(persisted.skill - 0.085, 0.02, 0.98);
+          step = clamp(err * 0.072, -0.020, 0);
         } else {
-          persisted.skill = clamp(persisted.skill + (rate - TARGET_MID) * 0.05, 0.02, 0.98);
+          step = clamp(err * 0.022, -0.005, 0.005);
         }
+        persisted.skill = clamp(persisted.skill + step, 0.02, 0.98);
       }
       persist();
     }
@@ -32946,13 +32949,13 @@ document.addEventListener('click', e => {
       const m = Math.max(0, runMakes || 0);
       const spInfo = SPOT_META[spot] || SPOT_META.middle;
 
-      // Segment 1 (0-15 makes): wide adaptive band (51-75%; ~25ms skilled settles ~70-74%)
-      let aimWindow = lerp(0.58, 0.098, s);
-      let aimSpeed = lerp(0.44, 1.98, s);
-      let powerWindow = lerp(0.52, 0.114, s);
-      let powerSpeed = lerp(0.48, 2.08, s);
-      let windScale = lerp(0.18, 1.30, s);
-      let gustSigma = lerp(0.03, 0.73, Math.pow(clamp((s - 0.22) / 0.76, 0, 1), 0.74));
+      // Segment 1 (0-15 makes): bounded adaptive band (floor 0.02 -> ~70-74% sloppy; cap 0.98 -> ~68-70% skilled)
+      let aimWindow = lerp(0.41, 0.145, s);
+      let aimSpeed = lerp(0.73, 1.82, s);
+      let powerWindow = lerp(0.385, 0.165, s);
+      let powerSpeed = lerp(0.75, 1.92, s);
+      let windScale = lerp(0.30, 1.18, s);
+      let gustSigma = lerp(0.12, 0.58, Math.pow(clamp((s - 0.18) / 0.80, 0, 1), 1.15));
       let angleFactor = spInfo.angleTight;
 
       // Hard ramp endpoints: make 40 (<50% skilled) -> make 60 (~10% skilled, never 0%)
@@ -35234,7 +35237,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-FIX2</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-FIX3</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });

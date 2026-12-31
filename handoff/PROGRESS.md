@@ -2,6 +2,52 @@
 
 ## Completed Tasks
 
+### `KL-GAME-FIX3` — Done (2026-12-31)
+- **Status:** DONE (adaptive skill floor, cap & gentle step fix verified offline over 10-run settling sessions with zero live API calls)
+- **Base:** `ag-preview` at `88b6494` (`KL-GAME-FIX2`)
+- **Final `index.html` Metadata (verified via final script right before handoff):**
+  - **Preview build:** `2,024,224` bytes · `37,081` lines · SHA-256 `24b2f88ad81fde250c51336057482bcd74116440a62b9121563ed6fbb65708bd`
+  - **`PREVIEW_ONLY`-stripped build:** `2,022,949` bytes · `37,045` lines · SHA-256 `438bbdc2d678326e99592b935484525853ca90669e9348bb6a722a5e7cab6374`
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`
+  - **Strike rule (`3` total misses), post-15 ramp (`t40`/`t60`), legal footer/modal, and `KL-COLOR-B` preserved untouched.**
+- **Fix Completed:**
+  - **Bounded pre-15 skill floor & cap (`getAttemptParams`):** Calibrated the pre-15 lerp endpoints (`aimWindow 0.41 → 0.145`, `aimSpeed 0.73 → 1.82`, `powerWindow 0.385 → 0.165`, `powerSpeed 0.75 → 1.92`, `windScale 0.30 → 1.18`, `gustSigma 0.12 → 0.58`) so a skilled (`~25 ms`) player stays around **69.8–72.3%** even at the `0.98` skill cap (never dropping to `48–50%`), and a sloppy (`~190 ms`) player stays at **65.6–66.9%** even at the `0.02` skill floor (never shooting up to `85–91%`).
+  - **Gentle `adaptDifficulty` aimed at `63%` (`HISTORY_MAX = 12`, `n >= 5`):** Bounded per-kick steps to `+0.010` max up / `−0.020` max down outside `51–75%` and `±0.005` inside, so one hot or cold run can never throw skill to an extreme (an Average player going 13-for-13 only moves from `0.48 → 0.570`, keeping their pre-15 rate at **51.8%** instead of crashing to `33–36%`).
+  - **Post-15 ramp untouched:** Smooth interpolation from each player's own make-15 parameters to `t40` (`~30–32%` at make 40) and `t60` (`~10–13%` at make 60 and `60+`, never `0%`).
+
+#### Scripted Multi-Run & Floor/Cap Playtest Results (Real Browser Engine — Offline)
+
+**1. Back-to-Back 10 Runs — Settled Pre-15 Make Rate (Runs 5–10, 30 sessions each, 800 kicks/model cell):**
+
+| Player Type | Weather | Settled Live Rate (Runs 5–10) | Avg Settled Skill | Model Rate at Settled Skill | Target |
+|---|---|---:|---:|---:|---|
+| Skilled (`~25 ms`) | Wind 8 mph | **71.7%** | `0.961` | **71.6%** | 51–75% |
+| Skilled (`~25 ms`) | Calm 0 mph | **73.8%** | `0.972` | **69.8%** | 51–75% |
+| Average (`~85 ms`) | Wind 8 mph | **67.6%** | `0.459` | **65.1%** | 51–75% |
+| Average (`~85 ms`) | Calm 0 mph | **66.3%** | `0.459` | **63.8%** | 51–75% |
+| Sloppy (`~190 ms`) | Wind 8 mph | **57.3%** | `0.055` | **65.0%** | 51–75% |
+| Sloppy (`~190 ms`) | Calm 0 mph | **58.2%** | `0.059` | **62.6%** | 51–75% |
+
+**2. Model Pre-15 Make Rate at Skill Floor (`0.02`) and Skill Cap (`0.98`) (800 kicks/cell):**
+
+| Player Type | Wind 8 mph — Floor (`0.02`) | Wind 8 mph — Cap (`0.98`) | Calm 0 mph — Floor (`0.02`) | Calm 0 mph — Cap (`0.98`) |
+|---|---:|---:|---:|---:|
+| Skilled (`~25 ms`) | 100.0% | **69.8%** | 100.0% | **72.3%** |
+| Average (`~85 ms`) | 99.8% | 15.8% | 99.1% | 16.5% |
+| Sloppy (`~190 ms`) | **65.6%** | 2.8% | **66.9%** | 4.9% |
+
+**3. Hot-Streak Resilience & Post-15 Tail Check (800 kicks/cell):**
+- **Average player after 13-for-13 hot streak:** `skill = 0.570` → pre-15 make rate **51.8%** (stays inside `51–75%`).
+- **Skilled at Cap (`0.98`) post-15 curve:**
+  - Wind 8 mph: `m14=71.6%`, `m15=72.9%`, `m16=66.4%`, `m20=66.3%`, `m40=32.4%`, `m60=12.4%`, `m75=13.4%`
+  - Calm 0 mph: `m14=70.9%`, `m15=68.9%`, `m16=65.0%`, `m20=59.3%`, `m40=30.5%`, `m60=10.3%`, `m75=10.8%`
+- **Make `14 → 15 → 16` zero-cliff check:** Average `69.3% → 62.9% → 63.4%` · Sloppy `62.1% → 64.5% → 58.6%`.
+
+- **Guardrails & Offline Verification (Zero Live API Calls):**
+  - `node --check`: PASS on preview (`2/2`) & stripped (`2/2`); CSS braces balanced (`6440/6440`); `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `tetris` = `0`; `PREVIEW_ONLY` = `2/2` (`0` leaks); `0` console/page errors.
+
+---
+
 ### `KL-GAME-FIX2` — Done (2026-12-31)
 - **Status:** DONE (all 4 audit fixes + dead `spotOpen` fix verified offline with zero live API calls)
 - **Base:** `ag-preview` at `3ddbf81` (`KL-GAME-FIX`)
