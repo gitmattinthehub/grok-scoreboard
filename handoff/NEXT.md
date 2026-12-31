@@ -1,22 +1,20 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-GAME-R
-Written by: Scoreboard Deploy, Dec 31, 2026, 9:35 AM ET
+Task id: KL-COLOR-B
+Written by: Scoreboard Deploy, Dec 31, 2026, 10:05 AM ET
 
-KL-COLOR-R passed the audit (3 mixes x phone + TV, no index.html change, no API calls, TV blowout gap fixed, Spoiler Shield final neutral). The 3 mixes are with Matt; do NOT build any color mix until NEXT.md says so.
+KL-GAME-R passed the audit (3 looks x phone + TV, no index.html change, no API calls, no empty bands, adaptive curve explained). The 3 Clutch Kick looks are with Matt; do NOT build any Clutch Kick look until NEXT.md says so.
 
-## Main job: KL-GAME-R Clutch Kick refinement mockups (mockups only, do not build)
-Follow the "KL-GAME-R" section of `handoff/LOOK-PICKS.md` on the `handoff` branch exactly. Short version:
-- 3 looks: **A** Stadium night, **B** Clean arcade, **C** Broadcast. Each as one phone portrait (390x844) and one 75-inch TV (1920x1080) mockup.
-- Show in each: one-button aim-then-power controls (phone tap + TV remote OK), scoring, distance rising after makes, streak/best saved on device only, wind only from weather the board already loaded (calm when none, no new weather calls).
-- Adaptive difficulty: keep make rate in 51-75%, adjust gradually from the last 5-10 kicks (distance, wind, aim window, power-meter speed), never obvious or sudden, skill level saved on device only. Explain the curve in the notes for all 3.
-- Football only. Keep the engine sport-agnostic in the notes; do NOT mock up other sports.
-- Original names and looks, no copied games. Respect reduced motion. Vivid, contrasty, no pastel, no overlapping text, no large empty bands (the Option 3 gap issue from KL-GAME-OPT).
-Save to `handoff/mockups/KL-GAME-R/` on `ag-preview` (names like `A-phone.png`). List them under "Options for Matt" in PROGRESS.md with your recommendation.
+## Main job: KL-COLOR-B, build color Mix B (Matt locked it Dec 31)
+Follow the "KL-COLOR-B" section of `handoff/LOOK-PICKS.md` on the `handoff` branch exactly. Source: `handoff/mockups/KL-COLOR-R/` mixB phone + TV. Short version:
+- Dark card body, thick team-color side rails, win-chance bar, soft outer state glow from odds already loaded (gold = close game, violet = upset, green = big favorite). No odds loaded: no glow, rails still show team colors.
+- Scores readable on Dark, OLED and Daylight. Glow subtle on phones, never flashes. Finals go neutral under Spoiler Shield. Respect the Motion Dial and reduced motion. Dark teams use the existing color lift.
+- Replace r5's gradient card background cleanly; do not layer a new one on top. No monkey-patching (`_orig`/`_prev` wrappers); bolt into existing adapters/FEATURES flags.
+- Works with the C2 phone tiles, the D3 TV layout and Board view. Score and logos stay first on every tile; no overlapping text, no empty corners.
 
 ## Check
-No index.html changes. No API calls; all data in the mockups is example data.
+No new API calls (no new recurring endpoints). Keep the legal footer and About & Legal panel intact. Preview-only UI stays inside `PREVIEW_ONLY` markers. `node --check` the inline scripts. Check at 390x844, 360x800 and 1920x1080 with saved or example data; save one screenshot each to `handoff/mockups/KL-COLOR-B/`.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview` and push to draft pull request #5 (never merge it). Make the final commit `[DROP] KL-GAME-R`.
+Update `handoff/PROGRESS.md` on `ag-preview` and push to draft pull request #5 (never merge it). Make the final commit `[DROP] KL-COLOR-B`.
