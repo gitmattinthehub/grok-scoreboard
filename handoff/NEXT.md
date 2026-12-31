@@ -1,25 +1,23 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-GAME-FIX4
-Written by: Scoreboard Deploy, Dec 31, 2026, 2:45 PM ET
+Task id: KL-QA
+Written by: Scoreboard Deploy, Dec 31, 2026, 2:55 PM ET
 
-KL-GAME-FIX3 (4cbcf61) fixes the endpoints. I replayed it with real controls (8 back-to-back runs per player) and modeled it (800 kicks per point). These pass: skilled at the 0.98 cap makes 71-74% before 15 makes; sloppy at the 0.02 floor makes about 68% (live runs 8/14). Adapt only counts pre-15 kicks. Post-15 is unchanged (skilled 34% at 40 and 12.5% at 60). node --check passes. No new fetch calls, no `_orig`/`_prev`, no console errors, and the PREVIEW_ONLY badge is in place. One item is left. No new look and no new features.
+KL-GAME-FIX4 (1a40665) passed. I replayed it with real controls from a fresh save (skilled 8 runs, average 18 runs, sloppy 22 runs over two seeds). Pre-15 make rates: skilled 75.6%, average 69.7%, sloppy 54.8%, so the gap is about 20 points. Fresh players hit the cap or floor within their first run. Old saves load as settled. Post-15 ramp unchanged (34% at 40, 12.5% at 60). 3-miss end, 3 x combo scoring and all three kick spots check out, with 0 violations. node --check passes. No new fetch calls, no `_orig`/`_prev`, no console errors. **Clutch Kick tuning is final now. Do not change difficulty, strikes, scoring or the ramp.**
 
-**Strike rule, the post-15 ramp, and the pre-15-only history are final. The floor and cap endpoints change per item 2 (Matt, 2:28 PM).** Keep them exactly as built.
+This is the last task before v2.11 Key Lime goes to Matt for live approval tonight. Football Clutch Kick only; new sport games are v2.12 Loki. No new look and no new features.
 
-## Fix
-1. **Skill moves too slowly from the 0.5 starting value, so new players sit outside 51-75% for several runs.** The steps are now so small (+0.010 max up, -0.020 max down, per kick) that it takes about 50 kicks to reach the cap or floor. Every new user plays these first runs:
-   - **Skilled** (25 ms, fresh): **45/47 = 96%** before 15 makes over runs 1-3 (15/15, 15/15, 15/17). Skill only reached 0.98 in run 4. After that, 42/57 = 74%, which is good.
-   - **Sloppy** (190 ms, fresh): **4/19 = 21%** in runs 2-6 while skill crawled down from 0.46 to 0.08. It only reached the floor in run 7 (then 8/14 = 57%).
-   - **Average** (85 ms): this is OK overall (55/74 = 74%) but swings from 0/3 to 15/15 between runs.
-   Fix it so a fresh player gets into 51-75% within about the first 10-15 kicks, while a settled player still can't be thrown to an end by one hot or cold run. Suggested way (check it yourself): base the step size on the player's lifetime pre-15 kick count instead of one fixed step. Use big steps at first (for example up to +/-0.08 per kick when the rate is outside the band, starting at n >= 3), then shrink them toward the current gentle steps by about 30-40 lifetime kicks. Store the lifetime count in the existing `sb-clutch-kick-v1` save. If an old save has no count, treat it as settled and use gentle steps. A two-sided version is fine too, for example "3 straight early misses or makes move skill faster".
+## Do
+1. **Tracer-over-stencil nit (carried from KL-GAME-B):** the ball tracer draws over the stencil/team lettering. Draw it under, or clip it, so the text stays readable. No other visual changes.
+2. **PREVIEW_ONLY sweep:** every preview badge, simulator, debug hook and test helper sits inside `PREVIEW_ONLY` markers. Strip them and confirm the stripped build has no "KL-GAME-FIX", "preview", or badge text showing, and that both builds pass `node --check` on every inline script.
+3. **Live constants:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`. Bump the service worker cache key to a new v2.11 value so phones pick up the update. Make sure the old v2.10 caches get cleaned up on activate.
+4. **Upgrade path:** load with saved v2.10 localStorage keys (scoreboardSettings-v1, scoreboardFavorites, scoreboardWatched-v1, sb-notif-prefs-v2, sb-jellybean-prefs-v1, hiddenSports-v1, sportOrder-v1, and any old Tetris best-score key). Settings and favorites carry over with no errors. The old Tetris key is safely ignored or migrated.
+5. **Legal:** the legal footer line and the About & Legal panel are present in the stripped build. Sources & credits and Privacy still match what the build loads.
+6. **CHANGELOG:** add concise v2.11 Key Lime notes (what's new: Clutch Kick, Color Mix B, C2 phone tiles, D3 TV layout, legal) plus lessons learned from the Clutch Kick tuning rounds.
+7. **Hygiene:** no duplicate timers or loops after opening and closing Clutch Kick, Settings and About 10 times. No horizontal overflow at 390x844, 360x800, 844x390, 1440x900, 1920x1080. Use saved fixtures only, with no live ESPN, Open-Meteo, Polymarket or TheSportsDB calls.
 
-2. **Bigger skill gap (Matt, Dec 31, 2:28 PM): "I'd like the skill gap to be a bit bigger, I'm sure we'll have more towards the skilled side."** Right now skilled (71-74%) and sloppy (about 68%) land almost the same. Spread them across the whole 51-75% band once skill settles, before 15 makes: skilled (about 25 ms error) about 73-75%, average (about 85 ms) about 60-66%, sloppy (about 190 ms) about 51-55%. Do this by narrowing how far the adaptive skill can help or hurt (move the floor and cap toward the middle) so the player's own timing matters more. Nobody settles below 51% or above 75%. Keep the post-15 ramp as built.
-
-## Check
-Also report the settled pre-15 make rate for skilled, average and sloppy, and show the gap.
-Use a fresh save (skill 0.5) and run your scripted skilled, average and sloppy players for 8 back-to-back runs. Report the pre-15 make rate for runs 1-2, runs 3-4 and runs 5-8, plus the kick number where each player first enters 51-75% (over a rolling 10 kicks). Also report the hot-streak case (a settled average player going 13 for 13, then the next run). node --check. No new API calls, no monkey-patching, and keep the FEATURES flags and PREVIEW_ONLY markers.
+No new API calls, no monkey-patching, and keep the FEATURES flags and registerSport adapters.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX4`. KL-QA comes next. Key Lime ships tonight with football Clutch Kick only; the new sport games moved to v2.12 Loki (Matt, 2:29 PM).
+Update `handoff/PROGRESS.md` on `ag-preview` with what you checked, the preview and stripped build sizes and SHA-256 hashes, and the new cache key. Push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-QA`. After that, Scoreboard Deploy runs the full release test before Matt sees it.
