@@ -63,4 +63,4 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | — | Backend (caching, alerts, sync): built with Matt only after the look is nailed | 🟠 | (Matt + Deploy) |
 
 ## Queued for the next release (after Key Lime)
-- Mini game sport versions on the shared Clutch Kick engine: basketball free throw, hockey shootout, soccer penalty, baseball home run derby (Matt asked Dec 31). Mocked up in KL-GAME-R.
+- Mini game sport versions on the shared Clutch Kick engine: basketball free throw, hockey shootout, soccer penalty, baseball home run derby (Matt asked Dec 31). Only after the football look is nailed.
