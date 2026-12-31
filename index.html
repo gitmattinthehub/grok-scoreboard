@@ -6776,16 +6776,8 @@ header{
   border-bottom-color:var(--elev-card-lip)!important;
   box-shadow:var(--elev-hdr-shadow)!important;
 }
-#list .game.rt:not(.fb-impact-block):not(.fb-impact-to){
-  border-top-color:var(--elev-card-top)!important;
-  border-bottom-color:var(--elev-card-lip)!important;
-  box-shadow:var(--elev-card-shadow),0 10px 22px -6px color-mix(in srgb,var(--a,#38bdf8) var(--ug,14%),transparent),0 10px 22px -6px color-mix(in srgb,var(--b,#38bdf8) var(--ug,14%),transparent)!important;
-}
-html[data-theme="daylight"] #list .game.rt:not(.fb-impact-block):not(.fb-impact-to){
-  box-shadow:var(--elev-card-shadow)!important;
-}
-html[data-effects="off"] #list .game.rt:not(.fb-impact-block):not(.fb-impact-to){
-  box-shadow:var(--elev-card-shadow)!important;
+#list .game.rt:not([data-kl-st]):not(.fb-impact-block):not(.fb-impact-to){
+  box-shadow:var(--elev-card-shadow);
 }
 .uf-evcard,
 .bxk-evcard,
@@ -9804,24 +9796,11 @@ html[data-theme="daylight"] #list .time-window {
   text-shadow: none !important;
 }
 
-/* 6. VIVID SATURATED TEAM-COLOR GAME CARDS (Readable Across a Room!) */
+/* 6. GAME CARD STRUCTURE (Surface colors & side rails handled cleanly by KL-COLOR-B Mix B below) */
 #list .game.rt {
   position: relative;
   padding: 11px 13px 11px 13px;
   border-radius: 18px;
-  background:
-    radial-gradient(76% 125% at 0% 42%, color-mix(in srgb, var(--a, #38bdf8) 44%, transparent) 0%, color-mix(in srgb, var(--a, #38bdf8) 14%, transparent) 48%, transparent 74%),
-    radial-gradient(76% 125% at 100% 62%, color-mix(in srgb, var(--b, #38bdf8) 44%, transparent) 0%, color-mix(in srgb, var(--b, #38bdf8) 14%, transparent) 48%, transparent 74%),
-    linear-gradient(170deg, #162238 0%, #0E1626 54%, #0A101D 100%) !important;
-  border: 1px solid rgba(255, 255, 255, .17) !important;
-  border-top-color: rgba(255, 255, 255, .26) !important;
-  border-bottom-color: rgba(0, 0, 0, .86) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .15),
-    0 6px 16px rgba(0, 0, 0, .54),
-    0 16px 34px -12px rgba(0, 0, 0, .78),
-    0 0 22px -10px color-mix(in srgb, var(--a, #38bdf8) 42%, transparent),
-    0 0 22px -10px color-mix(in srgb, var(--b, #38bdf8) 42%, transparent) !important;
   transition: transform 200ms cubic-bezier(.22, 1, .36, 1), border-color 180ms ease, box-shadow 200ms ease !important;
 }
 /* Keep logos, scores, headers & odds above perimeter weather FX layer */
@@ -9842,36 +9821,10 @@ html[data-theme="daylight"] #list .time-window {
   position: relative;
   z-index: 2;
 }
-#list .game.rt.live {
-  border-color: rgba(248, 113, 113, .44) !important;
-  border-top-color: rgba(254, 202, 202, .34) !important;
-}
-#list .game.rt.fav {
-  border-color: rgba(250, 204, 21, .62) !important;
-}
 #list .game.rt:hover {
   transform: translate3d(0, -3px, 0) scale(1.005);
-  border-color: rgba(255, 255, 255, .30) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .20),
-    0 12px 28px rgba(0, 0, 0, .64),
-    0 20px 42px -12px rgba(0, 0, 0, .82) !important;
 }
 #list .game.rt:active { transform: translate3d(0, 0, 0) scale(.992); }
-html[data-theme="oled"] #list .game.rt {
-  background:
-    radial-gradient(74% 120% at 0% 42%, color-mix(in srgb, var(--a, #38bdf8) 38%, transparent) 0%, transparent 72%),
-    radial-gradient(74% 120% at 100% 62%, color-mix(in srgb, var(--b, #38bdf8) 38%, transparent) 0%, transparent 72%),
-    linear-gradient(175deg, #101624 0%, #050811 100%) !important;
-}
-html[data-theme="daylight"] #list .game.rt {
-  background:
-    radial-gradient(70% 115% at 0% 42%, color-mix(in srgb, var(--a, #0284c7) 24%, transparent) 0%, transparent 70%),
-    radial-gradient(70% 115% at 100% 62%, color-mix(in srgb, var(--b, #0284c7) 24%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
-  border: 1px solid rgba(15, 23, 42, .16) !important;
-  box-shadow: inset 0 1px 0 #ffffff, 0 5px 14px rgba(15, 23, 42, .08), 0 12px 26px -12px rgba(15, 23, 42, .16) !important;
-}
 
 /* Single Ultra-Slim Top Metadata Rail (max 28-32px, flex-nowrap, NEVER wraps) */
 #list .game.rt .rt-top {
@@ -11018,40 +10971,10 @@ html[data-kl-view="board"] #list > .live-spotlight > article.game[data-kl-span="
   html[data-kl-view="board"] #list > .live-spotlight > article.game[data-kl-span="60"] { grid-column: span 60 !important; }
 }
 
-/* 2. TOP PRIORITY — BOLD, VIVID, SATURATED TEAM COLORS & CRISP CONTRAST */
+/* 2. TOP PRIORITY — CRISP CARD SPACING & HIGH-CONTRAST TEXT TOKENS (Surface handled cleanly by KL-COLOR-B Mix B below) */
 #list .game.rt {
   padding: var(--kl-pad) !important;
   border-radius: 16px !important;
-  background:
-    radial-gradient(84% 132% at 0% 38%, color-mix(in srgb, var(--a, #38bdf8) 56%, transparent) 0%, color-mix(in srgb, var(--a, #38bdf8) 22%, transparent) 46%, transparent 74%),
-    radial-gradient(84% 132% at 100% 66%, color-mix(in srgb, var(--b, #38bdf8) 56%, transparent) 0%, color-mix(in srgb, var(--b, #38bdf8) 22%, transparent) 46%, transparent 74%),
-    linear-gradient(168deg, #16233C 0%, #0D1628 52%, #080E1C 100%) !important;
-  border: 1px solid rgba(255, 255, 255, .20) !important;
-  border-top-color: rgba(255, 255, 255, .32) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .18),
-    0 8px 20px rgba(0, 0, 0, .62),
-    0 0 26px -10px color-mix(in srgb, var(--a, #38bdf8) 52%, transparent),
-    0 0 26px -10px color-mix(in srgb, var(--b, #38bdf8) 52%, transparent) !important;
-}
-html[data-theme="oled"] #list .game.rt {
-  background:
-    radial-gradient(82% 128% at 0% 38%, color-mix(in srgb, var(--a, #38bdf8) 50%, transparent) 0%, transparent 72%),
-    radial-gradient(82% 128% at 100% 66%, color-mix(in srgb, var(--b, #38bdf8) 50%, transparent) 0%, transparent 72%),
-    linear-gradient(175deg, #0E1525 0%, #04070F 100%) !important;
-}
-html[data-theme="daylight"] #list .game.rt {
-  background:
-    radial-gradient(78% 122% at 0% 38%, color-mix(in srgb, var(--a, #0284c7) 30%, transparent) 0%, transparent 70%),
-    radial-gradient(78% 122% at 100% 66%, color-mix(in srgb, var(--b, #0284c7) 30%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #edf2f7 100%) !important;
-  border: 1px solid rgba(15, 23, 42, .20) !important;
-}
-#list .game.rt .rt-row {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--rc, #38bdf8) 24%, rgba(6, 10, 22, .42)) 0%, rgba(6, 10, 22, .18) 76%, transparent 100%) !important;
-}
-#list .game.rt .rt-row.kl-lead {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--rc, #38bdf8) 38%, rgba(12, 20, 38, .50)) 0%, rgba(255, 255, 255, .07) 100%) !important;
 }
 #list .game.rt .rt-lg { color: #F1F5F9 !important; }
 #list .game.rt .rt-name small { color: #DCE6F4 !important; font-weight: 760 !important; }
@@ -11442,60 +11365,251 @@ html[data-theme="daylight"] .kl-ta-segs button { color: #334155; background: #f1
 html[data-theme="daylight"] .kl-ta-segs button.on { background: #0284c7; color: #ffffff; border-color: #0369a1; }
 html[data-theme="daylight"] #kl-suggest-bar { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
 html[data-theme="daylight"] .kl-sug-no { color: #334155; border-color: rgba(15, 23, 42, .20); }
-/* ===== v2.11 "Key Lime" r5 — Silky Studio Gradients, Zero Cut-Offs & Pinned Grid Parity ===== */
+/* ===== KL-COLOR-B — Color Mix B (Locked by Matt, Dec 31) =====
+   Clean replacement of r5 full-card gradients:
+   - Jet-dark obsidian card body (white in Daylight) for max bar-distance score contrast
+   - Thick team-color side rails (left = Away --a, right = Home --b; dark-team lift via klVibrantTeamHex)
+   - Sculpted proportional win-chance bar with 50% center marker
+   - Calm outer state border/glow ONLY from loaded odds (Gold = close, Violet = upset, Green = big fav)
+   - No odds loaded -> no glow, rails keep team colors; Spoiler Shield finals -> flat neutral slate
+   - Subtle on phones, NEVER flashes, honors Motion Dial & prefers-reduced-motion */
 
-/* 1. VIVID DIAGONAL DUAL-TEAM CARD GRADIENTS (KL-FIX1)
-      Away (--a) sweeps richly from top-left, Home (--b) sweeps richly from bottom-right
-      so team colors pop at >= v2.10 strength with zero muddy center seam and crisp scores. */
-#list .game.rt {
-  background:
-    radial-gradient(112% 92% at 10% 10%, color-mix(in srgb, var(--a, #38bdf8) 74%, transparent) 0%, color-mix(in srgb, var(--a, #38bdf8) 38%, transparent) 42%, transparent 74%),
-    radial-gradient(112% 92% at 90% 92%, color-mix(in srgb, var(--b, #38bdf8) 72%, transparent) 0%, color-mix(in srgb, var(--b, #38bdf8) 36%, transparent) 42%, transparent 74%),
-    linear-gradient(168deg, #131F36 0%, #0A1222 52%, #060B16 100%) !important;
-  border: 1px solid rgba(255, 255, 255, .19) !important;
-  border-top-color: color-mix(in srgb, var(--a, #38bdf8) 58%, rgba(255, 255, 255, .34)) !important;
-  border-bottom-color: color-mix(in srgb, var(--b, #38bdf8) 48%, rgba(0, 0, 0, .80)) !important;
+#list .game.rt,
+#list .game.rt[data-evt] {
+  background: linear-gradient(180deg, #10182b 0%, #080d18 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, .16) !important;
+  border-left: 6px solid var(--a, #38bdf8) !important;
+  border-right: 6px solid var(--b, #38bdf8) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .20),
-    inset 3px 0 0 color-mix(in srgb, var(--a, #38bdf8) 82%, transparent),
-    inset -3px 0 0 color-mix(in srgb, var(--b, #38bdf8) 82%, transparent),
-    0 8px 22px rgba(0, 0, 0, .62),
-    0 0 24px -10px color-mix(in srgb, var(--a, #38bdf8) 46%, transparent),
-    0 0 24px -10px color-mix(in srgb, var(--b, #38bdf8) 46%, transparent) !important;
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 10px 24px rgba(0, 0, 0, .62) !important;
 }
-html[data-theme="oled"] #list .game.rt {
-  background:
-    radial-gradient(108% 88% at 10% 10%, color-mix(in srgb, var(--a, #38bdf8) 64%, transparent) 0%, color-mix(in srgb, var(--a, #38bdf8) 30%, transparent) 42%, transparent 74%),
-    radial-gradient(108% 88% at 90% 92%, color-mix(in srgb, var(--b, #38bdf8) 62%, transparent) 0%, color-mix(in srgb, var(--b, #38bdf8) 28%, transparent) 42%, transparent 74%),
-    linear-gradient(175deg, #0D1526 0%, #050811 54%, #020409 100%) !important;
+#list .game.rt:hover {
+  border-top-color: rgba(255, 255, 255, .28) !important;
+  border-bottom-color: rgba(255, 255, 255, .24) !important;
 }
-html[data-theme="daylight"] #list .game.rt {
-  background:
-    radial-gradient(106% 86% at 10% 10%, color-mix(in srgb, var(--a, #0284c7) 34%, transparent) 0%, color-mix(in srgb, var(--a, #0284c7) 14%, transparent) 44%, transparent 74%),
-    radial-gradient(106% 86% at 90% 92%, color-mix(in srgb, var(--b, #0284c7) 32%, transparent) 0%, color-mix(in srgb, var(--b, #0284c7) 12%, transparent) 44%, transparent 74%),
-    linear-gradient(180deg, #ffffff 0%, #edf2f7 100%) !important;
+html[data-theme="oled"] #list .game.rt,
+html[data-theme="oled"] #list .game.rt[data-evt] {
+  background: linear-gradient(180deg, #090e1a 0%, #03050a 100%) !important;
+  border-color: rgba(255, 255, 255, .14) !important;
+  border-left: 6px solid var(--a, #38bdf8) !important;
+  border-right: 6px solid var(--b, #38bdf8) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 10px 24px rgba(0, 0, 0, .82) !important;
+}
+html[data-theme="daylight"] #list .game.rt,
+html[data-theme="daylight"] #list .game.rt[data-evt] {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1.5px solid rgba(15, 23, 42, .16) !important;
+  border-left: 6px solid var(--a, #0284c7) !important;
+  border-right: 6px solid var(--b, #0284c7) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 5px 14px rgba(15, 23, 42, .08), 0 10px 22px -10px rgba(15, 23, 42, .14) !important;
 }
 
-/* Luminous team-tinted row sheen fading cleanly into dark right-hand score zone */
+/* Dark inner score rows so white scores read at ~19.8:1 Dark / ~20.4:1 OLED / ~17.9:1 Daylight */
 #list .game.rt .rt-row {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--rc, #38bdf8) 24%, rgba(6, 10, 22, .22)) 0%, rgba(6, 10, 22, .10) 68%, transparent 100%) !important;
+  background: #060a14 !important;
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  border-radius: 10px;
 }
 #list .game.rt .rt-row.kl-lead {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--rc, #38bdf8) 38%, rgba(12, 20, 38, .28)) 0%, rgba(255, 255, 255, .05) 76%, transparent 100%) !important;
+  background: #080e1c !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+}
+html[data-theme="oled"] #list .game.rt .rt-row {
+  background: #03050a !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+}
+html[data-theme="oled"] #list .game.rt .rt-row.kl-lead {
+  background: #050912 !important;
+  border-color: rgba(255, 255, 255, .15) !important;
 }
 html[data-theme="daylight"] #list .game.rt .rt-row {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--rc, #0284c7) 14%, rgba(255, 255, 255, .72)) 0%, rgba(255, 255, 255, .24) 100%) !important;
+  background: #f8fafc !important;
+  border: 1px solid rgba(15, 23, 42, .10) !important;
 }
 html[data-theme="daylight"] #list .game.rt .rt-row.kl-lead {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--rc, #0284c7) 22%, rgba(255, 255, 255, .90)) 0%, rgba(255, 255, 255, .42) 100%) !important;
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, .18) !important;
+}
+html[data-theme="daylight"] #list .game.rt .rt-row.dim .rt-name small {
+  color: #334155 !important;
+}
+/* Suppress legacy frosted top-glare & breathing pseudo-overlay so Mix B card body stays crisp jet-dark (or pure white in Daylight) and NEVER flashes */
+#list .game.rt::before,
+#list .game.rt.live::before {
+  background: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  opacity: 0 !important;
 }
 
-/* Matching silky outer-to-center studio gradient on Jumbotron tiles (no muddy center clash) */
+/* Soft outer state border/glow ONLY (card body stays dark; NEVER flashes) */
+#list .game.rt[data-kl-st="close"],
+#list .game.rt[data-evt][data-kl-st="close"] {
+  border-top: 2px solid rgba(250, 204, 21, .86) !important;
+  border-bottom: 2px solid rgba(250, 204, 21, .86) !important;
+  box-shadow:
+    0 0 0 1px rgba(250, 204, 21, .30),
+    0 0 18px -2px rgba(250, 204, 21, .32),
+    0 10px 24px rgba(0, 0, 0, .64) !important;
+}
+#list .game.rt[data-kl-st="upset"],
+#list .game.rt[data-evt][data-kl-st="upset"] {
+  border-top: 2px solid rgba(192, 132, 252, .92) !important;
+  border-bottom: 2px solid rgba(192, 132, 252, .92) !important;
+  box-shadow:
+    0 0 0 1px rgba(168, 85, 247, .38),
+    0 0 22px -2px rgba(168, 85, 247, .40),
+    0 10px 24px rgba(0, 0, 0, .64) !important;
+}
+#list .game.rt[data-kl-st="heavy"],
+#list .game.rt[data-evt][data-kl-st="heavy"] {
+  border-top: 2px solid rgba(52, 211, 153, .84) !important;
+  border-bottom: 2px solid rgba(52, 211, 153, .84) !important;
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, .28),
+    0 0 18px -2px rgba(16, 185, 129, .30),
+    0 10px 24px rgba(0, 0, 0, .64) !important;
+}
+
+/* Subtle glow on phones (<640px) so cards never bleed into neighbors */
+@media (max-width: 639px) {
+  #list .game.rt[data-kl-st="close"],
+  #list .game.rt[data-evt][data-kl-st="close"] {
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, .32), 0 0 10px -2px rgba(250, 204, 21, .26), 0 6px 14px rgba(0, 0, 0, .55) !important;
+  }
+  #list .game.rt[data-kl-st="upset"],
+  #list .game.rt[data-evt][data-kl-st="upset"] {
+    box-shadow: 0 0 0 1px rgba(192, 132, 252, .38), 0 0 11px -2px rgba(168, 85, 247, .30), 0 6px 14px rgba(0, 0, 0, .55) !important;
+  }
+  #list .game.rt[data-kl-st="heavy"],
+  #list .game.rt[data-evt][data-kl-st="heavy"] {
+    box-shadow: 0 0 0 1px rgba(52, 211, 153, .30), 0 0 10px -2px rgba(16, 185, 129, .24), 0 6px 14px rgba(0, 0, 0, .55) !important;
+  }
+}
+
+/* Daylight crisp outer state borders & gentle tinted elevation */
+html[data-theme="daylight"] #list .game.rt[data-kl-st="close"],
+html[data-theme="daylight"] #list .game.rt[data-evt][data-kl-st="close"] {
+  border-top: 2px solid #d97706 !important;
+  border-bottom: 2px solid #d97706 !important;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, .24), 0 6px 16px -3px rgba(217, 119, 6, .22), 0 6px 14px rgba(15, 23, 42, .08) !important;
+}
+html[data-theme="daylight"] #list .game.rt[data-kl-st="upset"],
+html[data-theme="daylight"] #list .game.rt[data-evt][data-kl-st="upset"] {
+  border-top: 2px solid #7c3aed !important;
+  border-bottom: 2px solid #7c3aed !important;
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, .26), 0 6px 16px -3px rgba(124, 58, 237, .24), 0 6px 14px rgba(15, 23, 42, .08) !important;
+}
+html[data-theme="daylight"] #list .game.rt[data-kl-st="heavy"],
+html[data-theme="daylight"] #list .game.rt[data-evt][data-kl-st="heavy"] {
+  border-top: 2px solid #059669 !important;
+  border-bottom: 2px solid #059669 !important;
+  box-shadow: 0 0 0 1px rgba(5, 150, 105, .24), 0 6px 16px -3px rgba(5, 150, 105, .20), 0 6px 14px rgba(15, 23, 42, .08) !important;
+}
+
+/* Motion Dial OFF & prefers-reduced-motion: drop glow blur, keep calm crisp state border */
+html[data-motion="off"] #list .game.rt[data-kl-st],
+html[data-motion="off"] #list .game.rt[data-evt][data-kl-st],
+html[data-motion="off"] .c2-tile[data-kl-st],
+html[data-motion="off"] .d3-tile[data-kl-st] {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .54) !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #list .game.rt[data-kl-st],
+  #list .game.rt[data-evt][data-kl-st],
+  .c2-tile[data-kl-st],
+  .d3-tile[data-kl-st] {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .54) !important;
+    transition: none !important;
+  }
+}
+/* Mix B glow is calm and NEVER flashes: suppress continuous inner breathing wash on cards */
+#list .game.rt:not(.jb-pin-pop):not(.jb-jump-flash) > .hz-fx > .hz-breath {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+/* Finals go completely neutral when Spoiler Shield is ON (zero team rails, zero glow) */
+#list .game.rt.jb-spoiler-hidden,
+#list .game.rt[data-evt].jb-spoiler-hidden {
+  background: linear-gradient(180deg, #131b2c 0%, #0a101d 100%) !important;
+  border: 1.5px solid #475569 !important;
+  border-left: 6px solid #475569 !important;
+  border-right: 6px solid #475569 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .52) !important;
+  transition: none !important;
+}
+html[data-theme="oled"] #list .game.rt.jb-spoiler-hidden,
+html[data-theme="oled"] #list .game.rt[data-evt].jb-spoiler-hidden {
+  background: linear-gradient(180deg, #0b101b 0%, #04070e 100%) !important;
+  border-color: #334155 !important;
+  border-left-color: #334155 !important;
+  border-right-color: #334155 !important;
+}
+html[data-theme="daylight"] #list .game.rt.jb-spoiler-hidden,
+html[data-theme="daylight"] #list .game.rt[data-evt].jb-spoiler-hidden {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  border-color: #94a3b8 !important;
+  border-left-color: #94a3b8 !important;
+  border-right-color: #94a3b8 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .08) !important;
+}
+
+/* Sculpted Mix B Win-Chance Bar (with 50% center tick; works on Cards & compact Board tiles) */
+#list .game.rt .rt-wpb,
+#list .game.rt .mp-bar {
+  position: relative;
+  height: 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, .20) !important;
+  overflow: hidden;
+}
+#list .game.rt .rt-wpb::after,
+#list .game.rt .mp-bar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, .72);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 2;
+}
+html[data-theme="daylight"] #list .game.rt .rt-wpb,
+html[data-theme="daylight"] #list .game.rt .mp-bar {
+  border-color: rgba(15, 23, 42, .20) !important;
+}
+/* Board View Mix B tuning: trimmer 5px side rails on compact tiles + sleek 6px win-chance bar */
+html[data-kl-view="board"] #list .game.rt {
+  border-left-width: 5px !important;
+  border-right-width: 5px !important;
+}
+html[data-kl-view="board"] #list .game.rt .mp-bar {
+  display: flex !important;
+  height: 6px !important;
+  margin-bottom: 5px !important;
+}
+html[data-kl-view="board"][data-kl-hide-odds="1"] #list .game.rt .mp-bar {
+  display: none !important;
+}
+html[data-theme="daylight"][data-kl-view="board"] #list .game.rt .mp-wrap {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, .12) !important;
+}
+html[data-theme="daylight"][data-kl-view="board"] #list .game.rt .mp-chip {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, .10) !important;
+}
+
+/* Matching Mix B dark body + thick team rails on Jumbotron tiles */
 #jb-root .jb-tile {
-  background:
-    radial-gradient(62% 112% at 8% 50%, var(--ca-bg, rgba(30, 41, 59, .48)) 0%, transparent 68%),
-    radial-gradient(62% 112% at 92% 50%, var(--ch-bg, rgba(30, 41, 59, .48)) 0%, transparent 68%),
-    linear-gradient(180deg, #131E34 0%, #0A1121 52%, #070C18 100%) !important;
+  background: linear-gradient(180deg, #10182b 0%, #070c18 100%) !important;
+  border-left: 6px solid var(--ca, #38bdf8) !important;
+  border-right: 6px solid var(--ch, #38bdf8) !important;
 }
 
 /* 2. ZERO CUT-OFF TEXT ON 390px PHONE BOARD TILES & FILTER BAR */
@@ -11841,7 +11955,7 @@ html[data-motion="off"] .v4-marquee.kl-c2.c2-glide { animation: none !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  border-radius: 19px;
+  border-radius: 17px;
   display: flex;
   flex-direction: column;
   justify-content: space-between !important;
@@ -11849,23 +11963,71 @@ html[data-motion="off"] .v4-marquee.kl-c2.c2-glide { animation: none !important;
   min-width: 0;
   color: #ffffff;
   cursor: pointer;
-  background: linear-gradient(115deg, var(--a, #1251dc) 0 49.5%, rgba(255, 255, 255, .74) 49.5%, rgba(255, 255, 255, .74) 50.2%, var(--h, #d51032) 50.2%) !important;
-  border: 1px solid rgba(255, 255, 255, .26);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .22);
+  background: linear-gradient(180deg, #10182b 0%, #080d18 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, .16);
+  border-left: 6px solid var(--a, #1251dc) !important;
+  border-right: 6px solid var(--h, #d51032) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .56), inset 0 1px 0 rgba(255, 255, 255, .10);
   transition: transform 140ms ease, box-shadow 140ms ease;
 }
 .v4-un-tile.c2-tile::before {
-  content: "";
-  position: absolute;
-  inset: 0 !important;
-  width: auto !important;
-  opacity: 1 !important;
-  pointer-events: none;
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .045) 0 2px, transparent 2px 13px) !important;
+  content: none !important;
 }
 .v4-un-tile.c2-tile > * { position: relative; z-index: 1; }
 .v4-un-tile.c2-tile:active { transform: scale(.985); }
 .v4-un-tile.c2-tile:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+.v4-un-tile.c2-tile.c2-small {
+  border-left-width: 5px !important;
+  border-right-width: 5px !important;
+}
+.v4-un-tile.c2-tile[data-kl-st="close"] {
+  border-top: 2px solid rgba(250, 204, 21, .84);
+  border-bottom: 2px solid rgba(250, 204, 21, .84);
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, .30), 0 0 10px -2px rgba(250, 204, 21, .26), 0 8px 18px rgba(0, 0, 0, .56);
+}
+.v4-un-tile.c2-tile[data-kl-st="upset"] {
+  border-top: 2px solid rgba(192, 132, 252, .88);
+  border-bottom: 2px solid rgba(192, 132, 252, .88);
+  box-shadow: 0 0 0 1px rgba(192, 132, 252, .36), 0 0 11px -2px rgba(168, 85, 247, .30), 0 8px 18px rgba(0, 0, 0, .56);
+}
+.v4-un-tile.c2-tile[data-kl-st="heavy"] {
+  border-top: 2px solid rgba(52, 211, 153, .82);
+  border-bottom: 2px solid rgba(52, 211, 153, .82);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, .28), 0 0 10px -2px rgba(16, 185, 129, .24), 0 8px 18px rgba(0, 0, 0, .56);
+}
+html[data-theme="oled"] .v4-un-tile.c2-tile {
+  background: linear-gradient(180deg, #090e1a 0%, #03050a 100%) !important;
+}
+html[data-theme="daylight"] .v4-un-tile.c2-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, .16);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .10), inset 0 1px 0 #ffffff;
+}
+html[data-theme="daylight"] .v4-un-tile.c2-tile[data-kl-st="close"] { border-top-color: #d97706; border-bottom-color: #d97706; }
+html[data-theme="daylight"] .v4-un-tile.c2-tile[data-kl-st="upset"] { border-top-color: #7c3aed; border-bottom-color: #7c3aed; }
+html[data-theme="daylight"] .v4-un-tile.c2-tile[data-kl-st="heavy"] { border-top-color: #059669; border-bottom-color: #059669; }
+html[data-theme="daylight"] .c2-tplate,
+html[data-theme="daylight"] .c2-snrow,
+html[data-theme="daylight"] .c2-stats,
+html[data-theme="daylight"] .c2-reason,
+html[data-theme="daylight"] .c2-chip:not(.c2-next) {
+  background: #f1f5f9 !important;
+  border-color: rgba(15, 23, 42, .12) !important;
+  color: #0f172a !important;
+}
+html[data-theme="daylight"] .c2-tplate b,
+html[data-theme="daylight"] .c2-snc b,
+html[data-theme="daylight"] .c2-chance { color: #0f172a !important; }
+html[data-theme="daylight"] .c2-tplate small,
+html[data-theme="daylight"] .c2-snc small,
+html[data-theme="daylight"] .c2-rp { color: #334155 !important; }
+html[data-theme="daylight"] .c2-rl { color: #b45309 !important; }
+html[data-theme="daylight"] .c2-mid {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: rgba(15, 23, 42, .24) !important;
+}
 
 .c2-line {
   display: flex;
@@ -12236,13 +12398,16 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* Shared D3 tile shell */
+/* Shared D3 tile shell (KL-COLOR-B Mix B: dark card body + thick 7px team-color side rails) */
 .d3-tile {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .20);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .16);
+  background: linear-gradient(180deg, #10182b 0%, #080d18 100%);
+  border: 1.5px solid rgba(255, 255, 255, .16);
+  border-left: 7px solid var(--a, #1d4ed8);
+  border-right: 7px solid var(--h, #b91c1c);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .10);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -12252,19 +12417,15 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
 }
 .d3-tile:hover {
   transform: translate3d(0, -2px, 0);
-  border-color: rgba(255, 255, 255, .34);
+  border-top-color: rgba(255, 255, 255, .30);
+  border-bottom-color: rgba(255, 255, 255, .28);
 }
 .d3-tile:focus-visible {
   outline: 2px solid #ffca3d;
   outline-offset: 2px;
 }
 .d3-tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 16px);
-  pointer-events: none;
-  z-index: 0;
+  content: none;
 }
 .d3-tile > * {
   position: relative;
@@ -12366,22 +12527,22 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
   max-width: 240px;
 }
 
-/* LEFT: Featured Game Card */
+/* LEFT: Featured Game Card (inherits Mix B dark body + 7px team rails) */
 .d3-feature {
-  border: 2px solid #ffca3d;
+  border-top: 2px solid #ffca3d;
+  border-bottom: 2px solid #ffca3d;
   padding: clamp(11px, 1vw, 16px) clamp(13px, 1.15vw, 18px);
   gap: clamp(8px, .7vw, 11px);
   justify-content: space-between;
   align-self: stretch;
-  background: linear-gradient(145deg, var(--a, #1d4ed8) 0 49.4%, rgba(255, 255, 255, .72) 49.4%, rgba(255, 255, 255, .72) 50.1%, var(--h, #b91c1c) 50.1%);
 }
 .d3-fcluster {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  background: rgba(7, 13, 29, .85);
-  border: 1px solid rgba(255, 255, 255, .18);
+  background: #060a14;
+  border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 16px;
   padding: clamp(10px, .95vw, 16px) clamp(10px, 1vw, 16px);
   gap: clamp(8px, .8vw, 12px);
@@ -12528,25 +12689,47 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
   padding-left: 6px;
 }
 
-/* Featured Win-Chance Bar (used on no-live upcoming hero) */
+/* Sculpted Mix B Win-Chance Bar (Featured & Group Cards when odds/WP are loaded) */
 .d3-wpbar {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
+}
+.d3-wpbar.is-card {
+  background: #060a14;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 9px;
+  padding: 5px 10px;
 }
 .d3-wpbar-lbl {
   display: flex;
   justify-content: space-between;
-  font-size: clamp(12px, .9vw, 15px);
+  gap: 6px;
+  font-size: clamp(11px, .84vw, 14px);
   font-weight: 850;
   color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
 }
+.d3-wpbar-lbl .d3-wpm { color: #ffe16b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .d3-wpbar-track {
+  position: relative;
   height: 10px;
   border-radius: 999px;
   overflow: hidden;
   display: flex;
   background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .22);
+}
+.d3-wpbar-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, .78);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .d3-wpbar-a { background: var(--a, #38bdf8); height: 100%; }
 .d3-wpbar-h { background: var(--h, #f87171); height: 100%; }
@@ -12725,13 +12908,12 @@ html[data-theme="daylight"] .d3-gh .d3-gt { color: #0f172a; }
 }
 html[data-theme="daylight"] .d3-gh small { color: #475569; }
 
-/* Right-side Live / Upcoming Grouped Card */
+/* Right-side Live / Upcoming Grouped Card (inherits Mix B dark body + 7px team rails) */
 .d3-card {
   flex: 1 1 auto;
   padding: clamp(10px, .9vw, 14px) clamp(12px, 1.1vw, 16px);
   justify-content: space-between;
   gap: 8px;
-  background: linear-gradient(115deg, var(--a, #1d4ed8) 0 49.5%, rgba(255, 255, 255, .64) 49.5%, rgba(255, 255, 255, .64) 50.1%, var(--h, #b91c1c) 50.1%);
 }
 
 /* Integrated Score + Period Panel — Mockup Fixes Applied!
@@ -12740,8 +12922,8 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
 .d3-qtable {
   display: grid;
   align-items: center;
-  background: rgba(7, 13, 29, .88);
-  border: 1px solid rgba(255, 255, 255, .14);
+  background: #060a14;
+  border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 14px;
   padding: 8px 12px 9px;
   column-gap: 6px;
@@ -12905,15 +13087,14 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
   grid-template-columns: minmax(180px, auto) minmax(0, 1fr);
   align-items: stretch;
   gap: 12px;
-  background: linear-gradient(110deg, var(--a, #1d4ed8) 0 49.5%, rgba(255, 255, 255, .56) 49.5%, rgba(255, 255, 255, .56) 50.1%, var(--h, #b91c1c) 50.1%);
 }
 .d3-railscore {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  background: rgba(7, 13, 29, .86);
-  border: 1px solid rgba(255, 255, 255, .14);
+  background: #060a14;
+  border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 12px;
   padding: 8px 12px;
   min-width: 0;
@@ -12971,7 +13152,8 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
   gap: 8px;
   font-size: clamp(11px, .85vw, 14px);
   font-weight: 800;
-  background: rgba(7, 13, 29, .78);
+  background: #060a14;
+  border: 1px solid rgba(255, 255, 255, .09);
   padding: 4px 9px;
   border-radius: 7px;
   color: #e2e8f0;
@@ -13006,9 +13188,109 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
   max-width: 100%;
 }
 
+/* KL-COLOR-B Mix B on D3: calm outer state glow/border ONLY (zero flashing) + Spoiler Shield neutral + OLED/Daylight */
+.d3-tile[data-kl-st="close"] {
+  border-top: 2px solid rgba(250, 204, 21, .86);
+  border-bottom: 2px solid rgba(250, 204, 21, .86);
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, .34), 0 0 22px -2px rgba(250, 204, 21, .34), 0 14px 30px rgba(0, 0, 0, .66);
+}
+.d3-tile[data-kl-st="upset"] {
+  border-top: 2px solid rgba(192, 132, 252, .92);
+  border-bottom: 2px solid rgba(192, 132, 252, .92);
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, .42), 0 0 26px -2px rgba(168, 85, 247, .44), 0 14px 30px rgba(0, 0, 0, .66);
+}
+.d3-tile[data-kl-st="heavy"] {
+  border-top: 2px solid rgba(52, 211, 153, .85);
+  border-bottom: 2px solid rgba(52, 211, 153, .85);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, .34), 0 0 22px -2px rgba(16, 185, 129, .34), 0 14px 30px rgba(0, 0, 0, .66);
+}
+/* Spoiler Shield ON -> D3 Final tile turns flat neutral slate (zero team rails, zero glow) */
+.d3-tile[data-jb-spoiler-reveal] {
+  background: linear-gradient(180deg, #131b2c 0%, #0a101d 100%) !important;
+  border: 1.5px solid #475569 !important;
+  border-left: 7px solid #475569 !important;
+  border-right: 7px solid #475569 !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .54) !important;
+}
+html[data-theme="oled"] .d3-tile {
+  background: linear-gradient(180deg, #090e1a 0%, #03050a 100%);
+}
+html[data-theme="oled"] .d3-fcluster,
+html[data-theme="oled"] .d3-qtable,
+html[data-theme="oled"] .d3-railscore,
+html[data-theme="oled"] .d3-wpbar.is-card,
+html[data-theme="oled"] .d3-bottommeta {
+  background: #03050a;
+}
+html[data-theme="daylight"] .d3-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, .16);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .10), inset 0 1px 0 #ffffff;
+}
+html[data-theme="daylight"] .d3-tile[data-kl-st="close"] { border-top-color: #d97706; border-bottom-color: #d97706; box-shadow: 0 0 0 1px rgba(217, 119, 6, .24), 0 8px 20px -2px rgba(217, 119, 6, .20); }
+html[data-theme="daylight"] .d3-tile[data-kl-st="upset"] { border-top-color: #7c3aed; border-bottom-color: #7c3aed; box-shadow: 0 0 0 1px rgba(124, 58, 237, .26), 0 8px 20px -2px rgba(124, 58, 237, .22); }
+html[data-theme="daylight"] .d3-tile[data-kl-st="heavy"] { border-top-color: #059669; border-bottom-color: #059669; box-shadow: 0 0 0 1px rgba(5, 150, 105, .24), 0 8px 20px -2px rgba(5, 150, 105, .20); }
+html[data-theme="daylight"] .d3-tile[data-jb-spoiler-reveal] {
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%) !important;
+  border-color: #94a3b8 !important;
+  border-left-color: #94a3b8 !important;
+  border-right-color: #94a3b8 !important;
+}
+html[data-theme="daylight"] .d3-fcluster,
+html[data-theme="daylight"] .d3-qtable,
+html[data-theme="daylight"] .d3-railscore,
+html[data-theme="daylight"] .d3-wpbar.is-card,
+html[data-theme="daylight"] .d3-reason,
+html[data-theme="daylight"] .d3-sit:not(.football),
+html[data-theme="daylight"] .d3-bottommeta,
+html[data-theme="daylight"] .d3-chip {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, .12);
+  color: #0f172a;
+}
+html[data-theme="daylight"] .d3-b2team b,
+html[data-theme="daylight"] .d3-b2score,
+html[data-theme="daylight"] .d3-qteam .d3-names b,
+html[data-theme="daylight"] .d3-total,
+html[data-theme="daylight"] .d3-qv,
+html[data-theme="daylight"] .d3-lines .d3-lt,
+html[data-theme="daylight"] .d3-lines .d3-lv,
+html[data-theme="daylight"] .d3-lines .d3-ls,
+html[data-theme="daylight"] .d3-rsrow b,
+html[data-theme="daylight"] .d3-rsrow strong,
+html[data-theme="daylight"] .d3-wpbar-lbl { color: #0f172a; }
+html[data-theme="daylight"] .d3-b2team small,
+html[data-theme="daylight"] .d3-qteam .d3-names small,
+html[data-theme="daylight"] .d3-qtable .d3-hd,
+html[data-theme="daylight"] .d3-lines .d3-lh,
+html[data-theme="daylight"] .d3-rsrow small,
+html[data-theme="daylight"] .d3-reason span,
+html[data-theme="daylight"] .d3-railinfo .d3-reason span { color: #475569; }
+html[data-theme="daylight"] .d3-b2score .d3-sc-num.lead { color: #020617; text-shadow: none; }
+html[data-theme="daylight"] .d3-b2score .d3-sc-num.dim { color: #64748b; opacity: 1; }
+html[data-theme="daylight"] .d3-b2score i { color: #94a3b8; }
+html[data-theme="daylight"] .d3-total.dim,
+html[data-theme="daylight"] .d3-rsrow strong.dim,
+html[data-theme="daylight"] .d3-sc-num.dim { color: #64748b; }
+html[data-theme="daylight"] .d3-lines .d3-cur { color: #92400e !important; background: rgba(245, 158, 11, .18); }
+html[data-theme="daylight"] .d3-field,
+html[data-theme="daylight"] .d3-sit.football { color: #ffffff; }
+html[data-theme="daylight"] .d3-field span,
+html[data-theme="daylight"] .d3-sit.football span { color: #ffffff; background: rgba(2, 6, 23, .76); }
+html[data-theme="daylight"] .d3-reason b,
+html[data-theme="daylight"] .d3-wpbar-lbl .d3-wpm { color: #b45309; }
+html[data-theme="daylight"] .d3-lines { background: #ffffff; border-color: rgba(15, 23, 42, .12); }
+html[data-theme="daylight"] .d3-total,
+html[data-theme="daylight"] .d3-lines .d3-ls { border-left-color: rgba(15, 23, 42, .18); }
+html[data-theme="daylight"] .d3-divider { background: rgba(15, 23, 42, .12); }
+html[data-theme="daylight"] .d3-b2clock { background: #e2e8f0; border-color: rgba(15, 23, 42, .14); color: #0f172a; }
+
 /* Card content toggles respected cleanly inside D3 */
-html[data-kl-hide-odds="1"] .d3-board .d3-odds { display: none !important; }
-html[data-kl-hide-wx="1"] .d3-board .d3-wx { display: none !important; }
+html[data-kl-hide-odds="1"] .d3-board .d3-odds,
+html[data-kl-hide-odds="1"] .d3-board .d3-wpbar { display: none !important; }
+html[data-kl-hide-wx="1"] .d3-board .d3-wx,
+html[data-kl-hide-weather="1"] .d3-board .d3-wx { display: none !important; }
 html[data-kl-hide-pbp="1"] .d3-board .d3-field,
 html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
 
@@ -13354,6 +13636,7 @@ const FEATURES = Object.freeze({
   tetris: true,
   jellybean: true,
   keyLime: true,
+  colorMixB: true,
   liveSimulator: IS_PREVIEW_BUILD,
 });
 
@@ -19677,6 +19960,42 @@ function klVibrantTeamHex(t){
   if(t&&t.alt){ const a=pick(t.alt); if(a.lum>=0.06) return a.lum>0.72?'#94a3b8':a.hex; }
   return '#64748b';
 }
+// KL-COLOR-B: Derive Mix B outer state glow strictly from already-loaded odds/win-prob (zero new API calls).
+// Returns { state: 'upset'|'heavy'|'close'|'', wpA, wpH, hasOdds }. When no odds are loaded -> state: '' (no glow).
+function klColorState(g, sp){
+  const empty={state:'',wpA:null,wpH:null,hasOdds:false};
+  if(!FEATURES.colorMixB||!g||g.state==='post'||!Array.isArray(g.teams)||g.teams.length<2) return empty;
+  const s=sp||g._laSport||sport;
+  if(s==='ufc'||s==='boxing'||s==='racing'||s==='pga') return empty;
+  let info=null;
+  try{ info=typeof rtWPInfo==='function'?rtWPInfo(g,s):null; }catch{}
+  if(!info||!Array.isArray(info.wp)||info.wp.length<2||info.src==='none') return empty;
+  const wpA=Math.max(1,Math.min(99,Math.round(info.wp[0]))), wpH=100-wpA;
+  const hi=Math.max(wpA,wpH);
+  let state='';
+  if(g.state==='in'){
+    let dog=-1;
+    try{ dog=typeof upsetDogIndex==='function'?upsetDogIndex(g,s):-1; }catch{}
+    const sa=parseFloat(g.teams[0].score), sh=parseFloat(g.teams[1].score);
+    const dogLeads=dog>=0&&Number.isFinite(sa)&&Number.isFinite(sh)&&(dog===0?sa>sh:sh>sa);
+    const dogFavNow=dog>=0&&(dog===0?wpA>=54:wpH>=54);
+    if(dogLeads||dogFavNow){
+      state='upset';
+    }else if(hi>=85){
+      state='heavy';
+    }else{
+      let crunch=false, rz=false;
+      try{ crunch=typeof isCrunchGame==='function'&&isCrunchGame(g,s); }catch{}
+      try{ rz=typeof isRedZoneGame==='function'&&isRedZoneGame(g); }catch{}
+      if(hi<=68||crunch||rz) state='close';
+    }
+  }else if(g.state==='pre'){
+    if(hi>=76) state='heavy';
+    else if(hi<=58) state='close';
+  }
+  return {state,wpA,wpH,hasOdds:true};
+}
+if(typeof registerFeature==='function') registerFeature('colorMixB',{classify:klColorState});
 function card(g){
   const cardSp=g._laSport||sport;
   if(cardSp==='ufc') return ufcCard(g);
@@ -19684,7 +20003,8 @@ function card(g){
   const fl=flashInfo(g);
   const [A,H]=g.teams, ca=klVibrantTeamHex(A), ch=klVibrantTeamHex(H);
   const accentColor=rtAccent(g);
-  const bg='linear-gradient(115deg,'+rtA(ca,.42)+' 0%,'+rtA(ca,.12)+' 42%,rgba(20,30,46,.80) 50%,'+rtA(ch,.12)+' 58%,'+rtA(ch,.42)+' 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))';
+  const bg='linear-gradient(180deg,#10182b 0%,#080d18 100%)';
+  const klSt=klColorState(g,cardSp);
   const favored=g.state==='pre'&&g.spread?(g.spread.toUpperCase().includes(g.teams[0].name)?g.teams[0]:g.teams[1]):null;
   const kh=kalshiHref(g);
   const laD=laDecor(g);
@@ -19760,7 +20080,7 @@ function card(g){
     +(wxProg.duskStage?' data-dusk-stage="'+wxProg.duskStage+'"':'')
   ):'';
   const wxProgHTML=(wxProg && (wxProg.wx || wxProg.duskStage))?wxProg.html:'';
-  return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+(sw>=75?' v3-sweat-hot':'')+(swPill?' has-smart-tab':'')+(jumboHTML?' v3-has-jumbo':'')+(fbImp?' '+fbImp.cls:'')+laD.cls+(laD.fxk&&laSlamCard?' la-slam':'')+'" data-gid="'+esc(cardSp+':'+g.id)+'" data-open="'+esc(g.id)+'" data-card-sport="'+esc(cardSp)+'"'+(evt?' data-evt="'+esc(evt)+'"':'')+wxProgAttrs+leadAttr+' data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="'+(laD.hat?'hat':'goal')+'"':'')+(laD.fxk&&laD.p6?' data-burst="pick6"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="'+(laSlamCard?'slam':'hr')+'"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
+  return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+(sw>=75?' v3-sweat-hot':'')+(swPill?' has-smart-tab':'')+(jumboHTML?' v3-has-jumbo':'')+(fbImp?' '+fbImp.cls:'')+laD.cls+(laD.fxk&&laSlamCard?' la-slam':'')+'" data-gid="'+esc(cardSp+':'+g.id)+'" data-open="'+esc(g.id)+'" data-card-sport="'+esc(cardSp)+'"'+(klSt.state?' data-kl-st="'+klSt.state+'"':'')+(evt?' data-evt="'+esc(evt)+'"':'')+wxProgAttrs+leadAttr+' data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="'+(laD.hat?'hat':'goal')+'"':'')+(laD.fxk&&laD.p6?' data-burst="pick6"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="'+(laSlamCard?'slam':'hr')+'"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
     +wxProgHTML+evtHTML+laD.layers+jumboHTML+'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[cardSp]?.label||SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+wxTop+'</span><span class="rt-tr">'+topRight+'</span></div>'+swPill
     +momentBanner+impBanner+rows+turfHTML+courtHTML+(turfHTML?'':wpHTML)
     +(sitLine&&!momentBanner?'<div class="live-line'+hudDupCls(g)+'" title="'+esc(sitLine)+'">'+(laPing(laD.cls)?'<i class="la-ping" aria-hidden="true"></i>':hot==='RED ZONE'?'<span class="ll-ico">🏈</span>':'')+'<span class="ll-txt">'+esc(sitLine)+'</span></div>':'')
@@ -27931,6 +28251,8 @@ document.addEventListener('click', e => {
     const ouLine = g.total ? ('O/U ' + g.total) : '';
     const oddsLine = [spLine, ouLine].filter(Boolean).join(' · ');
     const aria = esc(aNick + ' at ' + hNick + ', ' + upWhen(g.date) + '. ' + info.reason);
+    const klSt = (typeof klColorState === 'function') ? klColorState(g, sp) : { state: '' };
+    const klStAttr = klSt && klSt.state ? (' data-kl-st="' + klSt.state + '"') : '';
 
     if (opts.hero) {
       const topLeftTxt = opts.isTrulyNext
@@ -27948,7 +28270,7 @@ document.addEventListener('click', e => {
         ? '<div class="c2-line c2-bottom">' + (odChip || '<span></span>') + (wxChip || '') + '</div>'
         : '';
 
-      return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-hero" data-open="' + esc(g.id) + '" aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
+      return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-hero" data-open="' + esc(g.id) + '"' + klStAttr + ' aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
         + '<div class="c2-line c2-meta"><span class="' + topLeftCls + '" title="' + esc(tvFull || topLeftTxt) + '">' + esc(topLeftTxt) + '</span><span class="c2-chip c2-venue">' + esc(topRightTxt) + '</span></div>'
         + '<div class="c2-face">'
         +   '<div class="c2-ft">' + c2Logo(A, 76) + '<div class="c2-tplate"><b>' + esc(aNick) + (fav(A) ? ' <i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(aSub) + '</small></div></div>'
@@ -27964,7 +28286,7 @@ document.addEventListener('click', e => {
     // Small 2-col grid face-off tile (or full-width .c2-span2 if odd last tile)
     const leftChip = tv1 || dayText(g.date).replace(/,/g, '');
     const rightChip = spLine || (g.total ? 'O/U ' + g.total : '');
-    return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-small' + (opts.span2 ? ' c2-span2' : '') + '" data-open="' + esc(g.id) + '" aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
+    return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-small' + (opts.span2 ? ' c2-span2' : '') + '" data-open="' + esc(g.id) + '"' + klStAttr + ' aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
       + '<div class="c2-line c2-meta"><span class="c2-chip" title="' + esc(tvFull || leftChip) + '">' + esc(leftChip) + '</span>' + (rightChip ? '<span class="c2-chip c2-odds">' + esc(rightChip) + '</span>' : '') + '</div>'
       + '<div class="c2-smallteams">'
       +   c2Logo(A, 50)
@@ -34126,6 +34448,7 @@ document.addEventListener('click', e => {
     toggleMyNight,
     showPinnedToast,
     isSpoilerBlocked,
+    isSpoilerHidden: (sp, state, gid) => state === 'post' && isSpoilerBlocked(sp, gid),
     revealFinal,
     nextStartPhrase,
     syncNow: onPostRender,
@@ -34446,7 +34769,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-LEGAL</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-COLOR-B</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -35783,6 +36106,15 @@ document.addEventListener('click', e => {
     return out;
   }
 
+  function d3WpBarHTML(A, H, wpA, wpH, midLabel, isCard) {
+    return '<div class="d3-wpbar' + (isCard ? ' is-card' : '') + '">'
+      + '<div class="d3-wpbar-lbl"><span>' + esc(A.name) + ' ' + wpA + '%</span>'
+      + '<span class="d3-wpm">' + esc(midLabel || 'WIN PROBABILITY') + '</span>'
+      + '<span>' + esc(H.name) + ' ' + wpH + '%</span></div>'
+      + '<div class="d3-wpbar-track"><div class="d3-wpbar-a" style="width:' + wpA + '%"></div><div class="d3-wpbar-h" style="width:' + wpH + '%"></div></div>'
+      + '</div>';
+  }
+
   function renderFeaturedHTML(item, earliestUpTs) {
     const { g, sp } = item;
     const [A, H] = g.teams;
@@ -35795,6 +36127,7 @@ document.addEventListener('click', e => {
     const isLive = g.state === 'in';
     const isPre = g.state === 'pre';
     const spHidden = isSpoiler(sp, g.state, g.id);
+    const klSt = (!spHidden && typeof klColorState === 'function') ? klColorState(g, sp) : { state: '', hasOdds: false, wpA: null, wpH: null };
     const sa = isPre ? '' : (spHidden ? '••' : String(A.score ?? '0'));
     const sh = isPre ? '' : (spHidden ? '••' : String(H.score ?? '0'));
     const nA = +A.score || 0, nH = +H.score || 0;
@@ -35825,22 +36158,21 @@ document.addEventListener('click', e => {
         + '</div>'
         + '<div class="d3-b2clock">' + esc(isLive ? livePeriodClock(g, sp) : 'FINAL') + '</div>';
 
-    // Period linescore (for live/final) OR win-chance bar (for upcoming)
-    let subCluster = '';
-    if (isPre) {
+    // Mix B Win-Chance bar (when real odds/WP are loaded) + Period linescore (for live/final)
+    let wpCluster = '';
+    if (!spHidden && klSt.hasOdds) {
+      wpCluster = d3WpBarHTML(A, H, klSt.wpA, klSt.wpH, isPre ? 'WIN CHANCE' : 'WIN PROBABILITY', false);
+    } else if (isPre) {
       const wc = winChances(g);
-      if (wc) {
-        subCluster = '<div class="d3-wpbar">'
-          + '<div class="d3-wpbar-lbl"><span>' + esc(A.name) + ' ' + wc.a + '%</span><span>Win chance</span><span>' + esc(H.name) + ' ' + wc.h + '%</span></div>'
-          + '<div class="d3-wpbar-track"><div class="d3-wpbar-a" style="width:' + wc.a + '%"></div><div class="d3-wpbar-h" style="width:' + wc.h + '%"></div></div>'
-          + '</div>';
-      }
-    } else if (!spHidden) {
+      if (wc) wpCluster = d3WpBarHTML(A, H, wc.a, wc.h, 'WIN CHANCE', false);
+    }
+    let linesCluster = '';
+    if (!isPre && !spHidden) {
       const pl = periodLabels(g, sp);
       if (pl.showPeriods && pl.cols.length) {
         const cols = pl.cols.length > 6 ? pl.cols.slice(-5) : pl.cols;
         const gridCols = 'minmax(48px, auto) repeat(' + cols.length + ', minmax(0, 1fr)) minmax(42px, auto)';
-        subCluster = '<div class="d3-lines" style="grid-template-columns:' + gridCols + '">'
+        linesCluster = '<div class="d3-lines" style="grid-template-columns:' + gridCols + '">'
           + '<div class="d3-lh"></div>'
           + cols.map(c => '<div class="d3-lh' + (c.cur ? ' d3-cur' : '') + '">' + esc(c.lbl) + '</div>').join('')
           + '<div class="d3-lh">T</div>'
@@ -35853,6 +36185,7 @@ document.addEventListener('click', e => {
           + '</div>';
       }
     }
+    const subCluster = wpCluster + linesCluster;
 
     // Field bar (football live) or situation bar
     let sitHTML = '';
@@ -35868,6 +36201,7 @@ document.addEventListener('click', e => {
 
     return '<article class="d3-tile d3-feature' + (isPre ? ' is-up' : '') + '" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
+      + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
       + '<div class="d3-tmeta">' + statusBadge + '<div class="d3-meta-r">' + metaChips + '</div></div>'
@@ -35896,6 +36230,7 @@ document.addEventListener('click', e => {
     const isLive = g.state === 'in';
     const isPre = g.state === 'pre';
     const spHidden = isSpoiler(sp, g.state, g.id);
+    const klSt = (!spHidden && typeof klColorState === 'function') ? klColorState(g, sp) : { state: '', hasOdds: false, wpA: null, wpH: null };
     const sa = isPre ? '' : (spHidden ? '••' : String(A.score ?? '0'));
     const sh = isPre ? '' : (spHidden ? '••' : String(H.score ?? '0'));
     const nA = +A.score || 0, nH = +H.score || 0;
@@ -35946,6 +36281,10 @@ document.addEventListener('click', e => {
         + '</div>';
     }
 
+    const wpCardHTML = (!spHidden && klSt.hasOdds)
+      ? d3WpBarHTML(A, H, klSt.wpA, klSt.wpH, od || 'WIN CHANCE', true)
+      : '';
+
     const sitHTML = sit.text
       ? '<div class="d3-sit' + (sit.isFb && isLive ? ' football' : '') + '"><span>' + esc(sit.text) + '</span>' + (sit.right ? '<span class="d3-wx">' + esc(sit.right) + '</span>' : '') + '</div>'
       : '';
@@ -35960,10 +36299,12 @@ document.addEventListener('click', e => {
 
     return '<article class="d3-tile d3-card' + (span2 ? ' d3-span2' : '') + '" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
+      + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
       + '<div class="d3-tmeta">' + statusBadge + (tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '') + '</div>'
       + qtableHTML
+      + wpCardHTML
       + sitHTML
       + subMetaHTML
       + '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div>'
@@ -35979,6 +36320,7 @@ document.addEventListener('click', e => {
     const wx = g.indoor ? 'Indoor' : (g.weather || '');
     const isPre = g.state === 'pre';
     const spHidden = isSpoiler(sp, g.state, g.id);
+    const klSt = (!spHidden && typeof klColorState === 'function') ? klColorState(g, sp) : { state: '', hasOdds: false };
     const wc = isPre ? winChances(g) : null;
     const vA = isPre ? (wc ? wc.a + '%' : '—') : (spHidden ? '••' : String(A.score ?? '0'));
     const vH = isPre ? (wc ? wc.h + '%' : '—') : (spHidden ? '••' : String(H.score ?? '0'));
@@ -35995,6 +36337,7 @@ document.addEventListener('click', e => {
 
     return '<article class="d3-tile d3-rt" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
+      + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
       + '<div class="d3-railscore">'

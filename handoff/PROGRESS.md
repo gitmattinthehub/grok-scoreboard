@@ -2,6 +2,42 @@
 
 ## Completed Tasks
 
+### `KL-COLOR-B` — Done (2026-12-31)
+- **Status:** DONE (built directly into `index.html`, verified offline with zero live API calls)
+- **Base:** `ag-preview` at `6eb6c21` (`KL-GAME-R`)
+- **Final `index.html` Metadata (verified via `ls -l`, `wc -l`, `sha256sum` after final edit):**
+  - **Preview build:** `2,010,746` bytes · `36,606` lines · SHA-256 `7f9f8a5addd065f96fd00977b35a53c6a91bcbd7d0a3fcec13650510c5014e90`
+  - **`PREVIEW_ONLY`-stripped build:** `2,009,473` bytes · `36,570` lines · SHA-256 `9a73f05472d032de8178c6fe877e4f88625cd7369f6d77b6be2bc112dd006297`
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`
+  - **Legal footer & modal preserved outside `PREVIEW_ONLY`:** `#app-disclaimer` + `#legal-modal` intact
+- **What Changed (Matt's Locked Color Mix B — Clean Replacement of r5 Full-Card Gradients):**
+  1. **Replaced r3/r4/r5 full-card gradient backgrounds cleanly** (no stacked layers, legacy `#list .game.rt::before` white glare & continuous `.hz-breath` wash suppressed so card bodies stay jet-dark obsidian in Dark/OLED and crisp white in Daylight, and glow **never flashes**).
+  2. **Thick team-color side rails** (`6px` main Cards & C2 top tile, `5px` Board & C2 compact tiles, `7px` D3 TV tiles; left = Away `--a`, right = Home `--b`/`--h`) using existing dark-team lift (`klVibrantTeamHex`, e.g., PIT `#101820` → `#ffb612`, LV `#000000` → `#a5acaf`). Holiday `[data-evt]` specificity guarded so seasonal card borders never overwrite team side rails.
+  3. **Sculpted proportional win-chance bar with `50%` center marker** across Cards (`.rt-wpb` / `.mp-bar`), Board view (`.mp-bar`), C2 upcoming tiles, and D3 TV Featured & Group cards (`.d3-wpbar`, hidden automatically when no odds exist or when `Hide Odds` / Spoiler Shield is active).
+  4. **Calm outer state border/glow ONLY from already-loaded odds (`FEATURES.colorMixB` + `klColorState(g, sp)` registered via `registerFeature('colorMixB', ...)`):**
+     - **Gold (`data-kl-st="close"`)** = close game / crunch time / tight spread.
+     - **Violet (`data-kl-st="upset"`)** = live underdog lead (`upsetDogIndex`).
+     - **Green (`data-kl-st="heavy"`)** = heavy favorite (`≥72%` win chance).
+     - **No odds loaded (`data-kl-st` omitted):** zero glow and no win-chance bar; side rails still show team colors.
+     - **Phones (`<640px`):** tighter subtle outer glow spread so adjacent cards never bleed.
+     - **Motion Dial (`data-motion="off"`) & `prefers-reduced-motion`:** drops glow blur cleanly to a crisp static border.
+  5. **Spoiler Shield neutral finals across Cards, Board, and D3 TV:**
+     - Finals under Spoiler Shield flatten immediately (`transition: none`) to neutral slate rails (`#475569` Dark / `#334155` OLED / `#94a3b8` Daylight) with zero team rails and zero state glow.
+     - Also exposed `isSpoilerHidden` on `window.__jellybean` (fixing D3 TV's `isSpoiler()` helper so D3 TV finals now honor Spoiler Shield identically to Cards).
+  6. **Theme contrast polish (Dark, OLED, Daylight):**
+     - Verified high-contrast scores across Dark, OLED, and Daylight on Cards, Board, C2, and D3 TV (including Daylight D3 Featured `.d3-sc-num.lead`, `.d3-lines .d3-cur`, `.d3-sit.football` white-on-turf text, and Daylight trailing record `.rt-row.dim .rt-name small`).
+  7. **Preview-only badge updated** inside `PREVIEW_ONLY_START` / `PREVIEW_ONLY_END` to `v2.11 · Key Lime · KL-COLOR-B`.
+- **Guardrails & Offline Verification (Zero Live API Calls):**
+  - `node --check`: PASS on both preview (`2/2` scripts) and stripped (`2/2` scripts) builds.
+  - CSS braces balanced (`6431/6431`).
+  - `fetch(` = `5` (unchanged — zero new recurring calls), `backdrop-filter` = `61` (unchanged), `_orig`/`_prev` = `2` (unchanged — zero monkey-patching), `PREVIEW_ONLY` markers = `2/2` (`0` leaks after strip).
+  - Offline Playwright verification (all external requests intercepted locally, `0` console/page errors, `0px` horizontal overflow):
+    - `handoff/mockups/KL-COLOR-B/390x844-phone.png` (`228,365` bytes) — Dark live Cards (`BUF 21–24 KC` close gold, `CIN 20–17 PIT` upset violet, `LV 14–10 DEN` no-odds zero glow + lifted silver rail); also verified Daylight, OLED, Board, C2, Motion OFF, and Spoiler Shield neutral final (`rgb(71, 85, 105)`).
+    - `handoff/mockups/KL-COLOR-B/360x800-phone.png` (`210,651` bytes) — Small phone live Cards (`ov=0`, `0` errors).
+    - `handoff/mockups/KL-COLOR-B/1920x1080-tv.png` (`527,550` bytes) — 75" TV D3 layout with close gold Featured (`BUF 21–24 KC`), upset violet (`CIN 20–17 PIT`), no-odds zero-glow (`LV 14–10 DEN`), heavy green (`BOS 112–84 WAS`), close NHL (`NYR 3–2 NYI`), and Spoiler Shield neutral final (`DET–GB` rail tile); also verified TV Daylight & TV Board view.
+
+---
+
 ### `KL-GAME-R` — Done (2026-12-31)
 - **Status:** DONE (mockups only — zero changes to `index.html`, zero API calls, football only)
 - **Base:** `ag-preview` at `b47c42f` (`KL-COLOR-R`)
