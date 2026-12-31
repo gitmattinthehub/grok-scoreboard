@@ -1,0 +1,51 @@
+# Antigravity Preview Progress (`ag-preview`)
+
+## Completed Tasks
+
+### `KL-FIX1` — Done (2026-12-30)
+- **Status:** DONE
+- **Base moved in:** `handoff/builds/key-lime-r5.html` (`1,878,372` B, SHA-256 `a4a2827f...`) onto `ag-preview` as `index.html`, then patched for all 7 `KL-FIX1` items.
+- **Final build (`index.html` on `ag-preview`):**
+  - Preview: `1,888,288` bytes, `33,487` lines, SHA-256 `627107ddb9c41f188252b8e53c9e3f68e38f1033ece94a04bdba0ceb3f201a7c`
+  - Stripped (`PREVIEW_ONLY` removed): `1,887,018` bytes, `33,451` lines, SHA-256 `295cb66187177d8bee05fe96708787e6394eef7f456587920468d6d9c0848597`
+  - `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'` stay outside `PREVIEW_ONLY`.
+
+#### What `v2.11 · Key Lime` changed compared with live `v2.10 · Jellybean`
+- **Media Browse Bar & Layout:** Moved slate filters (`All / Live / Upcoming / Results / ★`), Time Window pills (`Any / Today / Tonight / Next 48h / Last 24h`), Smart Sort (`Smart / Closest / Soonest / High Score`), and `Cards | Board` view switch into a unified top browse bar; logo-only 32px sport dock; full-width `.time-window` headers; LCM grid row rebalancing (`rebalanceListRows`) to eliminate dead right-hand gutters.
+- **On-Device Personalization (`window.__klPersonal`, zero new APIs):** Catch-up line after ≥10 min away (reuses `#jb-slate-pulse`, respects Spoiler Shield), Card Content toggles (Betting / Weather / PBP everywhere including Jumbotron), Per-Team Alerts (`Every score` / `Big moments` / `Quiet`), 14-day decayed Learning Board (capped boost, never outranks pinned `★`), Suggest a Pin, per-sport filter + Detail tab memory (empty-Live fallback to `All`), Usual-time sport startup (only when `startupMode === 'defaultSport'`), Quieter Alerts (single master toggle + reset preserving pins/toggles/alerts).
+- **Visual & Interactive Polish:** Redesigned Game Detail screen (`.dp-logo-disc` hero + instant `.kl-dp-snap` Linescore / WP & Odds / Leaders from already-loaded data), matching Jumbotron (`Hero + Rail`, `Quad Wall 2×2`, `Isolate`, `Bar Clean`), GPU-composited Score Moments (honoring Motion Dial), outdoor Q1→Q4 snow/rain/dusk progression FX, dark-primary team color lift (`klVibrantTeamHex`), and expanded 11-shape block game (pending replacement in `KL-GAME`).
+
+#### Fixes Applied in `KL-FIX1`
+1. **Header overlap on phones (`h2.sec-live` vs `.smart-tab-row`):** Added `margin-bottom: 16px` on phones (`22px` on `≥640px`) for `h2.sec-live` and section/window headers preceding `.has-smart-tab` cards (scoped off Board view where ear tabs are hidden), plus `margin-top: 22px` between stacked `.has-smart-tab` cards on 1-col phones. Verified exact `14px` clear gap at `390×844` and `360×800` (`22px` at `1440×900` / `1920×1080`).
+2. **Same game shown twice (`UP NEXT` strip vs full card below):** Exposed shared pure helper `window.__v4UpNextIds(list, sp)` in the `UP NEXT` module (no monkey-patching). When `filter === 'all' && !q && timeWindow === 'any' && sortMode === 'smart'` and 0 live games exist, `_coreRender` excludes the UP NEXT game IDs from `rest` before section/window headers and `marqueeHTML` renders those exact IDs. Switching to `Upcoming`, `Results`, Search, any Time Window, or any non-Smart Sort hides `UP NEXT` and shows every game as a full sortable/filterable card.
+3. **Vivid cards:** Replaced the muted r5 gradients (`L11413–L11430`) with diagonally separated Away (top-left `10% 10%`, `74% → 38%`) and Home (bottom-right `90% 92%`, `72% → 36%`) sweeps over obsidian, crisp 3px team-colored side rails, and luminous team-tinted `.rt-row` sheens (plus OLED & Daylight parity). Kept `klVibrantTeamHex` dark-team lift and capped pure-white alt colors (`#ffffff`, e.g., BKN) to metallic silver `#94a3b8` so white header labels stay crisp.
+4. **Merged missing `v2.10.1` fixes (`handoff/builds/v2101-fixes.css`):**
+   - Hidden redundant NBA `.v3-court` bar on main cards (`#list .game.rt[data-card-sport="nba"] > .v3-court`).
+   - Hidden duplicate `.jb-radar-pill.is-upset` / `.upset-pill` when `.smart-pill.sp-upset` ear tab is shown.
+   - Merged Jumbotron `@media (max-width: 760px)` horizontal-scroll toolbar rule and `@media (max-height: 560px)` `overflow: hidden` on `.jb-match` (plus `.jb-team` overflow/alignment and hiding `.jb-field`/`.jb-play` on short landscape).
+   - Preserved r5's `28px` single-row `.rt-top` header and larger `.rt-score` sizes (`38.7px` phone / `42.9px` desktop).
+5. **Phone network label (`NBA League Pass` cut to `"League P"`):** Shortened `/nba league pass/` → `'NBA LP'` in `shortTv` (full name kept in `title`), hid `.tv-ico` under `480px`, and raised phone `.tv-pill` `max-width` from `72px` to `104px`. Verified `0px` clipping at `390×844` and `360×800`.
+6. **Bottom dock clearance & opening visibility:** Removed `52px` empty top padding when `#finals-ticker` is hidden, tightened `#util-row` and `#kl-media-bar` on `<640px`, and raised `body` `padding-bottom` to `calc(168px + env(safe-area-inset-bottom))` (`232px` when `#a2hs.on` or `body.has-pin-pill`). Verified both teams of the first card sit well clear of the bottom dock on opening (`390×844` & `360×800`) and the last card scrolls fully clear of the dock.
+7. **Board view diagnosis & fix:**
+   - **Real bug fixed:** When 1 or 2 live games are active, `_coreRender` wraps them in `<div class="live-spotlight">` (`display: contents`). The LCM grid CSS rules only targeted `#list > article.game` and missed `#list > .live-spotlight > article.game`, causing 1–2 live cards to collapse to 1 single LCM track (`110px` wide at `1440px` in Board view, `229px` in Cards view). Fixed by adding `#list > .live-spotlight > article.game` across all Cards & Board breakpoints.
+   - **Button click check:** Clicking `#kl-view-switch button[data-kl-view="board"]` works reliably across all 4 viewports (`data-kl-view="board"` activates immediately and both cards fill the full row cleanly). Note for automated tests: Playwright substring matching `getByRole('button', { name: 'Board' })` (without `exact: true`) resolves to 3 buttons because `"Scoreboard"` contains `"board"` (`#tetris-dock-btn` `"Halftime Arcade: Scoreboard Tetris"`, `Board`, and `.gp-btn` `"Pin ... to floating scoreboard"`). Using `exact: true` or `button[data-kl-view="board"]` targets the Board toggle unambiguously.
+
+#### Verification (Example Data Only — Zero Live API Calls)
+- **Guardrails vs live `main` (`500fab18`):** `fetch(` `5 → 5`, `backdrop-filter` `61 → 61`, `AudioContext`/WebGL/SVG lighting `0`, `_orig`/`_prev` `2 → 2`, balanced `PREVIEW_ONLY` blocks (`2/2`, `0` leaks on strip), CSS braces balanced, `node --check` **PASS** on both preview & stripped scripts.
+- **Playwright viewport checks (`0` page errors, `0px` horizontal overflow):**
+  - `390×844`: `tabGap: 14px`, first card rows `486/546px` vs dock `706px`, `NBA LP` unclipped (`54/54px`), `.rt-top: 28px`, `.rt-score: 38.72px`, last card clears dock, Board `[183, 183]`, NFL UP NEXT `0` overlap (`4/4` unique, all 4 in Upcoming & Sort).
+  - `360×800`: `tabGap: 14px`, first card rows `486/546px` vs dock `662px`, `NBA LP` unclipped (`54/54px`), last card clears dock, Board `[168, 168]`, NFL UP NEXT `0` overlap.
+  - `1440×900`: `tabGap: 22px`, Board `[707, 707]` (fixed from `110px`), `.rt-top: 28px`, `.rt-score: 42.88px`, NFL UP NEXT `0` overlap.
+  - `1920×1080`: `tabGap: 22px`, Board `[947, 947]`, `0` errors.
+  - `667×375` landscape Jumbotron (`All Sports`): `.jb-bar` `display: flex; overflow-x: auto`, `.jb-match` `overflow: hidden`.
+
+## Known Issues / Deferred to Next Tasks (Per `PLAN.md` & `NEXT.md`)
+- Legal footer line + About & Legal panel (`handoff/LEGAL.md`) is scheduled as `KL-LEGAL`.
+- Long empty TV/desktop upcoming tiles left untouched — scheduled for Matt's `C2` (`KL-UP-B`) and `D3` (`KL-TV-B`) builds.
+- Block game ("Tetris") rename/redesign options task is scheduled as `KL-GAME`.
+
+## Needs Matt
+- None for `KL-FIX1`.
+
+## Ideas
+- None added in this task.
