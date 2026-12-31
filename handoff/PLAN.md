@@ -61,3 +61,6 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | P-PRIV | Privacy and Sources & credits re-check for backend; anything leaving the device goes to "Needs Matt" | 🟢 | [NO-LOOK] |
 | P-NAME | New name (Scorelook front-runner, not locked) + own domain, title/manifest/icons/legal, favorites and settings carry-over. Only when NEXT.md says so, right before the backend goes to production | 🟡 | [OPT] for icon/wordmark |
 | — | Backend (caching, alerts, sync): built with Matt only after the look is nailed | 🟠 | (Matt + Deploy) |
+
+## Queued for the next release (after Key Lime)
+- Mini game sport versions on the shared Clutch Kick engine: basketball free throw, hockey shootout, soccer penalty, baseball home run derby (Matt asked Dec 31). Mocked up in KL-GAME-R.
