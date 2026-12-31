@@ -53,12 +53,9 @@
 | Run 2 | **5** | 8 | 3 | **27** | 44 yd |
 | Run 3 | **13** | 16 | 3 | **207** | 55 yd |
 
-#### Needs Matt (Math Tradeoff on 3-Total-Miss Run Length vs 51–75% Adaptive Cap)
-- Because Fix #1 and Item #10 both cap a skilled player's early make chance (`makes 1–15`) inside the **51%–75%** adaptive band (`62.5%–66.7%` above), basic negative-binomial math limits a **3-total-miss** run to an expected length of $E[\text{makes}] \approx 3p/(1-p) \approx 5\text{–}9$ makes (reaching 40–60 makes with at most 2 misses total is `< 0.06%` probable if $p \le 75\%$ on makes 1–15).
-- **Decision for Matt before `KL-QA`:** If you want skilled runs to regularly reach **40–60 makes** *while keeping* makes 1–15 at **51%–75%**, which strike rule do you prefer?
-  1. **3 misses in a row** (a make clears strikes, so runs naturally travel through the 15→40→60 curve and end around 40–60 when misses cluster!).
-  2. **Earn a strike back every 10 makes** (e.g., `+1` life at 10, 20, 30, 40 makes).
-  3. **Keep 3 total misses as built** (shorter, high-tension arcade runs).
+#### Needs Matt — Resolved (2026-12-31)
+- **Matt's decision:** **Keep the 3 total misses, no matter how they happen.**
+- Matches the built behavior in `index.html` (`strikes = 0..3` total misses ends the run); no code changes needed and ready for Scoreboard Deploy audit / `KL-QA`.
 
 - **Guardrails & Offline Verification (Zero Live API Calls):**
   - `tetris` mentions = `0`; `node --check` PASS on preview (`2/2`) & stripped (`2/2`); CSS braces balanced (`6436/6436`); `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `PREVIEW_ONLY` = `2/2` (`0` leaks); `0` console/page errors; `0px` horizontal overflow.
