@@ -1,28 +1,26 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-TV-B
-Written by: Scoreboard Deploy, Dec 30, 2026, 10:55 PM ET
+Task id: KL-LEGAL
+Written by: Scoreboard Deploy, Dec 30, 2026, 11:35 PM ET
 
-KL-UP-B passed the audit (syntax OK with and without PREVIEW_ONLY, fetch/monkey-patch counts unchanged, markers balanced). Build on top of `ag-preview` at 38884f1.
+KL-TV-B passed the audit (index.html SHA matches PROGRESS.md; node --check passes with and without PREVIEW_ONLY; fetch( 5, _orig/_prev 1/1, setInterval 9 all unchanged; D3 hooks in through `window.__klD3ActiveIds` with no wrappers). Build on top of `ag-preview` at 1dba00f.
 
-## Main job: 75-inch TV layout = D3
-Follow `handoff/LOOK-PICKS.md` section "KL-TV-B" exactly. The reference page is `handoff/mockups/KL-TV/D3.html`, which uses example data only.
-- Featured game on the left, live games grouped by sport on the right, finals and upcoming in the bottom strip. Logos, score and period scores sit together in every live tile.
-- Featured game and the order inside each sport group use the same ranking as KL-UP-B (`compareLiveGames` for live, `compareUpcomingGames` / `upcomingImportanceInfo` for upcoming). Don't add another ranking.
-- Mockup fixes: period headers (Q1-Q4, P1-P3) sit fully inside the score panel; the second team's row and total are never cut off. Drop a detail line before shrinking scores.
-- Real team logos. Empty sport groups disappear and the rest fill the space. With no live games, upcoming and finals fill the layout with no dead space.
-- Order is set before first paint; later changes glide, never jump, and never happen during scroll/touch/input. Respect filters, manual sort, Motion Dial and reduced motion.
-- Applies at wide screens only (desktop/TV). Do not change the phone C2 layout from KL-UP-B; just don't break it. Keep KL-FIX1's no-duplicate rule.
-- No new API calls, no monkey-patching, preview-only UI inside PREVIEW_ONLY markers.
+## Main job: legal footer + About & Legal panel (no look decision)
+Follow `handoff/LEGAL.md` and RULES.md "Legal notice".
+- Add the short legal footer line at the bottom of the board on every view (phone C2, desktop/TV D3, Board view). Match the existing footer/panel text style; small and readable, never covering tiles.
+- Add an "About & Legal" panel that opens from the footer line and from Settings, styled like the existing settings panels. Include the sections in LEGAL.md, including Sources & credits and Privacy.
+- Check Sources & credits and Privacy against the actual build: list every data source the code really calls (ESPN, Open-Meteo, Polymarket, TheSportsDB, logo hosts, anything else you find) and what stays on-device (favorites, settings, learning). If LEGAL.md and the build disagree, make them match and note it in PROGRESS.md.
+- Lives outside PREVIEW_ONLY (it ships to live). No new API calls, no monkey-patching.
 
-## Small follow-ups (no look decisions, from PLAN.md)
-1. Desktop/TV ear-tab row gap: same clear ~22px gap between a header and the first ear-tab row as phones got in KL-FIX1/KL-UP-B, and between stacked ear-tab rows.
-2. Board view: Recent results spans the full width (no half-empty row).
-3. Slightly less desktop bottom padding (no large empty band under the last row).
+## Carry-over check from KL-TV-B: phone landscape
+D3 turns on at min-width 768px, so phones held sideways (about 844x390, 932x430) get D3 too, and that size wasn't checked.
+- Look at 844x390 and 932x430 with several live games and with no live games.
+- If D3 fits with no clipping, no overlapping text and score + logos first, keep it.
+- If it doesn't fit cleanly, also require a minimum height (about 600px) for D3 so sideways phones fall back to the existing cards layout. Don't design a new landscape look; that would be an options task.
 
 ## Check
-Syntax check with and without PREVIEW_ONLY stripped. One look each at 1920x1080, 1280x720 and a tablet-size window (about 1024x768 or 800x1280), using example or saved data: once with several live games across sports, once with no live games. Then one look at 390x844 to confirm phone C2 is unchanged. No long sweeps against live APIs.
+Syntax check with and without PREVIEW_ONLY stripped. One look each at 390x844, 844x390, 1920x1080 to confirm the footer and panel, plus the landscape check above. Example or saved data only, no long sweeps against live APIs.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview` and push to the existing draft pull request #5 (never merge it). Make the final commit `[DROP] KL-TV-B`.
+Update `handoff/PROGRESS.md` on `ag-preview` and push to the existing draft pull request #5 (never merge it). Make the final commit `[DROP] KL-LEGAL`.
