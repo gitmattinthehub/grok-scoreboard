@@ -27,9 +27,9 @@ Scoreboard Deploy playtested Clutch Kick (fcf6d88) with scripted skilled, averag
 10. **Difficulty curve over a run.** Matt wants it harder for good players:
    - For about the first 15 makes of a run, the adaptive system keeps the make rate in 51-75% (fix 1).
    - After that, difficulty ramps with each make no matter how well the player is doing: longer distance, sharper angles, stronger wind, a smaller sweet spot and faster meters.
-   - By about 40 makes in a run it should be almost impossible, though one great kick can still happen, so runs naturally end around there.
+   - Matt's exact curve, for a skilled player's make chance by makes in the current run: up to about 15 makes, the adaptive 51-75% band. From 15 to 40, a steady ramp down. At 40, below 50%. From 40 to 60, a smooth taper down to about 10% at 60 makes. Past 60, it stays around 10% (never 0%), so a legendary run is still possible.
    - The adaptive easing applies at the start of each new run, so a struggling player still wins most early kicks.
-   - Report how many makes a scripted skilled player reaches before 3 misses. The target is a long run ending somewhere around 35-45.
+   - Report a table of the scripted skilled player's make rate by run segment (1-15, 16-40, 41-60, 60+) and how many makes each of 3 full runs reached before 3 misses. Most skilled runs should end between about 40 and 60.
 
 11. **Scoring with a combo multiplier (Matt).** Replace the current point formula. Each made kick is worth 3 points times the current combo. The combo starts at x1 and goes up by 1 with each made kick in a row (x1, x2, x3, ...), with no cap. A miss resets the combo to x1, and it builds back from there. Show the combo clearly next to the score (for example "x7 COMBO"), give a short pop when it goes up, and show a quiet reset on a miss (respect reduced motion). Best run saves the highest points. Report the points a scripted skilled run reaches.
 
