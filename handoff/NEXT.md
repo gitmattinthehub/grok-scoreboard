@@ -1,21 +1,28 @@
 # NEXT TASK
 
 Status: READY
-Task id: KL-QA
-Written by: Scoreboard Deploy, Dec 31, 2026, 11:30 AM ET
+Task id: KL-GAME-FIX
+Written by: Scoreboard Deploy, Dec 31, 2026, 11:35 AM ET
 
-KL-GAME-B passed the audit (fcf6d88): node --check 2/2, tetris 0, fetch( 5 unchanged, _orig/_prev 2 unchanged, PREVIEW_ONLY 2/2, legal footer + About & Legal panel intact, Color Mix B intact, clutchKick via FEATURES + registerFeature, no fetch/setInterval inside the game, wind only from loaded weather. Do not redo it.
+This replaces KL-QA for now; KL-QA comes right after. If you already started KL-QA, finish this first and fold your QA work into the next drop.
+Scoreboard Deploy playtested Clutch Kick (fcf6d88) with scripted skilled, average and bad players. The core game is stable, the loop stops on close, saves stay local, and there are no network calls. Fix these, with no new look and no new features. Line numbers are from fcf6d88 `index.html`.
 
-## Main job: KL-QA, final light check for v2.11 Key Lime (no look changes)
-1. Small fix from the KL-GAME-B audit: in Clutch Kick the dashed flight tracer and the ball cross the end zone stencil text ("34 YD ATTEMPT" reads "34 YD AT|MPT" on phone and TV). Keep the text readable: draw the stencil line so the tracer never covers its letters (for example, split the stencil text left/right of the upright center, or draw the tracer behind a text backing). No other look changes.
-2. Confirm `PREVIEW_ONLY` markers are balanced and the stripped build has no preview UI, simulator or version badge.
-3. Confirm the legal footer line and About & Legal panel are present and correct in the stripped build.
-4. Quick regression look at 390x844, 360x800 (and phone landscape 844x390) and 1920x1080 with example data: Cards, Board, C2 upcoming, D3 TV, Color Mix B, Clutch Kick open/close. No overlapping text, no empty corners, nothing clipped.
-5. Add the v2.11 Key Lime release notes and lessons learned (r5 move-in, legal, color, Clutch Kick) to the changelog.
-Do not consolidate the KL-COLOR-B `!important` rules now; that stays in M2.
+## Fixes
+1. **Difficulty range is too narrow (32302-32321, 32575-32590).** Skilled players made 38/40 (95%) and still made 9/9 at max skill; bad players made 15/30 (50%) at min skill. Widen both ends so the make rate stays in 51-75% for every player type:
+   - At high skill, a near-perfect player should land about 70-75%. Use a smaller sweet spot, faster meters, and wind that really has to be corrected for. Perfect timing shouldn't automatically succeed at max skill.
+   - At low skill, a sloppy player (about 190 ms timing error) should land at least about 55%. Make the sweet spot clearly wider (not just 26% to 31% of the meter), slow the meters more, and use calmer wind and shorter kicks.
+   - Keep changes gradual, from the last 5-10 kicks.
+   - A miss must not make the distance crash suddenly (65 to 37 yd after one miss). Ease the distance down over several kicks.
+   - Distance must never go down during a streak (it went 59 to 57 on the 7th make, 32578-32580).
+2. **Double presses (32392-32424, 33203-33212).** Ignore held-key repeats (`event.repeat`). Add about 300 ms lockout after each phase change, so a quick double press can't lock aim and fire power at once. Two fast presses on Next Kick must not lock the next kick's aim. Keep the same for taps and TV OK/Enter.
+3. **Landscape phones (844x390; 7955-7965, 8050-8056, 8177-8179, 8328).** The score, both meters and the action button are below the screen. Lay the field and controls out side by side so everything fits on one screen with no scrolling. Keep the clearance box off the yard-line label.
+4. **Text overlap (32708-32740, 32844-32914).** The aim preview and flight tracer cross the "YD ATTEMPT" ribbon and the team name on every size. Keep all ribbon and end zone text readable: move it off the flight path or draw it above the tracer with a backing.
+5. **Wind honesty (16349, 32528-32570).** The board has no real wind data, so the game estimates it from conditions. Label it "EST" instead of "LOADED WX", and give a light hint on the aim meter for which way to aim.
+6. **Team color fallback.** With no favorite and no live football, it used the Florida Panthers (hockey). Fall back to an NFL team from the slate, then neutral.
+7. **Best score.** "Best" shows the longest kick. Show best points, with longest kick as a smaller line.
 
 ## Check
-`node --check` the inline scripts in both preview and stripped builds. No new API calls, no monkey-patching. Save one screenshot each to `handoff/mockups/KL-QA/`.
+Play it yourself in a script: about 30 kicks each for skilled, average and sloppy timing, and report each make rate in PROGRESS.md. Run `node --check`. Take one look each at 390x844, 844x390 and 1920x1080. No new API calls, no monkey-patching, keep the FEATURES flag.
 
 ## Finish
-Update `handoff/PROGRESS.md` on `ag-preview` and push to draft pull request #5 (never merge it). Make the final commit `[DROP] KL-QA`. Write anything that needs Matt under "Needs Matt" in PROGRESS.md.
+Update `handoff/PROGRESS.md` on `ag-preview`, push to draft PR #5 (never merge it), and make the final commit `[DROP] KL-GAME-FIX`. Then KL-QA (final check) follows.
