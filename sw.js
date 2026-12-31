@@ -1,5 +1,5 @@
 /* Scoreboard PWA service worker: network-first for pages, cache-first for static assets, same-origin only. */
-const VERSION = 'scoreboard-pwa-v2';
+const VERSION = 'scoreboard-pwa-v2.11';
 const PRECACHE = ['./', './manifest.json', './icon-192.png?v=2', './icon-512.png?v=2', './apple-touch-icon.png?v=2', './favicon.ico?v=2', './favicon-32.png?v=2'];
 
 self.addEventListener('install', event => {
@@ -13,7 +13,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('scoreboard-pwa-') && k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => (k.startsWith('scoreboard-pwa-') || k.startsWith('grok-scoreboard-')) && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

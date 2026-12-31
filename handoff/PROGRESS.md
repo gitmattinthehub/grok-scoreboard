@@ -2,6 +2,28 @@
 
 ## Completed Tasks
 
+### `KL-QA` — Done (2026-12-31)
+- **Status:** DONE — **v2.11 · Key Lime release candidate ready for Scoreboard Deploy final release test** (all 7 QA items verified offline against the stripped build with zero live API calls; Clutch Kick difficulty, strikes, scoring, and post-15 ramp untouched from passed `KL-GAME-FIX4` `1a40665`)
+- **Base:** `ag-preview` at `1a40665` (`KL-GAME-FIX4`)
+- **Final `index.html` Metadata (verified after final edit):**
+  - **Preview build (`index.html`):** `2,025,400` bytes · `37,099` lines · SHA-256 `519840445bf0a64ae39ba152cda2e719ef22b639479dabd417ceae9d56362685`
+  - **`PREVIEW_ONLY`-stripped build:** `2,023,345` bytes · `37,043` lines · SHA-256 `4e03c8644c40cfe03ea7eb1f3c4b188238ca30de9333f831870b4fe12410c0b2`
+  - **Service Worker (`sw.js`) Cache Key:** **`scoreboard-pwa-v2.11`** (bumped from `scoreboard-pwa-v2`; `activate` cleans up all older `scoreboard-pwa-*` and `grok-scoreboard-*` caches)
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`, `IS_PREVIEW_BUILD = false`
+- **All 7 QA Items Verified:**
+  1. **Tracer-over-stencil nit:** Moved the remaining Step 3 cyan attempt-line yardage pill (`XX YD · MIDDLE`) into Step 7 alongside the wing LED ribbon labels and end-zone team nameplate (`C H I E F S`), so **100% of stage lettering/stencils draw after the flight tracer and football** with zero overlap from any hash or angle.
+  2. **`PREVIEW_ONLY` sweep:** Wrapped Clutch Kick engine & API test helpers (`_setSkill`, `_setRunMakes`, `_setShotForTest`, `_engine`, `_testKick`) inside balanced `/* PREVIEW_ONLY_START */ ... /* PREVIEW_ONLY_END */` blocks (`4/4` total blocks), neutralized two internal `"KL-GAME-FIX"` code comments, and updated the preview badge to `v2.11 · Key Lime · KL-QA`. Verified on stripped copy: `previewOnly = 0`, `klGameFix = 0`, `klQa = 0`, `prevBadge = 0`, `debugHooks = 0`, `hasPrevBadge = false`, `hasPreviewWord = false`, `ckDebugExposed = false`; `node --check` **PASS** on preview (`2/2`), stripped (`2/2`), and `sw.js`.
+  3. **Live constants & PWA cache bump:** Confirmed `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`; bumped `sw.js` `VERSION` to `'scoreboard-pwa-v2.11'` and expanded `activate` cleanup to delete any prior `scoreboard-pwa-*` or `grok-scoreboard-*` caches.
+  4. **v2.10 → v2.11 upgrade path (offline stripped build):** Pre-seeded `scoreboardSettings-v1` (`oled` + `compact`), `scoreboardFavorites`, `scoreboardWatched-v1`, `sb-notif-prefs-v2`, `sb-jellybean-prefs-v1`, `hiddenSports-v1`, `sportOrder-v1`, and legacy Tetris keys (`sb-tetris-v1`, `sb-tetris-hi`, `tetrisBestScore`). Verified all settings, theme, compact density, favorites, watched games, notification/Jellybean prefs, hidden sports, and sport order carried over intact with `0` errors, while legacy Tetris keys were safely ignored.
+  5. **Legal verification (stripped build):** Confirmed `#app-disclaimer` footer visible, `#legal-modal` opens/closes cleanly with all 7 sections (`About & Non-Affiliation`, `Trademarks`, `Data`, `Sources & Credits`, `Odds & Predictions`, `Privacy`, `No Warranty & Takedown Requests`), and audited all 20 external `https://` hosts in `index.html` 1-to-1 against `Sources & Credits` and `handoff/LEGAL.md`.
+  6. **`CHANGELOG.md`:** Added concise `v2.11 · Key Lime` release notes (Clutch Kick, Color Mix B, C2 phone tiles, D3 TV layout, About & Legal, stale snapshot freshness fix, PWA cache bump) plus 4 concrete lessons learned from the Clutch Kick tuning rounds (`KL-GAME-B` → `KL-GAME-FIX4`).
+  7. **Hygiene & 5-viewport overflow check (stripped build, saved offline fixtures only — zero live ESPN/Open-Meteo/Polymarket/TheSportsDB calls):**
+     - Opened & closed **Clutch Kick**, **Settings**, and **About & Legal** **10 times each**: `ckOpenAfter10 = false`, `ckRafActiveAfter10 = false` (and `false` 250 ms later), `ckModalCount = 1`, `settingsModalCount = 1`, `legalModalCount = 1`, `intervalsBefore10 = 1 → intervalsAfter10 = 1` (zero leaked timers/loops/nodes).
+     - **0px horizontal overflow** across all 5 viewports on both Board and Clutch Kick modal: `390×844` (`0 / 0`), `360×800` (`0 / 0`), `844×390` (`0 / 0`, `ckBtnBottom = 353 <= 390`), `1440×900` (`0 / 0`), `1920×1080` (`0 / 0`).
+     - Guardrails: `node --check` PASS (preview, stripped, `sw.js`); CSS braces `6440/6440`; `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `tetris` = `0`; `registerSport` = `5`; `0` console/page errors.
+
+---
+
 ### `KL-GAME-FIX4` — Done (2026-12-31)
 - **Status:** DONE (fast early skill convergence + bigger ~20-pt skill gap across `51–75%`, verified offline over 8-run fresh sessions & hot-streak check with zero live API calls)
 - **Base:** `ag-preview` at `4cbcf61` (`KL-GAME-FIX3`)

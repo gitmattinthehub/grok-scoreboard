@@ -13782,7 +13782,7 @@ function registerSport(id, adapter) {
   SPORT_ADAPTERS[id] = adapter;
 }
 
-// KL-GAME-FIX #12: Shared snapshot freshness guard (3-minute window).
+// Shared snapshot freshness guard (3-minute window).
 // Prevents stale "Final Whistle", Live grace, scoring pops, lead changes, and alerts after reopening app/tab.
 const SNAPSHOT_FRESH_MS = 180000;
 let _lastPollOkAt = 0;
@@ -32430,7 +32430,7 @@ document.addEventListener('click', e => {
   if (typeof registerFeature === 'function') registerFeature('playoffLiveRefresh', api);
 })();
 
-// ===== KL-GAME-FIX: Clutch Kick — Sport-Agnostic 1-Button Timing Engine + Football Broadcast Skin =====
+// ===== v2.11 Clutch Kick — Sport-Agnostic 1-Button Timing Engine + Football Broadcast Skin =====
 // Features: FEATURES.clutchKick, registerFeature('clutchKick', api), ZERO new API calls, ZERO idle CPU, ZERO monkey-patching.
 (function initClutchKick() {
   if (!FEATURES || !FEATURES.clutchKick) return;
@@ -32810,6 +32810,7 @@ document.addEventListener('click', e => {
       trigger,
       prepareAttempt,
       isLockedOut,
+      /* PREVIEW_ONLY_START */
       _setSkill: (v) => { persisted.skill = clamp(v, 0.02, 0.98); persist(); },
       _setRunMakes: (m) => { st.runMakes = Math.max(0, Math.round(m)); },
       _setShotForTest: (aimPos, powerPos) => {
@@ -32820,6 +32821,7 @@ document.addEventListener('click', e => {
         finishShot();
         return st.lastShot;
       },
+      /* PREVIEW_ONLY_END */
     };
   }
 
@@ -33183,29 +33185,11 @@ document.addEventListener('click', e => {
       ctx.beginPath(); ctx.moveTo(w * 0.14, horizonY); ctx.lineTo(w * 0.01, h); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(w * 0.86, horizonY); ctx.lineTo(w * 0.99, h); ctx.stroke();
 
-      // 3. Virtual Cyan Attempt Line + Hash Spot Pill (placed opposite the ball so zero collision!)
+      // 3. Virtual Cyan Attempt Line (pill drawn in Step 7 above tracer & ball so zero text overlap!)
       const kickY = Math.round(h * 0.77);
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.moveTo(w * 0.07, kickY); ctx.lineTo(w * 0.93, kickY); ctx.stroke();
-
-      const tagTxt = p.distance + ' YD · ' + (w < 430 ? p.spotShort : p.spotLabel);
-      ctx.font = '850 ' + Math.max(9.5, Math.round(w < 460 ? 10 : 12)) + 'px system-ui, -apple-system, sans-serif';
-      const tw = ctx.measureText(tagTxt).width + 16;
-      const th = 21;
-      const tx = p.spot === 'left' ? Math.round(w * 0.92 - tw) : Math.round(w * 0.08);
-      const ty = kickY - th / 2;
-      ctx.fillStyle = 'rgba(7, 13, 25, 0.92)';
-      ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(tx, ty, tw, th, 6);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#e0f2fe';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(tagTxt, tx + tw / 2, kickY + 0.5);
 
       // Geometry for goalposts & ball start (varied by Left / Middle / Right hash!)
       const distScale = clamp(1.06 - (p.distance - 26) * 0.0085, 0.72, 1.06);
@@ -33218,7 +33202,7 @@ document.addEventListener('click', e => {
       const ballStartX = Math.round(postCX + p.spotXOff * w);
       const ballStartY = kickY;
 
-      // 4. Draw Aim Guide / Dashed Flight Tracer UNDER Ribbon & End-Zone Labels (Fix #4: zero text overlap!)
+      // 4. Draw Aim Guide / Dashed Flight Tracer UNDER Ribbon, End-Zone & Attempt Labels (zero text overlap!)
       let ballDraw = null;
       if (st.phase === 'aim' || st.phase === 'power') {
         const halfWin = Math.max(0.018, p.aimWindow / 2);
@@ -33320,10 +33304,10 @@ document.addEventListener('click', e => {
         ctx.stroke();
       }
 
-      // 6. Football (drawn before ribbon & end-zone nameplates so ball/tracer never cover team name in flight!)
+      // 6. Football (drawn before all lettering/stencils so ball & tracer never cover any text in flight!)
       if (ballDraw) drawFootball(ctx, ballDraw.x, ballDraw.y, ballDraw.scale, ballDraw.rot);
 
-      // 7. Ribbon & End-Zone Team Nameplate Drawn LAST (above ball & tracer: 100% readable mid-flight!)
+      // 7. All Stage Lettering Drawn LAST (above ball & tracer: 100% readable mid-flight!)
       const ribFont = Math.max(9, Math.round(ribH * 0.56));
       ctx.font = '850 ' + ribFont + 'px system-ui, -apple-system, sans-serif';
       ctx.textBaseline = 'middle';
@@ -33364,6 +33348,25 @@ document.addEventListener('click', e => {
       ctx.textBaseline = 'middle';
       ctx.fillText(ezTxt, postCX, ezCy);
       ctx.restore();
+
+      // Virtual attempt-line yardage/hash pill drawn above tracer & ball
+      const tagTxt = p.distance + ' YD · ' + (w < 430 ? p.spotShort : p.spotLabel);
+      ctx.font = '850 ' + Math.max(9.5, Math.round(w < 460 ? 10 : 12)) + 'px system-ui, -apple-system, sans-serif';
+      const tw = ctx.measureText(tagTxt).width + 16;
+      const th = 21;
+      const tx = p.spot === 'left' ? Math.round(w * 0.92 - tw) : Math.round(w * 0.08);
+      const ty = kickY - th / 2;
+      ctx.fillStyle = 'rgba(7, 13, 25, 0.92)';
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(tx, ty, tw, th, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#e0f2fe';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tagTxt, tx + tw / 2, kickY + 0.5);
     },
   };
 
@@ -33810,6 +33813,7 @@ document.addEventListener('click', e => {
       saved: Object.assign({}, engine.saved, { history: engine.saved.history.slice() }),
       rafActive: !!rafId,
     }),
+    /* PREVIEW_ONLY_START */
     _engine: engine,
     _testKick: (aimPos, powerPos) => {
       if (!isOpen) open();
@@ -33818,6 +33822,7 @@ document.addEventListener('click', e => {
       drawFrame();
       return res;
     },
+    /* PREVIEW_ONLY_END */
   };
   window.__clutchKick = api;
   if (typeof registerFeature === 'function') registerFeature('clutchKick', api);
@@ -35250,7 +35255,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-GAME-FIX4</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-QA</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
