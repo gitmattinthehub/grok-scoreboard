@@ -39,3 +39,10 @@ Each one shows: the one-button controls (aim, then power) on phone tap and TV re
 Keep it original, with no copied game names or looks. Respect reduced motion. Mockups only, with no index.html change. Put a recommendation under "Options for Matt" in PROGRESS.md.
 
 **Sport versions (Matt, Dec 31):** build one shared game engine with the same one-button aim-then-power controls, adaptive difficulty and on-device saves, plus a sport skin for each version. Football (Clutch Kick) ships in v2.11 Key Lime. These versions are planned so the engine supports them, but they're designed and built in a later release because of the feature freeze: basketball free throw, hockey shootout (pick a corner past the goalie), soccer penalty kick, and baseball home run derby (timing the swing). Matt, Dec 31: nail the football look first and expand to the other sports later. Do NOT mock up the other sports in KL-GAME-R; just keep the engine sport-agnostic.
+
+## KL-COLOR-B: build color Mix B (locked by Matt, Dec 31; queued after KL-GAME-R)
+Build Mix B from `handoff/mockups/KL-COLOR-R/` (mixB phone and TV) into the real board: dark card body, thick team-color side rails, a win-chance bar, and a soft outer glow showing the game's state (gold = close game, violet = upset, green = big favorite) from odds already loaded. When no odds are loaded there's no glow, and the rails still show team colors.
+- Same rules as KL-COLOR-R: scores readable on Dark, OLED and Daylight; the glow is subtle on phones and never flashes; finals go neutral under Spoiler Shield; respect the Motion Dial and reduced motion; dark teams use the existing color lift.
+- Replace r5's gradient card background cleanly; don't layer a new one on top. Works with the C2 phone tiles, the D3 TV layout and Board view.
+- No new API calls. Check at 390x844, 360x800 and 1920x1080 with saved or example data. Finish with `[DROP] KL-COLOR-B`.
+

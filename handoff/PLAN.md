@@ -11,7 +11,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 - Order within a phase is a suggestion. Scoreboard Deploy assigns tasks one at a time in NEXT.md.
 
 ## Pending picks (Matt)
-- KL-COLOR: KL-COLOR-R delivered Dec 31 (b47c42f), passed audit. Waiting on Matt's pick among Mix A / B / C (AG recommends B). After his pick: KL-COLOR-B.
+- KL-COLOR: Matt picked Mix B (dark card + side rails + soft state glow) on Dec 31, 9:32 AM ET. KL-COLOR-B (spec in LOOK-PICKS.md) is NEXT right after KL-GAME-R passes audit. Do not overwrite the active KL-GAME-R task.
 - KL-GAME: Matt picked option 5, Clutch Kick (Dec 31, 9:16 AM ET). KL-GAME-R assigned Dec 31, 9:35 AM ET; his pick among its 3 looks comes next, then KL-GAME-B.
 
 
@@ -24,7 +24,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 | KL-LEGAL | Legal footer line + About & Legal panel from LEGAL.md, Sources & credits and Privacy checked against the build, plus phone-landscape check of D3 | 🟢 | Done Dec 31 (7be0344), passed audit |
 | KL-UP-B | Build phone upcoming tiles: C2 with importance order (LOOK-PICKS.md) | 🟡 | Done Dec 30 (38884f1), passed audit |
 | KL-TV-B | Build 75-inch TV layout: D3 (LOOK-PICKS.md), plus desktop/TV ear-tab row gap, full-width Recent results in Board view, slightly less desktop bottom padding | 🟡 | Done Dec 30 (1dba00f), passed audit |
-| KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -R → -B, options delivered Dec 31 (332d253); Matt likes 4+5 with 3's aura; KL-COLOR-R delivered Dec 31 (b47c42f), passed audit, Matt picking A/B/C |
+| KL-COLOR | Vivid colors and odds-driven card colors (favorite/underdog tint from odds already loaded) | 🟡 | [OPT] → -R → -B, options delivered Dec 31 (332d253); Matt likes 4+5 with 3's aura; KL-COLOR-R delivered Dec 31 (b47c42f), passed audit; Matt picked Mix B, KL-COLOR-B queued after KL-GAME-R |
 | KL-GAME | Replace the Tetris block game: original block game or a different sports mini game (rules in RULES.md "Name changes") | 🟠 | [OPT] → -R → -B, options delivered Dec 31 (41e5c91), passed audit; Matt picked 5 Clutch Kick; KL-GAME-R assigned Dec 31 |
 | KL-QA | Final light check, `PREVIEW_ONLY` markers, legal present, changelog notes; v2.11 ready for Matt | 🟢 | [NO-LOOK] |
 
