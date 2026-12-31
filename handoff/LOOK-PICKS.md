@@ -22,3 +22,10 @@ Reference pages (example data only, never copy the data): `handoff/mockups/KL-UP
 
 ## Both
 - Vivid colors, no overlaps or clipped text, scores and logos first. Follow RULES.md for everything else.
+
+## KL-COLOR-R: color refinement mockups (queued after KL-GAME-OPT)
+Matt, Dec 31: options 4 (edge rails) and 5 (tug-of-war split) are his favorites, and 3 (odds tint) "has some aura". Make exactly 3 mixes, each as a phone and a TV mockup in `handoff/mockups/KL-COLOR-R/`, using the same example games as KL-COLOR-OPT:
+- **A:** option 5's sliding team-color split (the seam moves with win chance) plus option 4's thick team-color side rails and win-chance bar.
+- **B:** option 4's dark card and rails plus option 3's state glow as a soft outer glow or border only: gold for a close game, violet for an upset, green for a heavy favorite. The card body stays dark.
+- **C:** option 5's split plus option 3's state glow. This is the bold one.
+Rules: scores stay readable on Dark, OLED and Daylight (report contrast); the glow is subtle on phones and never flashes; finals go neutral when Spoiler Shield is on; respect the Motion Dial and reduced motion. Fix option 5's empty middle on the TV blowout card in A and C. Mockups only, with no index.html change. List them under "Options for Matt" in PROGRESS.md with a recommendation.
