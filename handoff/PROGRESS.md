@@ -2,6 +2,39 @@
 
 ## Completed Tasks
 
+### `KL-UP-B` — Done (2026-12-30)
+- **Status:** DONE
+- **Base:** `ag-preview` at `83ff903` (`KL-FIX1`)
+- **Final build (`index.html` on `ag-preview`):**
+  - Preview: `1,919,491` bytes, `34,296` lines, SHA-256 `96a5a305ff6d17c856af6e63180d1b05f4de3eb28a4a6f3f2e538f9369130e21`
+  - Stripped (`PREVIEW_ONLY` removed): `1,918,221` bytes, `34,260` lines, SHA-256 `76c0904a21d97ef97d9a23049aa21441a79038cb2ea8cc6ec2326cad613fbc40`
+  - `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'` preserved outside `PREVIEW_ONLY`.
+
+#### Main Job — Phone Upcoming Tiles = C2 with Importance Order (`handoff/LOOK-PICKS.md` & `C2.html`)
+- **Unified Upcoming Importance Ranking (`upcomingImportanceInfo`, `compareUpcomingGames`):** Extended the board's existing Smart Sort right alongside `compareLiveGames()` (no second ranking system, zero new API calls). Ranks from already-loaded data: favorites (`★`) first → stakes (playoff/clinch/division lead/seed battle from `storyStakes` + game notes, rivalry / same-division, close standings / winning-record matchups, close pregame odds, national TV, capped on-device learning boost) → earlier start time tie-breaker.
+- **Phone C2 Layout (`<640px` inside `upTile` / `marqueeHTML` / `window.__v4UpNextIds`):**
+  - Oversized gold-rimmed diagonal team-color Hero tile on top + 2-column grid of smaller diagonal face-offs below (up to 5 upcoming games in C2; 1 game = big Hero only; odd grid count = last tile spans both columns via `.c2-span2`).
+  - Hero shows sport-specific `"NEXT KICKOFF"` / `"NEXT TIPOFF"` / `"NEXT PUCK DROP"` / `"NEXT FIRST PITCH"` **only** when that game is truly earliest; otherwise shows its featured/top-game tag + TV.
+  - All mockup fixes applied: small-tile countdown `12px` at `390px` wide, clean dark text plates (`.c2-tplate`, `.c2-snrow`) so the diagonal slash never runs behind team names or records, real team logos (`<img>` with `onerror` fallback), dark-team lift threshold tuned to `lum < 0.014` so royal blue/purple/navy primaries (BUF, BAL, DAL) stay true while near-black primaries (PIT, LV, BKN) lift cleanly, and long nicknames/venues fit cleanly at `360px` wide.
+  - One honest reason label + proof per tile strictly from loaded data (no hype/invented facts). Respects Card Content Toggles (`showOdds`, `showWeather`), Motion Dial, and `prefers-reduced-motion`.
+  - Scroll/touch guard prevents C2 reordering while the user is actively scrolling or touching; deferred updates apply a calm glide (`c2CalmGlide`).
+  - Kept `KL-FIX1` no-duplicate rule: games in C2 are excluded from the main card list below on default `All` (Smart Sort / Any Time), and every game remains 100% reachable in `Upcoming`, other sorts, time windows, and search.
+  - Desktop/TV (`≥640px`) layout left unchanged (pending `KL-TV-B`).
+
+#### Small Follow-Ups from `KL-FIX1` Audit
+1. **League label never shrinks + 1 main network fallback + full tooltip:** Locked `#list .game.rt > .rt-top > .rt-lg` to `flex: 0 0 auto; min-width: max-content` (hiding `.rt-wx` under `480px`), added `tvRawNames(c)` → `g.tvRaw` so tooltips always show the full un-shortened network name (e.g. `"NBA League Pass, NBC Sports Bay Area"`), and capped `tvPill` to 1 main network (`NBA LP`) whenever combined text wouldn't fit (`0px` clipping at `360×800`, `390×844`, and `1920×1080`).
+2. **Phone `"Live now"` (`h2.sec-live`) → first ear tab gap:** Increased `h2.sec-live` `margin-bottom` to `28px` on phones (removing double `[data-evt]` top margin under `h2.sec-h`) so normal non-holiday days measure an exact **`14px`** clear gap at both `390×844` and `360×800`.
+3. **Portrait Jumbotron overlap (`.jb-trec` covering `.jb-ls`):** Added portrait/narrow (`max-width: 760px` portrait / `max-width: 560px`) rules setting `min-height: min-content; overflow: hidden` on `.jb-match` / `.jb-team` with balanced logo/name/score/alert sizing. Verified `97px` clearance at `390×844` and `85px` at `360×800` (`0` overlap).
+
+#### Verification (`KL-UP-B`, Example Data Only — Zero Live API Calls)
+- **Guardrails vs live `main` (`500fab18`):** `fetch(` `5 → 5`, `backdrop-filter` `61 → 61`, `AudioContext`/WebGL/SVG lighting `0`, `_orig`/`_prev` `2 → 2`, balanced `PREVIEW_ONLY` markers (`2/2`, `0` leaks on strip), CSS braces balanced, `node --check` **PASS** on both preview & stripped builds.
+- **Playwright checks (`0` page errors, `0px` horizontal overflow):**
+  - `390×844`: Upcoming C2 Hero `nfl_big` (BUF `#00338d` `12-3 · Away` vs KC `14-1 · Home`, `NFL TOP GAME · CBS`) + 4 small grid tiles (`smallCdPx: 12`), 0 duplicates (`6/6` unique, `6` in Upcoming), 1-game NHL Hero only (`NEXT PUCK DROP · TNT`), 4-game MLB odd grid `.c2-span2` full width; Live NBA `.rt-lg` `"NBA"` unclipped, `"NBA LP"` unclipped with full tooltip `"NBA League Pass, NBC Sports Bay Area"`, non-holiday `tabGap: 14px`; Portrait Jumbotron `97px` gap (`0` overlap).
+  - `360×800`: Upcoming C2 `0px` overflow, 0 duplicates, odd grid `.c2-span2` full width; Live NBA `"NBA"` unclipped, `"NBA LP"` unclipped, non-holiday `tabGap: 14px`; Portrait Jumbotron `85px` gap (`0` overlap).
+  - `1920×1080`: TV layout untouched (`isC2: false`), 0 duplicates (`6/6` unique), Live NBA `"NBA"` & `"NBA LP"` unclipped with full tooltip.
+
+---
+
 ### `KL-FIX1` — Done (2026-12-30)
 - **Status:** DONE
 - **Base moved in:** `handoff/builds/key-lime-r5.html` (`1,878,372` B, SHA-256 `a4a2827f...`) onto `ag-preview` as `index.html`, then patched for all 7 `KL-FIX1` items.

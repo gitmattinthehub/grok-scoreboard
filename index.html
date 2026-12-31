@@ -11601,19 +11601,23 @@ html[data-theme="daylight"] #list .game.rt .rt-row.kl-lead {
 
 /* ===== KL-FIX1 — Header Gap, v2.10.1 Merge, Phone Network Fit & Bottom Dock Clearance ===== */
 
-/* 1. Clear ~14px gap between LIVE NOW / section header and card ear tab (.smart-tab-row) */
+/* 1. Clear ~14px gap between LIVE NOW / section header and card ear tab (.smart-tab-row) on ALL days (normal & holiday) */
 html:not([data-kl-view="board"]) #list h2.sec-h.sec-live,
 html:not([data-kl-view="board"]) #list h2.sec-h:has(+ article.game.has-smart-tab),
 html:not([data-kl-view="board"]) #list h2.sec-h:has(+ .live-spotlight > article.game.has-smart-tab),
 html:not([data-kl-view="board"]) #list .time-window:has(+ article.game.has-smart-tab) {
-  margin-bottom: 16px !important;
+  margin-bottom: 28px !important;
+}
+html:not([data-kl-view="board"]) #list h2.sec-h + article.game[data-evt].has-smart-tab,
+html:not([data-kl-view="board"]) #list h2.sec-h + .live-spotlight > article.game[data-evt].has-smart-tab {
+  margin-top: 0 !important;
 }
 @media (min-width: 640px) {
   html:not([data-kl-view="board"]) #list h2.sec-h.sec-live,
   html:not([data-kl-view="board"]) #list h2.sec-h:has(+ article.game.has-smart-tab),
   html:not([data-kl-view="board"]) #list h2.sec-h:has(+ .live-spotlight > article.game.has-smart-tab),
   html:not([data-kl-view="board"]) #list .time-window:has(+ article.game.has-smart-tab) {
-    margin-bottom: 22px !important;
+    margin-bottom: 26px !important;
   }
 }
 @media (max-width: 639px) {
@@ -11716,6 +11720,455 @@ body:has(#a2hs.on) {
   #kl-time-pills .kl-chip { height: 24px !important; font-size: .68rem !important; }
   #kl-date-chip { height: 22px !important; font-size: .68rem !important; padding: 0 8px !important; }
   #jb-slate-pulse { margin: 0 0 4px !important; padding: 5px 8px !important; }
+}
+
+
+/* ===== KL-UP-B — Audit Follow-Ups (#1 League Never Shrinks, #3 Portrait JB Overlap) + Phone C2 Upcoming Tiles ===== */
+
+/* Audit #1: League label NEVER shrinks ("N…"); combined TV shows 1 main network on narrow phones */
+#list .game.rt > .rt-top > .rt-lg {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+@media (max-width: 480px) {
+  #list .game.rt > .rt-top .tv-pill .tv-extra { display: none !important; }
+  #list .game.rt > .rt-top > .rt-tr { flex: 1 1 auto !important; min-width: 0 !important; }
+  #list .game.rt > .rt-top > .rt-lg .rt-wx { display: none !important; }
+}
+
+/* Audit #3: Portrait Jumbotron — prevent team record (.jb-trec) from overlapping linescore (.jb-ls) */
+@media (max-width: 760px) and (orientation: portrait), (max-width: 560px) {
+  #jb-root .jb-tile:not(.is-rail) {
+    gap: 5px !important;
+    padding: 8px 10px !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-match {
+    flex: 1 1 auto !important;
+    min-height: min-content !important;
+    overflow: hidden !important;
+    padding-block: 4px !important;
+    align-items: center !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-team {
+    min-height: min-content !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    padding-block: 2px !important;
+    gap: 2px !important;
+    justify-content: center !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-logo,
+  #jb-root .jb-tile:not(.is-rail) .jb-mono {
+    width: clamp(36px, min(14cqi, 16cqh), 72px) !important;
+    height: clamp(36px, min(14cqi, 16cqh), 72px) !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-tnm {
+    font-size: 11.5px !important;
+    line-height: 1.12 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-sc {
+    font-size: clamp(28px, 11cqi, 42px) !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-thdr-r .jb-alert {
+    font-size: 9px !important;
+    padding: 2px 6px !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-trec {
+    font-size: 11px !important;
+    line-height: 1.15 !important;
+  }
+  #jb-root .jb-tile:not(.is-rail) .jb-ls {
+    position: relative !important;
+    z-index: 2 !important;
+    flex: 0 0 auto !important;
+    margin-top: 2px !important;
+  }
+}
+
+/* ===== KL-UP-B: Phone Upcoming Tiles = C2 (Oversized Diagonal Hero + 2-Col Grid, <640px) ===== */
+.v4-marquee.kl-c2 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 2px;
+  width: 100%;
+  min-width: 0;
+}
+.v4-marquee.kl-c2.c2-glide {
+  animation: c2CalmGlide 260ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes c2CalmGlide {
+  from { opacity: .88; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v4-marquee.kl-c2.c2-glide { animation: none !important; }
+}
+html[data-motion="off"] .v4-marquee.kl-c2.c2-glide { animation: none !important; }
+
+.v4-un-tile.c2-tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: 19px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between !important;
+  gap: 8px;
+  min-width: 0;
+  color: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(115deg, var(--a, #1251dc) 0 49.5%, rgba(255, 255, 255, .74) 49.5%, rgba(255, 255, 255, .74) 50.2%, var(--h, #d51032) 50.2%) !important;
+  border: 1px solid rgba(255, 255, 255, .26);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .52), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+.v4-un-tile.c2-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 !important;
+  width: auto !important;
+  opacity: 1 !important;
+  pointer-events: none;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .045) 0 2px, transparent 2px 13px) !important;
+}
+.v4-un-tile.c2-tile > * { position: relative; z-index: 1; }
+.v4-un-tile.c2-tile:active { transform: scale(.985); }
+.v4-un-tile.c2-tile:focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+
+.c2-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.c2-chip {
+  display: block;
+  background: rgba(7, 13, 29, .86);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.15;
+}
+.c2-chip.c2-next {
+  background: #ffca3d;
+  border-color: #fde68a;
+  color: #111827;
+  font-weight: 900;
+  letter-spacing: .04em;
+  flex: 0 1 auto;
+}
+.c2-chip.c2-feat {
+  background: rgba(7, 13, 29, .92);
+  border-color: rgba(255, 202, 61, .65);
+  color: #ffe16b;
+  font-weight: 900;
+  letter-spacing: .03em;
+  flex: 0 1 auto;
+}
+.c2-chip.c2-venue {
+  flex: 0 1 auto;
+  max-width: 44%;
+  color: #e2e8f0;
+}
+
+.c2-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .28), color-mix(in srgb, var(--c, #1e293b) 88%, #070d1d) 72%);
+  border: 2px solid rgba(255, 255, 255, .90);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .42);
+  overflow: hidden;
+}
+.c2-logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  display: block;
+}
+.c2-logo i {
+  font-style: normal;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -.03em;
+}
+
+.c2-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  border-radius: 50%;
+  background: #080e1c;
+  border: 2.5px solid rgba(255, 255, 255, .88);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .52);
+  flex: none;
+  text-align: center;
+}
+.c2-mid strong {
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.c2-mid span {
+  white-space: nowrap;
+  color: #fde68a;
+  font-weight: 800;
+  line-height: 1.05;
+  margin-top: 2px;
+}
+
+/* C2 Hero Tile */
+.c2-hero {
+  padding: 11px 11px;
+  border: 1.5px solid #ffca3d;
+  gap: 8px;
+}
+.c2-hero .c2-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.c2-hero .c2-ft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  gap: 5px;
+}
+.c2-hero .c2-logo { width: 72px; height: 72px; font-size: 22px; }
+/* Clean dark text plate so the diagonal split line NEVER runs bare behind team names or records! */
+.c2-tplate {
+  background: rgba(7, 13, 29, .84);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px;
+  padding: 4px 8px;
+  max-width: 100%;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+.c2-tplate b {
+  display: block;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.02;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c2-tplate small {
+  display: block;
+  font-size: 11px;
+  font-weight: 750;
+  color: #dce6f4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.c2-hero .c2-mid { width: 90px; height: 90px; }
+.c2-hero .c2-mid strong { font-size: 36px; }
+.c2-hero .c2-mid span { font-size: 12px; }
+
+.c2-stats {
+  background: rgba(7, 13, 29, .86);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 11px;
+  padding: 7px 10px;
+}
+.c2-chance {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #f1f5f9;
+}
+.c2-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--h, #ef3b56);
+  display: flex;
+  overflow: hidden;
+}
+.c2-bar i {
+  display: block;
+  height: 100%;
+  background: var(--a, #3981ff);
+  border-right: 2px solid #ffffff;
+}
+
+.c2-reason {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  background: rgba(7, 13, 29, .90);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 10px;
+  padding: 7px 10px;
+  line-height: 1.15;
+  min-width: 0;
+}
+.c2-rl {
+  color: #ffe16b;
+  font-weight: 850;
+  font-size: 14px;
+  line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.c2-rp {
+  color: #e6edf7;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* C2 2-Column Small Grid */
+.c2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.c2-small {
+  padding: 8px 7px;
+  border-radius: 16px;
+  gap: 6px;
+}
+.c2-small .c2-chip {
+  font-size: 10px;
+  padding: 3px 6px;
+}
+.c2-smallteams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.c2-smallteams .c2-logo {
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+/* Mockup fix: small-tile countdown MUST be >= 12px at 390px wide! */
+.c2-small .c2-mid {
+  width: auto;
+  min-width: 68px;
+  height: 52px;
+  border-radius: 14px;
+  padding: 4px 7px;
+  border-width: 1.5px;
+}
+.c2-small .c2-mid strong { font-size: 20px; }
+.c2-small .c2-mid span { font-size: 12px !important; letter-spacing: -.01em; margin-top: 2px; }
+
+/* Dark opaque text plate for small-tile team names + records (diagonal line NEVER cuts behind text!) */
+.c2-snrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+  text-align: center;
+  background: rgba(7, 13, 29, .88);
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 9px;
+  padding: 5px 5px;
+  min-width: 0;
+}
+.c2-snc { min-width: 0; }
+.c2-snc b {
+  display: block;
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c2-snc small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: #dce6f4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.c2-small .c2-reason { padding: 5px 7px; border-radius: 8px; }
+.c2-small .c2-rl { font-size: 12px; }
+.c2-small .c2-rp { font-size: 10.5px; }
+
+/* Odd grid count: last tile spans both columns cleanly */
+.c2-small.c2-span2 { grid-column: 1 / -1; padding: 9px 10px; }
+.c2-small.c2-span2 .c2-smallteams .c2-logo { width: 52px; height: 52px; }
+.c2-small.c2-span2 .c2-mid { min-width: 82px; height: 54px; padding: 4px 12px; }
+.c2-small.c2-span2 .c2-mid strong { font-size: 22px; }
+.c2-small.c2-span2 .c2-snc b { font-size: 19px; }
+
+/* Respect Card Content Toggles inside C2 tiles too */
+html[data-kl-hide-odds="1"] .c2-tile .c2-odds,
+html[data-kl-hide-odds="1"] .c2-tile .c2-stats { display: none !important; }
+html[data-kl-hide-weather="1"] .c2-tile .c2-wx { display: none !important; }
+
+/* 360px tight phone polish: ensure long names & labels fit cleanly with 0px overflow */
+@media (max-width: 375px) {
+  .c2-hero { padding: 9px 9px; }
+  .c2-hero .c2-logo { width: 60px; height: 60px; }
+  .c2-hero .c2-mid { width: 80px; height: 80px; }
+  .c2-hero .c2-mid strong { font-size: 31px; }
+  .c2-tplate { padding: 3px 6px; }
+  .c2-tplate b { font-size: 20px; }
+  .c2-tplate small { font-size: 10px; }
+  .c2-grid { gap: 6px; }
+  .c2-small { padding: 7px 6px; }
+  .c2-smallteams .c2-logo { width: 38px; height: 38px; }
+  .c2-small .c2-mid { min-width: 62px; height: 48px; padding: 3px 5px; }
+  .c2-small .c2-mid strong { font-size: 18px; }
+  .c2-small .c2-mid span { font-size: 11px !important; }
+  .c2-snc b { font-size: 15px; }
+  .c2-snc small { font-size: 10px; }
 }
 
 </style>
@@ -14307,6 +14760,7 @@ function parse(data,sp=sport){
       venue:c.venue?.fullName||'',city:c.venue?.address?.city||'',st:c.venue?.address?.state||'',indoor:!!c.venue?.indoor,
       event:ev.name||ev.shortName||'',notes:c.notes||'',weight:c.type?.abbreviation||c.weightClass||c.notes||'',
       tv:tvNames(c),
+      tvRaw:tvRawNames(c),
       headline:(c.headlines?.[0]?.shortLinkText||c.headlines?.[0]?.description||'').trim(),
       series:c.series?.summary||'',
       confComp:!!c.conferenceCompetition,
@@ -15401,6 +15855,147 @@ function compareLiveGames(a, b, sp, bestId) {
   }
   return remB - remA;
 }
+
+// ===== KL-UP-B: Unified Upcoming Importance Ranking & Honest Reason Picker (Extends Smart Sort, Zero New APIs) =====
+const KL_RIVALRIES = {
+  nfl: [['DAL','PHI'],['DAL','NYG'],['DAL','WSH'],['GB','CHI'],['GB','MIN'],['GB','DET'],['KC','BUF'],['KC','CIN'],['KC','LV'],['BAL','PIT'],['BAL','CIN'],['SF','SEA'],['SF','LAR'],['NE','NYJ'],['NE','MIA'],['NO','ATL']],
+  nba: [['BOS','LAL'],['BOS','NYK'],['BOS','PHI'],['BOS','MIA'],['LAL','LAC'],['LAL','GSW'],['NYK','BKN'],['NYK','MIA'],['DAL','SAS'],['DEN','LAL'],['MIL','BOS'],['PHX','DAL']],
+  nhl: [['BOS','MTL'],['BOS','TOR'],['NYR','NYI'],['NYR','NJD'],['PIT','PHI'],['PIT','WSH'],['EDM','CGY'],['COL','DET'],['CHI','STL'],['TOR','MTL'],['VGK','EDM']],
+  mlb: [['NYY','BOS'],['NYY','NYM'],['LAD','SF'],['CHC','STL'],['PHI','NYM'],['ATL','PHI'],['HOU','TEX'],['SD','LAD']],
+  cfb: [['MICH','OSU'],['ALA','AUB'],['TEX','OU'],['USC','ND'],['FLA','FSU'],['UGA','FLA'],['ORE','WASH'],['CLEM','SC']]
+};
+function klIsRivalryPair(sp, a, b) {
+  const list = KL_RIVALRIES[sp];
+  if (!list || !a || !b) return false;
+  const x = String(a).toUpperCase(), y = String(b).toUpperCase();
+  return list.some(([p, q]) => (p === x && q === y) || (p === y && q === x));
+}
+function klParseRecPct(rec) {
+  const m = String(rec || '').match(/^(\d+)-(\d+)(?:-(\d+))?/);
+  if (!m) return null;
+  const w = +m[1], l = +m[2], t = +(m[3] || 0), tot = w + l + t;
+  return tot >= 3 ? (w + 0.5 * t) / tot : null;
+}
+function klParseSpreadAbs(g) {
+  const raw = String(g?.spread || g?.od?.d || '');
+  const m = raw.match(/([+-]?\d+(?:\.\d+)?)/);
+  return m ? Math.abs(parseFloat(m[1])) : null;
+}
+function klCleanStakeText(s) {
+  return String(s || '').replace(/^[\s⚡🔥🏆🎯🚨★·•-]+/u, '').trim();
+}
+function upcomingImportanceInfo(g, sp) {
+  const sk = sp || g?._laSport || sport;
+  const [A, H] = (g && Array.isArray(g.teams) && g.teams.length >= 2) ? g.teams : [null, null];
+  if (!A || !H) return { score: 0, reason: 'Upcoming matchup', proof: '', isFav: false, isPlayoff: false, isRivalry: false, isCloseOdds: false };
+
+  let score = 0;
+  let reason = '', proof = '';
+
+  // 1. Favorites first (sport-aware)
+  const favA = typeof isFavSafe === 'function' ? isFavSafe(A.name, sk) : (favs[sk] || []).includes(A.name);
+  const favH = typeof isFavSafe === 'function' ? isFavSafe(H.name, sk) : (favs[sk] || []).includes(H.name);
+  const isFavMatch = favA || favH;
+  if (favA && favH) score += 1200;
+  else if (isFavMatch) score += 1000;
+
+  // 2. Loaded stakes: playoff / clinch / division lead / seed battle / game notes
+  let stObj = null;
+  try { if (typeof ST_PATH !== 'undefined' && ST_PATH[sk] && typeof stNow === 'function') stObj = stNow(sk); } catch {}
+  const stA = stObj && typeof stFind === 'function' ? stFind(stObj, A) : null;
+  const stB = stObj && typeof stFind === 'function' ? stFind(stObj, H) : null;
+  let stake = null;
+  try { if (typeof storyStakes === 'function' && sk === sport) stake = storyStakes(g); } catch {}
+
+  const noteHl = Array.isArray(g.notes)
+    ? (g.notes.map(n => n?.headline || n?.text || '').filter(Boolean)[0] || '')
+    : (typeof g.notes === 'string' ? g.notes.trim() : '');
+  const stakeTxt = ((stake?.card || '') + ' ' + (stake?.long || '') + ' ' + noteHl).toLowerCase();
+  const hasClinch = !!(stA?.cl || stB?.cl || /clinch|playoff|postseason|bowl|championship|cup|finals|wild card|play-in|division lead/.test(stakeTxt));
+  const isPlayoff = !!(stake && /playoff|seed|wild card|play-in|clinch|division lead/.test(stakeTxt)) || /playoff|bowl|championship|finals|wild card|conference/.test(noteHl.toLowerCase());
+
+  if (hasClinch || isPlayoff) score += (stake && /division lead|clinch/.test(stakeTxt)) ? 340 : 280;
+  else if (stake) score += 210;
+
+  // 3. Rivalry or same-division matchup
+  const sameDiv = !!(stA && stB && stA.div && stA.div === stB.div);
+  const classicRiv = klIsRivalryPair(sk, A.name, H.name);
+  const isRivalry = sameDiv || classicRiv;
+  if (isRivalry) score += sameDiv && classicRiv ? 200 : 175;
+
+  // 4. Close standings / two winning teams
+  let closeStandings = false;
+  if (stA && stB && stA.conf && stA.conf === stB.conf) {
+    const gap = sk === 'nhl' ? Math.abs((stA.pts || 0) - (stB.pts || 0)) : Math.abs(((stA.w - stA.l) - (stB.w - stB.l)) / 2);
+    if (gap <= (sk === 'nhl' ? 4 : 2)) { closeStandings = true; score += 140; }
+  }
+  const aRec = A.record || A.rec || stA?.rec || '', hRec = H.record || H.rec || stB?.rec || '';
+  const pA = klParseRecPct(aRec), pH = klParseRecPct(hRec);
+  const bothWinning = pA !== null && pH !== null && pA >= 0.55 && pH >= 0.55;
+  if (bothWinning) score += closeStandings ? 60 : 115;
+
+  // 5. Close pregame odds
+  const spAbs = klParseSpreadAbs(g);
+  const isCloseOdds = spAbs !== null && spAbs <= 3.5;
+  if (spAbs !== null) {
+    if (spAbs <= 2.5) score += 115;
+    else if (spAbs <= 3.5) score += 90;
+    else if (spAbs <= 5.5) score += 45;
+  }
+
+  // 6. National TV + gentle capped on-device learning boost
+  if (/\b(ABC|CBS|FOX|NBC|ESPN|TNT|Prime)\b/i.test(String(g.tv || ''))) score += 35;
+  try {
+    if (!isFavMatch && window.__klPersonal && typeof window.__klPersonal.gameBoost === 'function') {
+      score += Math.round(window.__klPersonal.gameBoost(g, sk) * 30);
+    }
+  } catch {}
+
+  // Build ONE honest reason + proof strictly from already-loaded facts
+  const recPair = (aRec && hRec) ? (A.name + ' ' + aRec + ' at ' + H.name + ' ' + hRec) : (g.venue || (A.nick || A.name) + ' at ' + (H.nick || H.name));
+  const aNick = A.nick || A.name, hNick = H.nick || H.name;
+
+  if (isFavMatch) {
+    const mine = favA && favH ? (aNick + ' vs ' + hNick) : (favH ? ('Your ' + hNick + ' at home') : ('Your ' + aNick + ' on the road'));
+    reason = mine;
+    proof = stake ? klCleanStakeText(stake.card) : recPair;
+  } else if (stake && stake.card) {
+    reason = klCleanStakeText(stake.card);
+    proof = stake.long ? stake.long.replace(/\.$/, '') : recPair;
+    if (proof.length > 56) proof = recPair;
+  } else if (noteHl && /playoff|bowl|championship|cup|finals|classic|game \d/i.test(noteHl)) {
+    reason = noteHl.slice(0, 44);
+    proof = recPair;
+  } else if (sameDiv) {
+    const divName = String(stA.div || '').replace(/ Division$/i, '').trim();
+    reason = (divName ? divName + ' matchup' : 'Division rivalry');
+    proof = recPair;
+  } else if (classicRiv) {
+    reason = A.name + ' vs ' + H.name + ' rivalry';
+    proof = recPair;
+  } else if (bothWinning) {
+    reason = 'Winning-record matchup';
+    proof = recPair;
+  } else if (isCloseOdds && (g.spread || g.od?.d)) {
+    reason = 'Close line · ' + String(g.spread || g.od?.d).trim();
+    proof = g.total ? ('O/U ' + g.total + (aRec && hRec ? ' · ' + aRec + ' vs ' + hRec : '')) : recPair;
+  } else {
+    reason = aNick + ' at ' + hNick;
+    proof = (aRec && hRec) ? (A.name + ' ' + aRec + ' · ' + H.name + ' ' + hRec) : (g.venue || (g.tv ? String(g.tv).split(', ')[0] : 'Scheduled matchup'));
+  }
+
+  return { score, reason, proof, isFav: isFavMatch, isPlayoff, isRivalry, isCloseOdds };
+}
+function compareUpcomingGames(a, b, sp) {
+  const ia = upcomingImportanceInfo(a, sp);
+  const ib = upcomingImportanceInfo(b, sp);
+  if (ia.score !== ib.score) return ib.score - ia.score;
+  const da = (a.date instanceof Date && !isNaN(a.date)) ? a.date.getTime() : 9e15;
+  const db = (b.date instanceof Date && !isNaN(b.date)) ? b.date.getTime() : 9e15;
+  if (da !== db) return da - db;
+  return String(a.id || '').localeCompare(String(b.id || ''));
+}
+
 function _coreRender(skipTimer){
   for(const [id,items,current] of [['filters',Object.entries(FILTERS),filter]]){
     const html=items.map(([k,v])=>`<button data-${id}="${k}" class="${k===current?'on':''}" aria-pressed="${k===current}">${v}</button>`).join('');
@@ -15497,6 +16092,7 @@ function _coreRender(skipTimer){
       if(dc!==0) return dc;
     }
     if(ra===0 && laIsLive(a) && laIsLive(b)) return compareLiveGames(a,b,sport,bestLiveId);
+    if(sortMode==='smart' && a.state==='pre' && b.state==='pre') return compareUpcomingGames(a,b,sport);
     // Gentle capped learning boost within same date/window for non-pinned games when Smart Sort is active
     if (sortMode === 'smart' && window.__klPersonal && typeof window.__klPersonal.gameBoost === 'function') {
       const sameDay = a.date instanceof Date && b.date instanceof Date && ymd(a.date) === ymd(b.date);
@@ -16979,6 +17575,15 @@ function tvShort(n){
   const cut=n.slice(0,16), spIdx=cut.lastIndexOf(' ');
   return (spIdx>=6?cut.slice(0,spIdx):cut).trim();
 }
+function tvRawNames(c){
+  const raw=[];
+  for(const b of c?.broadcasts||[]) for(const n of b.names||[]) raw.push(String(n||'').trim());
+  for(const b of c?.geoBroadcasts||[]) { const n=b?.media?.name||b?.media?.shortName; if(n) raw.push(String(n).trim()); }
+  if(c?.broadcast) raw.push(String(typeof c.broadcast==='string'?c.broadcast:(c.broadcast.name||'')).trim());
+  const out=[];
+  for(const n of raw){ if(n&&!out.includes(n)) out.push(n); }
+  return out.slice(0,2).join(', ');
+}
 function tvNames(c){
   const raw=[];
   for(const b of c?.broadcasts||[]) for(const n of b.names||[]) raw.push(n);
@@ -16989,9 +17594,12 @@ function tvNames(c){
   return out.slice(0,2).join(', ');
 }
 function tvPill(g){
-  const tv=(g.tv||'').split(', ').filter(Boolean).slice(0,g.state==='pre'?1:2).join(' · ');
-  const full=g.tvRaw||g.tv||tv;
-  return tv?'<span class="tv-pill" title="TV / streaming: '+esc(full)+'"><span class="tv-ico" aria-hidden="true">📺 </span>'+esc(tv)+'</span>':'';
+  const parts=String(g.tv||'').split(', ').filter(Boolean).slice(0,g.state==='pre'?1:2);
+  if(!parts.length) return '';
+  const mainNet=parts[0];
+  const extraNet=(parts[1] && (mainNet.length + parts[1].length) <= 7)?parts[1]:'';
+  const full=g.tvRaw||g.tv||parts.join(' · ');
+  return '<span class="tv-pill" title="'+esc(full)+'"><span class="tv-ico" aria-hidden="true">📺 </span><span class="tv-main">'+esc(mainNet)+'</span>'+(extraNet?'<span class="tv-extra"> · '+esc(extraNet)+'</span>':'')+'</span>';
 }
 // ===== Red zone (NFL/CFB) & crunch time (NBA/NHL) =====
 function clockSecs(c){
@@ -18031,7 +18639,7 @@ function marketPulseHTML(g, sp) {
 function klVibrantTeamHex(t){
   const pick=c=>{ const h=rtHex(c).replace('#',''); if(h.length!==6) return {hex:'#38bdf8',lum:0.3}; const ch=i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}; return {hex:'#'+h,lum:0.2126*ch(0)+0.7152*ch(2)+0.0722*ch(4)}; };
   const p=pick(t&&t.color);
-  if(p.lum>=0.045) return p.hex;
+  if(p.lum>=0.014) return p.hex;
   if(t&&t.alt){ const a=pick(t.alt); if(a.lum>=0.06) return a.lum>0.72?'#94a3b8':a.hex; }
   return '#64748b';
 }
@@ -26165,78 +26773,279 @@ document.addEventListener('click', e => {
   try { triggerHaptic('tap'); } catch {}
   renderDpPlaysList(document.getElementById('dp-plays'));
 });
-// ===== v2.2 "Brownie" RC — Marquee Slate (bolt-on module) → v2.3 Cheesecake: UP NEXT compact tiles =====
+// ===== v2.2 "Brownie" RC → v2.11 KL-UP-B: Phone C2 Diagonal Face-Offs (Importance Order) + Desktop UP NEXT =====
 // Uses registerPostRenderHook only. No wrappers of existing functions, no new API calls.
 (function brownieV22RC() {
-  // ---------- UP NEXT: next 3 upcoming games in the active sport, chronological, only on the All tab when nothing is live (existing slate data) ----------
   const SKIP = new Set(['racing', 'pga', 'ufc', 'boxing']);
   const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const isPhoneC2 = () => (window.innerWidth || 999) < 640;
+
+  // Scroll/touch interaction guard: never reshuffle C2 while user is actively scrolling or touching
+  let touching = false, scrollUntil = 0, deferTimer = 0, lastOrderKey = '', lastSportKey = '';
+  const isBusy = () => touching || Date.now() < scrollUntil;
+  window.addEventListener('pointerdown', () => { touching = true; }, { passive: true });
+  window.addEventListener('pointerup', () => { touching = false; }, { passive: true });
+  window.addEventListener('pointercancel', () => { touching = false; }, { passive: true });
+  window.addEventListener('scroll', () => { scrollUntil = Date.now() + 900; }, { passive: true });
+
   function upWhen(d) {
     try {
       const t = clockText(d);
       return sameDay(d, new Date()) ? t : dayText(d).replace(/,/g, '') + ' · ' + t;
     } catch { return whenText(d); }
   }
-  const upTv = g => Array.isArray(g.tv) ? (g.tv[0] || '') : String(g.tv || g.net || '').split(', ')[0];
+  function c2TimeShort(d) {
+    try {
+      const s = clockText(d).replace(/\s*[AP]M$/i, '');
+      return s || 'TBD';
+    } catch { return 'TBD'; }
+  }
+  function c2Countdown(d) {
+    if (!(d instanceof Date) || isNaN(d)) return 'Soon';
+    const diffMs = d.getTime() - Date.now();
+    if (diffMs <= 60e3) return 'Starting';
+    const mins = Math.round(diffMs / 60e3);
+    if (mins < 60) return 'In ' + mins + 'm';
+    const hrs = Math.floor(mins / 60), remM = mins % 60;
+    if (hrs < 12) return 'In ' + hrs + 'h' + (remM >= 5 ? ' ' + remM + 'm' : '');
+    const now = new Date();
+    const tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    if (sameDay(d, now)) return 'In ' + hrs + 'h';
+    if (sameDay(d, tom)) return 'Tomorrow';
+    try { return d.toLocaleDateString(undefined, { weekday: 'short' }); } catch { return 'Soon'; }
+  }
+  function c2NextLabel(sp) {
+    if (sp === 'nfl' || sp === 'cfb') return 'NEXT KICKOFF';
+    if (sp === 'nba') return 'NEXT TIPOFF';
+    if (sp === 'nhl') return 'NEXT PUCK DROP';
+    if (sp === 'mlb') return 'NEXT FIRST PITCH';
+    return 'UP NEXT';
+  }
+  const upTv = g => Array.isArray(g.tv) ? (g.tv[0] || '') : String(g.tv || g.net || '').split(', ')[0].trim();
+  const upTvFull = g => String(g.tvRaw || g.tv || g.net || '').trim();
+  const teamCol = t => (typeof klVibrantTeamHex === 'function') ? klVibrantTeamHex(t) : rtHex(t?.color);
+
   function upLogo(t, g) {
     return t.logo
       ? '<img class="v4-un-logo" src="' + esc(espnImg(t.logo, 60)) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
-      : '<span class="v4-un-ab" style="background:' + rtHex(t.color) + '">' + esc(t.name) + '</span>';
+      : '<span class="v4-un-ab" style="background:' + teamCol(t) + '">' + esc(t.name) + '</span>';
   }
-  function upTile(g, sp) {
+  function c2Logo(t, size) {
+    const col = teamCol(t);
+    const sz = size || 80;
+    if (t.logo) {
+      return '<span class="c2-logo" style="--c:' + col + '"><img src="' + esc(espnImg(t.logo, sz * 2)) + '" alt="' + esc(t.nick || t.name) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'"><i style="display:none">' + esc(t.name) + '</i></span>';
+    }
+    return '<span class="c2-logo" style="--c:' + col + '"><i>' + esc(t.name) + '</i></span>';
+  }
+  function c2WinChance(g) {
+    try {
+      const [A, H] = g.teams;
+      const imp = ml => {
+        const v = parseFloat(String(ml || '').replace(/[^\d.+-]/g, ''));
+        if (!Number.isFinite(v) || v === 0) return null;
+        return v < 0 ? (-v) / (-v + 100) : 100 / (v + 100);
+      };
+      let pA = imp(A.ml), pH = imp(H.ml);
+      if (pA !== null && pH !== null && (pA + pH) > 0) {
+        const pctA = Math.max(5, Math.min(95, Math.round((pA / (pA + pH)) * 100)));
+        return { pctA, pctH: 100 - pctA };
+      }
+      const spRaw = String(g.spread || g.od?.d || '');
+      const m = spRaw.match(/([A-Za-z]+)\s*([+-]?\d+(?:\.\d+)?)/);
+      if (m) {
+        const favAb = m[1].toUpperCase(), pts = Math.abs(parseFloat(m[2]));
+        const favPct = Math.max(51, Math.min(92, Math.round(50 + pts * 2.8)));
+        const aIsFav = favAb === String(A.name).toUpperCase();
+        return aIsFav ? { pctA: favPct, pctH: 100 - favPct } : { pctA: 100 - favPct, pctH: favPct };
+      }
+    } catch {}
+    return null;
+  }
+
+  function upTile(g, sp, opts) {
     const [A, H] = g.teams;
-    const ca = rtHex(A.color), ch = rtHex(H.color);
-    const bg = 'linear-gradient(115deg,' + rtA(ca, .42) + ' 0%,' + rtA(ca, .12) + ' 42%,rgba(20,30,46,.80) 50%,' + rtA(ch, .12) + ' 58%,' + rtA(ch, .42) + ' 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))';
-    const fav = t => { try { return isFav(t.name); } catch { return false; } };
-    const row = (t) => '<div class="v4-un-row">' + upLogo(t, g)
-      + '<span class="v4-un-name">' + esc(t.name) + (fav(t) ? ' <i class="v4-un-star" aria-label="Favorite">★</i>' : '') + '</span>'
-      + '</div>';
-    const label = esc(A.name) + ' at ' + esc(H.name) + ', ' + esc(upWhen(g.date));
-    return '<div role="button" tabindex="0" class="v4-un-tile" data-open="' + esc(g.id) + '" aria-label="' + label + '" style="--unbg:' + bg + ';--a:' + ca + ';--b:' + ch + '">'
-      + '<div class="v4-un-top"><span class="v4-un-lg">' + esc(SPORTS[sp]?.label || sp) + (upTv(g) ? ' · 📺 ' + esc(upTv(g)) : '') + '</span>'
-      + '<span class="rt-badge pre v4-un-when">' + esc(upWhen(g.date)) + '</span></div>'
-      + row(A) + row(H)
-      + '</div>';
+    const ca = teamCol(A), ch = teamCol(H);
+    const fav = t => { try { return typeof isFavSafe === 'function' ? isFavSafe(t.name, sp) : isFav(t.name); } catch { return false; } };
+
+    // Desktop / TV (>=640px): preserve existing compact UP NEXT tile (D3 is next task)
+    if (!opts || !opts.c2) {
+      const bg = 'linear-gradient(115deg,' + rtA(ca, .42) + ' 0%,' + rtA(ca, .12) + ' 42%,rgba(20,30,46,.80) 50%,' + rtA(ch, .12) + ' 58%,' + rtA(ch, .42) + ' 100%),linear-gradient(160deg,rgba(34,48,70,.92),rgba(18,28,44,.94))';
+      const row = (t) => '<div class="v4-un-row">' + upLogo(t, g)
+        + '<span class="v4-un-name">' + esc(t.name) + (fav(t) ? ' <i class="v4-un-star" aria-label="Favorite">★</i>' : '') + '</span>'
+        + '</div>';
+      const label = esc(A.name) + ' at ' + esc(H.name) + ', ' + esc(upWhen(g.date));
+      return '<div role="button" tabindex="0" class="v4-un-tile" data-open="' + esc(g.id) + '" aria-label="' + label + '" style="--unbg:' + bg + ';--a:' + ca + ';--b:' + ch + '">'
+        + '<div class="v4-un-top"><span class="v4-un-lg">' + esc(SPORTS[sp]?.label || sp) + (upTv(g) ? ' · 📺 ' + esc(upTv(g)) : '') + '</span>'
+        + '<span class="rt-badge pre v4-un-when">' + esc(upWhen(g.date)) + '</span></div>'
+        + row(A) + row(H)
+        + '</div>';
+    }
+
+    // Phone C2 Tile (Hero or Small Grid)
+    const info = upcomingImportanceInfo(g, sp);
+    const tv1 = upTv(g), tvFull = upTvFull(g);
+    const timeStr = c2TimeShort(g.date);
+    const cdStr = c2Countdown(g.date);
+    const aNick = A.nick || A.name, hNick = H.nick || H.name;
+    const aRecStr = A.record || A.rec || '', hRecStr = H.record || H.rec || '';
+    const aSub = (aRecStr ? aRecStr + ' · ' : '') + 'Away';
+    const hSub = (hRecStr ? hRecStr + ' · ' : '') + 'Home';
+    const spLine = String(g.spread || g.od?.d || '').trim();
+    const ouLine = g.total ? ('O/U ' + g.total) : '';
+    const oddsLine = [spLine, ouLine].filter(Boolean).join(' · ');
+    const aria = esc(aNick + ' at ' + hNick + ', ' + upWhen(g.date) + '. ' + info.reason);
+
+    if (opts.hero) {
+      const topLeftTxt = opts.isTrulyNext
+        ? (c2NextLabel(sp) + (tv1 ? ' · ' + tv1 : ''))
+        : ((info.isFav ? '★ FEATURED' : (SPORTS[sp]?.label || sp).toUpperCase() + ' TOP GAME') + (tv1 ? ' · ' + tv1 : ''));
+      const topLeftCls = opts.isTrulyNext ? 'c2-chip c2-next' : 'c2-chip c2-feat';
+      const topRightTxt = g.venue || dayText(g.date).replace(/,/g, '');
+      const wc = c2WinChance(g);
+      const statsHTML = wc
+        ? '<div class="c2-stats"><div class="c2-chance"><span>' + esc(A.name) + ' ' + wc.pctA + '%</span><div class="c2-bar"><i style="width:' + wc.pctA + '%"></i></div><span>' + wc.pctH + '% ' + esc(H.name) + '</span></div></div>'
+        : '';
+      const wxChip = g.weather ? '<span class="c2-chip c2-wx">' + esc(g.weather) + '</span>' : '';
+      const odChip = oddsLine ? '<span class="c2-chip c2-odds">' + esc(oddsLine) + '</span>' : '';
+      const botHTML = (odChip || wxChip)
+        ? '<div class="c2-line c2-bottom">' + (odChip || '<span></span>') + (wxChip || '') + '</div>'
+        : '';
+
+      return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-hero" data-open="' + esc(g.id) + '" aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
+        + '<div class="c2-line c2-meta"><span class="' + topLeftCls + '" title="' + esc(tvFull || topLeftTxt) + '">' + esc(topLeftTxt) + '</span><span class="c2-chip c2-venue">' + esc(topRightTxt) + '</span></div>'
+        + '<div class="c2-face">'
+        +   '<div class="c2-ft">' + c2Logo(A, 76) + '<div class="c2-tplate"><b>' + esc(aNick) + (fav(A) ? ' <i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(aSub) + '</small></div></div>'
+        +   '<div class="c2-mid"><strong>' + esc(timeStr) + '</strong><span>' + esc(cdStr) + '</span></div>'
+        +   '<div class="c2-ft">' + c2Logo(H, 76) + '<div class="c2-tplate"><b>' + esc(hNick) + (fav(H) ? ' <i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(hSub) + '</small></div></div>'
+        + '</div>'
+        + statsHTML
+        + '<div class="c2-reason"><span class="c2-rl">' + esc(info.reason) + '</span>' + (info.proof ? '<span class="c2-rp">' + esc(info.proof) + '</span>' : '') + '</div>'
+        + botHTML
+        + '</article>';
+    }
+
+    // Small 2-col grid face-off tile (or full-width .c2-span2 if odd last tile)
+    const leftChip = tv1 || dayText(g.date).replace(/,/g, '');
+    const rightChip = spLine || (g.total ? 'O/U ' + g.total : '');
+    return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-small' + (opts.span2 ? ' c2-span2' : '') + '" data-open="' + esc(g.id) + '" aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
+      + '<div class="c2-line c2-meta"><span class="c2-chip" title="' + esc(tvFull || leftChip) + '">' + esc(leftChip) + '</span>' + (rightChip ? '<span class="c2-chip c2-odds">' + esc(rightChip) + '</span>' : '') + '</div>'
+      + '<div class="c2-smallteams">'
+      +   c2Logo(A, 50)
+      +   '<div class="c2-mid"><strong>' + esc(timeStr) + '</strong><span>' + esc(cdStr) + '</span></div>'
+      +   c2Logo(H, 50)
+      + '</div>'
+      + '<div class="c2-snrow">'
+      +   '<div class="c2-snc"><b>' + esc(aNick) + (fav(A) ? '<i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(aRecStr || 'Away') + '</small></div>'
+      +   '<div class="c2-snc"><b>' + esc(hNick) + (fav(H) ? '<i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(hRecStr || 'Home') + '</small></div>'
+      + '</div>'
+      + '<div class="c2-reason"><span class="c2-rl">' + esc(info.reason) + '</span>' + (info.proof ? '<span class="c2-rp">' + esc(info.proof) + '</span>' : '') + '</div>'
+      + '</article>';
   }
+
   function pickUpNextGames(list, sp) {
     if (!Array.isArray(list) || !list.length || SKIP.has(sp)) return [];
     if (list.some(g => g.state === 'in')) return [];
     const nowMs = Date.now();
     const pre = list.filter(g => g.state === 'pre' && g.teams && g.teams.length >= 2 && g.date instanceof Date && !isNaN(g.date) && g.date.getTime() >= nowMs - 4 * 36e5 && !/postpon|delay|suspend|cancel/i.test(String(g.detail || '')));
     if (pre.length < 1) return [];
-    return pre.sort((a, b) => a.date - b.date).slice(0, 3);
+    const limit = isPhoneC2() ? 5 : 3;
+    return pre.slice().sort((a, b) => compareUpcomingGames(a, b, sp)).slice(0, limit);
   }
   window.__v4UpNextIds = (list, sp) => new Set(pickUpNextGames(list, sp).map(g => String(g.id)));
+
   function marqueeHTML(list, sp, onlyIds) {
     if (!Array.isArray(list) || !list.length || SKIP.has(sp)) return '';
     if (list.some(g => g.state === 'in')) return '';
     let next = onlyIds && onlyIds.size
-      ? list.filter(g => onlyIds.has(String(g.id))).sort((a, b) => a.date - b.date)
+      ? list.filter(g => onlyIds.has(String(g.id))).sort((a, b) => compareUpcomingGames(a, b, sp))
       : pickUpNextGames(list, sp);
     if (!next.length) return '';
     const label = (SPORTS[sp]?.label || sp).toUpperCase();
-    return '<section class="v4-marquee v4-upnext" data-gid="upnext:' + esc(sp) + '" aria-label="Up Next · ' + esc(label) + '">'
-      + '<h2 class="sec-h v4-un-hdr">UP NEXT · ' + esc(label) + '</h2>'
-      + '<div class="v4-un-list">' + next.map(g => upTile(g, sp)).join('') + '</div>'
+
+    if (!isPhoneC2()) {
+      return '<section class="v4-marquee v4-upnext" data-gid="upnext:' + esc(sp) + '" aria-label="Up Next · ' + esc(label) + '">'
+        + '<h2 class="sec-h v4-un-hdr">UP NEXT · ' + esc(label) + '</h2>'
+        + '<div class="v4-un-list">' + next.map(g => upTile(g, sp, { c2: false })).join('') + '</div>'
+        + '</section>';
+    }
+
+    // Check if Hero (next[0]) truly starts earliest among all fresh upcoming games in the slate
+    const nowMs = Date.now();
+    const allFreshPre = list.filter(g => g.state === 'pre' && g.date instanceof Date && !isNaN(g.date) && g.date.getTime() >= nowMs - 4 * 36e5);
+    const earliestTs = allFreshPre.length ? Math.min(...allFreshPre.map(g => g.date.getTime())) : next[0].date.getTime();
+    const heroIsTrulyNext = next[0].date.getTime() <= earliestTs + 60e3;
+
+    const heroHTML = upTile(next[0], sp, { c2: true, hero: true, isTrulyNext: heroIsTrulyNext });
+    const restGrid = next.slice(1);
+    const gridHTML = restGrid.length
+      ? '<div class="c2-grid">' + restGrid.map((g, idx) => upTile(g, sp, { c2: true, hero: false, span2: (restGrid.length % 2 === 1 && idx === restGrid.length - 1) })).join('') + '</div>'
+      : '';
+
+    return '<section class="v4-marquee v4-upnext kl-c2" data-gid="upnext:' + esc(sp) + '" aria-label="Upcoming · ' + esc(label) + '">'
+      + heroHTML
+      + gridHTML
       + '</section>';
   }
-  registerPostRenderHook(() => {
+
+  function paintMarquee(fromDefer) {
     try {
       const list = document.getElementById('list');
       if (!list) return;
       const old = list.querySelector(':scope > .v4-marquee');
-      if (old) old.remove();
       let q = ''; try { q = (document.getElementById('search')?.value || '').trim(); } catch {}
       const tw = (window.__keyLime && window.__keyLime.getTimeWindow) ? window.__keyLime.getTimeWindow() : 'any';
       const sm = (window.__keyLime && window.__keyLime.getSort) ? window.__keyLime.getSort() : 'smart';
-      if (filter !== 'all' || q || tw !== 'any' || sm !== 'smart') return;
+      if (filter !== 'all' || q || tw !== 'any' || sm !== 'smart') {
+        if (old) old.remove();
+        lastOrderKey = '';
+        return;
+      }
       const ids = window.__v4ActiveUpNextIds;
-      if (!ids || !ids.size) return;
+      if (!ids || !ids.size) {
+        if (old) old.remove();
+        lastOrderKey = '';
+        return;
+      }
+      const nextOrder = [...ids].join(',');
+      // Never reshuffle existing C2 block for the same sport while user is scrolling or touching!
+      if (old && old.dataset.gid === ('upnext:' + sport) && isBusy()) {
+        clearTimeout(deferTimer);
+        deferTimer = setTimeout(() => paintMarquee(true), 950);
+        return;
+      }
+      const orderChanged = !!old && lastSportKey === sport && lastOrderKey && lastOrderKey !== nextOrder;
+      if (old) old.remove();
       const h = marqueeHTML(games, sport, ids);
-      if (h) list.insertAdjacentHTML('afterbegin', h);
+      if (h) {
+        list.insertAdjacentHTML('afterbegin', h);
+        const added = list.querySelector(':scope > .v4-marquee');
+        if (added && (orderChanged || fromDefer)) {
+          added.classList.add('c2-glide');
+          setTimeout(() => added.classList.remove('c2-glide'), 340);
+        }
+      }
+      lastSportKey = sport;
+      lastOrderKey = nextOrder;
     } catch {}
-  });
-  // Keyboard: Enter/Space on an UP NEXT tile opens the same detail box as a tap.
+  }
+
+  registerPostRenderHook(() => paintMarquee(false));
+
+  // Re-evaluate C2 <-> Desktop strip cleanly if crossing the 640px breakpoint
+  let wasPhone = isPhoneC2(), rsT = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rsT);
+    rsT = setTimeout(() => {
+      const nowPhone = isPhoneC2();
+      if (nowPhone !== wasPhone) {
+        wasPhone = nowPhone;
+        try { if (typeof render === 'function') render(true); } catch {}
+      }
+    }, 140);
+  }, { passive: true });
+
+  // Keyboard: Enter/Space on an UP NEXT / C2 tile opens the same detail box as a tap.
   document.addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.v4-un-tile')) { e.preventDefault(); e.target.click(); }
   });
@@ -32597,7 +33406,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-FIX1</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-UP-B</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
