@@ -11,6 +11,7 @@ Live pushes always need Matt's approval. The backend is built with Matt only aft
 - Order within a phase is a suggestion. Scoreboard Deploy assigns tasks one at a time in NEXT.md.
 
 ## Pending picks (Matt)
+- KL-JUMBO: options delivered Dec 31 (83b1c6b): Hero J1-J5, Quad Wall Q1-Q4, card drive bar F1. Waiting on Matt's pick; then KL-JUMBO-R (refine) and KL-JUMBO-B (build, incl. Esc/Back/click-outside close + focus return).
 - KL-COLOR: Mix B built in KL-COLOR-B (e5ff071), passed audit Dec 31.
 - KL-GAME: Clutch Kick built in KL-GAME-B (fcf6d88), passed audit Dec 31.
 - KL-GAME strike rule: decided by Matt Dec 31, 1:52 PM ET: keep 3 total misses (short arcade runs). The 40-60 curve stays as a rare legendary tail. No strike build needed.
