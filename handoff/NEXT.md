@@ -15,7 +15,7 @@ Render 5 static mockups (same real data as above, Color Mix B dark, team-color r
 - **J3 Broadcast bug:** full-width score bar across the top like a TV broadcast (logo, abbrev, huge score, clock), with the field/drive bar as a big hero below and stats underneath.
 - **J4 Split arena:** the card split in half by team color, a giant logo watermark on each side, and a huge centered score.
 - **J5 Bold stadium:** an actual stadium-jumbotron frame (LED-style dot matrix or bulb border), giant score, play-by-play ticker crawling along the bottom.
-Each must also show the fixed NFL second card (no empty tall body; team rows sized normally). Keep it readable from a couch on the 75-inch TV.
+**More color and fill (Matt, 8:33 PM: "more colors and fill the space more").** Every new J option (J2-J5) should use a lot more color: each team's color as a real background or gradient on its half (not only a thin rail), colored score digits or glows, and colored status chips (red zone, possession, clock). No big dark empty areas; the content fills the Jumbotron at every size. Colors must stay accurate to the teams (ESPN color/alternateColor) and text must always stay readable. Each must also show the fixed NFL second card (no empty tall body; team rows sized normally). Keep it readable from a couch on the 75-inch TV.
 
 ## Also (Matt, 8:27 PM)
 **Easy exit on PC.** Matt couldn't find an easy way to leave the Jumbotron on PC. Every J option must show a large, always-visible close button (top-right, at least 44 px, high contrast, with a "Close" / Esc label on desktop and TV). In the build this will also close on Escape, on a click outside the content, and on the TV remote Back key, then return focus to the card that opened it. Show the close button in the mockups.
