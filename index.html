@@ -11924,16 +11924,16 @@ body.has-pin-pill,
 body:has(#a2hs.on) {
   padding-bottom: calc(232px + env(safe-area-inset-bottom)) !important;
 }
-/* KL-TV-B follow-up #3: slightly less desktop bottom padding (no oversized empty band under the last row) */
+/* v2.11.1: full dock height + clearance + safe-area so floating sport dock never covers content */
 @media (min-width: 960px) {
   html:not([data-theme="daylight"]):not([data-theme="oled"]) body,
   html[data-theme="oled"] body,
   html[data-theme="daylight"] body {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(var(--dock-h-full, var(--dock-h, 128px)) + 28px + env(safe-area-inset-bottom)) !important;
   }
   body.has-pin-pill,
   body:has(#a2hs.on) {
-    padding-bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(var(--dock-h-full, var(--dock-h, 128px)) + 72px + env(safe-area-inset-bottom)) !important;
   }
 }
 @media (max-width: 639px) {
@@ -12501,6 +12501,70 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
 }
 .d3-main.d3-solo {
   grid-template-columns: minmax(0, 1fr);
+}
+/* v2.11.1: Dense grid & merged single-game sport cards (zero empty gap under Featured, zero wasted 1-game sections) */
+.d3-main.d3-dense-2 {
+  grid-template-columns: minmax(420px, 48%) minmax(0, 1fr);
+  grid-auto-flow: dense;
+}
+.d3-main.d3-dense-3 {
+  grid-template-columns: minmax(420px, 40%) repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+}
+.d3-main.d3-mid-dense {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  align-items: stretch;
+}
+.d3-main.d3-mid-dense > .d3-card.d3-span2 {
+  grid-column: 1 / -1;
+}
+.d3-main.d3-mid-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.d3-mid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+.d3-group-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.d3-group-lead > .d3-card {
+  flex: 1 1 auto;
+}
+.d3-singles {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.d3-singles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 10px;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.d3-singles-grid > .d3-card.d3-span2 {
+  grid-column: 1 / -1;
+}
+.d3-rail-wrap {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 6px;
+}
+.d3-rail-wrap.d3-glide {
+  animation: d3CalmGlide 280ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
 /* Shared D3 tile shell (KL-COLOR-B Mix B: dark card body + thick 7px team-color side rails) */
@@ -13222,15 +13286,15 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
 }
 .d3-rsrow {
   display: grid;
-  grid-template-columns: 32px minmax(32px, auto) minmax(0, 1fr) auto;
+  grid-template-columns: 30px auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px;
   white-space: nowrap;
   min-width: 0;
 }
 .d3-rsrow .d3-logo {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   padding: 3px;
   flex: none;
 }
@@ -13243,14 +13307,12 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
 .d3-rsrow b {
   font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   font-weight: 900;
-  font-size: clamp(17px, 1.25vw, 22px);
+  font-size: clamp(16px, 1.15vw, 20px);
   color: #fff;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: none;
 }
 .d3-rsrow small {
-  font-size: clamp(11px, .78vw, 13px);
+  font-size: clamp(11px, .76vw, 13px);
   font-weight: 700;
   color: #cbd5e1;
   min-width: 0;
@@ -13260,7 +13322,7 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
 .d3-rsrow strong {
   font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   font-weight: 900;
-  font-size: clamp(22px, 1.7vw, 32px);
+  font-size: clamp(20px, 1.45vw, 26px);
   line-height: 1;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -13416,11 +13478,14 @@ html[data-theme="daylight"] .d3-lines .d3-ls { border-left-color: rgba(15, 23, 4
 html[data-theme="daylight"] .d3-divider { background: rgba(15, 23, 42, .12); }
 html[data-theme="daylight"] .d3-b2clock { background: #e2e8f0; border-color: rgba(15, 23, 42, .14); color: #0f172a; }
 
-/* Card content toggles respected cleanly inside D3 */
+/* Card content toggles respected cleanly inside D3 (main board + bottom rail) */
 html[data-kl-hide-odds="1"] .d3-board .d3-odds,
-html[data-kl-hide-odds="1"] .d3-board .d3-wpbar { display: none !important; }
+html[data-kl-hide-odds="1"] .d3-board .d3-wpbar,
+html[data-kl-hide-odds="1"] .d3-rail-wrap .d3-odds { display: none !important; }
 html[data-kl-hide-wx="1"] .d3-board .d3-wx,
-html[data-kl-hide-weather="1"] .d3-board .d3-wx { display: none !important; }
+html[data-kl-hide-weather="1"] .d3-board .d3-wx,
+html[data-kl-hide-wx="1"] .d3-rail-wrap .d3-wx,
+html[data-kl-hide-weather="1"] .d3-rail-wrap .d3-wx { display: none !important; }
 html[data-kl-hide-pbp="1"] .d3-board .d3-field,
 html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
 
@@ -13428,25 +13493,35 @@ html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
 @media (max-height: 820px), (max-width: 1399px) {
   .d3-submeta,
   .d3-feat-leaders { display: none !important; }
-  .d3-main { grid-template-columns: minmax(360px, 39%) minmax(0, 1fr); gap: 11px; }
+  .d3-main:not(.d3-mid-dense):not(.d3-mid-cols):not(.d3-dense-2):not(.d3-dense-3):not(.d3-solo) {
+    grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
+    gap: 11px;
+  }
+  .d3-main { gap: 11px; }
   .d3-groups { gap: 10px; }
   .d3-card { padding: 9px 11px; gap: 6px; }
   .d3-qtable { padding: 7px 10px 8px; }
+  .d3-rt { padding: 8px 12px; gap: 10px; }
 }
 @media (max-width: 1399px) {
-  .d3-feature { align-self: start; }
   .d3-groups,
   .d3-groups.d3-gcols-1 .d3-group-cards.d3-gc-2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .d3-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
 }
-/* Portrait tablet (768px - 1023px, e.g. 800x1280): stack Featured cleanly on top, Groups & Rail below */
-@media (max-width: 1023px) {
-  .d3-main { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .d3-groups { grid-template-columns: minmax(0, 1fr); }
-  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+/* Portrait tablet (768px - 899px, e.g. 800x1280): stack Featured cleanly on top, Groups & Rail below */
+@media (max-width: 899px) {
+  .d3-main,
+  .d3-main.d3-mid-dense,
+  .d3-main.d3-mid-cols,
+  .d3-main.d3-dense-2,
+  .d3-main.d3-dense-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .d3-groups,
+  .d3-singles-grid { grid-template-columns: minmax(0, 1fr); }
+  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 }
 @media (max-width: 767px), (max-height: 599px) {
-  .d3-board { display: none !important; }
+  .d3-board,
+  .d3-rail-wrap { display: none !important; }
 }
 
 
@@ -13463,7 +13538,7 @@ footer#app-disclaimer.app-disclaimer {
 }
 @media (min-width: 960px) {
   footer#app-disclaimer.app-disclaimer {
-    margin: 14px auto 62px !important;
+    margin: 12px auto 14px !important;
   }
 }
 html[data-theme="daylight"] footer#app-disclaimer.app-disclaimer {
@@ -13743,7 +13818,7 @@ html[data-motion="off"] dialog#legal-modal[open] { animation: none !important; }
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.11';
+const APP_VERSION = '2.11.1';
 const APP_CODENAME = 'Key Lime';
 
 const FEATURES = Object.freeze({
@@ -22521,13 +22596,23 @@ setTimeout(splashHide,1500);
   dlg.addEventListener('touchcancel',()=>{ds=null},{passive:true});
 })();
 
-// Keep the install banner floating just above the bottom dock in both expanded and collapsed states.
+// Keep the install banner & page bottom clearance cleanly above the bottom dock in both expanded and collapsed states.
 (function(){
   const dock=document.querySelector('header'); if(!dock) return;
-  const set=()=>{ const h=Math.round(dock.getBoundingClientRect().height); if(h>0) document.documentElement.style.setProperty('--dock-h',h+'px'); };
+  let fullH=0;
+  const set=()=>{
+    const h=Math.round(dock.getBoundingClientRect().height);
+    if(h>0){
+      document.documentElement.style.setProperty('--dock-h',h+'px');
+      if(!dock.classList.contains('filters-tucked') || h>fullH){
+        fullH=Math.max(h, fullH);
+        document.documentElement.style.setProperty('--dock-h-full',fullH+'px');
+      }
+    }
+  };
   set();
   if(window.ResizeObserver) new ResizeObserver(set).observe(dock);
-  addEventListener('resize',set,{passive:true});
+  addEventListener('resize',()=>{ fullH=0; set(); },{passive:true});
 })();
 
 // ---- Canvas micro-particles (Style 3) + score/finish spark bursts: one shared loop, paused offscreen/hidden ----
@@ -36464,18 +36549,27 @@ document.addEventListener('click', e => {
       }
     }
 
-    // Group rightItems by sport while preserving rank order (empty groups never created!)
+    // Group rightItems by sport while preserving rank order:
+    // Sports with 2+ games keep a sport group section; single-game sports merge into a shared card grid (v2.11.1).
     const groupMap = new Map();
     for (const it of rightItems) {
       if (!groupMap.has(it.sp)) groupMap.set(it.sp, []);
       groupMap.get(it.sp).push(it);
     }
     const groups = [...groupMap.entries()].map(([sp, items]) => ({ sp, items }));
+    const multiGroups = groups.filter(grp => grp.items.length >= 2);
+    const singleSports = new Set(groups.filter(grp => grp.items.length === 1).map(grp => grp.sp));
+    const singleItems = rightItems.filter(it => singleSports.has(it.sp));
 
-    // Active-sport IDs shown inside D3 (for KL-FIX1 no-duplicate filtering in _coreRender)
+    // Active-sport IDs & cross-sport keys shown inside D3 (zero duplicates across main board, bottom rail, and Recent Results)
+    const activeIdSet = new Set(activeList.map(g => String(g.id)));
     const activeIds = new Set();
+    const allKeys = new Set();
     const recordActive = (it) => {
-      if (it && it.sp === activeSp) activeIds.add(String(it.g.id));
+      if (!it || !it.g) return;
+      if (it.key) allKeys.add(it.key);
+      const gid = String(it.g.id);
+      if (it.sp === activeSp || activeIdSet.has(gid)) activeIds.add(gid);
     };
     recordActive(featured);
     rightItems.forEach(recordActive);
@@ -36486,8 +36580,8 @@ document.addEventListener('click', e => {
       ? Math.min(...upcoming.map(it => it.g.date instanceof Date ? it.g.date.getTime() : Infinity))
       : Infinity;
 
-    const sig = [mode, featured.key, ...rightItems.map(x => x.key), ...railItems.map(x => x.key)].join('|');
-    return { mode, featured, groups, rightItems, railItems, activeIds, earliestUpTs, sig };
+    const sig = [wideScreen ? 'w' : 'm', mode, featured.key, ...rightItems.map(x => x.key), ...railItems.map(x => x.key)].join('|');
+    return { mode, wideScreen, featured, groups, multiGroups, singleItems, rightItems, railItems, activeIds, allKeys, earliestUpTs, sig };
   }
 
   function periodLabels(g, sp) {
@@ -36967,54 +37061,129 @@ document.addEventListener('click', e => {
   }
 
   function renderD3HTML(plan) {
-    if (!plan || !plan.featured) return '';
+    if (!plan || !plan.featured) return { mainHTML: '', railHTML: '' };
     const featHTML = renderFeaturedHTML(plan.featured, plan.earliestUpTs);
+    const multiGroups = Array.isArray(plan.multiGroups) ? plan.multiGroups : [];
+    const singleItems = Array.isArray(plan.singleItems) ? plan.singleItems : [];
 
-    // Pack sport groups into 1 or 2 balanced columns (matching D3.html!)
-    let rightHTML = '';
-    if (plan.groups.length > 0) {
-      const renderGroup = (grp, soloGrid) => {
-        const spLbl = (SPORTS[grp.sp]?.label || grp.sp).toUpperCase();
-        const gc = SPORT_ACCENT[grp.sp] || '#38bdf8';
-        const hasLive = grp.items.some(x => x.g.state === 'in');
-        const cntWord = hasLive
-          ? (grp.items.length === 1 ? '1 live game' : grp.items.length + ' live games')
-          : (grp.items.length === 1 ? '1 matchup' : grp.items.length + ' matchups');
-        const useTwoCol = !!soloGrid && grp.items.length >= 2;
-        const cardsHTML = grp.items.map((it, idx) =>
-          renderGroupCardHTML(it, plan.earliestUpTs, useTwoCol && grp.items.length % 2 === 1 && idx === grp.items.length - 1)
+    const renderGroupHeader = (grp) => {
+      const spLbl = (SPORTS[grp.sp]?.label || grp.sp).toUpperCase();
+      const gc = SPORT_ACCENT[grp.sp] || '#38bdf8';
+      const hasLive = grp.items.some(x => x.g.state === 'in');
+      const cntWord = hasLive ? (grp.items.length + ' live games') : (grp.items.length + ' matchups');
+      return '<div class="d3-gh" style="--gc:' + gc + '"><div class="d3-gt"><i class="d3-gd"></i>' + esc(spLbl) + '</div><small>' + esc(cntWord) + '</small></div>';
+    };
+
+    const renderGroup = (grp, soloGrid) => {
+      const useTwoCol = !!soloGrid && grp.items.length >= 2;
+      const cardsHTML = grp.items.map((it, idx) =>
+        renderGroupCardHTML(it, plan.earliestUpTs, useTwoCol && grp.items.length % 2 === 1 && idx === grp.items.length - 1)
+      ).join('');
+      return '<div class="d3-group" data-d3-sport="' + esc(grp.sp) + '">'
+        + renderGroupHeader(grp)
+        + '<div class="d3-group-cards' + (useTwoCol ? ' d3-gc-2' : '') + '">' + cardsHTML + '</div>'
+        + '</div>';
+    };
+
+    let mainCls = 'd3-main';
+    let mainInner = featHTML;
+
+    if (!multiGroups.length && !singleItems.length) {
+      mainCls = 'd3-main d3-solo';
+    } else if (!multiGroups.length) {
+      // Only single-game sports alongside Featured: merge them into one shared dense grid (no wasted 1-game headers!)
+      if (!plan.wideScreen) {
+        mainCls = 'd3-main d3-mid-dense';
+        const total = 1 + singleItems.length;
+        mainInner = featHTML + singleItems.map((it, idx) =>
+          renderGroupCardHTML(it, plan.earliestUpTs, total % 2 === 1 && idx === singleItems.length - 1)
         ).join('');
-        return '<div class="d3-group" data-d3-sport="' + esc(grp.sp) + '">'
-          + '<div class="d3-gh" style="--gc:' + gc + '"><div class="d3-gt"><i class="d3-gd"></i>' + esc(spLbl) + '</div><small>' + esc(cntWord) + '</small></div>'
-          + '<div class="d3-group-cards' + (useTwoCol ? ' d3-gc-2' : '') + '">' + cardsHTML + '</div>'
-          + '</div>';
-      };
-
-      if (plan.groups.length === 1) {
-        rightHTML = '<div class="d3-groups d3-gcols-1"><div class="d3-gcol">' + renderGroup(plan.groups[0], true) + '</div></div>';
+      } else if (singleItems.length === 1) {
+        mainCls = 'd3-main d3-dense-2';
+        mainInner = featHTML + renderGroupCardHTML(singleItems[0], plan.earliestUpTs, false);
+      } else if (singleItems.length === 2) {
+        mainCls = 'd3-main d3-dense-3';
+        mainInner = featHTML + singleItems.map(it => renderGroupCardHTML(it, plan.earliestUpTs, false)).join('');
       } else {
-        // Greedy 2-column balance by card count so 2-game NFL sits left and 1 NBA + 1 NHL stack cleanly right!
+        const cardsHTML = singleItems.map((it, idx) =>
+          renderGroupCardHTML(it, plan.earliestUpTs, singleItems.length % 2 === 1 && idx === singleItems.length - 1)
+        ).join('');
+        mainInner = featHTML + '<div class="d3-singles-grid">' + cardsHTML + '</div>';
+      }
+    } else if (!plan.wideScreen) {
+      // Mid widths (~900-1399px) with 2+ game sport group(s): fill space beneath Featured with zero empty corners!
+      if (!singleItems.length && multiGroups.length === 1 && multiGroups[0].items.length === 2) {
+        mainCls = 'd3-main';
+        mainInner = featHTML + '<div class="d3-groups d3-gcols-1"><div class="d3-gcol">' + renderGroup(multiGroups[0], false) + '</div></div>';
+      } else if (!singleItems.length && multiGroups.length === 1 && multiGroups[0].items.length >= 3) {
+        const grp = multiGroups[0];
+        const restCards = grp.items.slice(1);
+        mainCls = 'd3-main d3-mid-dense';
+        mainInner = featHTML
+          + '<div class="d3-group d3-group-lead" data-d3-sport="' + esc(grp.sp) + '">'
+          +   renderGroupHeader(grp)
+          +   renderGroupCardHTML(grp.items[0], plan.earliestUpTs, false)
+          + '</div>'
+          + restCards.map((it, idx) =>
+              renderGroupCardHTML(it, plan.earliestUpTs, restCards.length % 2 === 1 && idx === restCards.length - 1)
+            ).join('');
+      } else {
+        // Balance Left col (starts with Featured) and Right col by height weight so nothing leaves a hole under Featured
+        mainCls = 'd3-main d3-mid-cols';
+        const leftBlocks = [featHTML];
+        const rightBlocks = [];
+        let lh = 1.6, rh = 0;
+        const blocks = [
+          ...multiGroups.map(grp => ({ h: grp.items.length + 0.3, html: renderGroup(grp, false) })),
+          ...singleItems.map(it => ({ h: 1.0, html: renderGroupCardHTML(it, plan.earliestUpTs, false) })),
+        ];
+        for (const blk of blocks) {
+          if (rh <= lh) { rightBlocks.push(blk.html); rh += blk.h; }
+          else { leftBlocks.push(blk.html); lh += blk.h; }
+        }
+        mainInner = '<div class="d3-mid-col">' + leftBlocks.join('') + '</div>'
+          + '<div class="d3-mid-col">' + rightBlocks.join('') + '</div>';
+      }
+    } else {
+      // Wide screens (>=1400px: 1440x900, 1920x1080): Featured left (stretched) + balanced right columns
+      // Sports with 2+ games keep sport headers; single-game sports merge into one shared .d3-singles block!
+      const rightBlocks = multiGroups.map(grp => ({ cnt: grp.items.length, html: renderGroup(grp, false), grp }));
+      if (singleItems.length) {
+        rightBlocks.push({
+          cnt: singleItems.length,
+          html: '<div class="d3-singles">' + singleItems.map(it => renderGroupCardHTML(it, plan.earliestUpTs, false)).join('') + '</div>',
+          grp: null,
+        });
+      }
+      let rightHTML = '';
+      if (rightBlocks.length === 1 && rightBlocks[0].grp) {
+        rightHTML = '<div class="d3-groups d3-gcols-1"><div class="d3-gcol">' + renderGroup(rightBlocks[0].grp, true) + '</div></div>';
+      } else {
         const col1 = [], col2 = [];
         let c1 = 0, c2 = 0;
-        for (const grp of plan.groups) {
-          if (c1 <= c2) { col1.push(grp); c1 += grp.items.length; }
-          else { col2.push(grp); c2 += grp.items.length; }
+        for (const blk of rightBlocks) {
+          if (c1 <= c2) { col1.push(blk.html); c1 += blk.cnt; }
+          else { col2.push(blk.html); c2 += blk.cnt; }
         }
         rightHTML = '<div class="d3-groups">'
-          + '<div class="d3-gcol">' + col1.map(g => renderGroup(g, false)).join('') + '</div>'
-          + '<div class="d3-gcol">' + col2.map(g => renderGroup(g, false)).join('') + '</div>'
+          + '<div class="d3-gcol">' + col1.join('') + '</div>'
+          + '<div class="d3-gcol">' + col2.join('') + '</div>'
           + '</div>';
       }
+      mainInner = featHTML + rightHTML;
     }
 
+    const mainHTML = '<section class="d3-board" data-gid="d3:' + esc(sport) + '" data-d3-mode="' + esc(plan.mode) + '" aria-label="TV Stadium Board">'
+      + '<div class="' + mainCls + '">' + mainInner + '</div>'
+      + '</section>';
+
     const railHTML = plan.railItems.length
-      ? '<div class="d3-rail">' + plan.railItems.map(it => renderRailTileHTML(it, plan.earliestUpTs)).join('') + '</div>'
+      ? '<section class="d3-rail-wrap" data-d3-rail="1" aria-label="Finals and Upcoming Strip">'
+        + '<div class="d3-rail">' + plan.railItems.map(it => renderRailTileHTML(it, plan.earliestUpTs)).join('') + '</div>'
+        + '</section>'
       : '';
 
-    return '<section class="d3-board" data-gid="d3:' + esc(sport) + '" data-d3-mode="' + esc(plan.mode) + '" aria-label="TV Stadium Board">'
-      + '<div class="d3-main' + (rightHTML ? '' : ' d3-solo') + '">' + featHTML + rightHTML + '</div>'
-      + railHTML
-      + '</section>';
+    return { mainHTML, railHTML };
   }
 
   // Expose synchronous pre-render ID helper (reuses KL-FIX1 pattern, zero monkey-patching!)
@@ -37023,11 +37192,47 @@ document.addEventListener('click', e => {
     return latestPlan ? latestPlan.activeIds : new Set();
   };
 
+  function pruneDuplicateCardsAndEmptyHeaders(list, plan) {
+    if (!list || !plan) return;
+    const keys = plan.allKeys || new Set();
+    const ids = plan.activeIds || new Set();
+    for (const card of [...list.querySelectorAll(':scope > article.game, :scope > .live-spotlight > article.game')]) {
+      const gid = card.dataset.gid || '';
+      const openId = card.dataset.open || '';
+      const csp = card.dataset.cardSport || sport;
+      if ((gid && keys.has(gid)) || (openId && (keys.has(csp + ':' + openId) || (csp === sport && ids.has(openId))))) {
+        card.remove();
+      }
+    }
+    for (const spot of [...list.querySelectorAll(':scope > .live-spotlight')]) {
+      if (!spot.querySelector('article.game')) spot.remove();
+    }
+    // Remove any orphaned section headers left with zero cards below them
+    let changed = true;
+    while (changed) {
+      changed = false;
+      const kids = [...list.children].filter(el => !el.classList.contains('d3-board') && !el.classList.contains('d3-rail-wrap'));
+      for (let i = 0; i < kids.length; i++) {
+        const el = kids[i];
+        if (!el.matches('h2.sec-h, .time-window')) continue;
+        const nxt = kids[i + 1];
+        const isRecHdr = el.classList.contains('sec-rec');
+        const keep = nxt && (
+          nxt.matches('article.game, .live-spotlight, .show-more-wrap') ||
+          (isRecHdr && nxt.matches('h2.sec-day')) ||
+          (el.matches('h2.sec-h:not(.sec-rec)') && nxt.matches('.time-window'))
+        );
+        if (!keep) { el.remove(); changed = true; break; }
+      }
+    }
+  }
+
   function paintD3Board(fromDefer) {
     try {
       const list = document.getElementById('list');
       if (!list) return;
       const old = list.querySelector(':scope > .d3-board');
+      const oldRail = list.querySelector(':scope > .d3-rail-wrap');
       let q = ''; try { q = (document.getElementById('search')?.value || '').trim(); } catch {}
       const tw = (window.__keyLime && window.__keyLime.getTimeWindow) ? window.__keyLime.getTimeWindow() : 'any';
       const sm = (window.__keyLime && window.__keyLime.getSort) ? window.__keyLime.getSort() : 'smart';
@@ -37035,6 +37240,7 @@ document.addEventListener('click', e => {
 
       if (!isWideD3() || filter !== 'all' || q || tw !== 'any' || sm !== 'smart' || vw === 'board' || SKIP.has(sport) || !latestPlan || !window.__klActiveD3Ids || !window.__klActiveD3Ids.size) {
         if (old) old.remove();
+        if (oldRail) oldRail.remove();
         lastOrderSig = '';
         return;
       }
@@ -37047,18 +37253,32 @@ document.addEventListener('click', e => {
       }
 
       const orderChanged = !!old && lastSportSig === sport && lastOrderSig && lastOrderSig !== latestPlan.sig;
-      const html = renderD3HTML(latestPlan);
+      const { mainHTML, railHTML } = renderD3HTML(latestPlan);
       if (old) old.remove();
-      if (html) {
-        list.insertAdjacentHTML('afterbegin', html);
+      if (oldRail) oldRail.remove();
+      if (mainHTML) {
+        list.insertAdjacentHTML('afterbegin', mainHTML);
         const added = list.querySelector(':scope > .d3-board');
         if (added && (orderChanged || fromDefer)) {
           added.classList.add('d3-glide');
           setTimeout(() => added.classList.remove('d3-glide'), 340);
         }
-        // Remove empty "No games" placeholder if D3 displayed all active games
+        // Ensure zero duplicate finals/upcoming in #list & prune any emptied headers
+        pruneDuplicateCardsAndEmptyHeaders(list, latestPlan);
+        // Place slim finals/upcoming strip at the bottom of #list (never wedged in the middle!)
+        if (railHTML) {
+          list.insertAdjacentHTML('beforeend', railHTML);
+          const addedRail = list.querySelector(':scope > .d3-rail-wrap');
+          if (addedRail && (orderChanged || fromDefer)) {
+            addedRail.classList.add('d3-glide');
+            setTimeout(() => addedRail.classList.remove('d3-glide'), 340);
+          }
+        }
+        // Remove empty "No games" placeholder & orphaned empty-next box if D3 displayed all active games
         const emptyEl = list.querySelector(':scope > .empty');
         if (emptyEl && added) emptyEl.remove();
+        const emptyNextEl = list.querySelector(':scope > .jb-empty-next');
+        if (emptyNextEl && added) emptyNextEl.remove();
       }
       lastSportSig = sport;
       lastOrderSig = latestPlan.sig;
