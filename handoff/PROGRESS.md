@@ -2,32 +2,51 @@
 
 ## Options for Matt
 
-Static mockups for **`KL-JUMBO-OPT`** are saved in `handoff/mockups/KL-JUMBO-OPT/` (`24` PNGs total — **zero edits to `index.html`, `sw.js`, or `CHANGELOG.md`**). All new options (`J2`–`J5`, `Q2`–`Q4`, `F1`) include Matt's 8:27–8:33 PM updates: rich ESPN team-color half backgrounds & score glows, colored status chips, zero dark dead space, fixed NFL Ravens–Bengals second card, always-visible `>=44px` high-contrast top-right `✕ Close [Esc]` button, and true 120-yard football field proportions with dead-on centered `10 20 30 40 50 40 30 20 10` yard lines, yellow first-down line, and collision-dimmed ball marker.
+### `KL-JUMBO-R` Refinement Mockups (Matt's Picks: `J5` Stadium LED, `Q4` Bold Split, `F1` Card Drive Bar)
+Saved in `handoff/mockups/KL-JUMBO-R/` (`12` polished PNGs — **zero changes to `index.html`, `sw.js`, or `CHANGELOG.md`**; **zero live API calls**).
 
-### Jumbotron Hero + Rail Options (`phone 390×844`, `desk 1280×800`, `tv 1920×1080`)
-- **`J1` Keep as-is** (`J1-phone.png`, `J1-desk.png`, `J1-tv.png`) — Current live build baseline for comparison (small ~70px logos / ~40px score in a tall empty dark card, broken tall empty NFL rail card, old 20/50/20 field, tiny `✕` exit icon).
-- **`J2` Scale-to-Fill + Vivid Color** (`J2-phone.png`, `J2-desk.png`, `J2-tv.png`) — Same familiar Jumbotron structure, upgraded so logos and giant glowing scores fill the full height over rich two-half team-color gradients with colored chips, full 10-yd field + legend, and fixed colored rail cards.
-- **`J3` Broadcast Bug + Vivid Color** (`J3-phone.png`, `J3-desk.png`, `J3-tv.png`) — Full-width TV broadcast score bar across the top, giant hero 10-yd football drive graphic + play callout in the middle, and linescore / win-prob / stat-leader strips underneath.
-- **`J4` Split Arena + Vivid Color** (`J4-phone.png`, `J4-desk.png`, `J4-tv.png`) — Bold 50/50 edge-to-edge team-color split with giant team logo watermarks on each half, huge centered score box with colored glows, and team names anchored cleanly in the bottom corners.
-- **`J5` Bold Stadium LED + Vivid Color** (`J5-phone.png`, `J5-desk.png`, `J5-tv.png`) — Stadium jumbotron frame with golden LED bulb border, dot-matrix floodlight backdrop, giant glowing LED score, 10-yd field, and bottom play-by-play crawl.
+#### 1. `J5` Stadium LED (Jumbotron)
+- **Football (`BAY 0 – MIZ 7, Q2 10:08, Red Zone` + fixed NFL/NBA rail):**
+  - `J5-phone.png` (`390×844`) — Portrait phone inside the glowing circular stadium bulb bezel, using a crisp **solid digital font fallback** below `400px` (zero blur/moiré), full 10-yd field, box score, win probability, play-by-play crawl, fixed NFL Ravens–Bengals card, and `>=44px` `✕ Close` button.
+  - `J5-phone-land.png` (`844×390`) — Phone landscape side-by-side J5 Stadium LED hero + compact NFL Ravens–Bengals rail card with zero overflow or clipped pills.
+  - `J5-desk.png` (`1280×800`) & `J5-tv.png` (`1920×1080`) — Full stadium housing with evenly spaced circular team/gold LED bulbs, razor-sharp beveled vector **7-segment stadium LED score digits** (`0 : 7`, zero blur or moiré, couch-readable on a 75" TV), rich Baylor Green vs Missouri Gold floodlight halves, 120-yd labeled football field (`10..50..10` centered dead-on, yellow `2nd & 6` line, possession arrow, legend), linescore + win-probability bar inside the LED frame, bottom play-by-play crawl, fixed colored NFL & NBA rail cards, and big `✕ Close [Esc]` button.
+- **Non-Football (`NBA: LAL 98 – BOS 101, Q4 2:18, Crunch Time` + fixed NHL/NFL rail):**
+  - `J5-nba-desk.png` (`1280×800`) & `J5-nba-tv.png` (`1920×1080`) — Proves J5 Stadium LED across non-football sports: Lakers Purple/Gold vs Celtics Green floodlight halves & stadium bulbs, crisp 7-segment `98 : 101` LED digits, mini NBA court + `BOS 8–2 RUN` callout, live stat leader chips (`L. James 28 pts, 9 ast`, `J. Tatum 34 pts, 8 reb`), Q1–Q4 linescore + win-probability bar, play-by-play crawl, fixed NHL Bruins–Leafs & NFL Ravens–Bengals rail cards, and `✕ Close [Esc]`.
+- **Build behavior notes (locked for implementation once Matt OKs):**
+  - Play-by-play crawl pauses automatically on `:hover` / `:focus-within` and renders static under `@media (prefers-reduced-motion: reduce)`.
+  - Stadium bulb chase animation is subtle and completely disabled under `@media (prefers-reduced-motion: reduce)`.
+  - `✕ Close [Esc]` also closes via `Escape`, outside-content click, and TV-remote Back, returning keyboard focus to the opener card.
 
-### Quad Wall (2×2) Options (`desk 1280×800`, `tv 1920×1080`)
-- **`Q1` Keep as-is** (`Q1-desk.png`, `Q1-tv.png`) — Current Quad Wall baseline (small centered logos/scores surrounded by dark empty boxes and tiny `✕` exit).
-- **`Q2` Scale-to-Fill + Color** (`Q2-desk.png`, `Q2-tv.png`) — Each quadrant fills edge-to-edge with team-color halves, big logos, giant glowing scores, and a live situation bar at the bottom.
-- **`Q3` Story Quadrants** (`Q3-desk.png`, `Q3-tv.png`) — Big colored score header plus a live sport-specific mini graphic (true 10-yd football fields for CFB/NFL, mini NBA court, mini NHL rink with power-play tag) and a one-line story in every quadrant.
-- **`Q4` Bold Split** (`Q4-desk.png`, `Q4-tv.png`) — Edge-to-edge 50/50 team-color split per quadrant with giant logo watermarks, massive centered scores, and a crisp bottom story bar.
+#### 2. `Q4` Bold Split (Quad Wall 2×2)
+- `Q4-4up-desk.png` (`1280×800`) & `Q4-4up-tv.png` (`1920×1080`) — 4 live games across CFB, NFL, NBA, and NHL; edge-to-edge 50/50 team-color splits, giant logo watermarks, massive glowing scores, authentic black-and-gold NHL Bruins crest, crisp bottom story strips, zero clipped text, and `✕ Close [Esc]`.
+- `Q4-3live-desk.png` (`1280×800`) — **3 live games + 4th slot auto-filled with an `UP NEXT` countdown tile (`DEN @ OKC · Tipoff in 22m · TNT`)** — zero empty quadrant.
+- `Q4-2live-desk.png` (`1280×800`) — **2 live games + bottom slots auto-filled with `RECENT FINAL` (`KC 31–28 BUF · OT`) and `UP NEXT` (`DEN @ OKC · 22m`)** — zero empty quadrants.
 
-### Card-Size Football Drive Bar Fix
-- **`F1` Fixed Card Drive Bar** (`F1-card.png`) — Side-by-side Before vs After for **CIN ball, 1st & 10 at BAL 16**: true 120-yd geometry (`10-yd` EZ + `100-yd` field + `10-yd` EZ), evenly spaced 10-yd lines with dead-on centered numbers, exact `BAL 16` placement dimming the colliding `"20"` label, yellow first-down line at `BAL 6` labeled `1st & 10`, CIN orange drive shading + Red Zone (`≤20`) tint with legend, and 2-line wrapped play text before truncating.
+#### 3. `F1` Card-Size Football Drive Bar (Audit Fixes Carried)
+- `F1-phone.png` (`390×844`) & `F1-desk.png` (`1060×640`) — True card widths for **CIN ball, 1st & 10 at BAL 16** (plus **BAY @ MIZ** left-attack check on phone).
+  - **Audit fix 1 (1-line chips):** `● NFL · Q4 · 1:42`, `🔥 RZ · CIN BALL` / `🔥 RED ZONE · CIN`, and `CBS` stay strictly on **one single row** with zero wrapping on phone and desktop.
+  - **Audit fix 2 (legible dimmed yard numbers on phone):** Colliding yard numbers (`20` / `10`) dim to `0.64` opacity with a dark stroke halo and sit cleanly along the bottom edge (`H-6`) below the ball marker (`0.44*H`), staying readable on `390px` phones with zero collision.
 
-### Recommendation
-- **Hero + Rail:** **`J2` (Scale-to-Fill + Vivid Color)** for the cleanest everyday couch readability on a 75" TV (or **`J4` Split Arena** if Matt wants maximum edge-to-edge color punch & giant watermarks).
-- **Quad Wall (2×2):** **`Q3` (Story Quadrants)** — gives giant couch-readable scores AND at-a-glance live field/court/rink context across all 4 sports with zero wasted space (or **`Q4` Bold Split** for pure wall-of-color score size).
-- **Card Drive Bar:** **`F1`** — directly fixes every collision, proportion, legend, and play-truncation issue Matt flagged.
+---
+
+### Previous Round: `KL-JUMBO-OPT` (Initial 24 Options — Superseded by `KL-JUMBO-R`)
+- Static mockups remain archived in `handoff/mockups/KL-JUMBO-OPT/` (`J1`–`J5`, `Q1`–`Q4`, `F1-card`). Matt selected **`J5` + `Q4` + `F1`**.
 
 ---
 
 ## Completed Tasks
+
+### `KL-JUMBO-R` — Done (2026-12-31)
+- **Status:** DONE — **12 refined static offline PNG mockups rendered & visually verified in `handoff/mockups/KL-JUMBO-R/`** (refinement mockups only: `0` edits to `index.html`, `sw.js`, or `CHANGELOG.md`; `0` live API calls).
+- **Base:** `ag-preview` at `83b1c6b` (`KL-JUMBO-OPT`; live `main` at `c9b1a0a`; `origin/handoff` at `a79672a`).
+- **Deliverables (`12` PNGs):**
+  - `J5-phone.png`, `J5-phone-land.png`, `J5-desk.png`, `J5-tv.png` (Football J5 Stadium LED)
+  - `J5-nba-desk.png`, `J5-nba-tv.png` (NBA non-football J5 Stadium LED)
+  - `Q4-4up-desk.png`, `Q4-4up-tv.png`, `Q4-3live-desk.png`, `Q4-2live-desk.png` (Q4 Bold Split with 4-live, 3-live auto-fill, and 2-live auto-fill)
+  - `F1-phone.png`, `F1-desk.png` (F1 Card Drive Bar carrying single-line chip & legible dimmed yard-number audit fixes)
+- **Visual QA:** Inspected all 12 PNGs via `view_file`; caught and fixed minor phone portrait/landscape header & team-name spacing on `J5-phone.png` and `J5-phone-land.png`, then re-verified zero clipping, zero overlap, crisp vector 7-segment LED digits (`>=400px`) with clean solid digital fallback (`<400px`), legible dimmed yard numbers on `390px` phone, single-line header chips, and always-visible `>=44px` `✕ Close` button across every viewport.
+
+---
 
 ### `KL-JUMBO-OPT` — Done (2026-12-31)
 - **Status:** DONE — **24 static offline PNG mockups rendered & visually verified in `handoff/mockups/KL-JUMBO-OPT/`** (OPTIONS-only task: `0` edits to `index.html`, `sw.js`, or `CHANGELOG.md`; `0` live API calls).
