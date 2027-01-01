@@ -14476,7 +14476,7 @@ body.compact .f1-legend { display: none; }
 }
 
 /* --- 6. Phone Portrait (<400px & <560px) — Audit Fix #1: Taller Field, Zero Gap, Solid Digital Font --- */
-@media (max-width: 400px) {
+@media (max-width: 400px), (max-width: 600px) and (orientation: portrait) {
   #jb-root .jb-led-svg { display: none !important; }
   #jb-root .jb-led-solid { display: inline-flex !important; }
 }
@@ -14752,6 +14752,7 @@ body.compact #list .game.rt > .v3-turf.f1-card-wrap,
   #jb-root .jb-j5-tm .jb-trec { font-size: 9px !important; }
   #jb-root .jb-led-solid .jb-ls-n { font-size: 30px !important; }
   #jb-root .jb-j5-center { max-width: 112px !important; min-width: 0 !important; overflow: hidden !important; }
+
   #jb-root .jb-j5-shell .jb-wp,
   #jb-root .jb-j5-shell .jb-crawl { display: flex !important; }
   #jb-root .jb-rail .jb-tile.is-rail .jb-play { -webkit-line-clamp: 2 !important; }
@@ -14850,6 +14851,23 @@ body.compact #list .game.rt > .v3-turf.f1-card-wrap,
 #jb-root.jb-idle .jb-stage {
   padding-top: 56px !important;
 }
+/* SD v2.11.2: portrait phones 376-600px — keep team columns wide enough for logos/names (leader chips must not widen the center column) */
+@media (min-width: 376px) and (max-width: 600px) and (orientation: portrait) {
+  #jb-root .jb-j5-match { grid-template-columns: minmax(64px, 1fr) minmax(0, auto) minmax(64px, 1fr) !important; }
+  #jb-root .jb-j5-center { max-width: 100% !important; min-width: 0 !important; }
+  #jb-root .jb-j5-center .jb-led-box { max-width: 100% !important; }
+  #jb-root .jb-j5-chips { flex-wrap: wrap !important; justify-content: center !important; max-width: 150px !important; }
+  #jb-root .jb-j5-chips .jb-lead { flex: 0 1 auto !important; max-width: 150px !important; }
+  #jb-root .jb-j5-tm { width: 100% !important; }
+  #jb-root .jb-j5-tm .jb-tnm { max-width: 100% !important; }
+}
+/* SD v2.11.2: desktop Hero+Rail — long names like "LOUISVILLE ●" lost their first letter; tighten tracking and size slightly so they fit */
+@media (min-width: 601px) {
+  #jb-root .jb-j5-tm .jb-tnm { letter-spacing: 0 !important; font-size: clamp(14px, 1.8vw, 30px) !important; }
+}
+/* SD v2.11.2: small C2 cards — playoff chip gets its own full-width row so "CFP QUARTERFINAL" is never cut */
+.c2-small .c2-meta:has(> .c2-playoff-chip) { flex-wrap: wrap !important; justify-content: center !important; row-gap: 3px !important; }
+.c2-small .c2-meta > .c2-playoff-chip { flex: 0 0 auto !important; max-width: 100% !important; overflow: visible !important; text-overflow: clip !important; font-size: 9.5px !important; padding: 3px 6px !important; letter-spacing: .02em !important; }
 /* 5. Keep logos, names, and scores from colliding */
 @media (max-width: 430px) {
   #jb-root .jb-j5-match {
@@ -14866,6 +14884,11 @@ body.compact #list .game.rt > .v3-turf.f1-card-wrap,
   #jb-root .jb-led-solid .jb-ls-n { font-size: 34px !important; }
   #jb-root .jb-led-solid .jb-ls-c { font-size: 22px !important; }
   #jb-root .jb-j5-chips .jb-lead { font-size: 9.5px !important; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+}
+/* SD v2.11.2: narrow phones <=375px — stack the NBA leader chips so the player names are readable */
+@media (max-width: 375px) and (orientation: portrait) {
+  #jb-root .jb-j5-chips { flex-direction: column !important; align-items: center !important; flex-wrap: nowrap !important; max-width: 112px !important; gap: 3px !important; }
+  #jb-root .jb-j5-chips .jb-lead { flex: 0 0 auto !important; max-width: 112px !important; font-size: 8.5px !important; padding: 2px 5px !important; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   #jb-root .jb-q4-score .q4n { font-size: 28px !important; }
@@ -30124,7 +30147,13 @@ document.addEventListener('click', e => {
   }
   const upTv = g => Array.isArray(g.tv) ? (g.tv[0] || '') : String(g.tv || g.net || '').split(', ')[0].trim();
   const upTvFull = g => String(g.tvRaw || g.tv || g.net || '').trim();
-  const teamCol = t => (typeof klVibrantTeamHex === 'function') ? klVibrantTeamHex(t) : rtHex(t?.color);
+  const teamCol = t => {
+    // SD v2.11.2: near-black / near-white primaries fall back to the alternate color so the C2 wash stays visible
+    const lumOf = c => { const hx = rtHex(c).replace('#', ''); if (hx.length !== 6) return null; const ch = i => { const v = parseInt(hx.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * ch(0) + 0.7152 * ch(2) + 0.0722 * ch(4); };
+    const pl = t ? lumOf(t.color) : null;
+    if (t && t.alt && pl !== null && (pl < 0.03 || pl > 0.8)) { const al = lumOf(t.alt); if (al !== null && al >= 0.05 && al <= 0.86) return rtHex(t.alt); }
+    return (typeof klVibrantTeamHex === 'function') ? klVibrantTeamHex(t) : rtHex(t?.color);
+  };
 
   function upLogo(t, g) {
     return t.logo
