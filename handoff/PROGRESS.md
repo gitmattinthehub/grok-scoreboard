@@ -1,6 +1,44 @@
 # Antigravity Preview Progress (`ag-preview`)
 
+## Options for Matt
+
+Static mockups for **`KL-JUMBO-OPT`** are saved in `handoff/mockups/KL-JUMBO-OPT/` (`24` PNGs total — **zero edits to `index.html`, `sw.js`, or `CHANGELOG.md`**). All new options (`J2`–`J5`, `Q2`–`Q4`, `F1`) include Matt's 8:27–8:33 PM updates: rich ESPN team-color half backgrounds & score glows, colored status chips, zero dark dead space, fixed NFL Ravens–Bengals second card, always-visible `>=44px` high-contrast top-right `✕ Close [Esc]` button, and true 120-yard football field proportions with dead-on centered `10 20 30 40 50 40 30 20 10` yard lines, yellow first-down line, and collision-dimmed ball marker.
+
+### Jumbotron Hero + Rail Options (`phone 390×844`, `desk 1280×800`, `tv 1920×1080`)
+- **`J1` Keep as-is** (`J1-phone.png`, `J1-desk.png`, `J1-tv.png`) — Current live build baseline for comparison (small ~70px logos / ~40px score in a tall empty dark card, broken tall empty NFL rail card, old 20/50/20 field, tiny `✕` exit icon).
+- **`J2` Scale-to-Fill + Vivid Color** (`J2-phone.png`, `J2-desk.png`, `J2-tv.png`) — Same familiar Jumbotron structure, upgraded so logos and giant glowing scores fill the full height over rich two-half team-color gradients with colored chips, full 10-yd field + legend, and fixed colored rail cards.
+- **`J3` Broadcast Bug + Vivid Color** (`J3-phone.png`, `J3-desk.png`, `J3-tv.png`) — Full-width TV broadcast score bar across the top, giant hero 10-yd football drive graphic + play callout in the middle, and linescore / win-prob / stat-leader strips underneath.
+- **`J4` Split Arena + Vivid Color** (`J4-phone.png`, `J4-desk.png`, `J4-tv.png`) — Bold 50/50 edge-to-edge team-color split with giant team logo watermarks on each half, huge centered score box with colored glows, and team names anchored cleanly in the bottom corners.
+- **`J5` Bold Stadium LED + Vivid Color** (`J5-phone.png`, `J5-desk.png`, `J5-tv.png`) — Stadium jumbotron frame with golden LED bulb border, dot-matrix floodlight backdrop, giant glowing LED score, 10-yd field, and bottom play-by-play crawl.
+
+### Quad Wall (2×2) Options (`desk 1280×800`, `tv 1920×1080`)
+- **`Q1` Keep as-is** (`Q1-desk.png`, `Q1-tv.png`) — Current Quad Wall baseline (small centered logos/scores surrounded by dark empty boxes and tiny `✕` exit).
+- **`Q2` Scale-to-Fill + Color** (`Q2-desk.png`, `Q2-tv.png`) — Each quadrant fills edge-to-edge with team-color halves, big logos, giant glowing scores, and a live situation bar at the bottom.
+- **`Q3` Story Quadrants** (`Q3-desk.png`, `Q3-tv.png`) — Big colored score header plus a live sport-specific mini graphic (true 10-yd football fields for CFB/NFL, mini NBA court, mini NHL rink with power-play tag) and a one-line story in every quadrant.
+- **`Q4` Bold Split** (`Q4-desk.png`, `Q4-tv.png`) — Edge-to-edge 50/50 team-color split per quadrant with giant logo watermarks, massive centered scores, and a crisp bottom story bar.
+
+### Card-Size Football Drive Bar Fix
+- **`F1` Fixed Card Drive Bar** (`F1-card.png`) — Side-by-side Before vs After for **CIN ball, 1st & 10 at BAL 16**: true 120-yd geometry (`10-yd` EZ + `100-yd` field + `10-yd` EZ), evenly spaced 10-yd lines with dead-on centered numbers, exact `BAL 16` placement dimming the colliding `"20"` label, yellow first-down line at `BAL 6` labeled `1st & 10`, CIN orange drive shading + Red Zone (`≤20`) tint with legend, and 2-line wrapped play text before truncating.
+
+### Recommendation
+- **Hero + Rail:** **`J2` (Scale-to-Fill + Vivid Color)** for the cleanest everyday couch readability on a 75" TV (or **`J4` Split Arena** if Matt wants maximum edge-to-edge color punch & giant watermarks).
+- **Quad Wall (2×2):** **`Q3` (Story Quadrants)** — gives giant couch-readable scores AND at-a-glance live field/court/rink context across all 4 sports with zero wasted space (or **`Q4` Bold Split** for pure wall-of-color score size).
+- **Card Drive Bar:** **`F1`** — directly fixes every collision, proportion, legend, and play-truncation issue Matt flagged.
+
+---
+
 ## Completed Tasks
+
+### `KL-JUMBO-OPT` — Done (2026-12-31)
+- **Status:** DONE — **24 static offline PNG mockups rendered & visually verified in `handoff/mockups/KL-JUMBO-OPT/`** (OPTIONS-only task: `0` edits to `index.html`, `sw.js`, or `CHANGELOG.md`; `0` live API calls).
+- **Base:** `ag-preview` at `89ab4af` (`KL-HOTFIX1`; live `main` at `c9b1a0a`; `origin/handoff` at `1891a22`).
+- **Deliverables (`24` PNGs):**
+  - `J1`–`J5` × `phone` (`390×844`), `desk` (`1280×800`), `tv` (`1920×1080`) = `15` PNGs.
+  - `Q1`–`Q4` × `desk` (`1280×800`), `tv` (`1920×1080`) = `8` PNGs.
+  - `F1-card.png` (`980×640`) = `1` PNG.
+- **Visual QA:** Inspected rendered PNGs across phone, desktop, TV, and `F1-card.png`; verified zero clipped logos/text, zero label collisions on 120-yd fields, distinct black-and-gold NHL Bruins vs green NBA Celtics crests, always-visible `>=44px` `✕ Close [Esc]` button on all new options (`J2`–`J5`, `Q2`–`Q4`), and non-overlapping option caption footer bar.
+
+---
 
 ### `KL-HOTFIX1` — Done (2026-12-31)
 - **Status:** DONE — **v2.11.1 · Key Lime desktop D3 layout hotfix ready for Scoreboard Deploy** (no new look, no new features, no new API calls; Clutch Kick & phone C2 layouts untouched; verified offline on the stripped build across `1024×768`, `1280×800`, `1440×900`, `1920×1080`, and `390×844`)
