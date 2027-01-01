@@ -8776,10 +8776,13 @@ html[data-theme="daylight"] #list .game.rt .rt-row:not(.dim) .rt-score {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding-right: 18px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
 }
 .jb-sp-track::-webkit-scrollbar { display: none; }
 .jb-sp-item {
@@ -8807,6 +8810,7 @@ html[data-theme="daylight"] #list .game.rt .rt-row:not(.dim) .rt-score {
 .jb-sp-item.is-mynight { border-color: rgba(56, 189, 248, .55); background: rgba(14, 165, 233, .22); color: #e0f2fe; }
 .jb-sp-x {
   flex: none;
+  margin-left: 2px;
   width: 24px; height: 24px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, .10);
@@ -10888,6 +10892,7 @@ html[data-motion="off"] .kl-wx-streaks {
   white-space: nowrap;
 }
 html[data-theme="daylight"] .kl-prev-badge { color: #365314; background: #ecfccb; border-color: #84cc16; }
+@media (max-width: 639px) { #util-row .kl-prev-wrap { order: 2; margin-left: auto; } }
 /* PREVIEW_ONLY_END */
 /* ===== v2.11 "Key Lime" r4 — Flagship Spacing, Bold Color, Unification, Score Moments & Personalization ===== */
 :root {
@@ -11863,8 +11868,14 @@ html:not([data-kl-view="board"]) #list h2.sec-h + .live-spotlight > article.game
 }
 @media (max-width: 639px) {
   html:not([data-kl-view="board"]) #list article.game + article.game.has-smart-tab,
-  html:not([data-kl-view="board"]) #list .live-spotlight > article.game + article.game.has-smart-tab {
-    margin-top: 22px !important;
+  html:not([data-kl-view="board"]) #list .live-spotlight > article.game + article.game.has-smart-tab,
+  html:not([data-kl-view="board"]) #list .live-spotlight + article.game.has-smart-tab {
+    margin-top: 26px !important;
+  }
+  html:not([data-kl-view="board"]) #list article.game[data-evt] + article.game.has-smart-tab,
+  html:not([data-kl-view="board"]) #list .live-spotlight > article.game[data-evt] + article.game.has-smart-tab,
+  html:not([data-kl-view="board"]) #list .live-spotlight:has(> article.game[data-evt]:last-child) + article.game.has-smart-tab {
+    margin-top: 40px !important;
   }
 }
 
@@ -11957,7 +11968,6 @@ body:has(#a2hs.on) {
     margin: 2px 0 4px !important;
   }
   #util-row #note { order: 1; }
-  #util-row .kl-prev-wrap { order: 2; margin-left: auto; }
   #util-row #playoff {
     order: 3;
     display: block !important;
@@ -12597,7 +12607,7 @@ html[data-motion="off"] .d3-board.d3-glide { animation: none !important; }
   background: transparent;
   z-index: 2;
 }
-.d3-logo:has(img) i { opacity: 0; }
+.d3-logo:has(img) i { display: none; }
 
 /* Meta & Badges */
 .d3-tmeta {
@@ -13209,7 +13219,7 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
 /* BOTTOM STRIP: Finals & Upcoming Rail */
 .d3-rail {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
   gap: 12px;
   min-width: 0;
 }
@@ -13217,7 +13227,7 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
   padding: 10px 14px;
   border-radius: 16px;
   display: grid;
-  grid-template-columns: minmax(180px, auto) minmax(0, 1fr);
+  grid-template-columns: minmax(178px, 44%) minmax(0, 1fr);
   align-items: stretch;
   gap: 12px;
 }
@@ -13229,46 +13239,56 @@ html[data-theme="daylight"] .d3-gh small { color: #475569; }
   background: #060a14;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 12px;
-  padding: 8px 12px;
+  padding: 8px 10px;
   min-width: 0;
+  overflow: hidden;
 }
 .d3-rsrow {
   display: grid;
-  grid-template-columns: auto auto 1fr auto;
+  grid-template-columns: 32px minmax(32px, auto) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   white-space: nowrap;
+  min-width: 0;
 }
 .d3-rsrow .d3-logo {
-  width: clamp(32px, 2.4vw, 42px);
-  height: clamp(32px, 2.4vw, 42px);
+  width: 32px;
+  height: 32px;
   padding: 3px;
+  flex: none;
 }
 .d3-rsrow .d3-logo img {
   inset: 3px;
   width: calc(100% - 6px);
   height: calc(100% - 6px);
 }
-.d3-rsrow .d3-logo i { font-size: 12px; }
+.d3-rsrow .d3-logo i { font-size: 11px; }
 .d3-rsrow b {
   font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   font-weight: 900;
-  font-size: clamp(18px, 1.35vw, 24px);
+  font-size: clamp(17px, 1.25vw, 22px);
   color: #fff;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .d3-rsrow small {
-  font-size: clamp(11px, .82vw, 13px);
+  font-size: clamp(11px, .78vw, 13px);
   font-weight: 700;
   color: #cbd5e1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .d3-rsrow strong {
   font-family: "Barlow Condensed", "DIN Condensed", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
   font-weight: 900;
-  font-size: clamp(24px, 1.85vw, 34px);
+  font-size: clamp(22px, 1.7vw, 32px);
   line-height: 1;
   color: #fff;
   font-variant-numeric: tabular-nums;
-  padding-left: 8px;
+  padding-left: 4px;
+  text-align: right;
 }
 .d3-rsrow strong.dim { color: #cbd5e1; opacity: .76; }
 .d3-railinfo {
@@ -13440,13 +13460,13 @@ html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
   .d3-feature { align-self: start; }
   .d3-groups,
   .d3-groups.d3-gcols-1 .d3-group-cards.d3-gc-2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
 }
 /* Portrait tablet (768px - 1023px, e.g. 800x1280): stack Featured cleanly on top, Groups & Rail below */
 @media (max-width: 1023px) {
   .d3-main { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .d3-groups { grid-template-columns: minmax(0, 1fr); }
-  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .d3-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
 }
 @media (max-width: 767px), (max-height: 599px) {
   .d3-board { display: none !important; }
@@ -16410,8 +16430,9 @@ async function _coreRefresh(opts){
     if(full||Date.now()-upcomingAt>=UPCOMING_MS) upcomingAt=Date.now();
     if(mine!==request||key!==sport){loadCount=Math.max(0,loadCount-1);return;}
     const prev=new Map(games.map(x=>[x.id,x]));
-    const _freshSnap=!!(updated && isSnapshotFresh(updated));
-    if(_freshSnap){ // only fire live/final moments when previous snapshot came from a fresh poll (<=3m)
+    const _gotFreshData=replaced>0;
+    const _freshSnap=!!(_gotFreshData && updated && isSnapshotFresh(updated));
+    if(_freshSnap){ // only fire live/final moments when new data arrived AND previous snapshot came from a fresh poll (<=3m)
       for(const g of found){
         const o=prev.get(g.id);
         if(!o||o.state!=='in'||g.state!=='in')continue;
@@ -16421,8 +16442,8 @@ async function _coreRefresh(opts){
       try{laTrack(prev,found,updated,key);}catch(e){}
       try{laSitDetect(prev,found,updated,key);}catch(e){}
       try{ if(typeof window.__v3RecordDelta==='function') window.__v3RecordDelta(prev,found,key,updated); }catch{}
-    }else if(updated){
-      // Stale snapshot (e.g., reopened app hours later): silently clear any lingering grace/flash state so finished games go straight to Results
+    }else if(_gotFreshData){
+      // First real fetch after a stale/offline gap: silently clear any lingering grace/flash state so finished games go straight to Results
       for(const g of found){
         if(g.state!=='in'){ try{ laFinal.delete(laFwKey(String(g.id),key)); laRuns.delete(String(g.id)); }catch{} }
       }
@@ -16430,9 +16451,9 @@ async function _coreRefresh(opts){
     for(const g of found){const o=prev.get(g.id);if(o&&o.state===g.state){g.weather=o.weather;g.weatherLong=o.weatherLong;if(o.poly)g.poly=o.poly;if(o.pmMkts)g.pmMkts=o.pmMkts;}}
     try{ if(typeof recordWinProbSwings==='function') recordWinProbSwings(found,key); }catch{}
     const _changed=gamesSig(found)!==gamesSig(games);
-    games=found; if(key==='ufc') buildUfcEventMap(found); updated=new Date();
-    markSnapshotFresh(updated.getTime());
-    try{ memPutSport(key,found,{updatedAt:Date.now(),slateReady,upcomingAt}); }catch{}
+    games=found; if(key==='ufc') buildUfcEventMap(found);
+    if(_gotFreshData) updated=new Date();
+    try{ memPutSport(key,found,{updatedAt:_gotFreshData?Date.now():(updated?updated.getTime():0),slateReady,upcomingAt}); }catch{}
     if(!/^\d+ (games?|fights?)/.test($('note').textContent)) $('note-txt').textContent=updatedNoteText();
     carryClosingLines(found,key);
     recordOdds(found,key);
@@ -16440,6 +16461,7 @@ async function _coreRefresh(opts){
     saveLiveCount(key,found);
     saveDayCache(key,days,upcomingAt);
     if(!silent||_changed||sportLoading) render();
+    if(_gotFreshData) markSnapshotFresh(updated.getTime());
     const extrasBefore=extrasKey(found);
     addExtras(found,cfg,key).then(()=>{if(mine===request&&key===sport){if(extrasKey(found)!==extrasBefore)render(true);refreshOpenDetail();}});
   }catch(err){
@@ -31399,8 +31421,33 @@ document.addEventListener('click', e => {
     else startJbPoller();
   });
 
-  function openJumbotron() {
+  let jbOpenerEl = null;
+  function jbFocusable() {
+    if (!root) return [];
+    const nodes = root.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    const out = [];
+    for (const el of nodes) {
+      if (el.hidden || el.closest('[hidden]')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) out.push(el);
+    }
+    return out;
+  }
+  function jbFocusFirst() {
+    if (!root || !S.open) return;
+    const list = jbFocusable();
+    const target = list[0] || root;
+    try { target.focus({ preventScroll: true }); } catch { try { target.focus(); } catch {} }
+  }
+
+  function openJumbotron(opener) {
     ensureRoot();
+    root.tabIndex = -1;
+    jbOpenerEl = (opener && typeof opener.focus === 'function')
+      ? opener
+      : ((document.activeElement && document.activeElement !== document.body && typeof document.activeElement.focus === 'function')
+        ? document.activeElement
+        : ($('jb-dock-btn') || null));
     S.open = true;
     S.pickerOpen = false;
     root.hidden = false;
@@ -31410,6 +31457,7 @@ document.addEventListener('click', e => {
     if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs();
     renderJumbotron();
     wakeControls();
+    jbFocusFirst();
 
     clearInterval(uiTimer);
     uiTimer = setInterval(() => {
@@ -31417,7 +31465,11 @@ document.addEventListener('click', e => {
       
       const live = collectLiveGames();
       // Re-render every 1s on off-hours countdown, or every 4s when live to clear expired pulses/dwell cleanly
-      if (!live.length || (Math.floor(Date.now() / 1000) % 4 === 0)) renderJumbotron();
+      if (!live.length || (Math.floor(Date.now() / 1000) % 4 === 0)) {
+        const hadFocus = !!(root && document.activeElement && root.contains(document.activeElement));
+        renderJumbotron();
+        if (hadFocus && (!document.activeElement || !root.contains(document.activeElement))) jbFocusFirst();
+      }
     }, 1000);
 
     startJbPoller();
@@ -31454,6 +31506,11 @@ document.addEventListener('click', e => {
       }
     } catch {}
     if (typeof ScrollLock !== 'undefined' && ScrollLock.syncDialogs) ScrollLock.syncDialogs();
+    const ret = jbOpenerEl;
+    jbOpenerEl = null;
+    if (ret && document.contains(ret) && typeof ret.focus === 'function') {
+      try { ret.focus({ preventScroll: true }); } catch { try { ret.focus(); } catch {} }
+    }
   }
 
   // Mount tablet/desktop (>=768px) dock button inside .hdr-tools (CSS keeps it hidden on mobile <768px)
@@ -31466,7 +31523,7 @@ document.addEventListener('click', e => {
     btn.className = 'jb-no-live';
     btn.title = 'Open Jumbotron Mode (TV & RedZone)';
     btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="v3-dlbl">Jumbotron</span>';
-    btn.addEventListener('click', () => openJumbotron());
+    btn.addEventListener('click', () => openJumbotron(btn));
     const sbtn = $('settings-btn');
     tools.insertBefore(btn, sbtn || null);
     syncJumbotronButtonVisibility();
@@ -31501,24 +31558,51 @@ document.addEventListener('click', e => {
   mountDockBtn();
   syncJumbotronButtonVisibility();
 
-  // Global launcher click (Settings menu button) + Escape key handling
+  // Global launcher click (Settings menu button) + Escape / Tab focus trap handling
   document.addEventListener('click', e => {
     const ln = e.target && e.target.closest && e.target.closest('[data-jb-launch]');
     if (!ln) return;
     e.preventDefault();
     const sm = $('settings-modal');
     if (sm && sm.open) sm.close();
-    openJumbotron();
+    openJumbotron(ln);
   });
 
   document.addEventListener('keydown', e => {
     if (!S.open) return;
     wakeControls();
+    if (e.key === 'Tab') {
+      const list = jbFocusable();
+      if (!list.length) {
+        e.preventDefault();
+        if (root) root.focus();
+        return;
+      }
+      const first = list[0];
+      const last = list[list.length - 1];
+      const cur = document.activeElement;
+      if (!root || !root.contains(cur)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && cur === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && cur === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (e.key === 'Escape') {
       e.preventDefault();
-      if (S.pickerOpen) { S.pickerOpen = false; renderJumbotron(); }
+      if (S.pickerOpen) { S.pickerOpen = false; renderJumbotron(); jbFocusFirst(); }
       else closeJumbotron();
     }
+  });
+
+  document.addEventListener('focusin', e => {
+    if (!S.open || !root || root.hidden) return;
+    if (!root.contains(e.target)) jbFocusFirst();
   });
 
   document.addEventListener('fullscreenchange', () => { if (S.open) renderJumbotron(); });
@@ -34534,6 +34618,9 @@ document.addEventListener('click', e => {
         if (jr && !jr.hidden) window.__jumbotron.render();
       } catch {}
     }
+    if (window.__klD3 && typeof window.__klD3.isActive === 'function' && window.__klD3.isActive() && typeof render === 'function') {
+      try { render(true); } catch {}
+    }
   }
 
   // Decorate visible cards with: Team-Color Ambient Glow, deduped Upset/Comeback Radar pill,
@@ -34773,6 +34860,13 @@ document.addEventListener('click', e => {
       e.preventDefault();
       e.stopPropagation();
       revealFinal(hiddenJb.dataset.jbKey || '');
+      return;
+    }
+    const hiddenD3 = t.closest('#list .d3-tile[data-jb-spoiler-reveal]');
+    if (hiddenD3) {
+      e.preventDefault();
+      e.stopPropagation();
+      revealFinal(hiddenD3.dataset.jbSpoilerReveal || '');
       return;
     }
     const hiddenCard = t.closest('#list article.game.rt.jb-spoiler-hidden');
@@ -35255,7 +35349,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-QA</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-QA-fix1</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -36131,6 +36225,7 @@ document.addEventListener('click', e => {
     resetLearnedData,
     rebalanceListRows,
     triggerMomentVisual,
+    /* PREVIEW_ONLY_START */
     _triggerCatchupForTest: (awayMs) => {
       const items = buildCatchupFromSnapshot(collectAllKnownGames(), awayMs || (12 * 60e3));
       catchupItems = items;
@@ -36138,6 +36233,7 @@ document.addEventListener('click', e => {
       renderCatchupIntoPulse(collectAllKnownGames());
       return items;
     },
+    /* PREVIEW_ONLY_END */
   };
   window.__klPersonal = personalApi;
   if (typeof registerFeature === 'function') registerFeature('keyLimePersonalization', personalApi);
@@ -36682,7 +36778,7 @@ document.addEventListener('click', e => {
       sitHTML = '<div class="d3-sit"><span>' + esc(sit.text) + '</span>' + (sit.right ? '<span class="d3-wx">' + esc(sit.right) + '</span>' : '') + '</div>';
     }
 
-    const leadersHTML = leaders.length
+    const leadersHTML = (!spHidden && leaders.length)
       ? '<div class="d3-feat-leaders">' + leaders.map(s => '<span class="d3-chip">' + esc(s) + '</span>').join('') + '</div>'
       : (g.venue ? '<div class="d3-feat-leaders"><span class="d3-chip">' + esc(g.venue) + '</span></div>' : '');
     const jumboHTML = (!spHidden && typeof window.__v3JumboHTML === 'function') ? window.__v3JumboHTML(g, sp) : '';
@@ -36779,7 +36875,7 @@ document.addEventListener('click', e => {
       : '';
 
     const showVenueChip = g.venue && sit.text !== g.venue;
-    const subMetaHTML = leaders[0]
+    const subMetaHTML = (!spHidden && leaders[0])
       ? '<div class="d3-submeta">'
         + '<span class="d3-chip">' + esc(leaders[0]) + '</span>'
         + (showVenueChip ? '<span class="d3-chip">' + esc(g.venue) + '</span>' : '')
@@ -36822,16 +36918,23 @@ document.addEventListener('click', e => {
     const od = oddsText(g);
     const leaders = topLeadersChips(g, 1);
 
+    const matchupTxt = (A.nick || A.name) + ' at ' + (H.nick || H.name);
     const topL = spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'Upcoming') : 'Final');
     const topR = [tv, wx].filter(Boolean).join(' · ');
-    const botL = isPre ? (countdownLabel(g.date) + (wc ? ' · Win chances' : '')) : (leaders[0] || g.venue || 'Final');
+    const preBot = [countdownLabel(g.date), wc ? 'Win chances' : ''].filter(Boolean).join(' · ');
+    const botL = isPre
+      ? (preBot || g.venue || matchupTxt)
+      : (spHidden
+        ? (g.venue ? matchupTxt + ' · ' + g.venue : matchupTxt)
+        : (leaders[0] || g.venue || matchupTxt));
+    const proofTxt = rsn.proof || matchupTxt;
     const jumboHTML = (!spHidden && typeof window.__v3JumboHTML === 'function') ? window.__v3JumboHTML(g, sp) : '';
 
     return '<article class="d3-tile d3-rt' + (jumboHTML ? ' v3-has-jumbo' : '') + '" tabindex="0" role="button"'
       + ' data-open="' + esc(g.id) + '" data-card-sport="' + esc(sp) + '" data-d3-key="' + esc(item.key) + '"'
       + (!spHidden && klSt.state ? ' data-kl-st="' + klSt.state + '"' : '')
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
-      + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
+      + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc(matchupTxt) + '">'
       + jumboHTML
       + '<div class="d3-railscore">'
       +   '<div class="d3-rsrow">' + logoHTML(A) + '<b>' + esc(A.name) + '</b><small>' + esc(A.record || A.rec || '') + '</small><strong class="' + (aDim ? 'dim' : '') + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(vA) + '</strong></div>'
@@ -36839,7 +36942,7 @@ document.addEventListener('click', e => {
       + '</div>'
       + '<div class="d3-railinfo">'
       +   '<div class="d3-bottommeta"><span>' + esc(topL) + '</span>' + (topR ? '<span title="' + esc(g.tvRaw || g.tv || '') + '">' + esc(topR) + '</span>' : '') + '</div>'
-      +   '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b>' + (rsn.proof ? '<span>' + esc(rsn.proof) + '</span>' : '') + '</div>'
+      +   '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b><span>' + esc(proofTxt) + '</span></div>'
       +   '<div class="d3-bottommeta"><span>' + esc(botL) + '</span>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div>'
       + '</div>'
       + '</article>';
