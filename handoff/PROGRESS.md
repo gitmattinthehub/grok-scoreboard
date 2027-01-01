@@ -2,6 +2,28 @@
 
 ## Completed Tasks
 
+### `KL-HOTFIX1` — Done (2026-12-31)
+- **Status:** DONE — **v2.11.1 · Key Lime desktop D3 layout hotfix ready for Scoreboard Deploy** (no new look, no new features, no new API calls; Clutch Kick & phone C2 layouts untouched; verified offline on the stripped build across `1024×768`, `1280×800`, `1440×900`, `1920×1080`, and `390×844`)
+- **Base:** `ag-preview` at `5f44c83` (`KL-QA-fix2`; live `main` at `85817b8`)
+- **Final `index.html` Metadata (verified after final edit):**
+  - **Preview build (`index.html`):** `2,041,659` bytes · `37,505` lines · SHA-256 `2c0f14ae729be356aa9211ab38559d2dbeecae1308ac7cfba8cff3b457679ed0`
+  - **`PREVIEW_ONLY`-stripped build:** `2,039,183` bytes · `37,440` lines · SHA-256 `9deb1b7e98a2081072454dceda2c7a6c2b231eccade61ad19e221412c7daca5b`
+  - **Service Worker (`sw.js`) Cache Key:** **`scoreboard-pwa-v2.11.1`** (bumped from `scoreboard-pwa-v2.11`, `node --check` PASS)
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11.1'`, `APP_CODENAME = 'Key Lime'`, `IS_PREVIEW_BUILD = false`
+- **All 4 Desktop D3 Fixes + Patch Items Completed:**
+  1. **No empty gap under Featured (`900–1399px` & `1440×900` / `1920×1080`):** Replaced the mid-width single-column `.d3-groups` stack and `.d3-feature { align-self: start; }` override with dense balanced D3 grids (`.d3-mid-dense`, `.d3-mid-cols`, `.d3-dense-2`, `.d3-dense-3`, `grid-auto-flow: dense`, trailing odd cards span full width) and moved the portrait-tablet 1-col stack breakpoint from `1023px` down to `899px`. At `1024×768` and `1280×800`, next-most-important games flow directly beside and underneath Featured with `0px` empty space; at `1440×900` and `1920×1080`, Featured + 2 single-game cards align in a balanced 3-col row (or Featured stretched beside multi-game groups).
+  2. **Merged single-game sports (`buildD3Plan`, `renderD3HTML`):** Split `rightItems` into `multiGroups` (`items.length >= 2`, keeping `.d3-group` + `.d3-gh` headers) and `singleItems` (`items.length === 1`, merged into one shared normal-card grid with each card's own sport label in `.d3-live`, eliminating wasted 1-game sport sections).
+  3. **Slim bottom finals/upcoming strip + zero duplicates (`renderD3HTML`, `paintD3Board`, `pruneDuplicateCardsAndEmptyHeaders`):** Separated `.d3-rail-wrap` from `.d3-board` and appended it at `#list` `beforeend` (after any remaining `Recent results` / `Upcoming` cards, never wedged in the middle). Strengthened `activeIds`/`allKeys` dedupe, added post-render duplicate card + orphaned header pruning, removed orphaned `.jb-empty-next` placeholders when D3 covers all active games, and tightened `.d3-rsrow` tracks so team abbreviations never truncate (`abbrClips = []`).
+  4. **Floating sport dock bottom clearance (`--dock-h-full` + desktop `padding-bottom`):** Tracked full untucked floating dock height in `--dock-h-full` inside the `header` ResizeObserver and updated `@media (min-width: 960px)` body `padding-bottom` to `calc(var(--dock-h-full, var(--dock-h, 128px)) + 28px + env(safe-area-inset-bottom))` (with `+ 72px` for pin pill / A2HS) so neither Recent Results, the bottom rail, nor the legal footer ever sits under the dock.
+  5. **Release files:** Bumped `sw.js` `VERSION` to `scoreboard-pwa-v2.11.1`, added the `v2.11.1 · Key Lime` patch entry in `CHANGELOG.md`, and updated the `PREVIEW_ONLY` badge to `v2.11.1 · Key Lime · KL-HOTFIX1`.
+- **Offline Verification Results (Stripped Build, Saved Fixtures Only — Zero Live API Calls):**
+  - **Matt's mix (Featured CFB + 1 NHL + 1 NBA live + finals + upcoming) at `1024×768`, `1280×800`, `1440×900`, `1920×1080`:** `groupHdrs = []` (1-game sports merged), `emptyUnderFeatPx = 0`, `overlaps = 0`, `railAfterRec = true`, `dupes = []`, `dockClearListPx = +99px`, `dockClearFooterPx = +48px`, `hasOrphanNext = false`, `abbrClips = []`, `overflow = 0`, `errors = []`.
+  - **3+ live games in one sport (Featured NFL + 3 live NFL + final + upcoming) at `1024×768`, `1280×800`, `1440×900`, `1920×1080`:** `groupHdrs = ["NFL · 3 live games"]`, `emptyUnderFeatPx = 0`, `overlaps = 0`, `railAfterRec = true`, `dupes = []`, `dockClearListPx = +99px`, `dockClearFooterPx = +48px`, `overflow = 0`, `errors = []`.
+  - **Phone C2 (`390×844`):** `d3Visible = false`, `cardCount = 5`, `overflow = 0`, `errors = []`.
+  - **Guardrails:** `node --check` PASS (preview, stripped, `sw.js`); CSS braces balanced (`6451/6451`); `0` strip leaks; `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`.
+
+---
+
 ### `KL-QA-fix2` — Done (2026-12-31)
 - **Status:** DONE — **Jumbotron keyboard focus now survives every re-render** (verified offline on the stripped build across `1920×1080` and `1440×900`, opened via both click and Enter; Clutch Kick tuning untouched, `sw.js` cache key kept at `scoreboard-pwa-v2.11`, zero new features, looks, or API calls)
 - **Base:** `ag-preview` at `c556496` (`KL-QA-fix1`)

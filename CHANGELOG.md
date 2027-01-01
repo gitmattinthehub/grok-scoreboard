@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.11.1 · Key Lime (2026-12-31)
+
+- **Desktop D3 Layout Hotfix (`KL-HOTFIX1`):** Filled the empty gap beneath the Featured card at mid desktop widths (`900–1399px`) with a dense balanced grid, merged single-game sports into a shared card grid while keeping sport section headers for 2+ live games, moved the slim finals/upcoming rail strip cleanly to the bottom of the board with zero duplicate finals, raised desktop bottom padding to full measured dock height (`--dock-h-full`) + safe-area so the floating sport dock never covers content, and bumped the PWA cache key to `scoreboard-pwa-v2.11.1`.
+
 ## v2.11 · Key Lime (2026-12-31)
 
 ### What's New
