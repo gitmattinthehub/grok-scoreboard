@@ -30993,6 +30993,10 @@ document.addEventListener('click', e => {
 
   function renderJumbotron() {
     if (!S.open || !root) return;
+    const _activeBefore = document.activeElement;
+    const _focusSel = (_activeBefore && root.contains(_activeBefore) && _activeBefore !== root)
+      ? (jbFocusSel(_activeBefore) || jbLastFocusSel)
+      : jbLastFocusSel;
     const allLive = collectLiveGames();
     updatePulses(allLive);
     const availSports = jbAvailableSports(allLive);
@@ -31121,6 +31125,7 @@ document.addEventListener('click', e => {
       + pickerHTML(filteredLive);
     // v2.9: sync Living Motion chips & FX synchronously so 4s timer re-renders never flicker
     try { if (window.__livingMotion && typeof window.__livingMotion.syncJumbotron === 'function') window.__livingMotion.syncJumbotron(Date.now()); } catch {}
+    jbRestoreFocus(_focusSel);
   }
 
   function wakeControls() {
@@ -31422,6 +31427,30 @@ document.addEventListener('click', e => {
   });
 
   let jbOpenerEl = null;
+  let jbLastFocusSel = '';
+  const JB_FOCUS_ATTRS = [
+    'data-jb-wall', 'data-jb-mode', 'data-jb-iso-n', 'data-jb-scope',
+    'data-jb-spfilter', 'data-jb-stfilter', 'data-jb-pin', 'data-jb-focus',
+    'data-jb-pick-toggle', 'data-jb-key', 'data-jb-reveal',
+    'data-jb-bar-clean', 'data-jb-ticker', 'data-jb-fs', 'data-jb-exit',
+    'data-jb-autoswitch', 'data-jb-unpin', 'data-jb-picker-toggle', 'data-jb-picker-close'
+  ];
+  function jbFocusSel(el) {
+    if (!el || !el.getAttribute) return '';
+    for (const attr of JB_FOCUS_ATTRS) {
+      if (el.hasAttribute(attr)) {
+        const val = el.getAttribute(attr);
+        if (val) {
+          const escVal = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function')
+            ? CSS.escape(val)
+            : String(val).replace(/["\\]/g, '\\$&');
+          return '[' + attr + '="' + escVal + '"]';
+        }
+        return '[' + attr + ']';
+      }
+    }
+    return '';
+  }
   function jbFocusable() {
     if (!root) return [];
     const nodes = root.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
@@ -31434,15 +31463,44 @@ document.addEventListener('click', e => {
     return out;
   }
   function jbFocusFirst() {
-    if (!root || !S.open) return;
+    if (!root || !S.open || root.hidden) return;
     const list = jbFocusable();
     const target = list[0] || root;
     try { target.focus({ preventScroll: true }); } catch { try { target.focus(); } catch {} }
+    const sel = jbFocusSel(target);
+    if (sel) jbLastFocusSel = sel;
+  }
+  function jbRestoreFocus(sel) {
+    if (!S.open || !root || root.hidden) return;
+    const cur = document.activeElement;
+    if (cur && cur !== document.body && cur !== root && root.contains(cur)) {
+      const s = jbFocusSel(cur);
+      if (s) jbLastFocusSel = s;
+      return;
+    }
+    const want = sel || jbLastFocusSel;
+    if (want) {
+      try {
+        const match = root.querySelector(want);
+        if (match && !match.disabled && !match.hidden && !match.closest('[hidden]')) {
+          const r = match.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0) {
+            try { match.focus({ preventScroll: true }); } catch { try { match.focus(); } catch {} }
+            if (document.activeElement === match) {
+              jbLastFocusSel = want;
+              return;
+            }
+          }
+        }
+      } catch {}
+    }
+    jbFocusFirst();
   }
 
   function openJumbotron(opener) {
     ensureRoot();
     root.tabIndex = -1;
+    jbLastFocusSel = '';
     jbOpenerEl = (opener && typeof opener.focus === 'function')
       ? opener
       : ((document.activeElement && document.activeElement !== document.body && typeof document.activeElement.focus === 'function')
@@ -31466,9 +31524,7 @@ document.addEventListener('click', e => {
       const live = collectLiveGames();
       // Re-render every 1s on off-hours countdown, or every 4s when live to clear expired pulses/dwell cleanly
       if (!live.length || (Math.floor(Date.now() / 1000) % 4 === 0)) {
-        const hadFocus = !!(root && document.activeElement && root.contains(document.activeElement));
         renderJumbotron();
-        if (hadFocus && (!document.activeElement || !root.contains(document.activeElement))) jbFocusFirst();
       }
     }, 1000);
 
@@ -31493,6 +31549,7 @@ document.addEventListener('click', e => {
     S.open = false;
     S.pickerOpen = false;
     S.simActive = false;
+    jbLastFocusSel = '';
     clearTimeout(idleTimer); idleTimer = 0;
     clearInterval(uiTimer); uiTimer = 0;
     clearInterval(shiftTimer); shiftTimer = 0;
@@ -31581,7 +31638,7 @@ document.addEventListener('click', e => {
       const first = list[0];
       const last = list[list.length - 1];
       const cur = document.activeElement;
-      if (!root || !root.contains(cur)) {
+      if (!root || !root.contains(cur) || cur === root) {
         e.preventDefault();
         (e.shiftKey ? last : first).focus();
       } else if (e.shiftKey && cur === first) {
@@ -31593,16 +31650,42 @@ document.addEventListener('click', e => {
       }
       return;
     }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      const list = jbFocusable();
+      if (!list.length) {
+        e.preventDefault();
+        if (root) root.focus();
+        return;
+      }
+      e.preventDefault();
+      const cur = document.activeElement;
+      const idx = list.indexOf(cur);
+      const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      const next = idx === -1
+        ? (step > 0 ? list[0] : list[list.length - 1])
+        : list[(idx + step + list.length) % list.length];
+      try { next.focus({ preventScroll: true }); } catch { try { next.focus(); } catch {} }
+      const sel = jbFocusSel(next);
+      if (sel) jbLastFocusSel = sel;
+      return;
+    }
     if (e.key === 'Escape') {
       e.preventDefault();
-      if (S.pickerOpen) { S.pickerOpen = false; renderJumbotron(); jbFocusFirst(); }
+      if (S.pickerOpen) { S.pickerOpen = false; jbLastFocusSel = ''; renderJumbotron(); jbFocusFirst(); }
       else closeJumbotron();
     }
   });
 
   document.addEventListener('focusin', e => {
     if (!S.open || !root || root.hidden) return;
-    if (!root.contains(e.target)) jbFocusFirst();
+    if (!root.contains(e.target)) {
+      jbRestoreFocus(jbLastFocusSel);
+      return;
+    }
+    if (e.target !== root) {
+      const sel = jbFocusSel(e.target);
+      if (sel) jbLastFocusSel = sel;
+    }
   });
 
   document.addEventListener('fullscreenchange', () => { if (S.open) renderJumbotron(); });
@@ -35349,7 +35432,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-QA-fix1</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11 · Key Lime · KL-QA-fix2</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });

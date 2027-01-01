@@ -2,6 +2,27 @@
 
 ## Completed Tasks
 
+### `KL-QA-fix2` — Done (2026-12-31)
+- **Status:** DONE — **Jumbotron keyboard focus now survives every re-render** (verified offline on the stripped build across `1920×1080` and `1440×900`, opened via both click and Enter; Clutch Kick tuning untouched, `sw.js` cache key kept at `scoreboard-pwa-v2.11`, zero new features, looks, or API calls)
+- **Base:** `ag-preview` at `c556496` (`KL-QA-fix1`)
+- **Final `index.html` Metadata (verified after final edit):**
+  - **Preview build (`index.html`):** `2,032,480` bytes · `37,285` lines · SHA-256 `a4f0cab5fe2b7c005bb3a4b3e93e93a14cc4b056b1ecd9b090674e5d3fa3e883`
+  - **`PREVIEW_ONLY`-stripped build:** `2,030,006` bytes · `37,220` lines · SHA-256 `f5a8807af50e62ec260f92b392d6624b13783564fdd2f29fe2cfa01fc9e87259`
+  - **Service Worker (`sw.js`) Cache Key:** **`scoreboard-pwa-v2.11`** (unchanged, `node --check` PASS)
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11'`, `APP_CODENAME = 'Key Lime'`, `IS_PREVIEW_BUILD = false`
+- **Fix Completed & Verified (Saved Offline Fixtures Only — Zero Live API Calls):**
+  - **Root cause:** `openJumbotron()` called `jbFocusFirst()` and then `startJbPoller()` → `jbPollSlot()`, whose async fetch finished ~300 ms later and called `renderJumbotron()`. Replacing `root.innerHTML` inside `renderJumbotron()` disconnected the focused button (`[data-jb-wall="hero-rail"]`), dropping `document.activeElement` to `<body>` across all render paths (`jbPollSlot`, `uiTimer`, `registerPostRenderHook`, `fullscreenchange`, and toolbar clicks).
+  - **Fix (`renderJumbotron`, `jbFocusSel`, `jbRestoreFocus`, `keydown`, `focusin`):**
+    - Capture the focused control's stable `data-jb-*` selector (`jbFocusSel`) at the start of `renderJumbotron()` (and track `jbLastFocusSel` on `focusin` inside `#jb-root`, cleared on `closeJumbotron()`).
+    - Synchronously call `jbRestoreFocus(_focusSel)` right at the end of `renderJumbotron()` (after `root.innerHTML` and `syncJumbotron`): if `document.activeElement` fell back to `<body>` or outside `#jb-root`, restore focus to the matching control or fall back to `jbFocusFirst()`.
+    - Added TV-remote `ArrowRight` / `ArrowDown` / `ArrowLeft` / `ArrowUp` focus cycling strictly inside `jbFocusable()` while `S.open` is true, keeping `Tab` / `Shift+Tab` trap and `Escape` close/restore intact.
+    - Updated `PREVIEW_ONLY` badge label to `v2.11 · Key Lime · KL-QA-fix2` (`0` leaks on strip).
+  - **Verification (stripped build, ~280 ms delayed mock ESPN poll so `jbPollSlot()` re-render fires during the 2.5 s window):**
+    - **`1920×1080` (click & Enter) & `1440×900` (click & Enter):** 2.5 s after opening, `document.activeElement` stays inside `#jb-root` (`BUTTON[data-jb-wall="hero-rail"]`), stays inside `#jb-root` through `ArrowRight`/`ArrowDown`/`ArrowLeft`/`ArrowUp` (`3` distinct controls visited), **30 `Tab`s**, and **12 `Shift+Tab`s**; `Escape` closes `#jb-root` and restores focus to `#jb-dock-btn`.
+    - **Guardrails:** `node --check` PASS on preview, stripped, and `sw.js`; `strip leaks = 0`; `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; `0` console/page errors.
+
+---
+
 ### `KL-QA-fix1` — Done (2026-12-31)
 - **Status:** DONE — **All 6 release-test polish items fixed and verified offline on the stripped build** (Clutch Kick tuning untouched from final passed `KL-GAME-FIX4` `1a40665`; `sw.js` cache key kept at `scoreboard-pwa-v2.11`; zero new features, looks, or API calls)
 - **Base:** `ag-preview` at `5dc116d` (`KL-QA`)
