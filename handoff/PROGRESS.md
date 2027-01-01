@@ -36,6 +36,36 @@ Saved in `handoff/mockups/KL-JUMBO-R/` (`12` polished PNGs — **zero changes to
 
 ## Completed Tasks
 
+### `KL-JUMBO-B` — Done (2026-12-31)
+- **Status:** DONE — **v2.11.2 · Key Lime (`J5` Stadium LED Jumbotron + `Q4` Bold Split Quad Wall + `F1` Card Drive Bar + all 3 audit fixes) built and verified with `node --check`**, ready for Scoreboard Deploy testing and live push.
+- **Base:** `ag-preview` at `b04668a` (`KL-JUMBO-R`; live `main` at `c9b1a0a`; `origin/handoff` at `b859ffe`).
+- **Final `index.html` Metadata (verified after final edit):**
+  - **Preview build (`index.html`):** `2,097,028` bytes · `38,855` lines · SHA-256 `317f491f78ce106e85eb145b2ec78104f959fb2e1c3b572816c905d0918fe36d`
+  - **`PREVIEW_ONLY`-stripped build:** `2,094,552` bytes · `38,790` lines · SHA-256 `78b88fa263bf69f07055f2be807238393cc76595ef6092b1ca3df68fddb88f48`
+  - **Service Worker (`sw.js`) Cache Key:** **`scoreboard-pwa-v2.11.2`** (bumped from `scoreboard-pwa-v2.11.1`, `node --check` PASS)
+  - **Live version constants preserved after strip:** `APP_VERSION = '2.11.2'`, `APP_CODENAME = 'Key Lime'`, `IS_PREVIEW_BUILD = false`
+- **What Was Built (Matching `handoff/mockups/KL-JUMBO-R/` + All 3 Audit Fixes):**
+  1. **`J5` Stadium LED Jumbotron (`tileHTML`, `jbBulbFrameHTML`, `jbLedDigitsSVG`, `jbSportStripHTML`, `jbCrawlHTML`):**
+     - Circular team/gold LED bulb housing bezel with subtle opacity-only chase (disabled under `prefers-reduced-motion` and `data-motion="off"`).
+     - Razor-sharp beveled vector 7-segment LED digits (`>400px`) with faint unlit ghost segments, falling back cleanly to a crisp solid bold digital font below `400px` (`@media (max-width: 400px)`).
+     - Rich two-half ESPN team-color floodlight backdrop, team logos/records/timeouts, box score (linescore) + win-probability bar inside the LED frame, sport-specific strips for **every sport** (true 120-yd football field, broadcast mini NBA court, NHL rink with power-play tag, MLB bases/count HUD, generic HUD fallback), and GPU `transform`-only Play-by-Play crawl (pauses on `:hover` and `:focus-within`, static under `prefers-reduced-motion`).
+     - Fixed vivid right-rail cards (zero empty tall body) and responsive phone landscape (`844×390`) layout.
+     - **Audit Fix #1 (J5 phone portrait):** Eliminated dead vertical gap between team row and field (`flex: 0 0 auto` on `.jb-j5-match`), raised phone field height (`viewH: 88`, `min-height: 82px`), and increased yard numbers (`14.5px`) + yellow down-and-distance pill (`11.2px`) for crystal-clear `390px` readability.
+     - **Audit Fix #2 (J5 desktop/TV dead-on yard centering):** Centered every 10-yard number (`10 20 30 40 50 40 30 20 10`) exact dead-on its line (`x = 50 + yd * 5`, `text-anchor="middle"`, `letter-spacing="0"`, symmetric sans-serif) on true 120-yd proportions (`10-yd` EZ + `100-yd` field + `10-yd` EZ) with exact ball placement.
+  2. **`Q4` Bold Split Quad Wall (`quadTileHTML`, `q4WatermarkHTML`, `collectRecentFinals`):**
+     - Edge-to-edge 50/50 ESPN team-color split per quadrant, giant centered glowing scores, team names/records anchored in bottom corners, bottom story bar, and Spoiler Shield support on `FINAL` tiles.
+     - **Audit Fix #3 (Real ESPN logo watermarks):** Renders real ESPN team logos from `t.logo` (`espnImg(t.logo, 320)`) as `.jb-q4-wm-img` watermarks, falling back to `.jb-q4-wm-fb` abbreviation ONLY if missing or `onerror`.
+     - **Zero empty quadrants:** Auto-fills remaining slots when only 1, 2, or 3 live games match using existing in-memory `Up Next` countdown tiles and `Recent Final` tiles (zero new API calls).
+  3. **`F1` Card Drive Bar (`window.__f1FieldSVG`, `window.__v3TurfHTML`, D3 `renderFeaturedHTML` & `renderGroupCardHTML`):**
+     - True 120-yd SVG field on every live football card (mobile/C2 and desktop D3), dead-on centered 10-yd lines, legible dimmed colliding yard numbers (`0.66` opacity + dark stroke halo seated below ball), yellow 1st-down line + pill, possession arrow, offense-color drive shading + Red Zone (`≤20`) tint + compact legend, single-row header chips, and 2-line wrapped football `.live-line` play text.
+  4. **Always-Visible `✕ Close [Esc]` + Focus Trap:**
+     - `>=44px` high-contrast `.jb-close-easy` button in the Jumbotron toolbar plus a floating `.jb-close-float` fallback whenever `.jb-bar-wrap` hides in idle/Bar Clean mode.
+     - Closes cleanly on `✕ Close`, `Escape`, TV-remote Back (`BrowserBack`/`GoBack`/`XF86Back`/`461`/`10009`/non-input `Backspace`), and clicking outside Jumbotron content, returning keyboard focus to the opener while keeping the `KL-QA-fix2` focus trap & arrow-key navigation intact.
+  5. **Release files:** Bumped `APP_VERSION` to `2.11.2`, `sw.js` to `scoreboard-pwa-v2.11.2`, added `v2.11.2 · Key Lime` to `CHANGELOG.md`, and updated the `PREVIEW_ONLY` badge to `v2.11.2 · Key Lime · KL-JUMBO-B`.
+- **Guardrails & Checks:** `node --check` **PASS** on preview (`2/2`), stripped (`2/2`), and `sw.js`; CSS braces balanced (`6606/6606`); `PREVIEW_ONLY` `5/5` (`0` strip leaks); `fetch(` = `5`; `backdrop-filter` = `61`; `_orig`/`_prev` = `2`; zero audio; transform/opacity-only animations.
+
+---
+
 ### `KL-JUMBO-R` — Done (2026-12-31)
 - **Status:** DONE — **12 refined static offline PNG mockups rendered & visually verified in `handoff/mockups/KL-JUMBO-R/`** (refinement mockups only: `0` edits to `index.html`, `sw.js`, or `CHANGELOG.md`; `0` live API calls).
 - **Base:** `ag-preview` at `83b1c6b` (`KL-JUMBO-OPT`; live `main` at `c9b1a0a`; `origin/handoff` at `a79672a`).

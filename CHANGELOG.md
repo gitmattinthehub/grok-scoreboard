@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.11.2 · Key Lime (2026-12-31)
+
+- **Jumbotron Stadium LED (`J5`), Quad Wall Bold Split (`Q4`) & Card Drive Bar (`F1`):** Upgraded Jumbotron Hero to the J5 Stadium LED frame (circular team/gold bulb bezel, crisp vector 7-segment LED digits with `<400px` solid digital fallback, rich team-color floodlight halves, sport-specific live strips for football/NBA/NHL/MLB, box score + win probability inside the LED frame, hover/focus-pausing play-by-play crawl, fixed vivid right-rail cards, always-visible `>=44px` `✕ Close [Esc]` button, backdrop click & TV-remote Back close, taller phone-portrait field with zero dead gap, and dead-on centered 10-yard lines). Upgraded Quad Wall (2×2) to Q4 Bold Split with real ESPN team logo watermarks and automatic Up Next / Recent Final auto-fill when fewer than 4 games are live. Upgraded every live football card (mobile & desktop D3) to the true 120-yard F1 drive bar with single-line header chips, legible dimmed colliding yard numbers, yellow first-down line, legend, and 2-line play text. Bumped PWA cache key to `scoreboard-pwa-v2.11.2`.
+
 ## v2.11.1 · Key Lime (2026-12-31)
 
 - **Desktop D3 Layout Hotfix (`KL-HOTFIX1`):** Filled the empty gap beneath the Featured card at mid desktop widths (`900–1399px`) with a dense balanced grid, merged single-game sports into a shared card grid while keeping sport section headers for 2+ live games, moved the slim finals/upcoming rail strip cleanly to the bottom of the board with zero duplicate finals, raised desktop bottom padding to full measured dock height (`--dock-h-full`) + safe-area so the floating sport dock never covers content, and bumped the PWA cache key to `scoreboard-pwa-v2.11.1`.
