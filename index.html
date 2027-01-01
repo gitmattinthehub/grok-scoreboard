@@ -376,7 +376,8 @@ dialog.dp-mode #popup-news{margin:0}
 .dp-chip{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e2e8f0}
 .dp-ms{margin:4px 0 8px}
 .dp-ms:last-child{margin-bottom:2px}
-.dp-mst{display:flex;justify-content:space-between;gap:8px;font-size:.84rem}
+.dp-mst{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:.84rem}
+.dp-mst span{white-space:normal;overflow:visible;text-overflow:unset;overflow-wrap:anywhere}
 .dp-mst b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .dp-msb{height:7px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden;margin-top:5px}
 .dp-msb i{display:block;height:100%;border-radius:999px}
@@ -10819,8 +10820,9 @@ html[data-motion="off"] .kl-wx-streaks {
 /* 11b. Jumbotron Phone Landscape (max-height: 560px / 480px) */
 @media (max-height: 560px) {
   #jb-root .jb-bar {
-    height: 38px !important;
-    max-height: 38px !important;
+    height: 48px !important;
+    max-height: 48px !important;
+    overflow: visible !important;
     padding: 0 10px !important;
     display: flex !important;
     align-items: center !important;
@@ -10849,7 +10851,8 @@ html[data-motion="off"] .kl-wx-streaks {
   #jb-root .jb-tile:not(.is-rail) .jb-tnm { font-size: clamp(12px, 5cqh, 22px) !important; }
 }
 @media (max-height: 480px) {
-  #jb-root .jb-bar { height: 34px !important; max-height: 34px !important; }
+  #jb-root .jb-bar { height: 48px !important; max-height: 48px !important; overflow: visible !important; }
+  #jb-root .jb-close-easy { min-height: 44px !important; height: 44px !important; }
   #jb-root .jb-fbar, #jb-root .jb-ticker { display: none !important; }
   #jb-root .jb-tile:not(.is-rail) .jb-logo,
   #jb-root .jb-tile:not(.is-rail) .jb-mono { width: clamp(30px, 16cqh, 60px) !important; height: clamp(30px, 16cqh, 60px) !important; }
@@ -14023,6 +14026,12 @@ body.compact .f1-legend { display: none; }
   border-color: rgba(255, 255, 255, .24);
   color: #e2e8f0;
 }
+#jb-root .jb-j5-st-short { display: none; }
+@media (max-width: 375px) {
+  #jb-root .jb-j5-st-full { display: none; }
+  #jb-root .jb-j5-st-short { display: inline; }
+  #jb-root .jb-j5-status { max-width: none !important; }
+}
 #jb-root .jb-j5-match {
   flex: 1 1 auto;
   display: grid;
@@ -14466,21 +14475,66 @@ body.compact .f1-legend { display: none; }
 @media (max-width: 600px) and (orientation: portrait) {
   #jb-root .jb-grid.rz-hero {
     grid-template-columns: 1fr !important;
-    grid-template-rows: minmax(0, 1fr) auto !important;
+    grid-template-rows: minmax(0, 1fr) minmax(228px, 29dvh) !important;
     gap: 8px !important;
+  }
+  #jb-root .jb-grid.rz-hero > .jb-j5-shell,
+  #jb-root .jb-grid.rz-hero > .jb-tile {
+    min-height: 0 !important;
+    overflow: hidden !important;
   }
   #jb-root .jb-rail {
-    display: flex !important;
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 1fr !important;
     gap: 6px !important;
-    max-height: 29dvh;
+    min-height: 228px;
+    max-height: none;
     overflow: hidden;
   }
+  #jb-root .jb-rail .jb-tile.is-rail {
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 6px 8px !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  #jb-root .jb-rail .jb-rail-rows {
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+  }
+  #jb-root .jb-rail .jb-rail-row .jb-logo,
+  #jb-root .jb-rail .jb-rail-row .jb-mono {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  #jb-root .jb-rail .jb-rail-row .jb-tnm { font-size: 13px !important; }
+  #jb-root .jb-rail .jb-rail-row .jb-sc { font-size: 22px !important; }
+  #jb-root .jb-rail .jb-tile.is-rail .jb-hud {
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+  #jb-root .jb-tile.is-rail .jb-play {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
   #jb-root .jb-rail .jb-tile.is-rail:nth-child(n+2) { display: none !important; }
+  #jb-root .jb-tile.is-rail .jb-hud { display: block !important; }
+  #jb-root .jb-tile.is-rail .jb-hud .f1-legend { display: none !important; }
+  #jb-root .jb-tile.is-rail .jb-hud .f1-svg { min-height: 28px !important; max-height: 34px !important; }
+  #jb-root .jb-tile.is-rail .jb-play {
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    line-height: 1.25 !important;
+  }
   #jb-root .jb-j5-screen {
     justify-content: flex-start !important;
-    gap: 8px !important;
-    padding: 8px 9px !important;
+    gap: 5px !important;
+    padding: 6px 8px !important;
   }
   /* Audit Fix #1: eliminate dead gap between team row and field; make field taller & crystal clear */
   #jb-root .jb-j5-match {
@@ -14517,19 +14571,27 @@ body.compact .f1-legend { display: none; }
     grid-template-columns: 1fr !important;
     grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
   }
-  #jb-root .jb-q4-score .q4n { font-size: 38px !important; }
+  #jb-root .jb-q4-score .q4n { font-size: 26px !important; }
+  #jb-root .jb-q4-score { padding: 4px 8px !important; gap: 6px !important; }
+  #jb-root .jb-q4-tm { max-width: 68% !important; }
   #jb-root .jb-q4-tm b { font-size: 14px !important; }
+  #jb-root .jb-q4-half { padding-left: 10px !important; padding-right: 10px !important; }
 }
 
 /* --- 7. Phone Landscape (<=480px tall, e.g. 844x390) --- */
 @media (max-height: 480px) and (orientation: landscape) {
-  #jb-root .jb-bar { padding: 4px 10px !important; }
+  #jb-root .jb-bar { height: 48px !important; max-height: 48px !important; padding: 2px 10px !important; overflow: visible !important; }
   #jb-root .jb-fbar { display: none !important; }
   #jb-root .jb-grid.rz-hero {
     grid-template-columns: minmax(0, 2.2fr) minmax(220px, 0.9fr) !important;
     gap: 8px !important;
   }
   #jb-root .jb-rail .jb-tile.is-rail:nth-child(n+2) { display: none !important; }
+  #jb-root .jb-rail {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 1fr !important;
+  }
+  #jb-root .jb-rail .jb-tile.is-rail { height: 100% !important; min-height: 0 !important; }
   #jb-root .jb-j5-screen { padding: 6px 10px !important; gap: 4px !important; }
   #jb-root .jb-j5-tm .jb-logo,
   #jb-root .jb-j5-tm .jb-mono { width: 52px !important; height: 52px !important; }
@@ -14540,7 +14602,10 @@ body.compact .f1-legend { display: none; }
   #jb-root .jb-j5-stats .jb-ls { display: none !important; }
   #jb-root .jb-j5-stats { grid-template-columns: 1fr !important; }
   #jb-root .jb-j5-graphic .f1-legend { display: none !important; }
+  #jb-root .jb-j5-graphic .f1-svg { min-height: 72px !important; }
   #jb-root .jb-crawl { padding: 4px 8px !important; font-size: 10.5px !important; }
+  #jb-root .jb-tile.is-rail .jb-hud { display: block !important; }
+  #jb-root .jb-tile.is-rail .jb-hud .f1-legend { display: none !important; }
 }
 
 /* --- 8. Reduced Motion / Motion Dial Off --- */
@@ -14550,6 +14615,419 @@ body.compact .f1-legend { display: none; }
 }
 html[data-motion="off"] #jb-root .jb-bulb { animation: none !important; opacity: 1 !important; }
 html[data-motion="off"] #jb-root .jb-crawl-track { animation: none !important; transform: none !important; }
+
+/* ===== v2.11.2 KL-JUMBO-B-fix1 ===== */
+/* 1. F1 card field: override legacy .v3-turf 28px/22px clip */
+.v3-turf.f1-card-wrap,
+#list .game.rt > .v3-turf.f1-card-wrap,
+body.compact .v3-turf.f1-card-wrap,
+body.compact #list .game.rt > .v3-turf.f1-card-wrap,
+.d3-tile .v3-turf.f1-card-wrap,
+.d3-card .v3-turf.f1-card-wrap {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  background: rgba(6, 10, 20, .86) !important;
+  border: 1px solid rgba(255, 255, 255, .14) !important;
+  box-shadow: none !important;
+}
+.f1-card-wrap .f1-svg,
+.v3-turf.f1-card-wrap .f1-svg {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 72px;
+  display: block !important;
+}
+/* 2. Two-line play text on football cards, including red-zone rows */
+#list .game.rt[data-card-sport="nfl"] > .live-line,
+#list .game.rt[data-card-sport="cfb"] > .live-line,
+#list .game.rt.live > .live-line.f1-play {
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-overflow: unset !important;
+  align-items: flex-start !important;
+}
+#list .game.rt[data-card-sport="nfl"] > .live-line .ll-txt,
+#list .game.rt[data-card-sport="cfb"] > .live-line .ll-txt,
+#list .game.rt.live > .live-line.f1-play .ll-txt,
+#list .game.rt[data-card-sport="nfl"] .v3-ms-txt,
+#list .game.rt[data-card-sport="cfb"] .v3-ms-txt,
+#list .game.rt.live .v3-moment-strip .v3-ms-txt {
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: unset !important;
+  line-height: 1.36 !important;
+}
+#list .game.rt[data-card-sport="nfl"] > .v3-moment-strip,
+#list .game.rt[data-card-sport="cfb"] > .v3-moment-strip,
+#list .game.rt.live > .v3-moment-strip {
+  white-space: normal !important;
+  align-items: flex-start !important;
+  overflow: hidden !important;
+}
+.d3-tile[data-card-sport="nfl"] .d3-reason b,
+.d3-tile[data-card-sport="cfb"] .d3-reason b,
+.d3-f1-play {
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: unset !important;
+  line-height: 1.32 !important;
+}
+.d3-f1-play {
+  margin: 4px 0 0;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(7, 13, 29, .86);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #f8fafc;
+  font-size: .78rem;
+  font-weight: 700;
+}
+/* 3. J5 phone portrait: field sits under teams and uses the drawn space */
+@media (max-width: 600px) and (orientation: portrait) {
+  #jb-root .jb-j5-graphic {
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    margin-top: 2px !important;
+  }
+  #jb-root .jb-j5-graphic .f1-svg {
+    min-height: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  #jb-root .jb-grid.rz-hero .jb-j5-graphic .f1-svg {
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+  #jb-root .jb-j5-graphic:has(svg[aria-label="Live basketball court"]),
+  #jb-root .jb-j5-graphic:has(svg[aria-label="Live hockey rink"]) {
+    flex: 1 1 auto !important;
+    min-height: 148px !important;
+    display: flex !important;
+    align-items: stretch !important;
+  }
+  #jb-root .jb-j5-graphic svg.f1-svg[aria-label="Live basketball court"],
+  #jb-root .jb-j5-graphic svg.f1-svg[aria-label="Live hockey rink"] {
+    min-height: 148px !important;
+    max-height: none !important;
+    height: 100% !important;
+    width: 100% !important;
+  }
+  #jb-root .jb-j5-hdr { flex-wrap: nowrap !important; gap: 4px !important; }
+  #jb-root .jb-j5-live,
+  #jb-root .jb-j5-status { font-size: 10px !important; padding: 3px 6px !important; }
+  #jb-root .jb-j5-stats .jb-ls { padding: 2px 6px !important; }
+  #jb-root .jb-j5-stats .jb-ls th,
+  #jb-root .jb-j5-stats .jb-ls td { padding-top: 2px !important; padding-bottom: 2px !important; font-size: 11px !important; }
+  #jb-root .jb-crawl { padding: 4px 8px !important; }
+  #jb-root .jb-j5-stats { flex: 0 0 auto !important; }
+  #jb-root .jb-crawl { flex: 0 0 auto !important; }
+  #jb-root .jb-j5-shell .jb-wp { display: flex !important; }
+}
+@media (max-width: 375px) and (orientation: portrait) {
+  #jb-root .jb-j5-tm .jb-logo,
+  #jb-root .jb-j5-tm .jb-mono { width: 36px !important; height: 36px !important; }
+  #jb-root .jb-j5-tm .jb-tnm { font-size: 10px !important; letter-spacing: 0 !important; }
+  #jb-root .jb-j5-tm .jb-trec { font-size: 9px !important; }
+  #jb-root .jb-led-solid .jb-ls-n { font-size: 30px !important; }
+  #jb-root .jb-j5-center { max-width: 112px !important; min-width: 0 !important; overflow: hidden !important; }
+  #jb-root .jb-j5-shell .jb-wp,
+  #jb-root .jb-j5-shell .jb-crawl { display: flex !important; }
+  #jb-root .jb-rail .jb-tile.is-rail .jb-play { -webkit-line-clamp: 2 !important; }
+}
+#jb-root .jb-j5-ddrow {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 4px;
+}
+#jb-root .jb-j5-ddrow .jb-j5-dd {
+  max-width: calc(100% - 8px) !important;
+  font-size: 12px !important;
+  padding: 4px 10px !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  white-space: nowrap !important;
+}
+/* 4. Always-visible Close on portrait phones */
+@media (max-width: 640px) {
+  #jb-root .jb-bar-wrap {
+    box-sizing: border-box !important;
+    padding-right: max(104px, calc(96px + env(safe-area-inset-right, 0px))) !important;
+    max-height: 92px;
+  }
+  #jb-root .jb-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 48px !important;
+    max-height: 48px !important;
+    min-height: 48px !important;
+    padding-left: 8px !important;
+    padding-right: 14px !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-padding-inline: 8px;
+  }
+  #jb-root .jb-bar .jb-seg button,
+  #jb-root .jb-bar .jb-wall-seg button,
+  #jb-root .jb-bar .jb-btn:not(.jb-close-easy) {
+    padding: 4px 7px !important;
+    font-size: 10.5px !important;
+  }
+  #jb-root .jb-bar .jb-close-easy kbd { display: none !important; }
+  #jb-root .jb-bar .jb-close-easy:not(.jb-close-float) {
+    position: fixed !important;
+    top: max(2px, env(safe-area-inset-top, 0px)) !important;
+    right: max(8px, env(safe-area-inset-right, 0px)) !important;
+    z-index: 9860 !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+  }
+  #jb-root .jb-close-float {
+    top: max(8px, env(safe-area-inset-top, 0px)) !important;
+    right: max(8px, env(safe-area-inset-right, 0px)) !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  #jb-root .jb-bar .jb-bar-r .jb-ico,
+  #jb-root .jb-bar .jb-exit-split {
+    display: none !important;
+  }
+  #jb-root .jb-fbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-right: 8px !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box !important;
+  }
+}
+/* 360px phones: keep Football / Quad layout chips fully left of the fixed Close */
+@media (max-width: 375px) {
+  #jb-root .jb-bar-wrap {
+    padding-right: max(102px, calc(94px + env(safe-area-inset-right, 0px))) !important;
+  }
+  #jb-root .jb-bar {
+    padding-left: 4px !important;
+    padding-right: 6px !important;
+    gap: 2px !important;
+  }
+  #jb-root .jb-bar .jb-seg button,
+  #jb-root .jb-bar .jb-wall-seg button,
+  #jb-root .jb-bar .jb-btn:not(.jb-close-easy) {
+    padding: 4px 5px !important;
+    font-size: 10px !important;
+  }
+  #jb-root .jb-bar .jb-close-easy:not(.jb-close-float) {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    min-width: 44px !important;
+  }
+}
+/* Keep idle/Bar Clean Close from covering tile headers on every viewport */
+#jb-root.is-idle .jb-stage,
+#jb-root.jb-idle .jb-stage {
+  padding-top: 56px !important;
+}
+/* 5. Keep logos, names, and scores from colliding */
+@media (max-width: 430px) {
+  #jb-root .jb-j5-match {
+    gap: 4px !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+  #jb-root .jb-j5-tm .jb-logo,
+  #jb-root .jb-j5-tm .jb-mono {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  #jb-root .jb-j5-tm .jb-tnm { font-size: 11px !important; }
+  #jb-root .jb-led-box { padding: 5px 8px !important; gap: 4px !important; }
+  #jb-root .jb-led-solid .jb-ls-n { font-size: 34px !important; }
+  #jb-root .jb-led-solid .jb-ls-c { font-size: 22px !important; }
+  #jb-root .jb-j5-chips .jb-lead { font-size: 9.5px !important; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #jb-root .jb-q4-score .q4n { font-size: 28px !important; }
+  #jb-root .jb-q4-score { padding: 4px 10px !important; }
+  #jb-root .jb-q4-tm { max-width: 48% !important; }
+  #jb-root .jb-q4-tm b {
+    font-size: 12px !important;
+    white-space: normal !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: unset !important;
+    line-height: 1.05 !important;
+  }
+  #jb-root .jb-q4-center { padding: 0 22% !important; }
+}
+/* 8 + 12. C2 time fit and small-card spacing */
+.c2-hero .c2-mid strong { font-size: clamp(22px, 8.2vw, 34px); }
+.c2-hero .c2-mid.is-long strong { font-size: clamp(18px, 6.4vw, 26px); }
+.c2-small .c2-mid strong { font-size: clamp(15px, 4.6vw, 20px); }
+.c2-small .c2-mid.is-long strong { font-size: clamp(12px, 3.8vw, 16px); }
+.c2-smallteams {
+  grid-template-columns: 36px minmax(0, 1fr) 36px !important;
+  gap: 8px !important;
+  justify-items: center;
+}
+.c2-smallteams .c2-logo { width: 36px !important; height: 36px !important; }
+.c2-small .c2-mid { min-width: 0 !important; width: min(100%, 88px); }
+@media (max-width: 375px) {
+  .c2-smallteams { grid-template-columns: 32px minmax(0, 1fr) 32px !important; gap: 7px !important; }
+  .c2-smallteams .c2-logo { width: 32px !important; height: 32px !important; }
+  .c2-small .c2-mid { width: min(100%, 78px); }
+}
+.c2-small .c2-reason .c2-rl,
+.c2-hero .c2-reason .c2-rl {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal;
+  text-overflow: unset;
+}
+.c2-snc b {
+  white-space: nowrap;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+  letter-spacing: -.04em;
+  font-size: clamp(11px, 3.05vw, 14.5px);
+}
+@media (max-width: 375px) {
+  .c2-snc b { font-size: 11px; letter-spacing: -.045em; }
+}
+.c2-playoff-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #f59e0b);
+  color: #111827;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c2-bowl-chip, .c2-fcs-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.c2-bowl-chip { background: rgba(148, 163, 184, .22); color: #e2e8f0; border: 1px solid rgba(255,255,255,.18); }
+.c2-fcs-chip { background: rgba(56, 189, 248, .22); color: #e0f2fe; border: 1px solid rgba(125, 211, 252, .45); }
+.c2-grid { align-items: stretch; }
+.c2-small { height: 100%; }
+/* 13. Detail leaders + wrapping milestone text */
+.kl-dp-ld-row { border-left: 3px solid var(--ld-c, #64748b); align-items: center; flex-wrap: wrap; }
+.kl-dp-ld-team { display: inline-flex; align-items: center; gap: 5px; min-width: 0; flex: 1 1 132px; }
+.kl-dp-ld-team b { white-space: nowrap; }
+.kl-dp-ld-team small { white-space: nowrap; }
+.kl-dp-ld-team img { width: 16px; height: 16px; object-fit: contain; flex: none; }
+.kl-dp-ld-row strong { flex: 1 1 120px; text-align: right; white-space: normal; line-height: 1.3; }
+.dp-mst { align-items: flex-start; }
+.dp-mst span { white-space: normal !important; overflow: visible !important; text-overflow: unset !important; overflow-wrap: anywhere; }
+/* 14. Later this week */
+.kl-later-week { margin: 10px 0 6px; }
+.kl-later-week > summary {
+  cursor: pointer;
+  list-style: none;
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #bae6fd;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(14, 165, 233, .10);
+  border: 1px solid rgba(125, 211, 252, .28);
+}
+.kl-later-week > summary::-webkit-details-marker { display: none; }
+/* Dual J5: keep team names clear of the LED score box */
+#jb-root .jb-grid.rz-dual .jb-j5-match { gap: 4px !important; }
+#jb-root .jb-grid.rz-dual .jb-j5-tm .jb-logo,
+#jb-root .jb-grid.rz-dual .jb-j5-tm .jb-mono {
+  width: clamp(36px, 5.4vw, 78px) !important;
+  height: clamp(36px, 5.4vw, 78px) !important;
+}
+#jb-root .jb-grid.rz-dual .jb-led-svg svg { height: clamp(46px, 9vh, 96px) !important; }
+#jb-root .jb-grid.rz-dual .jb-led-box { padding: 6px 10px !important; gap: 6px !important; }
+#jb-root .jb-grid.rz-dual .jb-j5-tm .jb-tnm {
+  font-size: clamp(11px, 1.15vw, 18px) !important;
+  white-space: nowrap;
+}
+#jb-root .jb-grid.rz-dual .jb-j5-hdr { flex-wrap: wrap; }
+@media (max-width: 430px) {
+  #jb-root .jb-j5-hdr { flex-wrap: nowrap !important; }
+  #jb-root .jb-j5-status { max-width: 42vw; }
+  #jb-root .jb-q4-score .q4n { font-size: 24px !important; }
+  #jb-root .jb-q4-score { padding: 3px 7px !important; gap: 5px !important; }
+  #jb-root .jb-q4-tm { max-width: 64% !important; }
+  #jb-root .jb-q4-tm b { font-size: 13px !important; }
+  #jb-root .jb-q4-half { padding-left: 8px !important; padding-right: 8px !important; }
+}
+.c2-hero .c2-tplate b {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  font-size: 20px;
+  line-height: 1.05;
+}
+/* 15. C2 team-color wash */
+.v4-un-tile.c2-tile {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--a, #1251dc) 22%, transparent) 0%, transparent 46%, transparent 54%, color-mix(in srgb, var(--h, #d51032) 22%, transparent) 100%),
+    linear-gradient(180deg, #10182b 0%, #080d18 100%) !important;
+}
+.v4-un-tile.c2-tile[data-kl-st="close"] .c2-reason { background: color-mix(in srgb, #facc15 18%, rgba(7, 13, 29, .90)); }
+.v4-un-tile.c2-tile[data-kl-st="upset"] .c2-reason { background: color-mix(in srgb, #a855f7 18%, rgba(7, 13, 29, .90)); }
+.v4-un-tile.c2-tile[data-kl-st="heavy"] .c2-reason { background: color-mix(in srgb, #10b981 18%, rgba(7, 13, 29, .90)); }
+.c2-small .c2-mid { border-color: color-mix(in srgb, var(--h, #ffffff) 70%, #ffffff 30%); }
+html[data-theme="daylight"] .v4-un-tile.c2-tile {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--a, #1251dc) 16%, transparent) 0%, transparent 46%, transparent 54%, color-mix(in srgb, var(--h, #d51032) 16%, transparent) 100%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+/* D3 group cards: keep team names readable instead of clipping to a letter */
+.d3-qteam .d3-names b,
+.d3-b2team b {
+  white-space: normal !important;
+  overflow: hidden !important;
+  text-overflow: unset !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  line-height: 1.02 !important;
+}
+.d3-qteam .d3-names b { font-size: clamp(16px, 1.35vw, 24px) !important; }
+.d3-qteam .d3-logo { width: clamp(28px, 2.4vw, 42px) !important; height: clamp(28px, 2.4vw, 42px) !important; }
+.d3-lines .d3-lt { overflow: visible; text-overflow: unset; }
 
 </style>
 </head>
@@ -15148,6 +15626,78 @@ const SLIP_FMT=new Intl.DateTimeFormat([], {weekday:'short',hour:'numeric',minut
 const clockText=d=>TIME_FMT.format(d);
 const dayText=d=>DAY_FMT.format(d);
 const whenText=d=>WHEN_FMT.format(d);
+function klTimeUnknown(g){
+  if(!g) return false;
+  if(g.timeValid===false) return true;
+  const blob=String(g.detail||'')+' '+String(g.stDetail||'')+' '+String(g.stDesc||'')+' '+String(g.stName||'');
+  return /\bTBD\b/i.test(blob);
+}
+function klGameClockText(g){
+  if(klTimeUnknown(g)) return 'TBD';
+  try{ return clockText(g.date); }catch{ return 'TBD'; }
+}
+function klDaysOnlyLabel(g){
+  if(!g || !(g.date instanceof Date) || isNaN(g.date)) return '';
+  const a=new Date(g.date); a.setHours(0,0,0,0);
+  const b=new Date(); b.setHours(0,0,0,0);
+  const d=Math.round((a-b)/864e5);
+  if(d<=0) return 'today';
+  if(d===1) return 'tomorrow';
+  return 'in '+d+'d';
+}
+function klNotesBlob(g){
+  const notes=Array.isArray(g?.notes)?g.notes.map(n=>(n&&(n.headline||n.text))||(typeof n==='string'?n:'')).join(' '):String(g?.notes||'');
+  return (notes+' '+(g?.event||'')+' '+(g?.headline||'')).replace(/\s+/g,' ').trim();
+}
+function klShortBowlName(text){
+  const s=String(text||'');
+  const bowls=[['Cotton Bowl','Cotton Bowl'],['Rose Bowl','Rose Bowl'],['Peach Bowl','Peach Bowl'],['Orange Bowl','Orange Bowl'],['Sugar Bowl','Sugar Bowl'],['Fiesta Bowl','Fiesta Bowl'],['Citrus Bowl','Citrus Bowl'],['Cotton','Cotton Bowl'],['Rose','Rose Bowl']];
+  for(const [k,v] of bowls){ if(new RegExp(k,'i').test(s)) return v; }
+  return '';
+}
+function klPostseasonInfo(g, sp){
+  const blob=klNotesBlob(g);
+  const sk=sp||g?._laSport||(typeof sport==='string'?sport:'');
+  const low=blob.toLowerCase();
+  let kind='', chip='', boost=0;
+  if(sk==='cfb' || /college football playoff|\bcfp\b/i.test(blob)){
+    if(/national championship/i.test(blob)){ kind='cfp'; chip='🏆 NATIONAL CHAMPIONSHIP'; boost=900; }
+    else if(/semi[- ]?final/i.test(blob) && /playoff|\bcfp\b|college football/i.test(blob)){ kind='cfp'; chip='🏆 CFP SEMIFINAL'; boost=860; }
+    else if(/quarter[- ]?final/i.test(blob) && /playoff|\bcfp\b|college football|rose bowl|peach bowl|fiesta|cotton/i.test(blob+low)){ kind='cfp'; chip='🏆 CFP QUARTERFINAL'; boost=840; }
+    else if(/college football playoff|\bcfp\b/i.test(blob)){ kind='cfp'; chip='🏆 CFP PLAYOFF'; boost=820; }
+  }
+  if(!kind && /fcs championship|fcs title|ncaa division i football championship/i.test(blob)){ kind='fcs'; chip='FCS TITLE'; boost=780; }
+  if(!kind && /(nfl playoff|wild card|divisional round|conference championship|super bowl)/i.test(blob)){ kind='nflpo'; chip='🏆 NFL PLAYOFFS'; boost=800; }
+  if(!kind && /(nba playoff|stanley cup|world series|conference finals|play-in)/i.test(blob)){ kind='po'; chip='🏆 PLAYOFFS'; boost=760; }
+  if(!kind && /\bbowl\b/i.test(blob) && sk==='cfb'){ kind='bowl'; chip='BOWL'; boost=120; }
+  return { kind, chip, boost, isPlayoff: !!(kind && kind!=='bowl'), blob };
+}
+function klOddsEmpty5050(g){
+  if(!g||!Array.isArray(g.teams)||g.teams.length<2) return false;
+  const [A,H]=g.teams;
+  const noLines=!(g.spread||g.od?.d) && !g.total && !A?.ml && !H?.ml;
+  if(!noLines) return false;
+  if(!g.poly) return true;
+  const ms=[...String(g.poly).matchAll(/(\d+)%/g)].map(m=>+m[1]);
+  return ms.length>=2 && ms[0]===50 && ms[1]===50;
+}
+function klDayBucket(g){
+  if(!g) return 9;
+  if(g.state==='in') return 0;
+  if(!(g.date instanceof Date) || isNaN(g.date)) return 8;
+  const now=new Date();
+  const today=now.toDateString();
+  const tom=new Date(now.getFullYear(), now.getMonth(), now.getDate()+1).toDateString();
+  const d=g.date.toDateString();
+  if(d===today) return 1;
+  if(d===tom) return 2;
+  const days=Math.round((new Date(g.date.getFullYear(),g.date.getMonth(),g.date.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  if(days>=2) return 3;
+  return 4;
+}
+function klTeamKeys(g){
+  return (g&&g.teams||[]).map(t=>String(t.tid||t.name||'')).filter(Boolean);
+}
 const favs=load('scoreboardFavorites',{});
 let ticketSort='pct';
 let liveSub='all'; // Live tab inner sub-filter: 'all' | 'close'
@@ -16181,6 +16731,14 @@ function trySurgicalPatch(oldEl, newEl) {
   if (!syncSel('.rt-badge') || !syncSel('.v3-turf') || !syncSel('.v3-court') || !syncSel('.live-line') || !syncSel('.rt-wp')) return false;
   return true;
 }
+if(!window.__klLaterWeekBound){
+  window.__klLaterWeekBound=true;
+  document.addEventListener('toggle', e => {
+    const d = e.target && e.target.closest && e.target.closest('[data-later-week]');
+    if (!d) return;
+    try { localStorage.setItem('sb-later-week-open', d.open ? '1' : '0'); } catch {}
+  }, true);
+}
 function paintList(html){
   if(window.__laDemo){return;}
   if(__v23UserScrolling && !__v23ForceNext){ __v23PendingHtml = html; return; }
@@ -17177,7 +17735,8 @@ function parse(data,sp=sport){
       attendance:c.attendance?+c.attendance:0,
       probables:[away,home].map(x=>{const p=(x.probables||[])[0];return p?{name:p.athlete?.shortName||p.athlete?.displayName||'',stat:p.statistics?.[0]?.displayValue||p.record||''}:null;}),
       teamStats:[away,home].map(x=>Object.fromEntries((x.statistics||[]).map(st=>[st.name||st.abbreviation,st.displayValue]))),
-      leaders:[away,home].map(x=>(x.leaders||[]).slice(0,3).map(ld=>({cat:ld.shortDisplayName||ld.name||'',val:ld.leaders?.[0]?.displayValue||'',who:ld.leaders?.[0]?.athlete?.shortName||ld.leaders?.[0]?.athlete?.displayName||''})).filter(z=>z.who&&z.val)),
+      timeValid: !(c.timeValid===false || /\bTBD\b/i.test(String(status.type?.detail||'')+' '+String(status.type?.shortDetail||''))),
+      leaders:[away,home].map((x,ti)=>(x.leaders||[]).slice(0,3).map(ld=>{const tm=ti===0?(away.team||{}):(home.team||{});const raw=String(tm.color||'').replace(/^#/,'');return {cat:ld.shortDisplayName||ld.name||'',val:ld.leaders?.[0]?.displayValue||'',who:ld.leaders?.[0]?.athlete?.shortName||ld.leaders?.[0]?.athlete?.displayName||'',team:tm.abbreviation||'',logo:tm.logo||'',color:/^[0-9a-f]{6}$/i.test(raw)?('#'+raw):''};}).filter(z=>z.who&&z.val)),
       link:ev.links?.[0]?.href||'',eventId:ev.id||'',ufIdx,cardSeg:String((c.cardSegment&&(c.cardSegment.description||c.cardSegment.name||c.cardSegment.type))||c.segment||''),rounds:c.format?.regulation?.periods||0,period:status.period||0,clock:status.displayClock||'',fightDetails:(c.details||[]).map(d=>d.type?.text||''),links:[...(ev.links||[]),...(c.links||[])].map(l=>({rel:l.rel||[],href:l.href||''})),eventLinks:(ev.links||[]).map(l=>({rel:l.rel||[],href:l.href||''}))};
   }).filter(Boolean));
 }
@@ -17788,6 +18347,14 @@ function addExtras(list,cfg,sp=sport){
 }
 
 const isFav=name=>(favs[sport]||[]).includes(name);
+function klTeamIsFav(t, sp){
+  try{
+    if(!t) return false;
+    const list=(favs[sp||sport]||[]);
+    if(!Array.isArray(list) || !list.length) return false;
+    return [t.name, t.nick, t.full, t.abbr].some(k=>k && list.includes(k));
+  }catch{ return false; }
+}
 const dayName=d=>{
   const near={[ymd(offset(-1))]:'Yesterday',[ymd(offset(0))]:'Today',[ymd(offset(1))]:'Tomorrow'};
   return near[ymd(d)]||dayText(d);
@@ -18132,16 +18699,18 @@ async function pinLoadSchedule(team){
   }catch{pinSched.set(k,{state:'err',games:[]})}
   if(sport===sp) render(true);
 }
-function pinnedTeamsHTML(q){
+function pinnedTeamsHTML(q, skipIds){
   const teams=(favs[sport]||[]).filter(Boolean);
   if(!teams.length) return {html:'', ids:new Set()};
+  const skip = skipIds instanceof Set ? skipIds : new Set();
   const ids=new Set();
   const stData=typeof stNow==='function'?stNow(sport):null;
   const hubChips=[];
   let cardsBody='';
   for(const team of teams){
-    const next=pinNextGames(team);
-    if(q && !next.some(g=>g.teams.some(t=>(t.name+' '+t.nick).toLowerCase().includes(q))) && !team.toLowerCase().includes(q)) continue;
+    const nextAll=pinNextGames(team);
+    const next=nextAll.filter(g=>!skip.has(String(g.id)));
+    if(q && !nextAll.some(g=>g.teams.some(t=>(t.name+' '+t.nick).toLowerCase().includes(q))) && !team.toLowerCase().includes(q)) continue;
     const open=pinMoreOpen.has(pinKey(team));
     const list=open?next.slice(0,3):next.slice(0,1);
     const ref=pinTeamGames(team).flatMap(g=>g.teams).find(t=>t.name===team);
@@ -18150,7 +18719,7 @@ function pinnedTeamsHTML(q){
     const st=tid?pinSched.get(sport+':'+tid):null;
 
     // Build compact My Teams glance chip (live score, recent final, or next game, streak, playoff seed)
-    const g0=next[0]||pinTeamGames(team).filter(g=>g.state==='post').slice(-1)[0]||null;
+    const g0=nextAll[0]||pinTeamGames(team).filter(g=>g.state==='post').slice(-1)[0]||null;
     let statusTxt='No game soon', isLiveChip=false;
     const isFinalChip=!!(g0&&g0.state==='post');
     const mtGid=g0?(sport+':'+String(g0.id)):'';
@@ -18178,19 +18747,21 @@ function pinnedTeamsHTML(q){
       +'<span class="mt-info"><span class="mt-top"><strong>'+esc(ref?.nick||stRow?.name||team)+'</strong>'+(metaBits.length?'<span class="mt-meta">'+esc(metaBits.join(' · '))+'</span>':'')+'</span>'
       +'<span class="mt-sub'+(isLiveChip?' live':'')+'">'+esc(statusTxt)+'</span></span></button>');
 
-    cardsBody+='<div class="pin-team'+(open?' pin-open':'')+'" data-pin-team="'+esc(team)+'">'
-      +'<div class="pin-team-h">'+(logoSrc?'<img src="'+esc(espnImg(logoSrc,36))+'" alt="">':'')+'<span>★ '+esc(ref?.nick||stRow?.name||team)+'</span>'
-      +(metaBits.length?'<span class="pin-team-meta">'+esc(metaBits.join(' · '))+'</span>':'')
-      +(st?.state==='loading'?'<span style="color:var(--dim);font-weight:500">Loading…</span>':'')+'</div>';
-    if(list.length){ for(const g of list){ ids.add(String(g.id)); cardsBody+=card(g); } }
-    else cardsBody+='<div class="pin-empty">No upcoming '+(sport==='ufc'?'fights':'games')+' found for '+esc(team)+'.</div>';
-    const canFetch=sport!=='ufc'&&!!tid&&(!st||st.state==='err');
-    if(open || next.length>1 || (next.length>=1 && canFetch) || (!next.length && canFetch)){
-      cardsBody+='<div class="pin-more-wrap"><button type="button" class="pin-more" data-pin-more="'+esc(team)+'" aria-expanded="'+open+'">'+(open?'Hide next 3 ▴':'Show next 3 ▾')+'</button></div>';
+    if(list.length || !skip.size){
+      cardsBody+='<div class="pin-team'+(open?' pin-open':'')+'" data-pin-team="'+esc(team)+'">'
+        +'<div class="pin-team-h">'+(logoSrc?'<img src="'+esc(espnImg(logoSrc,36))+'" alt="">':'')+'<span>★ '+esc(ref?.nick||stRow?.name||team)+'</span>'
+        +(metaBits.length?'<span class="pin-team-meta">'+esc(metaBits.join(' · '))+'</span>':'')
+        +(st?.state==='loading'?'<span style="color:var(--dim);font-weight:500">Loading…</span>':'')+'</div>';
+      if(list.length){ for(const g of list){ ids.add(String(g.id)); cardsBody+=card(g); } }
+      else cardsBody+='<div class="pin-empty">No upcoming '+(sport==='ufc'?'fights':'games')+' found for '+esc(team)+'.</div>';
+      const canFetch=sport!=='ufc'&&!!tid&&(!st||st.state==='err');
+      if(open || next.length>1 || (next.length>=1 && canFetch) || (!next.length && canFetch)){
+        cardsBody+='<div class="pin-more-wrap"><button type="button" class="pin-more" data-pin-more="'+esc(team)+'" aria-expanded="'+open+'">'+(open?'Hide next 3 ▴':'Show next 3 ▾')+'</button></div>';
+      }
+      cardsBody+='</div>';
     }
-    cardsBody+='</div>';
   }
-  if(!cardsBody) return {html:'', ids};
+  if(!cardsBody && !hubChips.length) return {html:'', ids};
   const hubHTML=hubChips.length?'<div id="my-teams" class="mt-hub" aria-label="My Teams quick glance">'+hubChips.join('')+'</div>':'';
   return {html:'<h2 class="pinned-h sec-h">★ My Teams</h2>'+hubHTML+cardsBody, ids};
 }
@@ -18257,16 +18828,16 @@ function compareLiveGames(a, b, sp, bestId) {
   const bestB = !!(bestId && String(b.id) === String(bestId));
   const closeA = isClosingMinutes(a, spA, remA) || (typeof isRedZoneGame === 'function' && isRedZoneGame(a)) || (typeof isCrunchGame === 'function' && isCrunchGame(a));
   const closeB = isClosingMinutes(b, spB, remB) || (typeof isRedZoneGame === 'function' && isRedZoneGame(b)) || (typeof isCrunchGame === 'function' && isCrunchGame(b));
-  const tierA = favA ? 0 : bestA ? 1 : closeA ? 2 : 3;
-  const tierB = favB ? 0 : bestB ? 1 : closeB ? 2 : 3;
+  const poA = typeof klPostseasonInfo === 'function' && klPostseasonInfo(a, spA).isPlayoff;
+  const poB = typeof klPostseasonInfo === 'function' && klPostseasonInfo(b, spB).isPlayoff;
+  if (poA !== poB) return poA ? -1 : 1;
+  const tierA = (closeA || bestA) ? 0 : favA ? 1 : 2;
+  const tierB = (closeB || bestB) ? 0 : favB ? 1 : 2;
   if (tierA !== tierB) return tierA - tierB;
-  if (tierA === 0) {
-    if (closeA !== closeB) return closeA ? -1 : 1;
-    return remA - remB;
-  }
-  if (tierA === 2) return remA - remB;
+  if (tierA === 0) return remA - remB;
+  if (tierA === 1) return remA - remB;
   // v2.11 Key Lime: gentle capped learning boost strictly within non-pinned regular tier (never outranks pinned/best/crunch)
-  if (tierA === 3 && window.__klPersonal && typeof window.__klPersonal.gameBoost === 'function') {
+  if (tierA === 2 && window.__klPersonal && typeof window.__klPersonal.gameBoost === 'function') {
     const ba = window.__klPersonal.gameBoost(a, spA);
     const bb = window.__klPersonal.gameBoost(b, spB);
     if (Math.abs(ba - bb) >= 0.08) return bb - ba;
@@ -18311,8 +18882,8 @@ function upcomingImportanceInfo(g, sp) {
   let reason = '', proof = '';
 
   // 1. Favorites first (sport-aware)
-  const favA = typeof isFavSafe === 'function' ? isFavSafe(A.name, sk) : (favs[sk] || []).includes(A.name);
-  const favH = typeof isFavSafe === 'function' ? isFavSafe(H.name, sk) : (favs[sk] || []).includes(H.name);
+  const favA = typeof klTeamIsFav === 'function' ? klTeamIsFav(A, sk) : (favs[sk] || []).includes(A.name);
+  const favH = typeof klTeamIsFav === 'function' ? klTeamIsFav(H, sk) : (favs[sk] || []).includes(H.name);
   const isFavMatch = favA || favH;
   if (favA && favH) score += 1200;
   else if (isFavMatch) score += 1000;
@@ -18330,10 +18901,13 @@ function upcomingImportanceInfo(g, sp) {
     : (typeof g.notes === 'string' ? g.notes.trim() : '');
   const stakeTxt = ((stake?.card || '') + ' ' + (stake?.long || '') + ' ' + noteHl).toLowerCase();
   const hasClinch = !!(stA?.cl || stB?.cl || /clinch|playoff|postseason|bowl|championship|cup|finals|wild card|play-in|division lead/.test(stakeTxt));
-  const isPlayoff = !!(stake && /playoff|seed|wild card|play-in|clinch|division lead/.test(stakeTxt)) || /playoff|bowl|championship|finals|wild card|conference/.test(noteHl.toLowerCase());
+  const po = (typeof klPostseasonInfo === 'function') ? klPostseasonInfo(g, sk) : { isPlayoff: false, boost: 0, kind: '' };
+  const isPlayoff = !!(po.isPlayoff || (stake && /playoff|seed|wild card|play-in|clinch|division lead/.test(stakeTxt)) || /playoff|championship|finals|wild card/.test(noteHl.toLowerCase()));
 
-  if (hasClinch || isPlayoff) score += (stake && /division lead|clinch/.test(stakeTxt)) ? 340 : 280;
+  if (po.boost) score += po.boost + (po.isPlayoff ? 2400 : 0);
+  else if (hasClinch || isPlayoff) score += (stake && /division lead|clinch/.test(stakeTxt)) ? 340 : 280;
   else if (stake) score += 210;
+  if ((A.rank && A.rank <= 25) || (H.rank && H.rank <= 25)) score += 70;
 
   // 3. Rivalry or same-division matchup
   const sameDiv = !!(stA && stB && stA.div && stA.div === stB.div);
@@ -18407,11 +18981,37 @@ function upcomingImportanceInfo(g, sp) {
 function compareUpcomingGames(a, b, sp) {
   const ia = upcomingImportanceInfo(a, sp);
   const ib = upcomingImportanceInfo(b, sp);
+  const poA = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(a, sp) : { isPlayoff: false };
+  const poB = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(b, sp) : { isPlayoff: false };
+  if (!!poA.isPlayoff !== !!poB.isPlayoff) return poA.isPlayoff ? -1 : 1;
   if (ia.score !== ib.score) return ib.score - ia.score;
   const da = (a.date instanceof Date && !isNaN(a.date)) ? a.date.getTime() : 9e15;
   const db = (b.date instanceof Date && !isNaN(b.date)) ? b.date.getTime() : 9e15;
   if (da !== db) return da - db;
   return String(a.id || '').localeCompare(String(b.id || ''));
+}
+function compareUpcomingChronoThenImportance(a, b, sp) {
+  const aTbd = typeof klTimeUnknown === 'function' && klTimeUnknown(a);
+  const bTbd = typeof klTimeUnknown === 'function' && klTimeUnknown(b);
+  const da = (a.date instanceof Date && !isNaN(a.date)) ? a.date.getTime() : 9e15;
+  const db = (b.date instanceof Date && !isNaN(b.date)) ? b.date.getTime() : 9e15;
+  const dayA = a.date instanceof Date ? a.date.toDateString() : '';
+  const dayB = b.date instanceof Date ? b.date.toDateString() : '';
+  if (dayA !== dayB) return da - db;
+  if (aTbd !== bTbd) return aTbd ? 1 : -1;
+  if (!aTbd && !bTbd) {
+    const wa = clockText(a.date), wb = clockText(b.date);
+    if (wa !== wb) return da - db;
+  }
+  return compareUpcomingGames(a, b, sp);
+}
+function compareFeaturedUpcoming(a, b, sp) {
+  const ba = typeof klDayBucket === 'function' ? klDayBucket(a) : 5;
+  const bb = typeof klDayBucket === 'function' ? klDayBucket(b) : 5;
+  const aFar = ba >= 3, bFar = bb >= 3;
+  if (aFar !== bFar) return aFar ? 1 : -1;
+  if (ba !== bb) return ba - bb;
+  return compareUpcomingGames(a, b, sp);
 }
 
 function _coreRender(skipTimer){
@@ -18510,7 +19110,7 @@ function _coreRender(skipTimer){
       if(dc!==0) return dc;
     }
     if(ra===0 && laIsLive(a) && laIsLive(b)) return compareLiveGames(a,b,sport,bestLiveId);
-    if(sortMode==='smart' && a.state==='pre' && b.state==='pre') return compareUpcomingGames(a,b,sport);
+    if(sortMode==='smart' && a.state==='pre' && b.state==='pre') return compareUpcomingChronoThenImportance(a,b,sport);
     // Gentle capped learning boost within same date/window for non-pinned games when Smart Sort is active
     if (sortMode === 'smart' && window.__klPersonal && typeof window.__klPersonal.gameBoost === 'function') {
       const sameDay = a.date instanceof Date && b.date instanceof Date && ymd(a.date) === ymd(b.date);
@@ -18549,6 +19149,8 @@ function _coreRender(skipTimer){
   if(capResults && !resultsExpanded) shown.length=Math.min(shown.length,NHL_RESULTS_CAP);
   checkCrunchTimeAlerts(games,sport);
   let lastDay='', lastWindow='', html='', recentHeader=false;
+  const laterWeek=[];
+  const phoneLater=(typeof window.matchMedia==='function' && window.innerWidth<640 && (filter==='all'||filter==='upcoming') && !q);
   if(filter==='live'){
     const lc=filterCounts();
     const gw2=sport==='ufc'?'fight':'game';
@@ -18571,12 +19173,12 @@ function _coreRender(skipTimer){
   const d3Ids=(d3Eligible&&typeof window.__klD3ActiveIds==='function')?window.__klD3ActiveIds(shown,sport):new Set();
   window.__klActiveD3Ids=d3Ids;
   // Pinned ★ teams on the All tab (skipped when D3 TV board is active since D3 already ranks favorites first with zero duplicates).
-  const pinSec=(filter==='all'&&!d3Ids.size)?pinnedTeamsHTML(q):{html:'',ids:new Set()};
-  const restAfterPin=pinSec.ids.size?shown.filter(g=>!pinSec.ids.has(String(g.id))):shown;
-  const upNextActive=!d3Ids.size&&filter==='all'&&!q&&klTw==='any'&&sortMode==='smart'&&!games.some(g=>g.state==='in');
-  const upNextIds=(upNextActive&&typeof window.__v4UpNextIds==='function')?window.__v4UpNextIds(restAfterPin,sport):new Set();
+    const upNextActive=!d3Ids.size&&klViewNow!=='board'&&filter==='all'&&!q&&klTw==='any'&&sortMode==='smart'&&!games.some(g=>g.state==='in');
+  const upNextIds=(upNextActive&&typeof window.__v4UpNextIds==='function')?window.__v4UpNextIds(shown,sport):new Set();
   window.__v4ActiveUpNextIds=upNextIds;
-  const rest=d3Ids.size?restAfterPin.filter(g=>!d3Ids.has(String(g.id))):(upNextIds.size?restAfterPin.filter(g=>!upNextIds.has(String(g.id))):restAfterPin);
+  const pinSec=(filter==='all'&&!d3Ids.size)?pinnedTeamsHTML(q, upNextIds):{html:'',ids:new Set()};
+  const restAfterPin=pinSec.ids.size?shown.filter(g=>!pinSec.ids.has(String(g.id))):shown;
+  const rest=d3Ids.size?shown.filter(g=>!d3Ids.has(String(g.id))):(upNextIds.size?restAfterPin.filter(g=>!upNextIds.has(String(g.id))):restAfterPin);
   html+=pinSec.html;
   const capRecent=(sport==='nba'||sport==='nhl') && filter==='all';
   const capUpcoming=sport==='nhl' && (filter==='all'||filter==='upcoming') && !q;
@@ -18616,6 +19218,10 @@ function _coreRender(skipTimer){
       html+='<h2 class="sec-h sec-rec">Recent results</h2>';
       lastDay='';
     }
+    if(phoneLater && g.state==='pre' && typeof klDayBucket==='function' && klDayBucket(g)>=3){
+      laterWeek.push(g);
+      continue;
+    }
     const day=laIsLive(g)?'Live now':dayName(g.date);
     if(day!==lastDay){
       if(liveSpotOpen){ html+='</div>'; liveSpotOpen=false; }
@@ -18627,14 +19233,30 @@ function _coreRender(skipTimer){
       lastWindow='';
     }
     if(g.state==='pre' && day!=='Live now'){
-      const t=clockText(g.date);
-      const windowLabel=t+' window';
+      const tbd=typeof klTimeUnknown==='function' && klTimeUnknown(g);
+      const t=tbd?'TBD':clockText(g.date);
+      const windowLabel=tbd?'Time TBD':(t+' window');
       if(windowLabel!==lastWindow){
         html+=`<div class="time-window">${esc(windowLabel)}</div>`;
         lastWindow=windowLabel;
       }
     }
     html+=card(g);
+  }
+  if(laterWeek.length){
+    let laterOpen=false;
+    try{ laterOpen=localStorage.getItem('sb-later-week-open')==='1'; }catch{}
+    html+='<details class="kl-later-week"'+(laterOpen?' open':'')+' data-later-week><summary>Later this week · '+laterWeek.length+'</summary>';
+    let laterDay='', laterWin='';
+    for(const g of laterWeek){
+      const day=dayName(g.date);
+      if(day!==laterDay){ html+=`<h2 class="sec-h">${laterDay=day}</h2>`; laterWin=''; }
+      const tbd=typeof klTimeUnknown==='function' && klTimeUnknown(g);
+      const windowLabel=tbd?'Time TBD':(clockText(g.date)+' window');
+      if(windowLabel!==laterWin){ html+=`<div class="time-window">${esc(windowLabel)}</div>`; laterWin=windowLabel; }
+      html+=card(g);
+    }
+    html+='</details>';
   }
   if(liveSpotOpen){ html+='</div>'; liveSpotOpen=false; }
   if(capRecent && recentHeader && recentSeen===recentTotal) html+=moreBtn();
@@ -18645,7 +19267,8 @@ function _coreRender(skipTimer){
   if(filter==='live' && !shown.length) html+=`<div class="empty">${emptyMsg}</div>`;
   if(sportLoading && !games.length && !updated) html=skeletonHTML();
   if(sport==='ufc') html=ufViewBarHTML()+html;
-  paintList((html||`<div class="empty">${emptyMsg}</div>`)+(sport==='mlb'?mlbCapNote:''));
+  const marqueeUp = !!(upNextIds && upNextIds.size) || !!(d3Ids && d3Ids.size);
+  paintList((html || (marqueeUp ? '' : `<div class="empty">${emptyMsg}</div>`))+(sport==='mlb'?mlbCapNote:''));
   try{verifyCardMilestones()}catch{}
   try{if($('detail').open&&detailGameId!=null) dpLive(games.find(x=>String(x.id)===String(detailGameId)));}catch{}
   if(updated && !skipTimer) paintUpdatedNote();
@@ -18703,7 +19326,7 @@ function showTeamSchedule(team, card, refId){
     const isCurrent=!!hi && g.id===hi.id;
     const live=g.state==='in', post=g.state==='post';
     const day=sameDay(g.date,today)?'Today':dayText(g.date);
-    const sub=post?(g.detail&&!/^final/i.test(g.detail)?g.detail:'Final'):live?(g.detail||'Live'):clockText(g.date);
+    const sub=post?(g.detail&&!/^final/i.test(g.detail)?g.detail:'Final'):live?(g.detail||'Live'):((typeof klTimeUnknown==='function'&&klTimeUnknown(g))?'TBD':clockText(g.date));
     const tv=String(g.tv||'').split(', ').filter(Boolean)[0]||'';
     const spread=(live||g.state==='pre')&&g.spread?String(g.spread).trim():'';
     const meta=['<span>'+haTxt+'</span>'];
@@ -19824,6 +20447,7 @@ function spreadImplied69(g,sp){
 function rtWPInfo(g,sp){
   sp=sp||sport;
   if(!g||g.state==='post'||sp==='ufc'||!g.teams||g.teams.length<2) return null;
+  if(typeof klOddsEmpty5050==='function' && klOddsEmpty5050(g)) return null;
   const sm=sumWPCache.get(sp+':'+String(g.id));
   if(g.state==='in'){
     const live=rtWP(g);
@@ -19922,10 +20546,11 @@ function tickCountdowns(){
 function rtBadge(g){
   if(g.state==='in') return '<span class="rt-badge live"><span class="rt-dot"></span><span class="rt-live-txt">LIVE'+(g.detail?' · ':'')+'</span>'+(g.detail?esc(g.detail):'')+'</span>';
   if(g.state==='post'){const d=String(g.detail||'Final');return '<span class="rt-badge final">'+esc(/^final/i.test(d)?d.toUpperCase():'FINAL · '+d)+'</span>';}
-  const t=clockText(g.date);
+  const tbd=typeof klTimeUnknown==='function' && klTimeUnknown(g);
+  const t=tbd?(dayText(g.date)+' · TBD'):clockText(g.date);
   const tv=(g.tv||'').split(', ')[0];
-  const left=kickoffLabel(g.date.getTime()-Date.now());
-  return '<span class="rt-badge pre">'+esc(t)+(left?'<span class="rt-cd-wrap"> · <span class="rt-cd" data-cd="'+g.date.getTime()+'">'+esc(left)+'</span></span>':'')+'</span>';
+  const left=tbd?(typeof klDaysOnlyLabel==='function'?klDaysOnlyLabel(g):''):kickoffLabel(g.date.getTime()-Date.now());
+  return '<span class="rt-badge pre">'+esc(t)+(left?'<span class="rt-cd-wrap"> · <span class="rt-cd"'+(tbd?'':' data-cd="'+g.date.getTime()+'"')+'>'+esc(left)+'</span></span>':'')+'</span>';
 }
 
 
@@ -20214,8 +20839,9 @@ function liveSitLine(g){
   if(isGameBreak(g)) return '';
   const s=g.sit;
   if(!s) return '';
-  const trunc=t=>{t=String(t||'').replace(/\s+/g,' ').trim(); return t.length>90?t.slice(0,88).trim()+'…':t;};
-  if(sport==='mlb'){
+  const cardSp=g._laSport||sport;
+  const trunc=t=>{t=String(t||'').replace(/\s+/g,' ').trim(); const lim=(cardSp==='nfl'||cardSp==='cfb')?180:90; return t.length>lim?t.slice(0,lim-2).trim()+'…':t;};
+  if(cardSp==='mlb'){
     const bits=[];
     if(Number.isFinite(+s.balls)&&s.balls!=null) bits.push((+s.balls)+'-'+(Number.isFinite(+s.strikes)?+s.strikes:0));
     if(Number.isFinite(+s.outs)&&s.outs!=null) bits.push((+s.outs)+(+s.outs===1?' out':' outs'));
@@ -20223,7 +20849,7 @@ function liveSitLine(g){
     if(s.on1!=null||s.on2!=null||s.on3!=null) bits.push(on.length?(on.length===3?'bases loaded':'runners on '+on.join(' & ')):'bases empty');
     return bits.join(' · ');
   }
-  if(sport==='nfl'||sport==='cfb'){
+  if(cardSp==='nfl'||cardSp==='cfb'){
     const pt=g.teams.find(t=>s.possId&&String(t.tid)===String(s.possId));
     let dd=s.dd||s.ddLong||'';
     const spot=s.posTxt||'';
@@ -20231,7 +20857,8 @@ function liveSitLine(g){
     const parts=[];
     if(pt) parts.push(pt.name+' ball');
     if(dd) parts.push(dd);
-    if(!parts.length && s.play) parts.push(trunc(s.play));
+    if(s.play) parts.push(String(s.play).replace(/\s+/g,' ').trim());
+    else if(!parts.length && s.play) parts.push(s.play);
     return parts.length?trunc(parts.join(' · ')):'';
   }
   return s.play?trunc(s.play):'';
@@ -20999,6 +21626,7 @@ function marketPulseHTML(g, sp) {
   const a = g.teams[0], h = g.teams[1];
   const hasOdds = g.spread || g.total || a?.ml || h?.ml || g.poly;
   if (!hasOdds) return '';
+  if (typeof klOddsEmpty5050 === 'function' && klOddsEmpty5050(g)) return '';
 
   const rep = typeof window.__v3VegasReport === 'function' ? window.__v3VegasReport(g, cardSp) : null;
 
@@ -21047,38 +21675,32 @@ function marketPulseHTML(g, sp) {
     ? ((a.ml ? '<span class="ml-side">' + esc(a.name) + ' <b>' + esc(a.ml) + '</b></span>' : '')
       + (a.ml && h.ml ? '<span class="ml-sep" aria-hidden="true">·</span>' : '')
       + (h.ml ? '<span class="ml-side">' + esc(h.name) + ' <b>' + esc(h.ml) + '</b></span>' : ''))
-    : '—';
+    : '';
 
   const chip = (label, val, liveTrack, extraCls) => {
+    if (!val) return '';
     const cls = (liveTrack ? (' vg-' + liveTrack.cls) : '') + (extraCls ? (' ' + extraCls) : '');
     const sub = liveTrack ? '<em class="v3-vg-sub ' + liveTrack.cls + '">' + esc(liveTrack.short) + '</em>' : '';
     return '<div class="mp-chip' + cls + '"' + (liveTrack ? ' title="' + esc(liveTrack.detail) + '"' : '') + '>'
       + '<small>' + label + '</small><span>' + val + '</span>' + sub + '</div>';
   };
 
-  if (g.state === 'in' && rep) {
-    return '<div class="mp-wrap v3-vg-live">' + bar
-      + '<div class="mp-chips">'
-      + chip('Spread', esc(rep.spread?.label || g.spread || '—') + spMv, rep.spread, 'mp-sp')
-      + chip('Total O/U', esc(g.total ? String(g.total) : '—') + totMv, rep.total, 'mp-ou')
-      + chip('Moneyline', mlHTML, null, 'mp-ml')
-      + '</div></div>';
-  }
-
-  return '<div class="mp-wrap">' + bar
-    + '<div class="mp-chips">'
-    + chip('Spread', esc(g.spread || '—') + spMv, null, 'mp-sp')
-    + chip('Total O/U', esc(g.total ? String(g.total) : '—') + totMv, null, 'mp-ou')
-    + chip('Moneyline', mlHTML, null, 'mp-ml')
-    + '</div></div>';
+  const spreadVal = g.state === 'in' && rep ? (rep.spread?.label || g.spread || '') : (g.spread || '');
+  const chips = chip('Spread', spreadVal ? (esc(spreadVal) + spMv) : '', g.state === 'in' && rep ? rep.spread : null, 'mp-sp')
+    + chip('Total O/U', g.total ? (esc(String(g.total)) + totMv) : '', g.state === 'in' && rep ? rep.total : null, 'mp-ou')
+    + chip('Moneyline', mlHTML, null, 'mp-ml');
+  if (!bar && !chips) return '';
+  return '<div class="mp-wrap' + (g.state === 'in' && rep ? ' v3-vg-live' : '') + '">' + bar
+    + (chips ? '<div class="mp-chips">' + chips + '</div>' : '')
+    + '</div>';
 }
 
 function klVibrantTeamHex(t){
   const pick=c=>{ const h=rtHex(c).replace('#',''); if(h.length!==6) return {hex:'#38bdf8',lum:0.3}; const ch=i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}; return {hex:'#'+h,lum:0.2126*ch(0)+0.7152*ch(2)+0.0722*ch(4)}; };
   const p=pick(t&&t.color);
-  if(p.lum>=0.014) return p.hex;
-  if(t&&t.alt){ const a=pick(t.alt); if(a.lum>=0.06) return a.lum>0.72?'#94a3b8':a.hex; }
-  return '#64748b';
+  if(p.lum>=0.014 && p.lum<=0.78) return p.hex;
+  if(t&&t.alt){ const a=pick(t.alt); if(a.lum>=0.06 && a.lum<=0.86) return a.hex; }
+  return p.lum>0.78 ? '#94a3b8' : '#64748b';
 }
 // KL-COLOR-B: Derive Mix B outer state glow strictly from already-loaded odds/win-prob (zero new API calls).
 // Returns { state: 'upset'|'heavy'|'close'|'', wpA, wpH, hasOdds }. When no odds are loaded -> state: '' (no glow).
@@ -21203,7 +21825,7 @@ function card(g){
   return '<article class="game rt'+cls+(hasFav?' fav':'')+(fl?' flash':'')+(hot?' hot':'')+(sw>=75?' v3-sweat-hot':'')+(swPill?' has-smart-tab':'')+(jumboHTML?' v3-has-jumbo':'')+(fbImp?' '+fbImp.cls:'')+laD.cls+(laD.fxk&&laSlamCard?' la-slam':'')+'" data-gid="'+esc(cardSp+':'+g.id)+'" data-open="'+esc(g.id)+'" data-card-sport="'+esc(cardSp)+'"'+(klSt.state?' data-kl-st="'+klSt.state+'"':'')+(evt?' data-evt="'+esc(evt)+'"':'')+wxProgAttrs+leadAttr+' data-la="'+(laTheme(g)||'')+'"'+(laD.fxk?' data-fxk="'+esc(laD.fxk)+'"':'')+(/la-run/.test(laD.cls)?' data-run-side="'+(laD.rteam?'r':'l')+'"':'')+(laD.fxk&&(g._laSport||sport)==='nhl'?' data-burst="'+(laD.hat?'hat':'goal')+'"':'')+(laD.fxk&&laD.p6?' data-burst="pick6"':'')+(laD.fxk&&(g._laSport||sport)==='mlb'?' data-burst="'+(laSlamCard?'slam':'hr')+'"':'')+' style="'+laD.style+(fl?'animation-delay:-'+fl.el+'ms;':'')+'--glow:'+accentColor+';--rtbg:'+bg+';--a:'+ca+';--b:'+ch+';cursor:pointer">'
     +wxProgHTML+evtHTML+laD.layers+jumboHTML+'<div class="rt-top"><span class="rt-lg">'+esc(SPORTS[cardSp]?.label||SPORTS[sport].label)+(hasFav?' · <span class="pinned">★ PINNED</span>':'')+wxTop+'</span><span class="rt-tr">'+topRight+'</span></div>'+swPill
     +momentBanner+impBanner+rows+turfHTML+courtHTML+(turfHTML?'':wpHTML)
-    +(sitLine&&!momentBanner?'<div class="live-line'+hudDupCls(g)+'" title="'+esc(sitLine)+'">'+(laPing(laD.cls)?'<i class="la-ping" aria-hidden="true"></i>':hot==='RED ZONE'?'<span class="ll-ico">🏈</span>':'')+'<span class="ll-txt">'+esc(sitLine)+'</span></div>':'')
+    +(sitLine&&!momentBanner?'<div class="live-line'+hudDupCls(g)+((cardSp==='nfl'||cardSp==='cfb')?' f1-play':'')+'" title="'+esc(sitLine)+'">'+(laPing(laD.cls)?'<i class="la-ping" aria-hidden="true"></i>':hot==='RED ZONE'?'<span class="ll-ico">🏈</span>':'')+'<span class="ll-txt">'+esc(sitLine)+'</span></div>':'')
     +(turfHTML?'':sparkHTML) /* v2.2: middle quarter-progress clock bar removed (top-right LIVE pill is the only clock) */
     +enrichmentTagsHTML(g,cardSp)+mpHTML+finalSummaryStyleAHTML(g,cardSp)+storyLineHTML(g)+hudTrayHTML(g,wp)+hlFootHTML(g,g._laSport||sport)+(fl?'<i class="flash-glow" aria-hidden="true" style="animation-delay:-'+fl.el+'ms"></i>':'')+'</article>';
 }
@@ -21966,8 +22588,8 @@ function dpHeadHTML(g){
     return '<div class="dp-team'+(i?' r':'')+'">'+star+lg+'<span class="tn"><b data-team="'+esc(t.name)+'" data-game="'+esc(g.id)+'" title="Team schedule">'+esc(t.nick||t.name)+'</b><small><span class="dp-rt">'+esc(((sp=>sp?[t.record,isFav(t.name)?'★':''].filter(Boolean).join(' · '):[t.name,t.record,isFav(t.name)?'★':''].filter(Boolean).join(' · ')))(teamStreakPill(t)))+'</span>'+teamStreakPill(t)+'</small></span></div>';
   };
   const href=espnGameHref(g);
-  const mid=g.state==='pre'
-    ?'<span class="dp-when">'+esc(dayText(g.date))+'<br>'+esc(clockText(g.date))+'</span>'
+    const mid=g.state==='pre'
+    ?'<span class="dp-when">'+esc(dayText(g.date))+'<br>'+esc(typeof klGameClockText==='function'?klGameClockText(g):clockText(g.date))+'</span>'
     :'<span id="dp-s0" class="score'+(dpLost(g,0)?' dim':'')+'">'+esc(A.score)+'</span><i>–</i><span id="dp-s1" class="score'+(dpLost(g,1)?' dim':'')+'">'+esc(H.score)+'</span>';
   const sc=href?'<a class="dp-sc" href="'+esc(href)+'" target="_blank" rel="noopener" title="Open on ESPN">'+mid+'</a>':'<a class="dp-sc" role="presentation">'+mid+'</a>';
   return '<div class="dp-head" style="--dphd:'+bg+'"><div class="dp-top"><span class="dp-lg">'+esc(SPORTS[sport].label)+'</span><span class="dp-tr"><span id="dp-status">'+rtBadge(g)+'</span><button type="button" class="dp-x" data-dp-close aria-label="Close"><svg class="dx-ic" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></span></div>'
@@ -21978,7 +22600,7 @@ function dpMiniBarHTML(g){
   if(!g||!g.teams||g.teams.length<2) return '';
   const [A,H]=g.teams;
   const lg=(t)=>t.logo?'<img src="'+esc(espnImg(t.logo,60))+'" alt="">':'<span class="dpm-ab" style="background:'+rtHex(t.color)+'">'+esc(t.name)+'</span>';
-  const st=g.state==='pre'?((g.date?dayText(g.date)+' '+clockText(g.date):'')||'Upcoming'):(g.detail||g.stDetail||(g.state==='post'?'Final':'Live'));
+  const st=g.state==='pre'?((g.date?dayText(g.date)+' '+(typeof klGameClockText==='function'?klGameClockText(g):clockText(g.date)):'')||'Upcoming'):(g.detail||g.stDetail||(g.state==='post'?'Final':'Live'));
   return '<div class="dp-mini" aria-hidden="true">'
     +'<span class="dpm-side a">'+lg(A)+'<b>'+esc(A.name)+'</b>'+(g.state!=='pre'?'<strong class="dpm-s0'+(dpLost(g,0)?' dim':'')+'">'+esc(A.score)+'</strong>':'')+'</span>'
     +'<span class="dpm-st'+(g.state==='in'?' live':'')+'">'+esc(st)+'</span>'
@@ -22008,7 +22630,7 @@ function dpInfoHTML(g){
   const box=(g.links||[]).find(l=>(l.rel||[]).includes('boxscore')&&/^https:\/\//.test(l.href||''));
   if(box&&g.state!=='pre') rows.push(['Box score','<a href="'+esc(box.href)+'" target="_blank" rel="noopener">Full box score on ESPN ↗</a>']);
   const calOK=g.state==='pre'&&g.date&&!isNaN(g.date);
-  if(calOK) rows.splice(Math.min(1,rows.length),0,['Kickoff',esc(whenText(g.date))]);
+  if(calOK) rows.splice(Math.min(1,rows.length),0,['Kickoff',esc((typeof klTimeUnknown==='function'&&klTimeUnknown(g))?((dayText(g.date)||'')+' · TBD'):whenText(g.date))]);
   const cal=calOK?'<button type="button" class="dp-pin dp-cal dp-cal-info" data-cal="'+esc(g.id)+'" aria-label="Add to calendar">📅 Add to Calendar<span class="cal-ok" aria-live="polite"></span></button>':'';
   if(!rows.length&&!cal) return '';
   if(g.attendance>0) rows.push(['Attendance', g.attendance.toLocaleString()]);
@@ -22346,7 +22968,19 @@ function storyHTML(g,s){
   try{
     let sk=null; try{sk=storyStakes(g);}catch{}
     const head=stakesHeader(g,s);
-    const line=sk?.long||'';
+    let line=sk?.long||'';
+    const hl0=(Array.isArray(g.notes)?g.notes:[]).map(n=>n?.headline).filter(Boolean)[0]||'';
+    if(line && hl0 && line.toLowerCase().indexOf(hl0.toLowerCase().slice(0,18))>=0){
+      const formBits=[];
+      try{
+        g.teams.forEach((t,i)=>{
+          const x=ST_PATH[sport]?stFind(stNow(sport),t):null;
+          const so=x&&typeof streakOf==='function'?streakOf(x):null;
+          if(so&&so.n) formBits.push((t.nick||t.name)+' '+(so.w?'won ':'lost ')+so.n+' straight');
+        });
+      }catch{}
+      line=formBits.length?formBits.join(' · ')+'.':'';
+    }
     const chips=dpChips(g,sk).filter(c=>!(sk?.card&&c===sk.card)).filter(c=>!/straight|lost \d/i.test(c));
     const form=stakesFormRows(g,s);
     const h2h=stakesH2H(g,s);
@@ -24413,7 +25047,7 @@ document.addEventListener('click',e=>{
     let st='';
     if(live) st='<span class="pp-live" aria-label="Live"></span>';
     else if(fin) st='<span class="pp-badge fin">FINAL</span>';
-    else st='<span class="pp-badge pre">'+esc(clockText(s.date))+'</span>';
+    else st='<span class="pp-badge pre">'+esc((typeof klTimeUnknown==='function'&&klTimeUnknown(s))?'TBD':clockText(s.date))+'</span>';
     if(other) st+='<span class="pp-sport">'+esc(SPORTS[sp].label)+'</span>';
     const lg=(t,cls)=>t.logo?'<img src="'+esc(espnImg(t.logo,44))+'" alt="" class="'+cls+'">':'';
     const nm=t=>sp==='ufc'?String(t.full||t.name).split(' ').slice(-1)[0]:t.name;
@@ -26972,7 +27606,7 @@ window.__cvDragEnd=()=>{};
       if (!freshPrev && prev === 'in' && g.state === 'post') continue;
       const matchup = g.teams[0].name + ' @ ' + g.teams[1].name;
       const tNames = [g.teams[0].name, g.teams[1].name];
-      if (prefs.gametime && g.state === 'pre') {
+      if (prefs.gametime && g.state === 'pre' && !(typeof klTimeUnknown === 'function' && klTimeUnknown(g))) {
         const diff = g.date.getTime() - now;
         if (diff > 0 && diff <= 15 * 60e3 && !sentTags.has(k + ':pre')) {
           pushAlert({ id: g.id, sp: sport, teams: tNames, tag: k + ':pre', kind: 'gametime', badge: '⏰ 15M', title: matchup, sub: 'Tipoff / Kickoff in ' + Math.max(1, Math.round(diff / 6e4)) + ' min' });
@@ -27536,7 +28170,7 @@ window.__cvDragEnd=()=>{};
     // True 120-yard geometry: Left EZ 0..50 (10 yd) + Field 50..550 (100 yd, 5px/yd) + Right EZ 550..600 (10 yd)
     const W = 600;
     const phoneTall = !!opts.phoneTall;
-    const H_PX = opts.viewH || (phoneTall ? 88 : (opts.compact ? 66 : 72));
+    const H_PX = opts.viewH || (phoneTall ? 210 : (opts.compact ? 78 : 84));
     const bx = 50 + pos * 5;
     const fdX = 50 + fdYd * 5;
     const d0x = 50 + driveFrom * 5;
@@ -27560,8 +28194,9 @@ window.__cvDragEnd=()=>{};
 
     // Audit Fix #2 & Phone Legibility: Center EVERY 10-yd number DEAD-ON its exact yard line (letter-spacing 0, symmetric sans-serif)
     // Colliding number near ball dims to 0.66 with crisp dark stroke halo and seats along bottom edge so it stays readable at 390px
-    const lblY = H_PX - (phoneTall ? 7 : 6);
-    const lblFs = phoneTall ? 14.5 : (opts.compact ? 12.2 : 12);
+    const lblY = H_PX - (phoneTall ? 12 : 6);
+    const tallDraw = phoneTall && H_PX >= 180;
+    const lblFs = tallDraw ? 30 : (phoneTall ? 22 : (opts.compact ? 15.5 : 13));
     let yardLabels = '';
     for (let yd = 10; yd < 100; yd += 10) {
       const lx = 50 + yd * 5;
@@ -27583,17 +28218,17 @@ window.__cvDragEnd=()=>{};
     }
 
     const shortDD = (ddi && ddi.txt) ? ddi.txt : (dd.replace(/\s+(?:at|on)\s+.*$/i, '').trim() || 'LIVE');
-    const pillFs = phoneTall ? 11.2 : 9.8;
-    const pillH = phoneTall ? 19 : 16;
-    const pillW = Math.max(phoneTall ? 66 : 56, shortDD.length * (phoneTall ? 7.4 : 6.4) + 14);
+    const pillFs = tallDraw ? 26 : (phoneTall ? 16 : 10.4);
+    const pillH = tallDraw ? 36 : (phoneTall ? 22 : 17);
+    const pillW = Math.max(tallDraw ? 88 : (phoneTall ? 68 : 56), shortDD.length * (tallDraw ? 11 : (phoneTall ? 7.4 : 6.4)) + 18);
     let pillX = Math.max(54, Math.min(546 - pillW, fdX - pillW / 2));
     if (Math.abs((pillX + pillW / 2) - bx) < 26) {
       pillX = !driveRight ? Math.max(54, fdX - pillW - 4) : Math.min(546 - pillW, fdX + 4);
     }
 
-    const ezFs = phoneTall ? 16.5 : 15;
-    const ballRx = phoneTall ? 11.5 : 9.8;
-    const ballRy = phoneTall ? 7 : 6;
+    const ezFs = tallDraw ? 22 : (phoneTall ? 16 : 15);
+    const ballRx = tallDraw ? 14 : (phoneTall ? 10 : 9.8);
+    const ballRy = tallDraw ? 8.5 : (phoneTall ? 6.2 : 6);
     const rzRect = isRZ ? ('<rect x="' + rzX + '" y="0" width="100" height="' + H_PX + '" fill="rgba(239,68,68,.26)"/>') : '';
 
     let out = '<svg class="f1-svg" viewBox="0 0 ' + W + ' ' + H_PX + '" role="img" aria-label="' + esc(offAbbr + ' ' + shortDD + ' football field') + '">'
@@ -27661,7 +28296,7 @@ window.__cvDragEnd=()=>{};
         + '<span class="v3-turf-lbl v3-turf-klbl">' + esc(kick.label) + '</span>'
         + '</div>';
     }
-    const svg = window.__f1FieldSVG(g, sp, { compact: true, showLegend: true, viewH: 68 });
+    const svg = window.__f1FieldSVG(g, sp, { compact: true, showLegend: true, viewH: 96 });
     if (!svg) return '';
     const ddi = typeof hudDDInfo === 'function' ? hudDDInfo(g) : null;
     const shortDD = ddi ? ddi.txt : (dd.replace(/\s+(?:at|on)\s+.*$/i, '').trim() || dd);
@@ -28009,7 +28644,8 @@ window.__cvDragEnd=()=>{};
     if (!g || !g.teams || g.teams.length < 2) return '';
     const cardSp = sp || g._laSport || sport;
     const [A, H] = g.teams;
-    const hasOdds = !!(g.spread || g.total || (A.ml !== '' && A.ml != null) || (H.ml !== '' && H.ml != null) || g.poly);
+    const emptyMarket = typeof klOddsEmpty5050 === 'function' && klOddsEmpty5050(g);
+    const hasOdds = !emptyMarket && !!(g.spread || g.total || (A.ml !== '' && A.ml != null) || (H.ml !== '' && H.ml != null) || g.poly);
     const fin = g.state === 'post', live = g.state === 'in', pre = g.state === 'pre';
     const rep = computeVegasReport(g, cardSp);
     const tr = typeof trackerHTML === 'function' ? trackerHTML(g) : '';
@@ -28067,7 +28703,7 @@ window.__cvDragEnd=()=>{};
     } else if (pre) {
       const bits = [g.spread ? 'Favorite: ' + g.spread : '', g.total ? 'O/U ' + g.total : ''].filter(Boolean).join(' · ');
       heroHTML = '<div class="v3-od-hero pre">'
-        + '<div class="v3-od-htop"><span class="v3-od-prebadge">📊 PRE-GAME CONSENSUS</span><span class="v3-od-hmeta">' + esc(whenText(g.date)) + '</span></div>'
+        + '<div class="v3-od-htop"><span class="v3-od-prebadge">📊 PRE-GAME CONSENSUS</span><span class="v3-od-hmeta">' + esc((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? ((typeof dayText === 'function' ? dayText(g.date) : '') + ' · TBD') : whenText(g.date)) + '</span></div>'
         + '<div class="v3-od-hmsg">' + esc(bits || (A.name + ' @ ' + H.name + ' opening market lines')) + '</div>'
         + '</div>';
     }
@@ -29417,19 +30053,22 @@ document.addEventListener('click', e => {
   window.addEventListener('pointercancel', () => { touching = false; }, { passive: true });
   window.addEventListener('scroll', () => { scrollUntil = Date.now() + 900; }, { passive: true });
 
-  function upWhen(d) {
+  function upWhen(d, g) {
     try {
+      if (g && typeof klTimeUnknown === 'function' && klTimeUnknown(g)) return dayText(g.date).replace(/,/g, '') + ' · TBD';
       const t = clockText(d);
       return sameDay(d, new Date()) ? t : dayText(d).replace(/,/g, '') + ' · ' + t;
     } catch { return whenText(d); }
   }
-  function c2TimeShort(d) {
+  function c2TimeShort(d, g) {
     try {
+      if (g && typeof klTimeUnknown === 'function' && klTimeUnknown(g)) return 'TBD';
       const s = clockText(d).replace(/\s*[AP]M$/i, '');
       return s || 'TBD';
     } catch { return 'TBD'; }
   }
-  function c2Countdown(d) {
+  function c2Countdown(d, g) {
+    if (g && typeof klTimeUnknown === 'function' && klTimeUnknown(g)) return (typeof klDaysOnlyLabel === 'function' ? klDaysOnlyLabel(g) : 'TBD');
     if (!(d instanceof Date) || isNaN(d)) return 'Soon';
     const diffMs = d.getTime() - Date.now();
     if (diffMs <= 60e3) return 'Starting';
@@ -29442,6 +30081,31 @@ document.addEventListener('click', e => {
     if (sameDay(d, now)) return 'In ' + hrs + 'h';
     if (sameDay(d, tom)) return 'Tomorrow';
     try { return d.toLocaleDateString(undefined, { weekday: 'short' }); } catch { return 'Soon'; }
+  }
+  function c2Story(g, sp, info, compact) {
+    const po = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(g, sp) : { kind: '', chip: '', blob: '' };
+    const [A, H] = g.teams || [];
+    const rk = t => t && t.rank && t.rank <= 25 ? ('#' + t.rank + ' ') : '';
+    let reason = info && info.reason || '';
+    let proof = info && info.proof || '';
+    if (po.kind === 'cfp' || po.kind === 'bowl' || po.kind === 'fcs') {
+      const bowl = typeof klShortBowlName === 'function' ? klShortBowlName(po.blob || reason) : '';
+      const label = t => compact ? (t.name || t.nick) : (t.nick || t.name);
+      const ranks = (rk(A) + label(A) + ' vs ' + rk(H) + label(H)).trim();
+      reason = bowl || (po.kind === 'fcs' ? (compact ? 'FCS Title' : 'FCS Championship') : (po.kind === 'cfp' ? 'CFP Playoff' : reason));
+      if (ranks) reason += (reason ? ' · ' : '') + ranks;
+      proof = '';
+    } else if (proof && reason && proof.toLowerCase().indexOf(String(reason).slice(0, 16).toLowerCase()) >= 0) {
+      proof = '';
+    } else if (compact) {
+      proof = '';
+    }
+    return { reason, proof, chip: po.chip, kind: po.kind };
+  }
+  function c2ChipHTML(kind, chip) {
+    if (!chip) return '';
+    const cls = kind === 'cfp' || kind === 'nflpo' || kind === 'po' ? 'c2-playoff-chip' : (kind === 'fcs' ? 'c2-fcs-chip' : 'c2-bowl-chip');
+    return '<span class="' + cls + '">' + esc(chip) + '</span>';
   }
   function c2NextLabel(sp) {
     if (sp === 'nfl' || sp === 'cfb') return 'NEXT KICKOFF';
@@ -29514,8 +30178,11 @@ document.addEventListener('click', e => {
     // Phone C2 Tile (Hero or Small Grid)
     const info = upcomingImportanceInfo(g, sp);
     const tv1 = upTv(g), tvFull = upTvFull(g);
-    const timeStr = c2TimeShort(g.date);
-    const cdStr = c2Countdown(g.date);
+    const timeStr = c2TimeShort(g.date, g);
+    const cdStr = c2Countdown(g.date, g);
+    const longTime = String(timeStr).replace(/\s/g, '').length >= 5;
+    const story = c2Story(g, sp, info, !opts.hero);
+    const poChip = c2ChipHTML(story.kind, story.chip);
     const aNick = A.nick || A.name, hNick = H.nick || H.name;
     const aRecStr = A.record || A.rec || '', hRecStr = H.record || H.rec || '';
     const aSub = (aRecStr ? aRecStr + ' · ' : '') + 'Away';
@@ -29533,7 +30200,7 @@ document.addEventListener('click', e => {
         : ((info.isFav ? '★ FEATURED' : (SPORTS[sp]?.label || sp).toUpperCase() + ' TOP GAME') + (tv1 ? ' · ' + tv1 : ''));
       const topLeftCls = opts.isTrulyNext ? 'c2-chip c2-next' : 'c2-chip c2-feat';
       const topRightTxt = g.venue || dayText(g.date).replace(/,/g, '');
-      const wc = c2WinChance(g);
+      const wc = (typeof klOddsEmpty5050 === 'function' && klOddsEmpty5050(g)) ? null : c2WinChance(g);
       const statsHTML = wc
         ? '<div class="c2-stats"><div class="c2-chance"><span>' + esc(A.name) + ' ' + wc.pctA + '%</span><div class="c2-bar"><i style="width:' + wc.pctA + '%"></i></div><span>' + wc.pctH + '% ' + esc(H.name) + '</span></div></div>'
         : '';
@@ -29544,14 +30211,14 @@ document.addEventListener('click', e => {
         : '';
 
       return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-hero" data-open="' + esc(g.id) + '"' + klStAttr + ' aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
-        + '<div class="c2-line c2-meta"><span class="' + topLeftCls + '" title="' + esc(tvFull || topLeftTxt) + '">' + esc(topLeftTxt) + '</span><span class="c2-chip c2-venue">' + esc(topRightTxt) + '</span></div>'
+        + '<div class="c2-line c2-meta"><span class="' + topLeftCls + '" title="' + esc(tvFull || topLeftTxt) + '">' + esc(topLeftTxt) + '</span>' + (poChip || '<span class="c2-chip c2-venue">' + esc(topRightTxt) + '</span>') + '</div>'
         + '<div class="c2-face">'
         +   '<div class="c2-ft">' + c2Logo(A, 76) + '<div class="c2-tplate"><b>' + esc(aNick) + (fav(A) ? ' <i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(aSub) + '</small></div></div>'
-        +   '<div class="c2-mid"><strong>' + esc(timeStr) + '</strong><span>' + esc(cdStr) + '</span></div>'
+        +   '<div class="c2-mid' + (longTime ? ' is-long' : '') + '"><strong>' + esc(timeStr) + '</strong><span>' + esc(cdStr) + '</span></div>'
         +   '<div class="c2-ft">' + c2Logo(H, 76) + '<div class="c2-tplate"><b>' + esc(hNick) + (fav(H) ? ' <i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(hSub) + '</small></div></div>'
         + '</div>'
         + statsHTML
-        + '<div class="c2-reason"><span class="c2-rl">' + esc(info.reason) + '</span>' + (info.proof ? '<span class="c2-rp">' + esc(info.proof) + '</span>' : '') + '</div>'
+        + '<div class="c2-reason"><span class="c2-rl">' + esc(story.reason) + '</span>' + (story.proof ? '<span class="c2-rp">' + esc(story.proof) + '</span>' : '') + '</div>'
         + botHTML
         + '</article>';
     }
@@ -29560,17 +30227,17 @@ document.addEventListener('click', e => {
     const leftChip = tv1 || dayText(g.date).replace(/,/g, '');
     const rightChip = spLine || (g.total ? 'O/U ' + g.total : '');
     return '<article role="button" tabindex="0" class="v4-un-tile c2-tile c2-small' + (opts.span2 ? ' c2-span2' : '') + '" data-open="' + esc(g.id) + '"' + klStAttr + ' aria-label="' + aria + '" style="--a:' + ca + ';--h:' + ch + '">'
-      + '<div class="c2-line c2-meta"><span class="c2-chip" title="' + esc(tvFull || leftChip) + '">' + esc(leftChip) + '</span>' + (rightChip ? '<span class="c2-chip c2-odds">' + esc(rightChip) + '</span>' : '') + '</div>'
+      + '<div class="c2-line c2-meta">' + (poChip || '<span class="c2-chip" title="' + esc(tvFull || leftChip) + '">' + esc(leftChip) + '</span>') + (rightChip && !(typeof klOddsEmpty5050 === 'function' && klOddsEmpty5050(g)) ? '<span class="c2-chip c2-odds">' + esc(rightChip) + '</span>' : '') + '</div>'
       + '<div class="c2-smallteams">'
-      +   c2Logo(A, 50)
-      +   '<div class="c2-mid"><strong>' + esc(timeStr) + '</strong><span>' + esc(cdStr) + '</span></div>'
-      +   c2Logo(H, 50)
+      +   c2Logo(A, longTime ? 40 : 46)
+      +   '<div class="c2-mid' + (longTime ? ' is-long' : '') + '"><strong>' + esc(timeStr) + '</strong><span>' + esc(cdStr) + '</span></div>'
+      +   c2Logo(H, longTime ? 40 : 46)
       + '</div>'
       + '<div class="c2-snrow">'
       +   '<div class="c2-snc"><b>' + esc(aNick) + (fav(A) ? '<i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(aRecStr || 'Away') + '</small></div>'
       +   '<div class="c2-snc"><b>' + esc(hNick) + (fav(H) ? '<i class="v4-un-star">★</i>' : '') + '</b><small>' + esc(hRecStr || 'Home') + '</small></div>'
       + '</div>'
-      + '<div class="c2-reason"><span class="c2-rl">' + esc(info.reason) + '</span>' + (info.proof ? '<span class="c2-rp">' + esc(info.proof) + '</span>' : '') + '</div>'
+      + '<div class="c2-reason"><span class="c2-rl">' + esc(story.reason) + '</span></div>'
       + '</article>';
   }
 
@@ -29581,7 +30248,29 @@ document.addEventListener('click', e => {
     const pre = list.filter(g => g.state === 'pre' && g.teams && g.teams.length >= 2 && g.date instanceof Date && !isNaN(g.date) && g.date.getTime() >= nowMs - 4 * 36e5 && !/postpon|delay|suspend|cancel/i.test(String(g.detail || '')));
     if (pre.length < 1) return [];
     const limit = isPhoneC2() ? 5 : 3;
-    return pre.slice().sort((a, b) => compareUpcomingGames(a, b, sp)).slice(0, limit);
+    const cmp = typeof compareFeaturedUpcoming === 'function' ? compareFeaturedUpcoming : compareUpcomingGames;
+    let pool = pre.slice().sort((a, b) => cmp(a, b, sp));
+    if (isPhoneC2()) {
+      const near = pool.filter(g => typeof klDayBucket === 'function' ? klDayBucket(g) <= 2 : true);
+      // Phone default range is today + tomorrow. Later games stay in "Later this week",
+      // except one featured fallback when nothing sooner is on the slate.
+      pool = near.length ? near : pool.slice(0, 1);
+    }
+    const picked = [];
+    const usedTeams = new Set();
+    for (const g of pool) {
+      if (picked.length >= limit) break;
+      const keys = typeof klTeamKeys === 'function' ? klTeamKeys(g) : [];
+      if (keys.some(k => usedTeams.has(k))) continue;
+      picked.push(g);
+      keys.forEach(k => usedTeams.add(k));
+    }
+    if (picked.length > 1 && typeof compareUpcomingChronoThenImportance === 'function') {
+      const hero = picked[0];
+      const restPicked = picked.slice(1).sort((a, b) => compareUpcomingChronoThenImportance(a, b, sp));
+      return [hero].concat(restPicked);
+    }
+    return picked;
   }
   window.__v4UpNextIds = (list, sp) => new Set(pickUpNextGames(list, sp).map(g => String(g.id)));
 
@@ -29589,8 +30278,12 @@ document.addEventListener('click', e => {
     if (!Array.isArray(list) || !list.length || SKIP.has(sp)) return '';
     if (list.some(g => g.state === 'in')) return '';
     let next = onlyIds && onlyIds.size
-      ? list.filter(g => onlyIds.has(String(g.id))).sort((a, b) => compareUpcomingGames(a, b, sp))
+      ? list.filter(g => onlyIds.has(String(g.id))).sort((a, b) => (typeof compareFeaturedUpcoming === 'function' ? compareFeaturedUpcoming : compareUpcomingGames)(a, b, sp))
       : pickUpNextGames(list, sp);
+    if (next.length > 1 && typeof compareUpcomingChronoThenImportance === 'function') {
+      const heroGame = next[0];
+      next = [heroGame].concat(next.slice(1).sort((a, b) => compareUpcomingChronoThenImportance(a, b, sp)));
+    }
     if (!next.length) return '';
     const label = (SPORTS[sp]?.label || sp).toUpperCase();
 
@@ -29627,7 +30320,8 @@ document.addEventListener('click', e => {
       let q = ''; try { q = (document.getElementById('search')?.value || '').trim(); } catch {}
       const tw = (window.__keyLime && window.__keyLime.getTimeWindow) ? window.__keyLime.getTimeWindow() : 'any';
       const sm = (window.__keyLime && window.__keyLime.getSort) ? window.__keyLime.getSort() : 'smart';
-      if (filter !== 'all' || q || tw !== 'any' || sm !== 'smart') {
+      const viewNow = document.documentElement.dataset.klView || 'cards';
+      if (filter !== 'all' || q || tw !== 'any' || sm !== 'smart' || viewNow === 'board') {
         if (old) old.remove();
         lastOrderKey = '';
         return;
@@ -31246,6 +31940,7 @@ document.addEventListener('click', e => {
     mode: saved.mode === 'isolate' ? 'isolate' : 'redzone', // 'isolate' | 'redzone'
     isoLayout: [1, 2, 4, 6, 8].includes(saved.isoLayout) ? saved.isoLayout : 2,
     isoKeys: Array.isArray(saved.isoKeys) ? saved.isoKeys.slice(0, 8) : [],
+    isoManual: !!saved.isoManual,
     rzScope: saved.rzScope === 'all' ? 'all' : 'football',  // 'football' | 'all'
     sportFilter: (saved.sportFilter && TEAM_SPORTS.has(saved.sportFilter)) ? saved.sportFilter : 'all',
     stateFilter: ['live', 'hot', 'pinned'].includes(saved.stateFilter) ? saved.stateFilter : 'live',
@@ -31270,6 +31965,7 @@ document.addEventListener('click', e => {
       mode: S.mode,
       isoLayout: S.isoLayout,
       isoKeys: S.isoKeys,
+      isoManual: !!S.isoManual,
       rzScope: S.rzScope,
       sportFilter: S.sportFilter,
       stateFilter: S.stateFilter,
@@ -31332,7 +32028,13 @@ document.addEventListener('click', e => {
     }
     const list = [...map.values()];
     list.sort((a, b) => {
-      // Earliest upcoming first, prioritizing Football & favorites within the same 3-hour window
+      // Earliest upcoming first, prioritizing Football & favorites within the same 3-hour window.
+      // Unknown kickoff times stay after the timed games on that same day.
+      const dayA = a.g.date instanceof Date ? a.g.date.toDateString() : '';
+      const dayB = b.g.date instanceof Date ? b.g.date.toDateString() : '';
+      const aTbd = typeof klTimeUnknown === 'function' && klTimeUnknown(a.g);
+      const bTbd = typeof klTimeUnknown === 'function' && klTimeUnknown(b.g);
+      if (dayA && dayA === dayB && aTbd !== bTbd) return aTbd ? 1 : -1;
       const bucketA = Math.floor((a.ts - now) / (3 * 3600000));
       const bucketB = Math.floor((b.ts - now) / (3 * 3600000));
       if (bucketA !== bucketB) return bucketA - bucketB;
@@ -31490,16 +32192,8 @@ document.addEventListener('click', e => {
       S.autoSwitch = true;
     }
 
-    // Automatic Dual RedZone 2-Up split when auto-switch is active & >=2 games are simultaneously inside the 20
-    const rzActive = scored.filter(x => x.rz);
-    if (S.autoSwitch && !S.pinnedKey && rzActive.length >= 2) {
-      const dual = rzActive.slice(0, 2);
-      const dualIds = new Set(dual.map(x => x.key));
-      const rail = scored.filter(x => !dualIds.has(x.key));
-      S.heroKey = dual[0].key;
-      if (!S.heroSince) S.heroSince = now;
-      return { layout: 'rz-dual', hero: null, dual, rail, all: scored };
-    }
+    // J5 Hero + Rail keeps one stadium hero and puts every other live game on the rail,
+    // including a second red-zone game. The approved J5 mockups use that layout.
 
     // Determine Hero Spotlight with 50s minimum dwell lock + hysteresis
     let hero = scored.find(x => x.key === S.pinnedKey) || null;
@@ -31853,7 +32547,7 @@ document.addEventListener('click', e => {
       + '</article>';
   }
 
-  function jbSportStripHTML(it, phoneTall) {
+  function jbSportStripHTML(it, phoneTall, compactPhone) {
     const { g, sp } = it;
     const [A, H] = g.teams || [];
     if (!A || !H) return '';
@@ -31867,7 +32561,7 @@ document.addEventListener('click', e => {
         phoneTall: !!phoneTall,
         compact: !!phoneTall,
         showLegend: !phoneTall && window.innerHeight > 500,
-        viewH: phoneTall ? 88 : (window.innerHeight <= 480 ? 56 : 70)
+        viewH: phoneTall ? (compactPhone ? 96 : 204) : (window.innerHeight <= 480 ? 78 : 70)
       });
       if (f1) return '<div class="jb-j5-graphic">' + f1 + '</div>';
     }
@@ -31875,22 +32569,26 @@ document.addEventListener('click', e => {
     if (sp === 'nba' || sp === 'cbb' || sp === 'wnba' || sp === 'ncaab' || sp === 'ncaam') {
       const pair = wpPairLocal(g);
       const pctH = pair ? pair[1] : 50;
+      const courtH = phoneTall ? 400 : 62;
+      const midY = Math.round(courtH / 2);
+      const paintY = phoneTall ? 48 : 12;
+      const paintH = phoneTall ? 304 : 38;
       const barW = Math.round(Math.abs(pctH - 50) * 3.8);
       const barX = pctH >= 50 ? 300 : (300 - barW);
       const barC = pctH >= 50 ? chHex : caHex;
       const ballX = Math.max(96, Math.min(504, Math.round(300 + (pctH - 50) * 3.2)));
-      return '<div class="jb-j5-graphic"><svg class="f1-svg" viewBox="0 0 600 62" role="img" aria-label="Live basketball court">'
-        + '<rect x="0" y="0" width="600" height="62" fill="#231b14"/>'
-        + '<rect x="0" y="12" width="80" height="38" fill="' + esc(caHex) + '" fill-opacity="0.65" stroke="rgba(255,255,255,.48)" stroke-width="1.4"/>'
-        + '<rect x="520" y="12" width="80" height="38" fill="' + esc(chHex) + '" fill-opacity="0.65" stroke="rgba(255,255,255,.48)" stroke-width="1.4"/>'
-        + '<line x1="300" y1="0" x2="300" y2="62" stroke="rgba(255,255,255,.38)" stroke-width="1.6"/>'
-        + '<circle cx="300" cy="31" r="18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.6"/>'
-        + '<path d="M0,4 Q128,31 0,58" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="1.4"/>'
-        + '<path d="M600,4 Q472,31 600,58" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="1.4"/>'
-        + (barW > 4 ? '<rect x="' + barX + '" y="51" width="' + barW + '" height="6" rx="3" fill="' + esc(barC) + '"/>' : '')
-        + '<circle cx="' + ballX + '" cy="31" r="8" fill="#fb923c" stroke="#ffffff" stroke-width="1.8"/>'
-        + '<text x="40" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="900" fill="#ffffff">' + esc(aAb) + '</text>'
-        + '<text x="560" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="900" fill="#ffffff">' + esc(hAb) + '</text>'
+      return '<div class="jb-j5-graphic"><svg class="f1-svg" viewBox="0 0 600 ' + courtH + '" preserveAspectRatio="' + (phoneTall ? 'none' : 'xMidYMid meet') + '" role="img" aria-label="Live basketball court">'
+        + '<rect x="0" y="0" width="600" height="' + courtH + '" fill="#231b14"/>'
+        + '<rect x="0" y="' + paintY + '" width="80" height="' + paintH + '" fill="' + esc(caHex) + '" fill-opacity="0.65" stroke="rgba(255,255,255,.48)" stroke-width="1.4"/>'
+        + '<rect x="520" y="' + paintY + '" width="80" height="' + paintH + '" fill="' + esc(chHex) + '" fill-opacity="0.65" stroke="rgba(255,255,255,.48)" stroke-width="1.4"/>'
+        + '<line x1="300" y1="0" x2="300" y2="' + courtH + '" stroke="rgba(255,255,255,.38)" stroke-width="1.6"/>'
+        + '<circle cx="300" cy="' + midY + '" r="' + (phoneTall ? 52 : 18) + '" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1.6"/>'
+        + '<path d="M0,4 Q128,' + midY + ' 0,' + (courtH - 4) + '" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="1.4"/>'
+        + '<path d="M600,4 Q472,' + midY + ' 600,' + (courtH - 4) + '" fill="none" stroke="rgba(255,255,255,.30)" stroke-width="1.4"/>'
+        + (barW > 4 ? '<rect x="' + barX + '" y="' + (courtH - 11) + '" width="' + barW + '" height="6" rx="3" fill="' + esc(barC) + '"/>' : '')
+        + '<circle cx="' + ballX + '" cy="' + midY + '" r="8" fill="#fb923c" stroke="#ffffff" stroke-width="1.8"/>'
+        + '<text x="40" y="' + (midY + 5) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="900" fill="#ffffff">' + esc(aAb) + '</text>'
+        + '<text x="560" y="' + (midY + 5) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="900" fill="#ffffff">' + esc(hAb) + '</text>'
         + '</svg></div>';
     }
 
@@ -31901,19 +32599,24 @@ document.addEventListener('click', e => {
       const ppBadge = s.pp
         ? '<rect x="' + (ppHome ? '404' : '82') + '" y="4" width="114" height="16" rx="4" fill="#facc15"/><text x="' + (ppHome ? '461' : '139') + '" y="15" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="900" fill="#0b1220">' + esc((ppTm ? ppTm.name + ' ' : '') + 'PP' + (s.ppClock ? ' ' + s.ppClock : '')) + '</text>'
         : '';
-      return '<div class="jb-j5-graphic"><svg class="f1-svg" viewBox="0 0 600 60" style="border-radius:14px;background:#0f2036" role="img" aria-label="Live hockey rink">'
-        + '<rect x="0" y="0" width="600" height="60" rx="14" fill="#10253f"/>'
-        + (s.pp ? '<rect x="' + (ppHome ? '400' : '0') + '" y="0" width="200" height="60" fill="' + esc(ppHome ? chHex : caHex) + '" fill-opacity="0.32"/>' : '')
-        + '<line x1="54" y1="0" x2="54" y2="60" stroke="#ef4444" stroke-width="1.8" stroke-opacity="0.72"/>'
-        + '<line x1="546" y1="0" x2="546" y2="60" stroke="#ef4444" stroke-width="1.8" stroke-opacity="0.72"/>'
-        + '<line x1="205" y1="0" x2="205" y2="60" stroke="#3b82f6" stroke-width="2.6"/>'
-        + '<line x1="395" y1="0" x2="395" y2="60" stroke="#3b82f6" stroke-width="2.6"/>'
-        + '<line x1="300" y1="0" x2="300" y2="60" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>'
-        + '<circle cx="300" cy="30" r="14" fill="none" stroke="#3b82f6" stroke-width="1.6"/>'
-        + '<circle cx="' + (s.pp ? (ppHome ? '468' : '132') : '300') + '" cy="34" r="6.5" fill="#111827" stroke="#facc15" stroke-width="2.2"/>'
-        + '<text x="27" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="900" fill="#ffffff">' + esc(aAb) + '</text>'
-        + '<text x="573" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="900" fill="#ffffff">' + esc(hAb) + '</text>'
-        + ppBadge
+      const rinkH = phoneTall ? 280 : 60;
+      const rinkMid = Math.round(rinkH / 2);
+      const ppBadgeTall = s.pp
+        ? '<rect x="' + (ppHome ? '404' : '82') + '" y="' + (phoneTall ? 10 : 4) + '" width="114" height="' + (phoneTall ? 22 : 16) + '" rx="4" fill="#facc15"/><text x="' + (ppHome ? '461' : '139') + '" y="' + (phoneTall ? 26 : 15) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="' + (phoneTall ? 13 : 10) + '" font-weight="900" fill="#0b1220">' + esc((ppTm ? ppTm.name + ' ' : '') + 'PP' + (s.ppClock ? ' ' + s.ppClock : '')) + '</text>'
+        : '';
+      return '<div class="jb-j5-graphic"><svg class="f1-svg" viewBox="0 0 600 ' + rinkH + '" preserveAspectRatio="' + (phoneTall ? 'none' : 'xMidYMid meet') + '" style="border-radius:14px;background:#0f2036" role="img" aria-label="Live hockey rink">'
+        + '<rect x="0" y="0" width="600" height="' + rinkH + '" rx="14" fill="#10253f"/>'
+        + (s.pp ? '<rect x="' + (ppHome ? '400' : '0') + '" y="0" width="200" height="' + rinkH + '" fill="' + esc(ppHome ? chHex : caHex) + '" fill-opacity="0.32"/>' : '')
+        + '<line x1="54" y1="0" x2="54" y2="' + rinkH + '" stroke="#ef4444" stroke-width="1.8" stroke-opacity="0.72"/>'
+        + '<line x1="546" y1="0" x2="546" y2="' + rinkH + '" stroke="#ef4444" stroke-width="1.8" stroke-opacity="0.72"/>'
+        + '<line x1="205" y1="0" x2="205" y2="' + rinkH + '" stroke="#3b82f6" stroke-width="2.6"/>'
+        + '<line x1="395" y1="0" x2="395" y2="' + rinkH + '" stroke="#3b82f6" stroke-width="2.6"/>'
+        + '<line x1="300" y1="0" x2="300" y2="' + rinkH + '" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>'
+        + '<circle cx="300" cy="' + rinkMid + '" r="' + (phoneTall ? 28 : 14) + '" fill="none" stroke="#3b82f6" stroke-width="1.6"/>'
+        + '<circle cx="' + (s.pp ? (ppHome ? '468' : '132') : '300') + '" cy="' + (rinkMid + 4) + '" r="6.5" fill="#111827" stroke="#facc15" stroke-width="2.2"/>'
+        + '<text x="27" y="' + (rinkMid + 5) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="' + (phoneTall ? 22 : 14) + '" font-weight="900" fill="#ffffff">' + esc(aAb) + '</text>'
+        + '<text x="573" y="' + (rinkMid + 5) + '" text-anchor="middle" font-family="system-ui,sans-serif" font-size="' + (phoneTall ? 22 : 14) + '" font-weight="900" fill="#ffffff">' + esc(hAb) + '</text>'
+        + ppBadgeTall
         + '</svg></div>';
     }
 
@@ -31938,7 +32641,7 @@ document.addEventListener('click', e => {
     }
     if (!bits.length) bits.push(sp.toUpperCase() + ' LIVE · ' + (g.teams[0].full || g.teams[0].name) + ' vs ' + (g.teams[1].full || g.teams[1].name));
     const txt = bits.join('  •  ');
-    return '<div class="jb-crawl" tabindex="0" aria-label="Play-by-play ticker (hover or focus to pause)">'
+    return '<div class="jb-crawl" tabindex="0" data-jb-crawl="1" aria-label="Play-by-play ticker (hover or focus to pause)">'
       + '<span class="jb-crawl-badge">PLAY-BY-PLAY</span>'
       + '<div class="jb-crawl-viewport"><div class="jb-crawl-track"><span>' + esc(txt) + '</span><span aria-hidden="true">' + esc(txt) + '</span></div></div>'
       + '</div>';
@@ -31980,14 +32683,19 @@ document.addEventListener('click', e => {
     let topL = '', centerHTML = '', story = '';
     if (isPre) {
       const ts = it.ts || (g.date instanceof Date ? g.date.getTime() : Date.parse(g.date));
+      const tbd = typeof klTimeUnknown === 'function' && klTimeUnknown(g);
       const diff = Number.isFinite(ts) ? (ts - Date.now()) : 0;
-      const cdStr = diff > 60000 ? fmtShortCountdown(diff) : 'SOON';
-      const when = Number.isFinite(ts) ? new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : (g.detail || 'Upcoming');
+      const cdStr = tbd
+        ? ((typeof klDaysOnlyLabel === 'function' && klDaysOnlyLabel(g)) || 'TBD')
+        : (diff > 60000 ? fmtShortCountdown(diff) : 'SOON');
+      const when = tbd
+        ? ((typeof dayText === 'function' && g.date instanceof Date ? dayText(g.date).replace(/,/g, '') + ' · TBD' : 'TBD'))
+        : (Number.isFinite(ts) ? new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : (g.detail || 'Upcoming'));
       const od = [g.spread, g.total ? ('O/U ' + g.total) : ''].filter(Boolean).join(' · ');
-      topL = '<span class="jb-tv" style="background:rgba(14,165,233,.32);border-color:#38bdf8;color:#e0f2fe">🕒 ' + esc(sp.toUpperCase()) + ' · ' + esc(diff > 60000 ? ('IN ' + cdStr) : 'SOON') + '</span>';
+      topL = '<span class="jb-tv" style="background:rgba(14,165,233,.32);border-color:#38bdf8;color:#e0f2fe">🕒 ' + esc(sp.toUpperCase()) + ' · ' + esc(tbd ? 'TBD' : (diff > 60000 ? ('IN ' + cdStr) : 'SOON')) + '</span>';
       centerHTML = '<div class="jb-q4-upnext">'
-        + '<span class="u-k">UP NEXT · ' + esc(FB_SPORTS.has(sp) ? 'KICKOFF' : (sp === 'nhl' ? 'PUCK DROP' : (sp === 'mlb' ? 'FIRST PITCH' : 'TIPOFF'))) + '</span>'
-        + '<span class="u-t">' + esc(cdStr) + '</span>'
+        + '<span class="u-k">UP NEXT · ' + esc(tbd ? 'TIME TBD' : (FB_SPORTS.has(sp) ? 'KICKOFF' : (sp === 'nhl' ? 'PUCK DROP' : (sp === 'mlb' ? 'FIRST PITCH' : 'TIPOFF')))) + '</span>'
+        + '<span class="u-t">' + esc(tbd ? 'TBD' : cdStr) + '</span>'
         + '<span class="u-m">' + esc(when + (g.spread ? ' · ' + g.spread : '')) + '</span>'
         + '</div>';
       story = '🕒 UP NEXT · ' + when + (od ? ' · ' + od : '') + (g.venue ? ' · ' + g.venue : '');
@@ -32052,7 +32760,9 @@ document.addEventListener('click', e => {
     const chHex = typeof klVibrantTeamHex === 'function' ? klVibrantTeamHex(H) : (typeof rtHex === 'function' ? rtHex(H.color) : '#c8920a');
     const caBg = hexRgba(caHex, opts.isRail ? 0.28 : 0.42);
     const chBg = hexRgba(chHex, opts.isRail ? 0.28 : 0.42);
-    const clk = g.detail || (g.period ? ('P' + g.period + (g.clock ? ' · ' + g.clock : '')) : (g.clock || 'LIVE'));
+    const clk = g.state === 'pre'
+      ? ((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (g.date instanceof Date ? g.date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : (g.detail || 'Upcoming')))
+      : (g.detail || (g.period ? ('P' + g.period + (g.clock ? ' · ' + g.clock : '')) : (g.clock || 'LIVE')));
     const hasFbPoss = possA || possH;
     const jbFinalBlocked = g.state === 'post' && !!(window.__jellybean && window.__jellybean.isSpoilerBlocked && window.__jellybean.isSpoilerBlocked(sp, key));
     const spRevealBtn = jbFinalBlocked ? '<button type="button" class="jb-spoiler-pill" data-jb-reveal="' + esc(key) + '">👁 Reveal</button>' : '';
@@ -32084,7 +32794,7 @@ document.addEventListener('click', e => {
     let statusBadge = '';
     if (rz) {
       const pNm = possA ? A.name : (possH ? H.name : '');
-      statusBadge = '<span class="jb-j5-status">★ RED ZONE' + (pNm ? ' · ' + esc(pNm) + ' BALL' : '') + ' ★</span>';
+      statusBadge = '<span class="jb-j5-status"><span class="jb-j5-st-full">★ RED ZONE' + (pNm ? ' · ' + esc(pNm) + ' BALL' : '') + ' ★</span><span class="jb-j5-st-short">★ RED ZONE ★</span></span>';
     } else if (crunch) {
       statusBadge = '<span class="jb-j5-status crunch">⚡ CRUNCH TIME</span>';
     } else if (it.imp && it.imp.label) {
@@ -32100,18 +32810,21 @@ document.addEventListener('click', e => {
     const ddTxt = FB_SPORTS.has(sp) ? String(g.sit?.dd || g.sit?.ddLong || '').trim() : '';
     const spotTxt = FB_SPORTS.has(sp) ? String(g.sit?.posTxt || '').trim() : '';
     const possNm = possA ? A.name : (possH ? H.name : '');
-    const centerSub = FB_SPORTS.has(sp) && (ddTxt || spotTxt)
+    const ddPill = FB_SPORTS.has(sp) && (ddTxt || spotTxt)
       ? '<span class="jb-j5-dd">🏈 ' + esc((possNm ? possNm + ' · ' : '') + (ddTxt || 'LIVE') + (spotTxt && ddTxt.indexOf(spotTxt) < 0 ? ' at ' + spotTxt : '')) + '</span>'
-      : (leaderPills(g, 2).length ? '<div class="jb-j5-chips">' + leaderPills(g, 2).join('') + '</div>' : '');
-
+      : '';
     const phoneTall = window.innerWidth <= 500 && window.innerHeight > window.innerWidth;
-    const stripHTML = jbSportStripHTML(it, phoneTall);
+    const centerSub = (phoneTall && ddPill)
+      ? ''
+      : (ddPill || (leaderPills(g, 2).length ? '<div class="jb-j5-chips">' + leaderPills(g, 2).join('') + '</div>' : ''));
+    const stripHTML = jbSportStripHTML(it, phoneTall, !!(opts && opts.isDual));
     const lsHTML = linescoreHTML(g, sp);
     const wpHTML = winProbHTML(it);
     const statsHTML = (lsHTML || wpHTML) ? ('<div class="jb-j5-stats">' + lsHTML + wpHTML + '</div>') : '';
 
+    const poJb = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(g, sp) : { chip: '' };
     const inner = '<div class="jb-j5-hdr">'
-      +   '<div class="jb-j5-hdr-l"><span class="jb-j5-live">● ' + esc(sp.toUpperCase() + ' · ' + clk) + '</span></div>'
+      +   '<div class="jb-j5-hdr-l"><span class="jb-j5-live">● ' + esc(sp.toUpperCase() + ' · ' + clk) + '</span>' + (poJb.chip ? '<span class="c2-playoff-chip">' + esc(poJb.chip) + '</span>' : '') + '</div>'
       +   statusBadge
       +   '<div class="jb-j5-hdr-r">' + spRevealBtn + pinChip + tvBadge(g) + '</div>'
       + '</div>'
@@ -32136,6 +32849,7 @@ document.addEventListener('click', e => {
       +     timeoutsHTML(g, sp, 1)
       +   '</div>'
       + '</div>'
+      + (phoneTall && ddPill ? '<div class="jb-j5-ddrow">' + ddPill + '</div>' : '')
       + stripHTML
       + statsHTML
       + jbCrawlHTML(it, opts.allLive);
@@ -32172,8 +32886,14 @@ document.addEventListener('click', e => {
     let center = '';
     if (feat) {
       const [A, H] = feat.g.teams;
+      const tbd = typeof klTimeUnknown === 'function' && klTimeUnknown(feat.g);
       const diff = feat.ts - now.getTime();
-      const when = new Date(feat.ts).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      const when = tbd
+        ? ((typeof dayText === 'function' ? dayText(feat.g.date).replace(/,/g, '') : '') + ' · TBD')
+        : new Date(feat.ts).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      const cd = tbd
+        ? ((typeof klDaysOnlyLabel === 'function' && klDaysOnlyLabel(feat.g)) || 'TBD')
+        : (diff > 0 ? fmtCountdown(diff) : 'STARTING SOON');
       center = '<div class="jb-un-feat">'
         + '<div class="jb-un-k">UP NEXT · ' + esc(feat.sp.toUpperCase()) + ' MARQUEE</div>'
         + '<div class="jb-un-match">'
@@ -32181,7 +32901,7 @@ document.addEventListener('click', e => {
         +   '<span style="color:#64748b;font-weight:900;font-size:clamp(16px,2vw,30px)">@</span>'
         +   '<span class="jb-un-side">' + teamLogoHTML(H, 120) + esc(H.full || H.name) + '</span>'
         + '</div>'
-        + '<div class="jb-un-cd">' + (diff > 0 ? fmtCountdown(diff) : 'STARTING SOON') + '</div>'
+        + '<div class="jb-un-cd">' + esc(cd) + '</div>'
         + '<div class="jb-un-meta"><span>' + esc(when) + '</span>' + tvBadge(feat.g) + '</div>'
         + simCta
         + '</div>';
@@ -32197,8 +32917,12 @@ document.addEventListener('click', e => {
     const row = rest.length
       ? '<div class="jb-un-row">' + rest.map(u => {
           const [A, H] = u.g.teams;
+          const tbd = typeof klTimeUnknown === 'function' && klTimeUnknown(u.g);
+          const cd = tbd
+            ? ('Time TBD · ' + ((typeof klDaysOnlyLabel === 'function' && klDaysOnlyLabel(u.g)) || 'TBD'))
+            : fmtCountdown(u.ts - now.getTime());
           return '<div class="jb-un-card"><b>' + esc(u.sp.toUpperCase() + ' · ' + (A.name || '') + ' @ ' + (H.name || '')) + '</b>'
-            + '<span><span>' + esc(fmtCountdown(u.ts - now.getTime())) + '</span>' + tvBadge(u.g) + '</span></div>';
+            + '<span><span>' + esc(cd) + '</span>' + tvBadge(u.g) + '</span></div>';
         }).join('') + '</div>'
       : '';
 
@@ -32310,7 +33034,7 @@ document.addEventListener('click', e => {
     const caBg = hexRgba(caHexC, 0.30);
     const chBg = hexRgba(chHexC, 0.30);
     const clk = g.state === 'pre'
-      ? (g.date instanceof Date ? g.date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : (g.detail || 'Upcoming'))
+      ? ((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (g.date instanceof Date ? g.date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : (g.detail || 'Upcoming')))
       : (g.detail || g.clock || 'LIVE');
     const rz = !!it.rz;
     const crunch = !!it.crunch;
@@ -32380,8 +33104,47 @@ document.addEventListener('click', e => {
     return out;
   }
 
+  let jbCrawlSavedTime = 0;
+  let jbCrawlHold = false;
+  function jbCrawlHeld(crawl) {
+    if (!crawl) return false;
+    return crawl.matches(':hover') || crawl === document.activeElement || crawl.contains(document.activeElement);
+  }
+  function jbCaptureCrawl() {
+    if (!root) return;
+    const crawl = root.querySelector('.jb-crawl');
+    const track = crawl && crawl.querySelector('.jb-crawl-track');
+    if (!track) return;
+    const anim = (typeof track.getAnimations === 'function') ? track.getAnimations()[0] : null;
+    if (anim && anim.currentTime != null && Number.isFinite(Number(anim.currentTime))) {
+      jbCrawlSavedTime = Number(anim.currentTime);
+    } else {
+      const delay = parseFloat(track.style.animationDelay);
+      if (Number.isFinite(delay)) jbCrawlSavedTime = Math.abs(delay);
+    }
+    jbCrawlHold = jbCrawlHeld(crawl) || !!(anim && anim.playState === 'paused');
+  }
+  function jbApplyCrawlTime(track) {
+    if (!track) return;
+    const anim = (typeof track.getAnimations === 'function') ? track.getAnimations()[0] : null;
+    if (anim && jbCrawlSavedTime != null) {
+      try { anim.currentTime = jbCrawlSavedTime; } catch {}
+    } else if (jbCrawlSavedTime != null) {
+      track.style.animationDelay = '-' + Math.max(0, jbCrawlSavedTime) + 'ms';
+    }
+    track.style.animationPlayState = jbCrawlHold ? 'paused' : '';
+  }
+  function jbRestoreCrawl() {
+    if (!root) return;
+    const track = root.querySelector('.jb-crawl-track');
+    if (!track) return;
+    jbApplyCrawlTime(track);
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => jbApplyCrawlTime(track));
+  }
+
   function renderJumbotron() {
     if (!S.open || !root) return;
+    jbCaptureCrawl();
     const _activeBefore = document.activeElement;
     const _focusSel = (_activeBefore && root.contains(_activeBefore) && _activeBefore !== root)
       ? (jbFocusSel(_activeBefore) || jbLastFocusSel)
@@ -32391,6 +33154,10 @@ document.addEventListener('click', e => {
     const availSports = jbAvailableSports(allLive);
     if (S.sportFilter !== 'all' && !availSports.includes(S.sportFilter)) S.sportFilter = 'all';
     const filteredLive = applyJbFilters(allLive, { applyRzScope: false });
+    if (S.mode === 'isolate' && S.isoLayout === 4 && !S.isoManual) {
+      const liveNow = filteredLive.filter(it => it.g && it.g.state === 'in').map(it => Object.assign({}, it, computeHeat(it))).sort((a, b) => (b.heat || 0) - (a.heat || 0));
+      if (liveNow.length) S.isoKeys = liveNow.slice(0, 4).map(x => x.key);
+    }
 
     const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
     const modeControls = S.mode === 'isolate'
@@ -32429,7 +33196,7 @@ document.addEventListener('click', e => {
     const isQuadWall = S.mode === 'isolate' && S.isoLayout === 4;
     const wallPills = '<div class="jb-seg jb-wall-seg" role="group" aria-label="Wall layout">'
       + '<button type="button" class="' + (isHeroRail ? 'on' : '') + '" data-jb-wall="hero-rail" title="Featured Hero spotlight + live rail"><span class="jb-rz-dot" aria-hidden="true"></span>Hero + Rail</button>'
-      + '<button type="button" class="' + (isQuadWall ? 'on' : '') + '" data-jb-wall="quad" title="4 live games in equal 2×2 broadcast tiles">Quad Wall (2×2)</button>'
+      + '<button type="button" class="' + (isQuadWall ? 'on' : '') + '" data-jb-wall="quad" title="4 live games in equal 2×2 broadcast tiles">Quad Wall</button>'
       + '<button type="button" class="' + (S.mode === 'isolate' && S.isoLayout !== 4 ? 'on' : '') + '" data-jb-mode="isolate" title="Custom 1/2/4/6/8 Isolate wall">Isolate</button>'
       + '</div>';
     const bar = '<div class="jb-bar-wrap"><div class="jb-bar" role="toolbar" aria-label="Jumbotron wall controls">'
@@ -32520,18 +33287,25 @@ document.addEventListener('click', e => {
       } else if (plan.layout === 'rz-dual') {
         plan.dual.forEach(x => shownKeys.add(x.key));
         stageHTML = '<div class="jb-grid rz-dual">' + plan.dual.map(x => tileHTML(x, { isDual: true, allLive })).join('') + '</div>';
-      } else if (plan.layout === 'iso-1') {
-        shownKeys.add(plan.hero.key);
-        stageHTML = '<div class="jb-grid iso-1">' + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive }) + '</div>';
       } else {
-        const wideRz = window.innerWidth >= 1360 && window.innerWidth > window.innerHeight;
-        const railSlice = plan.rail.slice(0, wideRz && plan.rail.length >= 4 ? 5 : 3);
-        shownKeys.add(plan.hero.key);
-        railSlice.forEach(x => shownKeys.add(x.key));
-        stageHTML = '<div class="jb-grid rz-hero">'
-          + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive })
-          + '<div class="jb-rail r-' + railSlice.length + '">' + railSlice.map(x => tileHTML(x, { isRail: true })).join('') + '</div>'
-          + '</div>';
+        // Football scope picks the hero from football, but the rail still shows every other live game already in cache.
+        const railPool = applyJbFilters(allLive, { applyRzScope: false })
+          .filter(it => it.key !== plan.hero.key)
+          .map(it => Object.assign({}, it, computeHeat(it)))
+          .sort((a, b) => (b.heat || 0) - (a.heat || 0));
+        if (!railPool.length) {
+          shownKeys.add(plan.hero.key);
+          stageHTML = '<div class="jb-grid iso-1">' + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive }) + '</div>';
+        } else {
+          const wideRz = window.innerWidth >= 1360 && window.innerWidth > window.innerHeight;
+          const railSlice = railPool.slice(0, wideRz && railPool.length >= 4 ? 5 : 3);
+          shownKeys.add(plan.hero.key);
+          railSlice.forEach(x => shownKeys.add(x.key));
+          stageHTML = '<div class="jb-grid rz-hero">'
+            + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive })
+            + '<div class="jb-rail r-' + railSlice.length + '">' + railSlice.map(x => tileHTML(x, { isRail: true })).join('') + '</div>'
+            + '</div>';
+        }
       }
     }
 
@@ -32546,6 +33320,7 @@ document.addEventListener('click', e => {
       + pickerHTML(filteredLive);
     // v2.9: sync Living Motion chips & FX synchronously so 4s timer re-renders never flicker
     try { if (window.__livingMotion && typeof window.__livingMotion.syncJumbotron === 'function') window.__livingMotion.syncJumbotron(Date.now()); } catch {}
+    jbRestoreCrawl();
     jbRestoreFocus(_focusSel);
   }
 
@@ -32574,6 +33349,16 @@ document.addEventListener('click', e => {
     ['pointermove', 'pointerdown', 'touchstart'].forEach(ev => {
       root.addEventListener(ev, wakeControls, { passive: true });
     });
+    const syncCrawlHold = () => {
+      const crawl = root.querySelector('.jb-crawl');
+      const track = crawl && crawl.querySelector('.jb-crawl-track');
+      jbCrawlHold = jbCrawlHeld(crawl);
+      if (track) track.style.animationPlayState = jbCrawlHold ? 'paused' : '';
+    };
+    root.addEventListener('focusin', syncCrawlHold);
+    root.addEventListener('focusout', () => setTimeout(syncCrawlHold, 0));
+    root.addEventListener('mouseover', syncCrawlHold);
+    root.addEventListener('mouseout', () => setTimeout(syncCrawlHold, 0));
 
     root.addEventListener('click', e => {
       const t = e.target;
@@ -32595,13 +33380,9 @@ document.addEventListener('click', e => {
         } else if (w === 'quad') {
           S.mode = 'isolate';
           S.isoLayout = 4;
+          S.isoManual = false;
           const pool = collectLiveGames().map(it => Object.assign({}, it, computeHeat(it))).sort((a, b) => b.heat - a.heat);
-          const valid = new Set(pool.map(it => it.key));
-          S.isoKeys = S.isoKeys.filter(k => valid.has(k));
-          for (const it of pool) {
-            if (S.isoKeys.length >= 4) break;
-            if (!S.isoKeys.includes(it.key)) S.isoKeys.push(it.key);
-          }
+          S.isoKeys = pool.slice(0, 4).map(it => it.key);
         }
         persist(); renderJumbotron(); return;
       }
@@ -32678,6 +33459,7 @@ document.addEventListener('click', e => {
       if (pk) {
         const k = pk.dataset.jbPickToggle;
         const cap = S.isoLayout === 8 ? 8 : 6;
+        S.isoManual = true;
         if (S.isoKeys.includes(k)) S.isoKeys = S.isoKeys.filter(x => x !== k);
         else {
           if (S.isoKeys.length >= cap) S.isoKeys.shift();
@@ -32796,8 +33578,20 @@ document.addEventListener('click', e => {
       } else if (S.mode === 'redzone' && S.rzScope === 'football' && FB_SPORTS.has(sp)) {
         if (live) { tier = 2; interval = 30000; }
         else if (soon) { tier = 2; interval = 90000; }
+      } else if (S.mode === 'redzone' && S.rzScope === 'football') {
+        // Same existing poller. Discover a sport once if prewarm has not cached it, then refresh live games for the rail.
+        const known = typeof SPORT_MEM !== 'undefined' && SPORT_MEM[sp] && SPORT_MEM[sp].updatedAt;
+        if (!known) { tier = 2; interval = 0; }
+        else if (live || soon) { tier = 2; interval = 60000; }
       } else if ((S.mode === 'redzone' && S.rzScope === 'all') || S.showTicker) {
         if (live || soon) { tier = 2; interval = 60000; }
+      }
+      // Quad Wall / Isolate can open before other sports finish loading. Discover each
+      // uncached team sport once through this same poller, then refresh live games.
+      if (!tier && S.open) {
+        const known = typeof SPORT_MEM !== 'undefined' && SPORT_MEM[sp] && SPORT_MEM[sp].updatedAt;
+        if (!known) { tier = 2; interval = 0; }
+        else if (S.mode === 'isolate' && (live || soon)) { tier = 2; interval = 60000; }
       }
       if (!tier) continue;
       const last = lastJbFetchAt[sp] || 0;
@@ -32858,7 +33652,8 @@ document.addEventListener('click', e => {
     'data-jb-spfilter', 'data-jb-stfilter', 'data-jb-pin', 'data-jb-focus',
     'data-jb-pick-toggle', 'data-jb-key', 'data-jb-reveal',
     'data-jb-bar-clean', 'data-jb-ticker', 'data-jb-fs', 'data-jb-exit',
-    'data-jb-autoswitch', 'data-jb-unpin', 'data-jb-picker-toggle', 'data-jb-picker-close'
+    'data-jb-autoswitch', 'data-jb-unpin', 'data-jb-picker-toggle', 'data-jb-picker-close',
+    'data-jb-crawl'
   ];
   function jbFocusSel(el) {
     if (!el || !el.getAttribute) return '';
@@ -32933,6 +33728,8 @@ document.addEventListener('click', e => {
         : ($('jb-dock-btn') || null));
     S.open = true;
     S.pickerOpen = false;
+    jbCrawlSavedTime = 0;
+    jbCrawlHold = false;
     root.hidden = false;
     root.classList.add('open');
     window.__jbWakeActive = true;
@@ -36861,7 +37658,7 @@ document.addEventListener('click', e => {
     const wrap = document.createElement('span');
     wrap.id = 'kl-prev-wrap';
     wrap.className = 'kl-prev-wrap';
-    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11.2 · Key Lime · KL-JUMBO-B</span>';
+    wrap.innerHTML = '<span class="kl-prev-badge" title="Preview draft — auto-strips cleanly for live push">v2.11.2 · Key Lime · KL-JUMBO-B-fix1</span>';
     row.appendChild(wrap);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
@@ -37031,7 +37828,13 @@ document.addEventListener('click', e => {
     if (!g || !Array.isArray(g.teams) || g.teams.length < 2) return '';
     const lsHTML = (typeof dpLineScore === 'function') ? dpLineScore(g) : '';
     const mpHTML = (typeof marketPulseHTML === 'function') ? marketPulseHTML(g, sp) : '';
-    const leadersFlat = (Array.isArray(g.leaders) ? g.leaders.flat() : []).filter(l => l && l.who).slice(0, 4);
+    const leadersFlat = [];
+    (Array.isArray(g.leaders) ? g.leaders : []).forEach((arr, i) => {
+      const tm = (g.teams && g.teams[i]) || {};
+      (Array.isArray(arr) ? arr : []).forEach(l => {
+        if (l && l.who && leadersFlat.length < 4) leadersFlat.push(Object.assign({}, l, { teamAbbr: l.team || tm.name || '', teamLogo: l.logo || tm.logo || '', teamColor: l.color || tm.color || '' }));
+      });
+    });
 
     let out = '<div class="kl-dp-snap">';
     if (lsHTML) {
@@ -37041,8 +37844,14 @@ document.addEventListener('click', e => {
       out += '<div class="kl-dp-card kl-dp-odds-card' + (!leadersFlat.length ? ' full' : '') + '"><h5>Win Probability &amp; Odds</h5>' + mpHTML + '</div>';
     }
     if (leadersFlat.length) {
-      out += '<div class="kl-dp-card' + (!mpHTML ? ' full' : '') + '"><h5>Game Leaders</h5><div class="kl-dp-leaders">'
-        + leadersFlat.map(l => '<div class="kl-dp-ld-row"><span><b>' + esc(l.who) + '</b> <small>' + esc(l.cat || '') + '</small></span><strong>' + esc(l.val || '') + '</strong></div>').join('')
+      const ldTitle = g.state === 'pre' ? 'Season leaders' : 'Game leaders';
+      out += '<div class="kl-dp-card' + (!mpHTML ? ' full' : '') + '"><h5>' + ldTitle + '</h5><div class="kl-dp-leaders">'
+        + leadersFlat.map(l => {
+            const rawCol = String(l.teamColor || '').replace(/^#/, '');
+            const col = /^[0-9a-f]{6}$/i.test(rawCol) ? ('#' + rawCol) : '#64748b';
+            const logo = l.teamLogo ? '<img src="' + esc(typeof espnImg === 'function' ? espnImg(l.teamLogo, 32) : l.teamLogo) + '" alt="" onerror="this.style.display=\'none\'">' : '';
+            return '<div class="kl-dp-ld-row" style="--ld-c:' + esc(col) + '"><span class="kl-dp-ld-team">' + logo + '<b>' + esc(l.who) + '</b> <small>' + esc((l.teamAbbr ? l.teamAbbr + ' · ' : '') + (l.cat || '')) + '</small></span><strong>' + esc(l.val || '') + '</strong></div>';
+          }).join('')
         + '</div></div>';
     }
     out += '</div>';
@@ -37833,10 +38642,12 @@ document.addEventListener('click', e => {
   }
 
   function compareUpcomingItems(a, b) {
-    // Reuse exact KL-UP-B compareUpcomingGames ranking (zero second ranking system!)
-    if (typeof compareUpcomingGames === 'function') {
-      const ga = a.g._laSport === a.sp ? a.g : { ...a.g, _laSport: a.sp };
-      const gb = b.g._laSport === b.sp ? b.g : { ...b.g, _laSport: b.sp };
+    const ga = a.g._laSport === a.sp ? a.g : { ...a.g, _laSport: a.sp };
+    const gb = b.g._laSport === b.sp ? b.g : { ...b.g, _laSport: b.sp };
+    if (typeof compareFeaturedUpcoming === 'function') {
+      const c = compareFeaturedUpcoming(ga, gb, a.sp);
+      if (c !== 0) return c;
+    } else if (typeof compareUpcomingGames === 'function') {
       const c = compareUpcomingGames(ga, gb, a.sp);
       if (c !== 0) return c;
     }
@@ -37893,6 +38704,10 @@ document.addEventListener('click', e => {
     live.sort((a, b) => compareLiveItems(a, b, bestId));
     upcoming.sort(compareUpcomingItems);
     finals.sort((a, b) => compareFinalItems(a, b, activeSp));
+    const upcomingChrono = upcoming.slice().sort((a, b) => {
+      if (typeof compareUpcomingChronoThenImportance === 'function') return compareUpcomingChronoThenImportance(a.g, b.g, a.sp);
+      return (a.g.date?.getTime?.() || 0) - (b.g.date?.getTime?.() || 0);
+    });
 
     const wideScreen = window.matchMedia ? window.matchMedia('(min-width: 1400px)').matches : ((window.innerWidth || 1024) >= 1400);
     const maxRight = wideScreen ? 4 : 3;
@@ -37908,16 +38723,20 @@ document.addEventListener('click', e => {
       mode = 'live';
       featured = live[0];
       usedKeys.add(featured.key);
+      const featTeams = new Set(typeof klTeamKeys === 'function' ? klTeamKeys(featured.g) : []);
 
       // Right side: remaining live games grouped by sport (up to maxRight)
       for (const it of live.slice(1)) {
         if (rightItems.length >= maxRight) break;
+        const keys = typeof klTeamKeys === 'function' ? klTeamKeys(it.g) : [];
+        if (keys.some(k => featTeams.has(k))) continue;
         rightItems.push(it);
         usedKeys.add(it.key);
+        keys.forEach(k => featTeams.add(k));
       }
       // If only 1 live game exists total, fill Right with top upcoming/finals so there's zero dead space!
       if (!rightItems.length) {
-        const fillers = [...upcoming, ...finals];
+        const fillers = [...upcomingChrono, ...finals];
         for (const it of fillers) {
           if (rightItems.length >= Math.min(2, maxRight)) break;
           if (usedKeys.has(it.key)) continue;
@@ -37927,7 +38746,7 @@ document.addEventListener('click', e => {
       }
       // Bottom rail: mix recent finals & top upcoming (balanced 1:1 where available, filling up to maxRail)
       const remFinals = finals.filter(it => !usedKeys.has(it.key));
-      const remUp = upcoming.filter(it => !usedKeys.has(it.key));
+      const remUp = upcomingChrono.filter(it => !usedKeys.has(it.key));
       let fi = 0, ui = 0;
       while (railItems.length < maxRail && (fi < remFinals.length || ui < remUp.length)) {
         if (fi < remFinals.length) { railItems.push(remFinals[fi++]); usedKeys.add(railItems[railItems.length - 1].key); }
@@ -37940,17 +38759,21 @@ document.addEventListener('click', e => {
       if (!primary.length) return null;
       featured = primary[0];
       usedKeys.add(featured.key);
+      const featTeamsUp = new Set(typeof klTeamKeys === 'function' ? klTeamKeys(featured.g) : []);
 
       // Right side: next top upcoming games (or finals if upcoming ran out)
-      const rightPool = [...upcoming.filter(it => !usedKeys.has(it.key)), ...finals.filter(it => !usedKeys.has(it.key))];
+      const rightPool = [...upcomingChrono.filter(it => !usedKeys.has(it.key)), ...finals.filter(it => !usedKeys.has(it.key))];
       for (const it of rightPool) {
         if (rightItems.length >= maxRight) break;
+        const keys = typeof klTeamKeys === 'function' ? klTeamKeys(it.g) : [];
+        if (it.g.state === 'pre' && keys.some(k => featTeamsUp.has(k))) continue;
         rightItems.push(it);
         usedKeys.add(it.key);
+        keys.forEach(k => featTeamsUp.add(k));
       }
       // Bottom rail: prefer finals first so both finals & upcoming shine, then remaining upcoming
       const remFinals = finals.filter(it => !usedKeys.has(it.key));
-      const remUp = upcoming.filter(it => !usedKeys.has(it.key));
+      const remUp = upcomingChrono.filter(it => !usedKeys.has(it.key));
       let fi = 0, ui = 0;
       while (railItems.length < maxRail && (fi < remFinals.length || ui < remUp.length)) {
         if (fi < remFinals.length) { railItems.push(remFinals[fi++]); usedKeys.add(railItems[railItems.length - 1].key); }
@@ -38023,7 +38846,7 @@ document.addEventListener('click', e => {
     const p = +g.period || 0;
     const clk = String(g.clock || '').trim();
     if (g.state === 'post') return 'FINAL';
-    if (g.state === 'pre') return typeof clockText === 'function' ? clockText(g.date) : (g.detail || 'UPCOMING');
+    if (g.state === 'pre') return (typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (typeof clockText === 'function' ? clockText(g.date) : (g.detail || 'UPCOMING'));
     if (sp === 'mlb') return g.detail || ('Inn ' + (p || 1));
     const pTag = sp === 'nhl'
       ? (p > 3 ? (p === 4 ? 'OT' : 'SO') : 'P' + Math.max(1, p))
@@ -38043,6 +38866,13 @@ document.addEventListener('click', e => {
     if (g.spread) parts.push(String(g.spread).replace(/-/g, '−'));
     if (g.total) parts.push('O/U ' + g.total);
     return parts.join(' · ');
+  }
+
+  function d3PostseasonChip(g, sp) {
+    const po = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(g, sp) : null;
+    if (!po || !po.chip) return '';
+    const cls = po.kind === 'fcs' ? 'c2-fcs-chip' : (po.kind === 'bowl' ? 'c2-bowl-chip' : 'c2-playoff-chip');
+    return '<span class="' + cls + '">' + esc(po.chip) + '</span>';
   }
 
   function countdownLabel(d) {
@@ -38122,6 +38952,9 @@ document.addEventListener('click', e => {
       }
     }
     if (g.state === 'pre') {
+      if (typeof klTimeUnknown === 'function' && klTimeUnknown(g)) {
+        return { isFb: false, text: (typeof klDaysOnlyLabel === 'function' ? ('Time TBD · ' + klDaysOnlyLabel(g)) : 'Time TBD'), right: wx || (g.venue ? '' : ''), pct: 50 };
+      }
       const cd = countdownLabel(g.date);
       return { isFb: false, text: cd || (g.venue || 'Upcoming'), right: wx || (g.venue ? '' : ''), pct: 50 };
     }
@@ -38244,7 +39077,7 @@ document.addEventListener('click', e => {
 
     const statusBadge = isLive
       ? '<span class="d3-live"><i class="d3-live-dot" aria-hidden="true"></i>' + esc(spLbl + ' · ' + livePeriodClock(g, sp)) + '</span>'
-      : '<span class="d3-live ' + (isPre ? 'is-up' : 'is-final') + '">' + esc(spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'UPCOMING') : 'FINAL')) + '</span>';
+      : '<span class="d3-live ' + (isPre ? 'is-up' : 'is-final') + '">' + esc(spLbl + ' · ' + (isPre ? ((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (typeof clockText === 'function' ? clockText(g.date) : 'UPCOMING')) : 'FINAL')) + '</span>';
 
     const metaChips = [
       tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '',
@@ -38253,8 +39086,8 @@ document.addEventListener('click', e => {
 
     // Center score or start time
     const centerMain = isPre
-      ? '<div class="d3-b2score is-time">' + esc(typeof clockText === 'function' ? clockText(g.date) : (g.detail || 'TBD')) + '</div>'
-        + '<div class="d3-b2clock">' + esc(countdownLabel(g.date) || (typeof dayName === 'function' ? dayName(g.date) : 'Upcoming')) + '</div>'
+      ? '<div class="d3-b2score is-time">' + esc((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (typeof clockText === 'function' ? clockText(g.date) : (g.detail || 'TBD'))) + '</div>'
+        + '<div class="d3-b2clock">' + esc(((typeof klTimeUnknown === 'function' && klTimeUnknown(g) && typeof klDaysOnlyLabel === 'function') ? klDaysOnlyLabel(g) : countdownLabel(g.date)) || (typeof dayName === 'function' ? dayName(g.date) : 'Upcoming')) + '</div>'
       : '<div class="d3-b2score' + (spHidden ? ' jb-spoiler-blur' : '') + '">'
         + '<span class="d3-sc-num' + (hLead ? ' dim' : (aLead ? ' lead' : '')) + '">' + esc(sa) + '</span>'
         + '<i>–</i>'
@@ -38275,7 +39108,7 @@ document.addEventListener('click', e => {
       const pl = periodLabels(g, sp);
       if (pl.showPeriods && pl.cols.length) {
         const cols = pl.cols.length > 6 ? pl.cols.slice(-5) : pl.cols;
-        const gridCols = 'minmax(48px, auto) repeat(' + cols.length + ', minmax(0, 1fr)) minmax(42px, auto)';
+        const gridCols = 'minmax(52px, max-content) repeat(' + cols.length + ', minmax(0, 1fr)) minmax(42px, auto)';
         linesCluster = '<div class="d3-lines" style="grid-template-columns:' + gridCols + '">'
           + '<div class="d3-lh"></div>'
           + cols.map(c => '<div class="d3-lh' + (c.cur ? ' d3-cur' : '') + '">' + esc(c.lbl) + '</div>').join('')
@@ -38313,7 +39146,7 @@ document.addEventListener('click', e => {
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
       + jumboHTML
-      + '<div class="d3-tmeta">' + statusBadge + '<div class="d3-meta-r">' + metaChips + '</div></div>'
+      + '<div class="d3-tmeta">' + statusBadge + '<div class="d3-meta-r">' + d3PostseasonChip(g, sp) + metaChips + '</div></div>'
       + '<div class="d3-fcluster">'
       +   '<div class="d3-b2cluster">'
       +     '<div class="d3-b2team">' + logoHTML(A) + '<b>' + esc(A.nick || A.name) + (favA ? '<span class="d3-star">★</span>' : '') + '</b><small>' + esc([A.name, A.record || A.rec].filter(Boolean).join(' · ')) + '</small></div>'
@@ -38323,6 +39156,7 @@ document.addEventListener('click', e => {
       +   subCluster
       + '</div>'
       + sitHTML
+      + ((sit.isFb && isLive && g.sit && g.sit.play) ? '<div class="d3-f1-play">' + esc(g.sit.play) + '</div>' : '')
       + '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b><div class="d3-rr"><span>' + esc(rsn.proof) + '</span>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div></div>'
       + leadersHTML
       + '</article>';
@@ -38352,7 +39186,7 @@ document.addEventListener('click', e => {
 
     const statusBadge = isLive
       ? '<span class="d3-live"><i class="d3-live-dot" aria-hidden="true"></i>' + esc(spLbl + ' · ' + livePeriodClock(g, sp)) + '</span>'
-      : '<span class="d3-live ' + (isPre ? 'is-up' : 'is-final') + '">' + esc(spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'UPCOMING') : 'FINAL')) + '</span>';
+      : '<span class="d3-live ' + (isPre ? 'is-up' : 'is-final') + '">' + esc(spLbl + ' · ' + (isPre ? ((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (typeof clockText === 'function' ? clockText(g.date) : 'UPCOMING')) : 'FINAL')) + '</span>';
 
     // Integrated Score + Period Panel (Mockup fix: headers 100% inside, 2nd team & total NEVER cut off!)
     let qtableHTML = '';
@@ -38416,10 +39250,11 @@ document.addEventListener('click', e => {
       + (spHidden ? ' data-jb-spoiler-reveal="' + esc(item.key) + '"' : '')
       + ' style="--a:' + colA + ';--h:' + colH + '" aria-label="' + esc((A.nick || A.name) + ' at ' + (H.nick || H.name)) + '">'
       + jumboHTML
-      + '<div class="d3-tmeta">' + statusBadge + (tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '') + '</div>'
+      + '<div class="d3-tmeta">' + statusBadge + d3PostseasonChip(g, sp) + (tv ? '<span class="d3-chip" title="' + esc(tvTitle) + '">' + esc(tv) + '</span>' : '') + '</div>'
       + qtableHTML
       + wpCardHTML
       + sitHTML
+      + ((sit.isFb && isLive && g.sit && g.sit.play) ? '<div class="d3-f1-play">' + esc(g.sit.play) + '</div>' : '')
       + subMetaHTML
       + '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div>'
       + '</article>';
@@ -38446,9 +39281,9 @@ document.addEventListener('click', e => {
     const leaders = topLeadersChips(g, 1);
 
     const matchupTxt = (A.nick || A.name) + ' at ' + (H.nick || H.name);
-    const topL = spLbl + ' · ' + (isPre ? (typeof clockText === 'function' ? clockText(g.date) : 'Upcoming') : 'Final');
+    const topL = spLbl + ' · ' + (isPre ? ((typeof klTimeUnknown === 'function' && klTimeUnknown(g)) ? 'TBD' : (typeof clockText === 'function' ? clockText(g.date) : 'Upcoming')) : 'Final');
     const topR = [tv, wx].filter(Boolean).join(' · ');
-    const preBot = [countdownLabel(g.date), wc ? 'Win chances' : ''].filter(Boolean).join(' · ');
+    const preBot = [((typeof klTimeUnknown === 'function' && klTimeUnknown(g) && typeof klDaysOnlyLabel === 'function') ? klDaysOnlyLabel(g) : countdownLabel(g.date)), wc ? 'Win chances' : ''].filter(Boolean).join(' · ');
     const botL = isPre
       ? (preBot || g.venue || matchupTxt)
       : (spHidden
@@ -38468,7 +39303,7 @@ document.addEventListener('click', e => {
       +   '<div class="d3-rsrow">' + logoHTML(H) + '<b>' + esc(H.name) + '</b><small>' + esc(H.record || H.rec || '') + '</small><strong class="' + (hDim ? 'dim' : '') + (spHidden ? ' jb-spoiler-blur' : '') + '">' + esc(vH) + '</strong></div>'
       + '</div>'
       + '<div class="d3-railinfo">'
-      +   '<div class="d3-bottommeta"><span>' + esc(topL) + '</span>' + (topR ? '<span title="' + esc(g.tvRaw || g.tv || '') + '">' + esc(topR) + '</span>' : '') + '</div>'
+      +   '<div class="d3-bottommeta"><span>' + esc(topL) + '</span>' + d3PostseasonChip(g, sp) + (topR ? '<span title="' + esc(g.tvRaw || g.tv || '') + '">' + esc(topR) + '</span>' : '') + '</div>'
       +   '<div class="d3-reason"><b>' + esc(rsn.headline) + '</b><span>' + esc(proofTxt) + '</span></div>'
       +   '<div class="d3-bottommeta"><span>' + esc(botL) + '</span>' + (od ? '<span class="d3-odds">' + esc(od) + '</span>' : '') + '</div>'
       + '</div>'

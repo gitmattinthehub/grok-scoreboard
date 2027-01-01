@@ -1,8 +1,8 @@
 # Changelog
 
-## v2.11.2 · Key Lime (2026-12-31)
+## v2.11.2 · Key Lime (2027-01-01)
 
-- **Jumbotron Stadium LED (`J5`), Quad Wall Bold Split (`Q4`) & Card Drive Bar (`F1`):** Upgraded Jumbotron Hero to the J5 Stadium LED frame (circular team/gold bulb bezel, crisp vector 7-segment LED digits with `<400px` solid digital fallback, rich team-color floodlight halves, sport-specific live strips for football/NBA/NHL/MLB, box score + win probability inside the LED frame, hover/focus-pausing play-by-play crawl, fixed vivid right-rail cards, always-visible `>=44px` `✕ Close [Esc]` button, backdrop click & TV-remote Back close, taller phone-portrait field with zero dead gap, and dead-on centered 10-yard lines). Upgraded Quad Wall (2×2) to Q4 Bold Split with real ESPN team logo watermarks and automatic Up Next / Recent Final auto-fill when fewer than 4 games are live. Upgraded every live football card (mobile & desktop D3) to the true 120-yard F1 drive bar with single-line header chips, legible dimmed colliding yard numbers, yellow first-down line, legend, and 2-line play text. Bumped PWA cache key to `scoreboard-pwa-v2.11.2`.
+- **Jumbotron / Quad Wall / F1 review fixes + phone board fixes (`KL-JUMBO-B-fix1`):** Unclipped the F1 card drive bar, wrapped football play text to two lines, filled the J5 phone-portrait field, kept `✕ Close` on-screen, stopped logo/score overlap, preserved crawl position across re-renders, and let Quad Wall pick up live games as they load. Phone C2 cards now fit kickoff times, rank CFP games above regular bowls, show TBD instead of fake midnights, keep time windows chronological, label playoff games, tighten card spacing, add team color wash, and fix Game Leaders / streak / milestone text. Featured and bubbled games prefer live and today, with one appearance per team up top. Cache key bumped to `scoreboard-pwa-v2.11.2`.
 
 ## v2.11.1 · Key Lime (2026-12-31)
 
