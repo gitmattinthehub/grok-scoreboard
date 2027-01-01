@@ -17,4 +17,14 @@ Render 5 static mockups (same real data as above, Color Mix B dark, team-color r
 - **J5 Bold stadium:** an actual stadium-jumbotron frame (LED-style dot matrix or bulb border), giant score, play-by-play ticker crawling along the bottom.
 Each must also show the fixed NFL second card (no empty tall body; team rows sized normally). Keep it readable from a couch on the 75-inch TV.
 
-List them under "Options for Matt" in PROGRESS.md with one line each and your recommendation. Final commit: `[DROP] KL-JUMBO-OPT`. Keep it lean: static mockups only, no build.
+## Also (Matt, 8:27 PM)
+**Easy exit on PC.** Matt couldn't find an easy way to leave the Jumbotron on PC. Every J option must show a large, always-visible close button (top-right, at least 44 px, high contrast, with a "Close" / Esc label on desktop and TV). In the build this will also close on Escape, on a click outside the content, and on the TV remote Back key, then return focus to the card that opened it. Show the close button in the mockups.
+
+**Quad Wall can be more full.** Render 4 Quad Wall options at desktop 1280x800 and TV 1920x1080 (Q1-desk.png, Q1-tv.png, etc.) with 4 live games (use real-looking data across CFB/NFL/NBA/NHL):
+- **Q1 Keep as-is.**
+- **Q2 Scale-to-fill:** each quadrant's score and logos size to the quadrant, with no dead space.
+- **Q3 Story quadrants:** a big score plus a mini field, court, or rink strip and a one-line story in each quadrant.
+- **Q4 Bold:** an edge-to-edge team-color split per quadrant with giant logo watermarks and huge scores.
+Each quad option also needs the same easy close button.
+
+List them under "Options for Matt" in PROGRESS.md with one line each and your recommendation. Final commit: `[DROP] KL-JUMBO-OPT` (covers both the J and Q options). Keep it lean: static mockups only, no build.
