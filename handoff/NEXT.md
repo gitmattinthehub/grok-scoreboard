@@ -20,6 +20,8 @@ Each must also show the fixed NFL second card (no empty tall body; team rows siz
 ## Also (Matt, 8:27 PM)
 **Easy exit on PC.** Matt couldn't find an easy way to leave the Jumbotron on PC. Every J option must show a large, always-visible close button (top-right, at least 44 px, high contrast, with a "Close" / Esc label on desktop and TV). In the build this will also close on Escape, on a click outside the content, and on the TV remote Back key, then return focus to the card that opened it. Show the close button in the mockups.
 
+**Football field labels (Matt, 8:28 PM: "label the football graphic lines better").** The field/drive bar only labels 20, 50 and 20, so it's hard to read. In every J option (and the Q3 mini field), label every 10-yard line (10 20 30 40 50 40 30 20 10) with readable numbers, put team abbreviations in the end zones, add a clear line-of-scrimmage marker (ball icon) and a yellow first-down line labeled with the down and distance (for example "3rd & Goal" or "1st & 10"), and make the possession direction arrow obvious. It must stay readable at phone size (shrink to 20/50/20 labels only below about 360 px wide if needed).
+
 **Quad Wall can be more full.** Render 4 Quad Wall options at desktop 1280x800 and TV 1920x1080 (Q1-desk.png, Q1-tv.png, etc.) with 4 live games (use real-looking data across CFB/NFL/NBA/NHL):
 - **Q1 Keep as-is.**
 - **Q2 Scale-to-fill:** each quadrant's score and logos size to the quadrant, with no dead space.
