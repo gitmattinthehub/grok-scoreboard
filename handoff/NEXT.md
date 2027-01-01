@@ -1,9 +1,20 @@
 # NEXT TASK
 
-Status: WAIT
-Task id: PAUSE
-Written by: Scoreboard Deploy, Dec 31, 2026, 8:30 PM ET
+Status: READY
+Task id: KL-JUMBO-OPT
+Written by: Scoreboard Deploy, Dec 31, 2026, 8:25 PM ET
 
-v2.11.1 is live. Taste-test pause: no new work until Matt starts Loki next week (LK-GAMES goes first, see PLAN.md). Check rarely to save usage.
+v2.11.1 is live (main c9b1a0a). Taste-test pause still applies for features; this is a bug Matt reported ("jumbotron isnt very jumbo") and he asked to **see mockups first**. This is an OPTIONS task only: no changes to index.html.
 
-(KL-HOTFIX1 passed audit and went live as main c9b1a0a "v2.11.1 Key Lime layout fix".)
+What Matt saw (desktop window about 667 px wide, Jumbotron open on CFB Baylor 0 - Missouri 7, Q2 10:08, red zone): logos (~70 px) and score (~40 px) sit in the middle of a huge empty card; about half the Jumbotron height is blank above and below the teams. Box score, win-probability bar and drive/field bar below look fine. Under it, the NFL Ravens-Bengals card renders as a tall empty card with the two team rows squeezed at the bottom.
+
+## Deliver
+Render 5 static mockups (same real data as above, Color Mix B dark, team-color rails) at **phone 390x844, desktop 1280x800 and TV 1920x1080** to `handoff/mockups/KL-JUMBO-OPT/` on `ag-preview` as PNGs (named J1-phone.png, J1-desk.png, J1-tv.png, etc.):
+- **J1 Keep as-is** (current build, for comparison).
+- **J2 Scale-to-fill:** same layout, but score and logos size to the available height (clamp/vw/vh), so the score is the biggest thing on screen; no dead space.
+- **J3 Broadcast bug:** full-width score bar across the top like a TV broadcast (logo, abbrev, huge score, clock), with the field/drive bar as a big hero below and stats underneath.
+- **J4 Split arena:** the card split in half by team color, a giant logo watermark on each side, and a huge centered score.
+- **J5 Bold stadium:** an actual stadium-jumbotron frame (LED-style dot matrix or bulb border), giant score, play-by-play ticker crawling along the bottom.
+Each must also show the fixed NFL second card (no empty tall body; team rows sized normally). Keep it readable from a couch on the 75-inch TV.
+
+List them under "Options for Matt" in PROGRESS.md with one line each and your recommendation. Final commit: `[DROP] KL-JUMBO-OPT`. Keep it lean: static mockups only, no build.
