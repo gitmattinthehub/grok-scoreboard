@@ -14349,8 +14349,16 @@ body.compact .f1-legend { display: none; }
   display: flex;
   align-items: center;
   gap: 5px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   max-width: 100%;
+}
+#jb-root .jb-q4-top .c2-playoff-chip,
+#jb-root .jb-q4-top .c2-bowl-chip,
+#jb-root .jb-q4-top .c2-fcs-chip,
+#jb-root .jb-un-feat .c2-playoff-chip,
+#jb-root .jb-un-feat .c2-bowl-chip,
+#jb-root .jb-un-feat .c2-fcs-chip {
+  font-size: 11px;
 }
 #jb-root .jb-q4-tm {
   position: relative;
@@ -32647,6 +32655,13 @@ document.addEventListener('click', e => {
       + '</div>';
   }
 
+  function jbPostseasonChipHTML(g, sp) {
+    const po = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(g, sp) : null;
+    if (!po || !po.chip) return '';
+    const cls = po.kind === 'fcs' ? 'c2-fcs-chip' : (po.kind === 'bowl' ? 'c2-bowl-chip' : 'c2-playoff-chip');
+    return '<span class="' + cls + '">' + esc(po.chip) + '</span>';
+  }
+
   function q4WatermarkHTML(t) {
     const src = t?.logo ? (typeof espnImg === 'function' ? espnImg(t.logo, 320) : t.logo) : '';
     const ab = String(t?.name || '?').slice(0, 3).toUpperCase();
@@ -32733,7 +32748,7 @@ document.addEventListener('click', e => {
       + '<div class="jb-q4-split">'
       +   '<div class="jb-q4-half l">'
       +     q4WatermarkHTML(A)
-      +     '<div class="jb-q4-top">' + topL + '</div>'
+      +     '<div class="jb-q4-top">' + topL + jbPostseasonChipHTML(g, sp) + '</div>'
       +     '<div class="jb-q4-tm"><b>' + esc((A.nick || A.full || A.name || '').toUpperCase()) + (possA ? ' ●' : '') + '</b>' + (A.record ? '<small>' + esc(A.record) + '</small>' : '') + '</div>'
       +   '</div>'
       +   '<div class="jb-q4-half r">'
@@ -32822,9 +32837,8 @@ document.addEventListener('click', e => {
     const wpHTML = winProbHTML(it);
     const statsHTML = (lsHTML || wpHTML) ? ('<div class="jb-j5-stats">' + lsHTML + wpHTML + '</div>') : '';
 
-    const poJb = typeof klPostseasonInfo === 'function' ? klPostseasonInfo(g, sp) : { chip: '' };
     const inner = '<div class="jb-j5-hdr">'
-      +   '<div class="jb-j5-hdr-l"><span class="jb-j5-live">● ' + esc(sp.toUpperCase() + ' · ' + clk) + '</span>' + (poJb.chip ? '<span class="c2-playoff-chip">' + esc(poJb.chip) + '</span>' : '') + '</div>'
+      +   '<div class="jb-j5-hdr-l"><span class="jb-j5-live">● ' + esc(sp.toUpperCase() + ' · ' + clk) + '</span>' + jbPostseasonChipHTML(g, sp) + '</div>'
       +   statusBadge
       +   '<div class="jb-j5-hdr-r">' + spRevealBtn + pinChip + tvBadge(g) + '</div>'
       + '</div>'
@@ -32896,6 +32910,7 @@ document.addEventListener('click', e => {
         : (diff > 0 ? fmtCountdown(diff) : 'STARTING SOON');
       center = '<div class="jb-un-feat">'
         + '<div class="jb-un-k">UP NEXT · ' + esc(feat.sp.toUpperCase()) + ' MARQUEE</div>'
+        + jbPostseasonChipHTML(feat.g, feat.sp)
         + '<div class="jb-un-match">'
         +   '<span class="jb-un-side">' + teamLogoHTML(A, 120) + esc(A.full || A.name) + '</span>'
         +   '<span style="color:#64748b;font-weight:900;font-size:clamp(16px,2vw,30px)">@</span>'

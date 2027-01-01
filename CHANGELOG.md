@@ -2,7 +2,7 @@
 
 ## v2.11.2 · Key Lime (2027-01-01)
 
-- **Jumbotron / Quad Wall / F1 review fixes + phone board fixes (`KL-JUMBO-B-fix1`):** Unclipped the F1 card drive bar, wrapped football play text to two lines, filled the J5 phone-portrait field, kept `✕ Close` on-screen, stopped logo/score overlap, preserved crawl position across re-renders, and let Quad Wall pick up live games as they load. Phone C2 cards now fit kickoff times, rank CFP games above regular bowls, show TBD instead of fake midnights, keep time windows chronological, label playoff games, tighten card spacing, add team color wash, and fix Game Leaders / streak / milestone text. Featured and bubbled games prefer live and today, with one appearance per team up top. Cache key bumped to `scoreboard-pwa-v2.11.2`.
+- **Jumbotron / Quad Wall / F1 review fixes + phone board fixes (`KL-JUMBO-B-fix1`):** Unclipped the F1 card drive bar, wrapped football play text to two lines, filled the J5 phone-portrait field, kept `✕ Close` on-screen, stopped logo/score overlap, preserved crawl position across re-renders, and let Quad Wall pick up live games as they load. Phone C2 cards now fit kickoff times, rank CFP games above regular bowls, show TBD instead of fake midnights, keep time windows chronological, label playoff games on phone cards, D3, and Jumbotron, tighten card spacing, add team color wash, and fix Game Leaders / streak / milestone text. Featured and bubbled games prefer live and today, with one appearance per team up top. Cache key bumped to `scoreboard-pwa-v2.11.2`.
 
 ## v2.11.1 · Key Lime (2026-12-31)
 
