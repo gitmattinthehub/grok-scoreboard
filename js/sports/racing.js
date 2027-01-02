@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/sports/racing.js (racing)
+// LK-SPLIT v2.12.0: js/sports/racing.js (racing)
 
 // === racing ===
 (function racingV3Module() {

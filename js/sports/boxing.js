@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/sports/boxing.js (boxing)
+// LK-SPLIT v2.12.0: js/sports/boxing.js (boxing)
 
 // === boxing ===
 (function boxingModule() {

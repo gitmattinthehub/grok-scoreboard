@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/settings-notifs.js (notifications, settings-ui)
+// LK-SPLIT v2.12.0: js/ui/settings-notifs.js (notifications, settings-ui)
 
 // === notifications ===
 (function notificationsAndSentientModule() {

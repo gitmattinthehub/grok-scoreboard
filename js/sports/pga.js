@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/sports/pga.js (pga)
+// LK-SPLIT v2.12.0: js/sports/pga.js (pga)
 
 // === pga ===
 (function pgaModule() {
