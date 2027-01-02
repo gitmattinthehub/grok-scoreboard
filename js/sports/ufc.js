@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/sports/ufc.js (ufc)
+// LK-SPLIT v2.12.0: js/sports/ufc.js (ufc)
 
 // === ufc ===
 function smartStatePills(g,sp,sw,hot,upset,laD,momentBanner){

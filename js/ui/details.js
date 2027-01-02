@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/details.js (details)
+// LK-SPLIT v2.12.0: js/ui/details.js (details)
 
 // === details ===
 function dpLost(g,i){return rtLost(g,i)}
