@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/playoffs.js (playoffs)
+// LK-SPLIT v2.12.0: js/ui/playoffs.js (playoffs)
 
 // === playoffs ===
 let ppOpen=false;
@@ -137,7 +137,6 @@ function ppHTML(sp){
   return cards.join('')+'<div class="pp-note">ESPN standings'+(sp==='nhl'?' · top 3 per division + 2 wild cards':'')+'</div>';
 }
 let ppViewMode = 'seeds';
-let ppConfIdx = 0;
 function ppLivePillFor(abbr) {
   const g = (games || []).find(x => x.state === 'in' && x.teams?.some(t => t.name === abbr));
   if (!g) return '';
