@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/details-extras.js (brownie-v22, cheesecake, donut-scrubber)
+// LK-SPLIT v2.12.0: js/ui/details-extras.js (brownie-v22, cheesecake, donut-scrubber)
 
 // === brownie-v22 ===
 (function brownieV22() {

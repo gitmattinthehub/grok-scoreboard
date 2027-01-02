@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/livepulse.js (livepulse-v3)
+// LK-SPLIT v2.12.0: js/ui/livepulse.js (livepulse-v3)
 
 // === livepulse-v3 ===
 (function v3LivePulseModule() {

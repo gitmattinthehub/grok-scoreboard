@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/jumbotron.js (jumbotron, living-motion)
+// LK-SPLIT v2.12.0: js/ui/jumbotron.js (jumbotron, living-motion)
 
 // === jumbotron ===
 (function jumbotronModule() {

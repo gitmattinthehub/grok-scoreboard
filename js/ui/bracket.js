@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/bracket.js (bracket)
+// LK-SPLIT v2.12.0: js/ui/bracket.js (bracket)
 
 // === bracket ===
 let ebConfIdx = 0;
