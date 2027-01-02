@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT inline: clutch-kick (clutch-kick)
+// LK-SPLIT v2.12.0: games/clutch-kick.js (clutch-kick)
 
 // === clutch-kick ===
 (function initClutchKick() {

@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.12.0 · Loki: module split (no visible change) (2027-01-02)
+
+- **Module split (steps A–F):** Extracted the monolithic `index.html` (2,143,008 bytes) into 8 ordered CSS files (`css/01..08.css`), 24 classic `'use strict'` JS files (`js/data*.js`, `js/sports/*.js`, `js/ui/*.js`), `games/clutch-kick.js`, and `legal/about-legal.js`, reducing `index.html` to 38,895 bytes (-98.2%) with zero visible or behavioral change.
+- **Exact original execution order:** Re-cut all split JS files into contiguous slices so that concatenating all scripts in load order matches `main`'s exact 904-statement sequence (before dead-code removal) and preserves all 13 `POST_RENDER_HOOKS` in exact registration order.
+- **Dead code removed (21 verified unused declarations from map section 6):** `idbGet`, `SLIP_FMT`, `lastMeetingHTML`, `streaksHTML`, `ppConfIdx`, `weather`, `mlDecimal`, `fmtAm`, `legOdds`, `legResult`, `lineMoveHTML`, `ufcResultBox`, `HL_SERIES`, `hlYear`, `gameClockBarHTML`, `laScores`, `laPopKind`, `fieldMarkerHTML`, `winTugHTML`, `hudDDPillHTML`, `hudFirstDownHTML`.
+- **Service worker (`sw.js`):** Bumped `VERSION` to `scoreboard-pwa-v2.12.0`. Precaches all 42 app shell, CSS, JS, game, legal, manifest, and icon assets into the single versioned cache; fails install if any precache fetch fails (no silent skips); serves CSS/JS/games/legal cache-first from the same versioned cache while keeping network-first for pages and untouched cross-origin APIs; cleans old caches on activate. Verified v2.11.3 → v2.12.0 upgrade and full offline reload (8/8 sheets, 5,475/5,475 CSS rules).
+- **Lesson (C/D order & SW regex):** Grouping non-adjacent sections into one file during steps C and D preserved the declaration *set* and hook order, but silently changed statement execution order (e.g., moving `header-gestures` later into `chrome.js`). Always split along strictly contiguous section boundaries and assert *ordered* statement-sequence equality, not set equality. Also test offline SW reloads end-to-end — a template-escaped regex bug in `sw.js` passed `node --check` and online checks, and was caught immediately by the offline stylesheet rule-count assertion.
+
 ## v2.11.3 · Key Lime (2027-01-01)
 
 - **Quad Wall sport grouping and sport-tab filtering:** Each sport now stays together under its own label. A single-sport tab, including its featured games and Jumbotron, shows only that sport; mixed sports remain available in Live → All Live and Jumbotron's All filter. Cache key bumped to scoreboard-pwa-v2.11.3.
