@@ -13496,7 +13496,7 @@ html[data-kl-hide-pbp="1"] .d3-board .d3-sit { display: none !important; }
 @media (max-height: 820px), (max-width: 1399px) {
   .d3-submeta,
   .d3-feat-leaders { display: none !important; }
-  .d3-main:not(.d3-mid-dense):not(.d3-mid-cols):not(.d3-dense-2):not(.d3-dense-3):not(.d3-solo) {
+  .d3-main:not(.d3-mid-dense):not(.d3-mid-cols):not(.d3-dense-2):not(.d3-dense-3):not(.d3-solo):not(.d3-sports) {
     grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
     gap: 11px;
   }
@@ -15037,6 +15037,66 @@ html[data-theme="daylight"] .v4-un-tile.c2-tile {
 .d3-qteam .d3-logo { width: clamp(28px, 2.4vw, 42px) !important; height: clamp(28px, 2.4vw, 42px) !important; }
 .d3-lines .d3-lt { overflow: visible; text-overflow: unset; }
 
+/* v2.11.3: intact sport groups; stretch each group so sport separation leaves no empty corners. */
+.d3-main.d3-sports {
+  grid-template-columns: var(--d3-tracks);
+  align-items: stretch;
+}
+.d3-sports .d3-sg-col,
+.d3-sports .d3-sg {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.d3-sports .d3-sg {
+  flex-basis: 0;
+  flex-shrink: 1;
+}
+.d3-sports .d3-sg-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 9px;
+  min-width: 0;
+}
+.d3-sports .d3-sg-body > .d3-tile,
+.d3-sports .d3-sg-rest > .d3-tile {
+  flex: 1 1 auto;
+}
+.d3-sports .d3-sg-rest {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.d3-sports .d3-sg-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+@media (min-width: 1400px) {
+  .d3-sports .d3-sg-split:has(> .d3-sg-two) {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+  }
+}
+.d3-sports .d3-sg-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 9px;
+}
+.d3-sports .d3-sg-two > .d3-span2 {
+  grid-column: 1 / -1;
+}
+@media (max-width: 899px) {
+  .d3-main.d3-sports,
+  .d3-sports .d3-sg-split,
+  .d3-sports .d3-sg-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.al-sec[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -15170,7 +15230,7 @@ html[data-theme="daylight"] .v4-un-tile.c2-tile {
 'use strict';
 // ===== v3.0 "Live Pulse" — Feature Flags, Clean Sport Adapter Router & iOS Scroll-Lock =====
 const IS_PREVIEW_BUILD = false; /* BUILD_FLAG:IS_PREVIEW_BUILD */
-const APP_VERSION = '2.11.2';
+const APP_VERSION = '2.11.3';
 const APP_CODENAME = 'Key Lime';
 
 const FEATURES = Object.freeze({
@@ -19169,7 +19229,11 @@ function _coreRender(skipTimer){
       html+=renderBestGameBanner(shown,sport);
     }
     if(liveSub==='allSports'&&typeof window.__renderAllLiveHTML==='function'){
-      paintList(html+window.__renderAllLiveHTML(q));
+      const allLiveHTML=window.__renderAllLiveHTML(q);
+      if(typeof window.__klD3ActiveIds==='function'){
+        window.__klActiveD3Ids=window.__klD3ActiveIds(window.__allLivePool?[...window.__allLivePool.values()]:[],'all');
+      }
+      paintList(html+allLiveHTML);
       if(!skipTimer&&!timer&&!window.__v3SimActive) timer=setTimeout(()=>{timer=0;refresh({silent:true});},60000);
       return;
     }
@@ -31992,6 +32056,20 @@ document.addEventListener('click', e => {
   
 
   // Collect live games strictly from existing pools (ZERO new API calls)
+  let jbBoardScope = null;
+  function syncJumbotronScope() {
+    const scope = (filter === 'live' && liveSub === 'allSports') ? 'all' : sport;
+    if (scope === jbBoardScope) return;
+    jbBoardScope = scope;
+    S.sportFilter = scope;
+    S.pinnedKey = null;
+    S.heroKey = null;
+    if (scope !== 'all') {
+      S.isoKeys = [];
+      S.isoManual = false;
+    }
+  }
+
   function collectLiveGames() {
     const map = new Map();
     const add = (g, sp) => {
@@ -32898,7 +32976,7 @@ document.addEventListener('click', e => {
     const now = new Date();
     const wall = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     const dayStr = now.toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
-    const upcoming = collectUpcomingGames();
+    const upcoming = collectUpcomingGames().filter(x => S.sportFilter === 'all' || x.sp === S.sportFilter);
     const feat = upcoming[0] || null;
     const rest = upcoming.slice(1, 5);
     const simCta = '';
@@ -33165,6 +33243,7 @@ document.addEventListener('click', e => {
 
   function renderJumbotron() {
     if (!S.open || !root) return;
+    syncJumbotronScope();
     jbCaptureCrawl();
     const _activeBefore = document.activeElement;
     const _focusSel = (_activeBefore && root.contains(_activeBefore) && _activeBefore !== root)
@@ -33173,7 +33252,8 @@ document.addEventListener('click', e => {
     const allLive = collectLiveGames();
     updatePulses(allLive);
     const availSports = jbAvailableSports(allLive);
-    if (S.sportFilter !== 'all' && !availSports.includes(S.sportFilter)) S.sportFilter = 'all';
+    if (S.sportFilter !== 'all' && !availSports.includes(S.sportFilter)) availSports.unshift(S.sportFilter);
+    const scopedLive = S.sportFilter === 'all' ? allLive : allLive.filter(it => it.sp === S.sportFilter);
     const filteredLive = applyJbFilters(allLive, { applyRzScope: false });
     if (S.mode === 'isolate' && S.isoLayout === 4 && !S.isoManual) {
       const liveNow = filteredLive.filter(it => it.g && it.g.state === 'in').map(it => Object.assign({}, it, computeHeat(it))).sort((a, b) => (b.heat || 0) - (a.heat || 0));
@@ -33246,6 +33326,15 @@ document.addEventListener('click', e => {
       const byKey = new Map(poolItems.map(it => [it.key, it]));
       const activeKeys = S.isoKeys.filter(k => byKey.has(k));
       let chosenKeys = activeKeys;
+      if (!S.isoManual && S.sportFilter !== 'all' && activeKeys.length < S.isoLayout) {
+        const ranked = [...byKey.values()].sort((a, b) => (b.heat || 0) - (a.heat || 0));
+        chosenKeys = activeKeys.slice();
+        for (const it of ranked) {
+          if (chosenKeys.length >= S.isoLayout) break;
+          if (!chosenKeys.includes(it.key)) chosenKeys.push(it.key);
+        }
+        S.isoKeys = chosenKeys.slice();
+      }
       if (!chosenKeys.length && poolItems.length) {
         const ranked = [...byKey.values()].sort((a, b) => (b.heat || 0) - (a.heat || 0));
         chosenKeys = ranked.slice(0, S.isoLayout).map(x => x.key);
@@ -33292,7 +33381,7 @@ document.addEventListener('click', e => {
       } else {
         chosen.forEach(x => shownKeys.add(x.key));
         const gridCls = S.isoLayout === 6 ? 'iso-6' : (chosen.length === 1 && S.isoLayout === 1 ? 'iso-1' : (S.isoLayout === 2 ? 'iso-2' : 'iso-1'));
-        let slots = chosen.map(x => tileHTML(x, { allLive })).join('');
+        let slots = chosen.map(x => tileHTML(x, { allLive: scopedLive })).join('');
         for (let k = chosen.length; k < S.isoLayout; k++) {
           slots += '<button type="button" class="jb-empty-slot" data-jb-picker-toggle><span>+ Pick Game</span><small style="font-size:12px;opacity:.75">' + filteredLive.length + ' live matching</small></button>';
         }
@@ -33307,7 +33396,7 @@ document.addEventListener('click', e => {
         stageHTML = upNextHTML(lbl);
       } else if (plan.layout === 'rz-dual') {
         plan.dual.forEach(x => shownKeys.add(x.key));
-        stageHTML = '<div class="jb-grid rz-dual">' + plan.dual.map(x => tileHTML(x, { isDual: true, allLive })).join('') + '</div>';
+        stageHTML = '<div class="jb-grid rz-dual">' + plan.dual.map(x => tileHTML(x, { isDual: true, allLive: scopedLive })).join('') + '</div>';
       } else {
         // Football scope picks the hero from football, but the rail still shows every other live game already in cache.
         const railPool = applyJbFilters(allLive, { applyRzScope: false })
@@ -33316,14 +33405,14 @@ document.addEventListener('click', e => {
           .sort((a, b) => (b.heat || 0) - (a.heat || 0));
         if (!railPool.length) {
           shownKeys.add(plan.hero.key);
-          stageHTML = '<div class="jb-grid iso-1">' + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive }) + '</div>';
+          stageHTML = '<div class="jb-grid iso-1">' + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive: scopedLive }) + '</div>';
         } else {
           const wideRz = window.innerWidth >= 1360 && window.innerWidth > window.innerHeight;
           const railSlice = railPool.slice(0, wideRz && railPool.length >= 4 ? 5 : 3);
           shownKeys.add(plan.hero.key);
           railSlice.forEach(x => shownKeys.add(x.key));
           stageHTML = '<div class="jb-grid rz-hero">'
-            + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive })
+            + tileHTML(plan.hero, { isPinned: S.pinnedKey === plan.hero.key, allLive: scopedLive })
             + '<div class="jb-rail r-' + railSlice.length + '">' + railSlice.map(x => tileHTML(x, { isRail: true })).join('') + '</div>'
             + '</div>';
         }
@@ -33337,7 +33426,7 @@ document.addEventListener('click', e => {
     const floatClose = '<button type="button" class="jb-btn jb-close-easy jb-close-float exit" data-jb-exit aria-label="Close Jumbotron" title="Close Jumbotron (Esc)">✕ Close <kbd>Esc</kbd></button>';
     root.innerHTML = '<div class="jb-wake" aria-hidden="true"></div>' + floatClose + bar
       + '<div class="jb-stage" style="transform:translate3d(' + dx + 'px,' + dy + 'px,0)">' + stageHTML + '</div>'
-      + tickerHTML(allLive, shownKeys)
+      + tickerHTML(scopedLive, shownKeys)
       + pickerHTML(filteredLive);
     // v2.9: sync Living Motion chips & FX synchronously so 4s timer re-renders never flicker
     try { if (window.__livingMotion && typeof window.__livingMotion.syncJumbotron === 'function') window.__livingMotion.syncJumbotron(Date.now()); } catch {}
@@ -33748,6 +33837,8 @@ document.addEventListener('click', e => {
         ? document.activeElement
         : ($('jb-dock-btn') || null));
     S.open = true;
+    jbBoardScope = null;
+    syncJumbotronScope();
     S.pickerOpen = false;
     jbCrawlSavedTime = 0;
     jbCrawlHold = false;
@@ -38589,12 +38680,15 @@ document.addEventListener('click', e => {
       if (!g || !g.id || !Array.isArray(g.teams) || g.teams.length < 2) return;
       const sk = String(g._laSport || sp || activeSp || '').toLowerCase();
       if (!SUPPORTED.includes(sk)) return;
+      if (activeSp !== 'all' && sk !== activeSp) return;
       const key = sk + ':' + String(g.id);
       if (!map.has(key)) map.set(key, { g, sp: sk, key });
     };
     if (Array.isArray(activeList)) {
       for (const g of activeList) add(g, activeSp);
     }
+    // All Live supplies only the games matching its search and enabled sports.
+    if (activeSp === 'all') return [...map.values()];
     if (window.__allLivePool && typeof window.__allLivePool.entries === 'function') {
       for (const [k, g] of window.__allLivePool.entries()) add(g, String(k).split(':')[0]);
     }
@@ -38702,19 +38796,19 @@ document.addEventListener('click', e => {
       mode = 'live';
       featured = live[0];
       usedKeys.add(featured.key);
-      const featTeams = new Set(typeof klTeamKeys === 'function' ? klTeamKeys(featured.g) : []);
+      const featTeams = new Set(typeof klTeamKeys === 'function' ? klTeamKeys(featured.g).map(k => featured.sp + ":" + k) : []);
 
       // Right side: remaining live games grouped by sport (up to maxRight)
       for (const it of live.slice(1)) {
         if (rightItems.length >= maxRight) break;
-        const keys = typeof klTeamKeys === 'function' ? klTeamKeys(it.g) : [];
+        const keys = typeof klTeamKeys === 'function' ? klTeamKeys(it.g).map(k => it.sp + ":" + k) : [];
         if (keys.some(k => featTeams.has(k))) continue;
         rightItems.push(it);
         usedKeys.add(it.key);
         keys.forEach(k => featTeams.add(k));
       }
       // If only 1 live game exists total, fill Right with top upcoming/finals so there's zero dead space!
-      if (!rightItems.length) {
+      if (!rightItems.length && activeSp !== 'all') {
         const fillers = [...upcomingChrono, ...finals];
         for (const it of fillers) {
           if (rightItems.length >= Math.min(2, maxRight)) break;
@@ -38738,13 +38832,13 @@ document.addEventListener('click', e => {
       if (!primary.length) return null;
       featured = primary[0];
       usedKeys.add(featured.key);
-      const featTeamsUp = new Set(typeof klTeamKeys === 'function' ? klTeamKeys(featured.g) : []);
+      const featTeamsUp = new Set(typeof klTeamKeys === 'function' ? klTeamKeys(featured.g).map(k => featured.sp + ":" + k) : []);
 
       // Right side: next top upcoming games (or finals if upcoming ran out)
       const rightPool = [...upcomingChrono.filter(it => !usedKeys.has(it.key)), ...finals.filter(it => !usedKeys.has(it.key))];
       for (const it of rightPool) {
         if (rightItems.length >= maxRight) break;
-        const keys = typeof klTeamKeys === 'function' ? klTeamKeys(it.g) : [];
+        const keys = typeof klTeamKeys === 'function' ? klTeamKeys(it.g).map(k => it.sp + ":" + k) : [];
         if (it.g.state === 'pre' && keys.some(k => featTeamsUp.has(k))) continue;
         rightItems.push(it);
         usedKeys.add(it.key);
@@ -38792,7 +38886,7 @@ document.addEventListener('click', e => {
       : Infinity;
 
     const sig = [wideScreen ? 'w' : 'm', mode, featured.key, ...rightItems.map(x => x.key), ...railItems.map(x => x.key)].join('|');
-    return { mode, wideScreen, featured, groups, multiGroups, singleItems, rightItems, railItems, activeIds, allKeys, earliestUpTs, sig };
+    return { scope: activeSp, mode, wideScreen, featured, groups, multiGroups, singleItems, rightItems, railItems, activeIds, allKeys, earliestUpTs, sig };
   }
 
   function periodLabels(g, sp) {
@@ -39292,118 +39386,88 @@ document.addEventListener('click', e => {
   function renderD3HTML(plan) {
     if (!plan || !plan.featured) return { mainHTML: '', railHTML: '' };
     const featHTML = renderFeaturedHTML(plan.featured, plan.earliestUpTs);
-    const multiGroups = Array.isArray(plan.multiGroups) ? plan.multiGroups : [];
-    const singleItems = Array.isArray(plan.singleItems) ? plan.singleItems : [];
+    // Every sport, including the featured game's sport, is one intact labeled group.
+    const bySport = new Map();
+    for (const it of [plan.featured, ...(plan.rightItems || [])]) {
+      if (!bySport.has(it.sp)) bySport.set(it.sp, []);
+      bySport.get(it.sp).push(it);
+    }
+    const groups = [...bySport.entries()].map(([sp, items]) => ({ sp, items }));
 
-    const renderGroupHeader = (grp) => {
+    let cols;
+    if (groups.length === 1) {
+      cols = [[groups[0]]];
+    } else {
+      let colCount = 2;
+      if (plan.wideScreen && groups.length >= 3 && !groups.some(g => g.items.length >= 3)) colCount = 3;
+      // Pick the most balanced distribution without splitting any sport.
+      let best = null, bestScore = Infinity;
+      const rest = groups.slice(1);
+      const combinations = Math.pow(colCount, rest.length);
+      for (let mask = 0; mask < combinations; mask++) {
+        const candidate = Array.from({ length: colCount }, () => []);
+        candidate[0].push(groups[0]);
+        let m = mask;
+        for (const g of rest) {
+          candidate[m % colCount].push(g);
+          m = Math.floor(m / colCount);
+        }
+        if (candidate.some(c => !c.length)) continue;
+        const weights = candidate.map(c => c.reduce((sum, g) => {
+          const n = g.items.length;
+          const gridRows = plan.wideScreen && c.length === 1 && n >= 3
+            ? (g.items[0] === plan.featured ? Math.max(1, Math.ceil((n - 1) / 2)) : Math.ceil(n / 2))
+            : n;
+          return sum + gridRows + 0.25;
+        }, 0));
+        const score = Math.max(...weights) * 10 + weights.reduce((sum, w) => sum + w * w, 0);
+        if (score < bestScore) { best = candidate; bestScore = score; }
+      }
+      cols = best;
+    }
+
+    const gridColumn = c => plan.wideScreen && groups.length > 1 && c.length === 1 && c[0].items.length >= 3;
+
+    const renderSportGroup = (grp, c) => {
+      const items = grp.items, n = items.length;
+      const hasFeatured = items[0] === plan.featured;
       const spLbl = (SPORTS[grp.sp]?.label || grp.sp).toUpperCase();
       const gc = SPORT_ACCENT[grp.sp] || '#38bdf8';
-      const hasLive = grp.items.some(x => x.g.state === 'in');
-      const cntWord = hasLive ? (grp.items.length + ' live games') : (grp.items.length + ' matchups');
-      return '<div class="d3-gh" style="--gc:' + gc + '"><div class="d3-gt"><i class="d3-gd"></i>' + esc(spLbl) + '</div><small>' + esc(cntWord) + '</small></div>';
-    };
-
-    const renderGroup = (grp, soloGrid) => {
-      const useTwoCol = !!soloGrid && grp.items.length >= 2;
-      const cardsHTML = grp.items.map((it, idx) =>
-        renderGroupCardHTML(it, plan.earliestUpTs, useTwoCol && grp.items.length % 2 === 1 && idx === grp.items.length - 1)
+      const liveN = items.filter(x => x.g.state === 'in').length;
+      const count = liveN
+        ? liveN + (liveN === 1 ? ' live game' : ' live games')
+        : n + (n === 1 ? ' matchup' : ' matchups');
+      const split = hasFeatured && n > 1 && (groups.length === 1 || gridColumn(c));
+      const renderCards = (list, grid) => list.map((it, i) =>
+        it === plan.featured ? featHTML : renderGroupCardHTML(it, plan.earliestUpTs, grid && list.length % 2 === 1 && i === list.length - 1)
       ).join('');
-      return '<div class="d3-group" data-d3-sport="' + esc(grp.sp) + '">'
-        + renderGroupHeader(grp)
-        + '<div class="d3-group-cards' + (useTwoCol ? ' d3-gc-2' : '') + '">' + cardsHTML + '</div>'
+      let body, layout = '';
+      if (groups.length === 1 && !plan.wideScreen && n === 4) {
+        layout = ' d3-sg-two';
+        body = items.map(it => it === plan.featured ? featHTML : renderGroupCardHTML(it, plan.earliestUpTs, false)).join('');
+      } else if (split) {
+        const rest = items.slice(1);
+        const grid = plan.wideScreen && rest.length >= 3;
+        layout = ' d3-sg-split';
+        body = featHTML + '<div class="d3-sg-rest' + (grid ? ' d3-sg-two' : '') + '">' + renderCards(rest, grid) + '</div>';
+      } else if (gridColumn(c)) {
+        layout = ' d3-sg-two';
+        body = renderCards(items, true);
+      } else {
+        body = renderCards(items, false);
+      }
+      return '<div class="d3-group d3-sg" data-d3-sport="' + esc(grp.sp) + '" style="flex-grow:' + n + '">'
+        + '<div class="d3-gh" style="--gc:' + gc + '"><div class="d3-gt"><i class="d3-gd"></i>' + esc(spLbl) + '</div><small>' + esc(count) + '</small></div>'
+        + '<div class="d3-group-cards d3-sg-body' + layout + '">' + body + '</div>'
         + '</div>';
     };
 
-    let mainCls = 'd3-main';
-    let mainInner = featHTML;
-
-    if (!multiGroups.length && !singleItems.length) {
-      mainCls = 'd3-main d3-solo';
-    } else if (!multiGroups.length) {
-      // Only single-game sports alongside Featured: merge them into one shared dense grid (no wasted 1-game headers!)
-      if (!plan.wideScreen) {
-        mainCls = 'd3-main d3-mid-dense';
-        const total = 1 + singleItems.length;
-        mainInner = featHTML + singleItems.map((it, idx) =>
-          renderGroupCardHTML(it, plan.earliestUpTs, total % 2 === 1 && idx === singleItems.length - 1)
-        ).join('');
-      } else if (singleItems.length === 1) {
-        mainCls = 'd3-main d3-dense-2';
-        mainInner = featHTML + renderGroupCardHTML(singleItems[0], plan.earliestUpTs, false);
-      } else if (singleItems.length === 2) {
-        mainCls = 'd3-main d3-dense-3';
-        mainInner = featHTML + singleItems.map(it => renderGroupCardHTML(it, plan.earliestUpTs, false)).join('');
-      } else {
-        const cardsHTML = singleItems.map((it, idx) =>
-          renderGroupCardHTML(it, plan.earliestUpTs, singleItems.length % 2 === 1 && idx === singleItems.length - 1)
-        ).join('');
-        mainInner = featHTML + '<div class="d3-singles-grid">' + cardsHTML + '</div>';
-      }
-    } else if (!plan.wideScreen) {
-      // Mid widths (~900-1399px) with 2+ game sport group(s): fill space beneath Featured with zero empty corners!
-      if (!singleItems.length && multiGroups.length === 1 && multiGroups[0].items.length === 2) {
-        mainCls = 'd3-main';
-        mainInner = featHTML + '<div class="d3-groups d3-gcols-1"><div class="d3-gcol">' + renderGroup(multiGroups[0], false) + '</div></div>';
-      } else if (!singleItems.length && multiGroups.length === 1 && multiGroups[0].items.length >= 3) {
-        const grp = multiGroups[0];
-        const restCards = grp.items.slice(1);
-        mainCls = 'd3-main d3-mid-dense';
-        mainInner = featHTML
-          + '<div class="d3-group d3-group-lead" data-d3-sport="' + esc(grp.sp) + '">'
-          +   renderGroupHeader(grp)
-          +   renderGroupCardHTML(grp.items[0], plan.earliestUpTs, false)
-          + '</div>'
-          + restCards.map((it, idx) =>
-              renderGroupCardHTML(it, plan.earliestUpTs, restCards.length % 2 === 1 && idx === restCards.length - 1)
-            ).join('');
-      } else {
-        // Balance Left col (starts with Featured) and Right col by height weight so nothing leaves a hole under Featured
-        mainCls = 'd3-main d3-mid-cols';
-        const leftBlocks = [featHTML];
-        const rightBlocks = [];
-        let lh = 1.6, rh = 0;
-        const blocks = [
-          ...multiGroups.map(grp => ({ h: grp.items.length + 0.3, html: renderGroup(grp, false) })),
-          ...singleItems.map(it => ({ h: 1.0, html: renderGroupCardHTML(it, plan.earliestUpTs, false) })),
-        ];
-        for (const blk of blocks) {
-          if (rh <= lh) { rightBlocks.push(blk.html); rh += blk.h; }
-          else { leftBlocks.push(blk.html); lh += blk.h; }
-        }
-        mainInner = '<div class="d3-mid-col">' + leftBlocks.join('') + '</div>'
-          + '<div class="d3-mid-col">' + rightBlocks.join('') + '</div>';
-      }
-    } else {
-      // Wide screens (>=1400px: 1440x900, 1920x1080): Featured left (stretched) + balanced right columns
-      // Sports with 2+ games keep sport headers; single-game sports merge into one shared .d3-singles block!
-      const rightBlocks = multiGroups.map(grp => ({ cnt: grp.items.length, html: renderGroup(grp, false), grp }));
-      if (singleItems.length) {
-        rightBlocks.push({
-          cnt: singleItems.length,
-          html: '<div class="d3-singles">' + singleItems.map(it => renderGroupCardHTML(it, plan.earliestUpTs, false)).join('') + '</div>',
-          grp: null,
-        });
-      }
-      let rightHTML = '';
-      if (rightBlocks.length === 1 && rightBlocks[0].grp) {
-        rightHTML = '<div class="d3-groups d3-gcols-1"><div class="d3-gcol">' + renderGroup(rightBlocks[0].grp, true) + '</div></div>';
-      } else {
-        const col1 = [], col2 = [];
-        let c1 = 0, c2 = 0;
-        for (const blk of rightBlocks) {
-          if (c1 <= c2) { col1.push(blk.html); c1 += blk.cnt; }
-          else { col2.push(blk.html); c2 += blk.cnt; }
-        }
-        rightHTML = '<div class="d3-groups">'
-          + '<div class="d3-gcol">' + col1.join('') + '</div>'
-          + '<div class="d3-gcol">' + col2.join('') + '</div>'
-          + '</div>';
-      }
-      mainInner = featHTML + rightHTML;
-    }
-
-    const mainHTML = '<section class="d3-board" data-gid="d3:' + esc(sport) + '" data-d3-mode="' + esc(plan.mode) + '" aria-label="TV Stadium Board">'
-      + '<div class="' + mainCls + '">' + mainInner + '</div>'
+    const mainCls = 'd3-main d3-sports';
+    const tracks = cols.map(c => 'minmax(0,' + (gridColumn(c) ? '1.6' : '1') + 'fr)').join(' ');
+    const mainInner = cols.map(c => '<div class="d3-gcol d3-sg-col">' + c.map(g => renderSportGroup(g, c)).join('') + '</div>').join('');
+    const mainStyle = ' style="--d3-tracks:' + tracks + '"';
+    const mainHTML = '<section class="d3-board" data-gid="d3:' + esc(plan.scope || sport) + '" data-d3-mode="' + esc(plan.mode) + '" aria-label="TV Stadium Board">'
+      + '<div class="' + mainCls + '"' + mainStyle + '>' + mainInner + '</div>'
       + '</section>';
 
     const railHTML = plan.railItems.length
@@ -39432,6 +39496,19 @@ document.addEventListener('click', e => {
       if ((gid && keys.has(gid)) || (openId && (keys.has(csp + ':' + openId) || (csp === sport && ids.has(openId))))) {
         card.remove();
       }
+    }
+    for (const sec of [...list.querySelectorAll(':scope > .al-sweat-sec')]) {
+      const container = sec.querySelector('.al-cards');
+      if (!container) continue;
+      // Idempotent across repeated post-render paints: rebuild from the stored original cards.
+      if (!sec.__d3OriginalCards) sec.__d3OriginalCards = [...container.children];
+      const remaining = sec.__d3OriginalCards.filter(c => !keys.has(c.dataset.gid));
+      container.replaceChildren(...remaining);
+      sec.hidden = remaining.length === 0;
+      const cnt = sec.querySelector('.al-cnt');
+      if (cnt) cnt.textContent = String(remaining.length);
+      const title = sec.querySelector('.al-title');
+      if (title && title.firstChild && title.firstChild.nodeType === Node.TEXT_NODE) title.firstChild.nodeValue = 'More live games';
     }
     for (const spot of [...list.querySelectorAll(':scope > .live-spotlight')]) {
       if (!spot.querySelector('article.game')) spot.remove();
@@ -39467,15 +39544,25 @@ document.addEventListener('click', e => {
       const sm = (window.__keyLime && window.__keyLime.getSort) ? window.__keyLime.getSort() : 'smart';
       const vw = document.documentElement.dataset.klView || 'cards';
 
-      if (!isWideD3() || filter !== 'all' || q || tw !== 'any' || sm !== 'smart' || vw === 'board' || SKIP.has(sport) || !latestPlan || !window.__klActiveD3Ids || !window.__klActiveD3Ids.size) {
+      const isAllLive = filter === 'live' && liveSub === 'allSports' && !q;
+      const scope = isAllLive ? 'all' : sport;
+      const eligible = isAllLive || (!q && filter === 'all' && !SKIP.has(sport));
+      if (!isWideD3() || !eligible || tw !== 'any' || sm !== 'smart' || vw === 'board' || !latestPlan || latestPlan.scope !== scope || !window.__klActiveD3Ids || !window.__klActiveD3Ids.size) {
         if (old) old.remove();
         if (oldRail) oldRail.remove();
+        for (const sec of list.querySelectorAll(':scope > .al-sweat-sec')) {
+          if (!sec.__d3OriginalCards) continue;
+          const container = sec.querySelector('.al-cards');
+          if (container) container.replaceChildren(...sec.__d3OriginalCards);
+          sec.hidden = false;
+          delete sec.__d3OriginalCards;
+        }
         lastOrderSig = '';
         return;
       }
 
       // Never reshuffle existing D3 board while user is scrolling, touching, or interacting!
-      if (old && old.dataset.gid === ('d3:' + sport) && lastOrderSig && lastOrderSig !== latestPlan.sig && isBusy()) {
+      if (old && old.dataset.gid === ('d3:' + scope) && lastOrderSig && lastOrderSig !== latestPlan.sig && isBusy()) {
         clearTimeout(deferTimer);
         deferTimer = setTimeout(() => paintD3Board(true), 950);
         return;
@@ -39486,7 +39573,9 @@ document.addEventListener('click', e => {
       if (old) old.remove();
       if (oldRail) oldRail.remove();
       if (mainHTML) {
-        list.insertAdjacentHTML('afterbegin', mainHTML);
+        const allLiveBar = isAllLive ? list.querySelector(':scope > .lv-sort') : null;
+        if (allLiveBar) allLiveBar.insertAdjacentHTML('afterend', mainHTML);
+        else list.insertAdjacentHTML('afterbegin', mainHTML);
         const added = list.querySelector(':scope > .d3-board');
         if (added && (orderChanged || fromDefer)) {
           added.classList.add('d3-glide');

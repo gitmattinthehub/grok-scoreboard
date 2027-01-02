@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.11.3 · Key Lime (2027-01-01)
+
+- **Quad Wall sport grouping and sport-tab filtering:** Each sport now stays together under its own label. A single-sport tab, including its featured games and Jumbotron, shows only that sport; mixed sports remain available in Live → All Live and Jumbotron's All filter. Cache key bumped to scoreboard-pwa-v2.11.3.
+- **Bug:** The v2.11.1 dense mid-width grid split a sport group and placed its leftover games under the featured game of another sport. The board and Jumbotron also collected games from every cached sport regardless of the selected tab.
+- **Lesson:** Fill empty space by stretching intact sport groups, never by moving a game out of its sport group. Filter games by the selected sport at data collection, before choosing featured games or fillers, and test both mixed All views and switching between single-sport tabs.
+
 ## v2.11.2 · Key Lime (2027-01-01)
 
 - **Jumbotron / Quad Wall / F1 review fixes + phone board fixes (`KL-JUMBO-B-fix1`):** Unclipped the F1 card drive bar, wrapped football play text to two lines, filled the J5 phone-portrait field, kept `✕ Close` on-screen, stopped logo/score overlap, preserved crawl position across re-renders, and let Quad Wall pick up live games as they load. Phone C2 cards now fit kickoff times, rank CFP games above regular bowls, show TBD instead of fake midnights, keep time windows chronological, label playoff games on phone cards, D3, and Jumbotron, tighten card spacing, add team color wash, and fix Game Leaders / streak / milestone text. Featured and bubbled games prefer live and today, with one appearance per team up top. Cache key bumped to `scoreboard-pwa-v2.11.2`.
