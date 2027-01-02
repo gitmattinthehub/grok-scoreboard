@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/d3-tv-board.js (d3-tv-board)
+// LK-SPLIT v2.12.0: js/ui/d3-tv-board.js (d3-tv-board)
 
 // === d3-tv-board ===
 (function initKlD3TvBoard() {

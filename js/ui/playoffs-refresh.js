@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/playoffs-refresh.js (playoff-live-refresh)
+// LK-SPLIT v2.12.0: js/ui/playoffs-refresh.js (playoff-live-refresh)
 
 // === playoff-live-refresh ===
 (function initPlayoffLiveRefresh() {

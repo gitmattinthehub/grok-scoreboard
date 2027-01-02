@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/keylime.js (keylime, keylime-r4)
+// LK-SPLIT v2.12.0: js/ui/keylime.js (keylime, keylime-r4)
 
 // === keylime ===
 (function initKeyLime() {

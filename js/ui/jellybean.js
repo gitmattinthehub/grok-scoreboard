@@ -1,5 +1,5 @@
 'use strict';
-// LK-SPLIT Step D: js/ui/jellybean.js (tidy-utility, jellybean)
+// LK-SPLIT v2.12.0: js/ui/jellybean.js (tidy-utility, jellybean)
 
 // === tidy-utility ===
 (function tidyUtilityBar() {
